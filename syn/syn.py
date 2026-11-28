@@ -798,7 +798,8 @@ def licence_error(get) -> str:
 
 def module_shares(tech: dict, point: str, clock: str, total: str) -> dict:
     """forge: csr_um2, ctrl_um2, datapath_um2 (bundle.json's three modules, by design name, from read_modules),
-    adapt_um2 (every instance of bundle.json's FifoSlicer and FifoPacker modules, X119; 0 when it lists none) and
+    adapt_um2 (every instance of bundle.json's FifoSlicer and FifoPacker modules, DC's uniquified copies too, X119; 0
+    when it lists none) and
     glue_um2 = total - the four; '' where a module has no row."""
     listed = list(forge_json(point, "bundle.json").get("modules", {}))
     adapters = [d for d in listed if ADAPTERS.match(d)]
@@ -812,8 +813,10 @@ def module_shares(tech: dict, point: str, clock: str, total: str) -> dict:
     for k, d in zip(keys, designs):
         if d in area:
             out[k] = f"{area[d]:.4f}"
-    hits = [m for m in mods if m["design"] in adapters]
-    if {m["design"] for m in hits} == set(adapters):
+    # DC uniquifies a module instantiated twice (atax_v1_2's two FifoPacker_n1_i32_w1: _0 and _1, PITFALLS DC23)
+    base = {m["design"]: m["design"] if m["design"] in adapters else re.sub(r"_\d+$", "", m["design"]) for m in mods}
+    hits = [m for m in mods if base[m["design"]] in adapters]
+    if {base[m["design"]] for m in hits} == set(adapters):
         out["adapt_um2"] = f"{sum(float(m['area_um2']) for m in hits):.4f}"
     if all(out[k] for k in [*keys, "adapt_um2"]):
         out["glue_um2"] = f"{float(total) - sum(float(out[k]) for k in [*keys, 'adapt_um2']):.4f}"
