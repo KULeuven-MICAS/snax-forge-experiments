@@ -7,8 +7,8 @@
 // edge, then 2 idle cycles). Then the program, +OPS_HEX=<file> (+OPS_N=<n> lines of {kind, a, b}, 32 bits
 // each, in hex), op by op as the program issues them, its DMA left out:
 //   0 write   a CSR write: offset a, value b
-//   1 start   START (value 1) at offset a, of group b; go rises with the first, the sources present beat 0 from
-//             the next edge
+//   1 start   START (value 1) at offset a, of group b[15:0] and job b[31:16]; go rises with the first, and
+//             started[job] as it is offered: that job's segments are offered from the next edge (axis_seg_src.sv)
 //   2 wait    until group a's done pulses (<group>_done_o, high in E + 1) equal its starts taken: the program's
 //             poll on STATUS; the next request from the next rising edge
 //   3 counter read BUSY_COUNTER at offset a, printed as 'TB: counter <b> <value>' (b the job)
@@ -24,11 +24,13 @@
 
 module csr_prog_seq #(
     parameter real T_NS = 10.0,
-    parameter int  NG   = 1           // groups: done[g] is group g's done pin, in tb.json's control.groups order
+    parameter int  NG   = 1,          // groups: done[g] is group g's done pin, in tb.json's control.groups order
+    parameter int  NJ   = 1           // jobs: started[j] rises with job j's START (tb.json's sizes.<tag>.jobs order)
 ) (
     output logic          clk       = 1'b0,
     output logic          rst_n     = 1'b0,
     output logic          go        = 1'b0,
+    output logic [NJ-1:0] started   = '0,
     output logic [31:0]   req_addr  = '0,
     output logic [31:0]   req_data  = '0,
     output logic          req_write = 1'b0,
@@ -137,7 +139,8 @@ module csr_prog_seq #(
                         $dumpon;            // the edge that offers the first START
                         go <= 1'b1;
                     end
-                    start_g = b;
+                    start_g = b[15:0];
+                    started[b[31:16]] <= 1'b1;
                     is_start = 1;
                     request(a, 32'd1, 1'b1);
                     is_start = 0;

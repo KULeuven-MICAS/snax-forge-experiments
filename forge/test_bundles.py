@@ -59,6 +59,14 @@ class SplitSets(unittest.TestCase):
         s1, _, _ = bundles.steps(p, [], Path("/out"))
         self.assertEqual(sets_of(s1), ["W_x1=8", "M=64", "N=64", "types=i8"])
 
+    def test_bind_changes_the_recipe_copy(self):
+        p = {"point": "done/vsum/forgeser_w8_i8_n4096", "recipe": "vsum_v1_1", "W": 8, "sets": ["N=4096"],
+             "bind": {"sum": "chisel_serial"}}
+        self.assertEqual(bundles.binds(p), {"sum": {"implementation": "chisel_serial"}})
+        self.assertTrue(bundles.work_name(p, p["sets"]).endswith("_chiselserial"))
+        with self.assertRaises(ValueError):
+            bundles.binds({**p, "bind": {"sum": {"brm": "accumulate"}}})
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
