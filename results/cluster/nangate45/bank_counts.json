@@ -1638,6 +1638,563 @@
     "counted_nj": 8.167509599999999,
     "pt_nj": 6.407656799978601
    }
+  },
+  "axpy_cg": {
+   "macro": "sram_d512_w64_m8",
+   "e_rd_pj": 3.38552,
+   "e_wr_pj": 6.45356,
+   "windows": {
+    "1_dma_in": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 32,
+     "counted_nj": 0.20651392000000002,
+     "pt_nj": 0.11002934079999994
+    },
+    "2_dma_in": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 32,
+     "counted_nj": 0.20651392000000002,
+     "pt_nj": 0.11122417280000009
+    },
+    "3_streamer_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "4_acc_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "5_run": {
+     "banks": 32,
+     "reads": 64,
+     "writes": 32,
+     "counted_nj": 0.42318720000000004,
+     "pt_nj": 0.3327138727
+    },
+    "6_dma_out": {
+     "banks": 32,
+     "reads": 32,
+     "writes": 0,
+     "counted_nj": 0.10833664,
+     "pt_nj": 0.10833663104000003
+    }
+   },
+   "total": {
+    "reads": 96,
+    "writes": 96,
+    "counted_nj": 0.9445516800000001,
+    "pt_nj": 0.6623040173400001
+   }
+  },
+  "bicg_sequential_padded_w8_cg": {
+   "macro": "sram_d512_w64_m8",
+   "e_rd_pj": 3.38552,
+   "e_wr_pj": 6.45356,
+   "windows": {
+    "1_dma_in": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 4160,
+     "counted_nj": 26.8468096,
+     "pt_nj": 16.994632991999993
+    },
+    "2_dma_in": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 64,
+     "counted_nj": 0.41302784000000003,
+     "pt_nj": 0.2246876575999999
+    },
+    "3_streamer_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "4_acc_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "5_run": {
+     "banks": 32,
+     "reads": 8192,
+     "writes": 64,
+     "counted_nj": 28.14720768,
+     "pt_nj": 28.340641209010002
+    },
+    "6_dma_out": {
+     "banks": 32,
+     "reads": 64,
+     "writes": 0,
+     "counted_nj": 0.21667328,
+     "pt_nj": 0.21906651660600007
+    },
+    "7_dma_in": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 64,
+     "counted_nj": 0.41302784000000003,
+     "pt_nj": 0.22521040639999992
+    },
+    "8_streamer_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "9_acc_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "10_run": {
+     "banks": 32,
+     "reads": 4608,
+     "writes": 64,
+     "counted_nj": 16.013504,
+     "pt_nj": 16.037066619273997
+    },
+    "11_dma_out": {
+     "banks": 32,
+     "reads": 64,
+     "writes": 0,
+     "counted_nj": 0.21667328,
+     "pt_nj": 0.218968599234
+    }
+   },
+   "total": {
+    "reads": 12928,
+    "writes": 4416,
+    "counted_nj": 72.26692352,
+    "pt_nj": 62.260274000124
+   }
+  },
+  "dot4_cg": {
+   "macro": "sram_d512_w64_m8",
+   "e_rd_pj": 3.38552,
+   "e_wr_pj": 6.45356,
+   "windows": {
+    "1_dma_in": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 512,
+     "counted_nj": 3.3042227200000003,
+     "pt_nj": 1.9463811135999993
+    },
+    "2_dma_in": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 512,
+     "counted_nj": 3.3042227200000003,
+     "pt_nj": 1.9750535167999996
+    },
+    "3_streamer_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "4_acc_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "5_run": {
+     "banks": 32,
+     "reads": 1024,
+     "writes": 1,
+     "counted_nj": 3.47322604,
+     "pt_nj": 3.5070512630439996
+    },
+    "6_dma_out": {
+     "banks": 32,
+     "reads": 8,
+     "writes": 0,
+     "counted_nj": 0.02708416,
+     "pt_nj": 0.027112822764799992
+    }
+   },
+   "total": {
+    "reads": 1032,
+    "writes": 1025,
+    "counted_nj": 10.10875564,
+    "pt_nj": 7.455598716208798
+   }
+  },
+  "gesummv_factor_out_pipeline_cg": {
+   "macro": "sram_d512_w64_m8",
+   "e_rd_pj": 3.38552,
+   "e_wr_pj": 6.45356,
+   "windows": {
+    "1_run": {
+     "banks": 32,
+     "reads": 2144,
+     "writes": 1128,
+     "counted_nj": 14.538170560000003,
+     "pt_nj": 11.500218166896
+    }
+   },
+   "total": {
+    "reads": 2144,
+    "writes": 1128,
+    "counted_nj": 14.538170560000003,
+    "pt_nj": 11.500218166896
+   }
+  },
+  "matadd_cg": {
+   "macro": "sram_d512_w64_m8",
+   "e_rd_pj": 3.38552,
+   "e_wr_pj": 6.45356,
+   "windows": {
+    "1_dma_in": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 64,
+     "counted_nj": 0.41302784000000003,
+     "pt_nj": 0.2246876575999999
+    },
+    "2_dma_in": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 64,
+     "counted_nj": 0.41302784000000003,
+     "pt_nj": 0.2282235584
+    },
+    "3_streamer_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "4_acc_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "5_run": {
+     "banks": 32,
+     "reads": 128,
+     "writes": 64,
+     "counted_nj": 0.8463744000000001,
+     "pt_nj": 0.670878516652
+    },
+    "6_dma_out": {
+     "banks": 32,
+     "reads": 64,
+     "writes": 0,
+     "counted_nj": 0.21667328,
+     "pt_nj": 0.21900356143800004
+    }
+   },
+   "total": {
+    "reads": 192,
+    "writes": 192,
+    "counted_nj": 1.8891033600000002,
+    "pt_nj": 1.3427932940899998
+   }
+  },
+  "matvec_acc_cg": {
+   "macro": "sram_d512_w64_m8",
+   "e_rd_pj": 3.38552,
+   "e_wr_pj": 6.45356,
+   "windows": {
+    "1_dma_in": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 4096,
+     "counted_nj": 26.433781760000002,
+     "pt_nj": 16.724168124800006
+    },
+    "2_dma_in": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 512,
+     "counted_nj": 3.3042227200000003,
+     "pt_nj": 1.9463811135999993
+    },
+    "3_streamer_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "4_acc_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "5_run": {
+     "banks": 32,
+     "reads": 8192,
+     "writes": 4096,
+     "counted_nj": 54.167961600000005,
+     "pt_nj": 46.45106586288
+    },
+    "6_dma_in": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 8,
+     "counted_nj": 0.051628480000000004,
+     "pt_nj": 0.027785427600000006
+    },
+    "7_streamer_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "8_acc_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "9_run": {
+     "banks": 32,
+     "reads": 4104,
+     "writes": 8,
+     "counted_nj": 13.94580256,
+     "pt_nj": 14.071160050178
+    },
+    "10_dma_out": {
+     "banks": 32,
+     "reads": 8,
+     "writes": 2,
+     "counted_nj": 0.039991280000000004,
+     "pt_nj": 0.0342945158072
+    }
+   },
+   "total": {
+    "reads": 12304,
+    "writes": 8722,
+    "counted_nj": 97.94338840000002,
+    "pt_nj": 79.2548550948652
+   }
+  },
+  "relu_cg": {
+   "macro": "sram_d512_w64_m8",
+   "e_rd_pj": 3.38552,
+   "e_wr_pj": 6.45356,
+   "windows": {
+    "1_dma_in": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 32,
+     "counted_nj": 0.20651392000000002,
+     "pt_nj": 0.11061981855999994
+    },
+    "2_streamer_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "3_acc_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "4_run": {
+     "banks": 32,
+     "reads": 32,
+     "writes": 32,
+     "counted_nj": 0.31485056000000006,
+     "pt_nj": 0.220668254325
+    },
+    "5_dma_out": {
+     "banks": 32,
+     "reads": 32,
+     "writes": 0,
+     "counted_nj": 0.10833664,
+     "pt_nj": 0.1088380050342
+    }
+   },
+   "total": {
+    "reads": 64,
+    "writes": 64,
+    "counted_nj": 0.6297011200000001,
+    "pt_nj": 0.44012607791919994
+   }
+  },
+  "rowsum_cg": {
+   "macro": "sram_d512_w64_m8",
+   "e_rd_pj": 3.38552,
+   "e_wr_pj": 6.45356,
+   "windows": {
+    "1_dma_in": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 512,
+     "counted_nj": 3.3042227200000003,
+     "pt_nj": 1.9463811135999993
+    },
+    "2_streamer_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "3_acc_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "4_run": {
+     "banks": 32,
+     "reads": 512,
+     "writes": 8,
+     "counted_nj": 1.7850147200000002,
+     "pt_nj": 1.7805776544599998
+    },
+    "5_dma_out": {
+     "banks": 32,
+     "reads": 8,
+     "writes": 2,
+     "counted_nj": 0.039991280000000004,
+     "pt_nj": 0.034318910703
+    }
+   },
+   "total": {
+    "reads": 520,
+    "writes": 522,
+    "counted_nj": 5.12922872,
+    "pt_nj": 3.7612776787629993
+   }
+  },
+  "vecadd_cg": {
+   "macro": "sram_d512_w64_m8",
+   "e_rd_pj": 3.38552,
+   "e_wr_pj": 6.45356,
+   "windows": {
+    "1_dma_in": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 64,
+     "counted_nj": 0.41302784000000003,
+     "pt_nj": 0.22311106240000012
+    },
+    "2_dma_in": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 64,
+     "counted_nj": 0.41302784000000003,
+     "pt_nj": 0.2248547328000001
+    },
+    "3_streamer_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "4_acc_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "5_run": {
+     "banks": 32,
+     "reads": 128,
+     "writes": 64,
+     "counted_nj": 0.8463744000000001,
+     "pt_nj": 0.6735202754509999
+    },
+    "6_dma_out": {
+     "banks": 32,
+     "reads": 64,
+     "writes": 0,
+     "counted_nj": 0.21667328,
+     "pt_nj": 0.21899678153080002
+    }
+   },
+   "total": {
+    "reads": 192,
+    "writes": 192,
+    "counted_nj": 1.8891033600000002,
+    "pt_nj": 1.3404828521818002
+   }
+  },
+  "vsum_i8_cg": {
+   "macro": "sram_d512_w64_m8",
+   "e_rd_pj": 3.38552,
+   "e_wr_pj": 6.45356,
+   "windows": {
+    "1_dma_in": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 8,
+     "counted_nj": 0.051628480000000004,
+     "pt_nj": 0.027575044
+    },
+    "2_streamer_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "3_acc_config": {
+     "banks": 32,
+     "reads": 0,
+     "writes": 0,
+     "counted_nj": 0.0,
+     "pt_nj": 0.0
+    },
+    "4_run": {
+     "banks": 32,
+     "reads": 8,
+     "writes": 1,
+     "counted_nj": 0.03353772,
+     "pt_nj": 0.03052756487
+    },
+    "5_dma_out": {
+     "banks": 32,
+     "reads": 8,
+     "writes": 0,
+     "counted_nj": 0.02708416,
+     "pt_nj": 0.0270841584
+    }
+   },
+   "total": {
+    "reads": 16,
+    "writes": 9,
+    "counted_nj": 0.11225036,
+    "pt_nj": 0.08518676727
+   }
   }
  }
 }
