@@ -44,6 +44,26 @@
     {"point": "bicg_two_pass_pipeline_cg", "recipe": "bicg_v2_1", "W": 8, "sets": ["design.data=full", "design.schedule=pipeline"],
      "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}, "netlist_of": "bicg_two_pass_cg"},
     {"point": "bicg_pipeline_contiguous_w8_cg", "recipe": "bicg_v2", "W": 8, "sets": ["design.data=full", "W=8", "design.schedule=pipeline"],
-     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}, "netlist_of": "bicg_sequential_contiguous_w8_cg"}
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}, "netlist_of": "bicg_sequential_contiguous_w8_cg"},
+    {"point": "bicg_sequential_padded_w8_cg", "recipe": "bicg_v2", "W": 8, "sets": ["design.data=full", "W=8", "design.schedule=sequential", "memory.passes.layout=padded_rows"],
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}, "netlist_of": "bicg_sequential_contiguous_w8_cg"},
+    {"point": "gesummv_factor_out_pipeline_cg", "recipe": "gesummv_v2_1", "W": 8, "sets": ["design.data=full", "design.schedule=pipeline"],
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}, "netlist_of": "gesummv_factor_out_cg"},
+    {"point": "vecadd_cg", "recipe": "vecadd_v1", "W": 4, "sets": ["design.data=full"],
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}},
+    {"point": "axpy_cg", "recipe": "axpy_v1", "W": 4, "sets": ["design.data=full"],
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}},
+    {"point": "relu_cg", "recipe": "relu_v1", "W": 4, "sets": ["design.data=full"],
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}},
+    {"point": "matadd_cg", "recipe": "matadd_v1", "W": 4, "sets": ["design.data=full"],
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}},
+    {"point": "rowsum_cg", "recipe": "rowsum_v2", "W": 4, "sets": ["design.data=full"],
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}},
+    {"point": "vsum_i8_cg", "recipe": "vsum_v1_1", "W": 8, "sets": ["design.data=full", "types=i8", "W=8"],
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}},
+    {"point": "dot4_cg", "recipe": "dot_v4", "W": 4, "sets": ["design.data=full"],
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}},
+    {"point": "matvec_acc_cg", "recipe": "matvec_acc_v2", "W": 4, "sets": ["design.data=full"],
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}}
   ]
 }
