@@ -28,6 +28,7 @@
     "atax":   {"sizes": {"M": 64, "N": 64}, "n_op": "4*M*N"},
     "bicg":   {"sizes": {"M": 64, "N": 64}, "n_op": "4*M*N"},
     "gesummv": {"sizes": {"N": 64}, "n_op": "4*N*N+3*N"},
+    "mlp_int": {"sizes": {"D0": 256, "D1": 256, "D2": 128, "D3": 16}, "n_op": "2*(D0*D1+D1*D2+D2*D3)"},
     "dma_transpose": {"sizes": {"M": 64, "N": 64}, "n_op": "M*N", "e11": false}
   }
 }
