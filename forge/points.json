@@ -92,6 +92,7 @@
   {"point": "done/dot/forge3_w8_i8_n4096", "recipe": "dot_v3", "W": 8, "sets": ["N=4096", "types=i8", "design.data=full"]},
   {"point": "done/dot/forge3nm_w8_i8_n4096", "recipe": "dot_v3", "W": 8, "sets": ["N=4096", "types=i8", "design.data=full", "design.narrow_mul=true"]},
   {"point": "a/mvt/forge6nm_w8_i8_m64_n64", "recipe": "mvt_v6", "W": 8, "sets": ["M=64", "N=64", "R=8", "types=i8", "design.data=full", "design.narrow_mul=true"]},
+  {"point": "a/mvt/forge6_1nm_w8_i8_m64_n64", "recipe": "mvt_v6_1", "W": 8, "sets": ["M=64", "N=64", "R=8", "types=i8", "design.data=full", "design.narrow_mul=true"]},
   {"point": "done/vecmul/forgenm_w8_i8_n4096", "recipe": "vecmul_v1", "W": 8, "sets": ["N=4096", "types=i8", "design.data=full", "design.narrow_mul=true"]},
   {"point": "untiered/axpy/forgenm_w8_i8_n4096", "recipe": "axpy_v1", "W": 8, "sets": ["N=4096", "types=i8", "design.data=full", "design.narrow_mul=true"]},
   {"point": "done/vsum/forge_w8_i8_n4096", "recipe": "vsum_v1_1", "W": 8, "sets": ["N=4096", "types=i8", "design.data=full"]},
@@ -105,11 +106,16 @@
   {"point": "a/mvt/forge5nm_w8_i8_m64_n64", "recipe": "mvt_v5", "W": 8, "w_param": "W_x1", "sets": ["M=64", "N=64", "types=i8", "design.data=full", "design.narrow_mul=true"]},
   {"point": "a/bicg/forge2_1nm_w8_i8_m64_n64", "recipe": "bicg_v2_1", "W": 8, "sets": ["M=64", "N=64", "types=i8", "design.data=full", "design.narrow_mul=true"]},
   {"point": "a/bicg/forge4nm_w8_i8_m64_n64", "recipe": "bicg_v4", "W": 8, "sets": ["M=64", "N=64", "R=8", "types=i8", "design.data=full", "design.narrow_mul=true"]},
+  {"point": "a/bicg/forge4_2nm_w8_i8_m64_n64", "recipe": "bicg_v4_2", "W": 8, "sets": ["M=64", "N=64", "R=8", "types=i8", "design.data=full", "design.narrow_mul=true"]},
   {"point": "a/atax/forge1_2nm_w8_i8_m64_n64", "recipe": "atax_v1_2", "W": 8, "sets": ["M=64", "N=64", "types=i8", "design.data=full", "design.narrow_mul=true"]},
   {"point": "a/atax/forge2_1nm_w8_i8_m64_n64", "recipe": "atax_v2_1", "W": 8, "sets": ["M=64", "N=64", "types=i8", "design.data=full", "design.narrow_mul=true"]},
   {"point": "a/atax/forge3nm_w8_i8_m64_n64", "recipe": "atax_v3", "W": 8, "sets": ["M=64", "N=64", "R=8", "types=i8", "design.data=full", "design.narrow_mul=true"]},
+  {"point": "a/atax/forge3_1nm_w8_i8_m64_n64", "recipe": "atax_v3_1", "W": 8, "sets": ["M=64", "N=64", "R=8", "types=i8", "design.data=full", "design.narrow_mul=true"]},
   {"point": "a/atax/forge4nm_w8_i8_m64_n64", "recipe": "atax_v4", "W": 8, "sets": ["M=64", "N=64", "R=8", "D=10", "types=i8", "design.data=full", "design.narrow_mul=true"]},
+  {"point": "a/atax/forge4_1nm_w8_i8_m64_n64", "recipe": "atax_v4_1", "W": 8, "sets": ["M=64", "N=64", "R=8", "D=10", "types=i8", "design.data=full", "design.narrow_mul=true"]},
   {"point": "a/gesummv/forge2_1nm_w8_i8_n64", "recipe": "gesummv_v2_1", "W": 8, "sets": ["N=64", "types=i8", "design.data=full", "design.narrow_mul=true"]},
   {"point": "a/gesummv/forge2_1_1nm_w8_i8_n64", "recipe": "gesummv_v2_1_1", "W": 8, "sets": ["N=64", "types=i8", "design.data=full", "design.narrow_mul=true"]},
-  {"point": "a/gesummv/forge3nm_w8_i8_n64", "recipe": "gesummv_v3", "W": 8, "sets": ["N=64", "types=i8", "design.data=full", "design.narrow_mul=true"]}
+  {"point": "a/gesummv/forge3nm_w8_i8_n64", "recipe": "gesummv_v3", "W": 8, "sets": ["N=64", "types=i8", "design.data=full", "design.narrow_mul=true"]},
+  {"point": "a/gesummv/forge3_1nm_w8_i8_n64", "recipe": "gesummv_v3_1", "W": 8, "sets": ["N=64", "types=i8", "design.data=full", "design.narrow_mul=true"]},
+  {"point": "a/gesummv/forge3_1a1nm_w8_i8_n64", "recipe": "gesummv_v3_1", "W": 8, "sets": ["N=64", "W_add=1", "types=i8", "design.data=full", "design.narrow_mul=true"]}
 ]
