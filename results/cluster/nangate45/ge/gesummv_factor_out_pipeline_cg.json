@@ -1,0 +1,442 @@
+{
+ "tech": "nangate45",
+ "source": {
+  "snax_forge": "04165576384c4f3031e3b2d27d0ee9c058498b51",
+  "snax_forge_FifoPacker": "3b1e6af1de6f2d4d6976fca5ae2874d7ccee57db",
+  "snax_forge_FifoSlicer": "c5c7d3bad1eb1ccf2e4e4a3d841fea749677d3f3",
+  "snax_forge_mixed": "90e9fba98c080676b22e7c95137d26a0faa9636d",
+  "snax_forge_scalar": "8d9128c4452542956aeb715c24a3b0f9742040bf",
+  "snax_forge_e2e1": "aac5c2115f841032c869f09ea4694ad3b3de2769",
+  "snax_forge_experiments": "75efb5f7893389d3af042e543024496e28872a19",
+  "stimulus": "rand64 seed 0",
+  "clk_gate": "1"
+ },
+ "prices": {
+  "units": {
+   "mul": {"span": 1, "e_fire": 5.1659944},
+   "sum": {"span": 1, "e_fire": 1.9988246},
+   "mul_1": {"span": 1, "e_fire": 5.1659944},
+   "sum_1": {"span": 1, "e_fire": 1.9988246},
+   "axpby": {"span": 1, "e_fire": 35.341792}
+  },
+  "links": {
+   "tmp2_prod": {"from": "mul", "e_fire": 4.5607168},
+   "sum.out": {"from": "sum", "e_fire": 0.7980181},
+   "tmp5_prod": {"from": "mul_1", "e_fire": 4.5607168},
+   "sum_1.out": {"from": "sum_1", "e_fire": 0.7980181}
+  },
+  "slicers": {},
+  "ctrl_bits": 298,
+  "group_ctrl_bits": {"matvec": 132, "matvec_1": 132, "axpby": 34},
+  "e_ctrl": 0.005449600000000001,
+  "movers": {
+   "mul_a": {"write": false, "channels": 1, "e_beat": 3.291861, "r": 0.198128},
+   "mul_b": {"write": false, "channels": 1, "e_beat": 3.291861, "r": 0.198128},
+   "sum_out": {"write": true, "channels": 1, "e_beat": 3.229712, "r": 0.209732},
+   "mul_1_a": {"write": false, "channels": 1, "e_beat": 3.291861, "r": 0.198128},
+   "mul_1_b": {"write": false, "channels": 1, "e_beat": 3.291861, "r": 0.198128},
+   "sum_1_out": {"write": true, "channels": 1, "e_beat": 3.229712, "r": 0.209732},
+   "axpby_a": {"write": false, "channels": 4, "e_beat": 11.44502, "r": 0.125796},
+   "axpby_b": {"write": false, "channels": 4, "e_beat": 11.44502, "r": 0.125796},
+   "axpby_out": {"write": true, "channels": 4, "e_beat": 11.44502, "r": 0.125796}
+  },
+  "e_xbar_ro": 1.8392993176799999,
+  "e_xbar_wo": 1.454512707945,
+  "e_rd": 3.38552,
+  "e_wr": 6.45356,
+  "superbank_banks": 8,
+  "e_dma_burst": 78.0825561190845,
+  "r_strm": 0.15051708047732332,
+  "r_xbar": 0.0017749005306149125,
+  "floor": {
+   "streamers": 3.4088865309927026,
+   "crossbar": 2.5730310097782274,
+   "dma": 3.378391099999999
+  },
+  "e_l2": 54.476143195250145
+ },
+ "windows": [
+  {
+   "index": 0,
+   "mark": 0,
+   "kind": "boot",
+   "label": "boot",
+   "first": 0,
+   "last": 3206,
+   "cycles": 3206,
+   "counters": {
+    "inputs": {
+     "mul_a.lane0": {"grants": 0, "stalls": 0},
+     "mul_b.lane0": {"grants": 0, "stalls": 0},
+     "sum_out.lane0": {"grants": 0, "stalls": 0},
+     "mul_1_a.lane0": {"grants": 0, "stalls": 0},
+     "mul_1_b.lane0": {"grants": 0, "stalls": 0},
+     "sum_1_out.lane0": {"grants": 0, "stalls": 0},
+     "axpby_a.lane0": {"grants": 0, "stalls": 0},
+     "axpby_a.lane1": {"grants": 0, "stalls": 0},
+     "axpby_a.lane2": {"grants": 0, "stalls": 0},
+     "axpby_a.lane3": {"grants": 0, "stalls": 0},
+     "axpby_b.lane0": {"grants": 0, "stalls": 0},
+     "axpby_b.lane1": {"grants": 0, "stalls": 0},
+     "axpby_b.lane2": {"grants": 0, "stalls": 0},
+     "axpby_b.lane3": {"grants": 0, "stalls": 0},
+     "axpby_out.lane0": {"grants": 0, "stalls": 0},
+     "axpby_out.lane1": {"grants": 0, "stalls": 0},
+     "axpby_out.lane2": {"grants": 0, "stalls": 0},
+     "axpby_out.lane3": {"grants": 0, "stalls": 0},
+     "core0": {"grants": 38, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0}
+    ],
+    "groups": {
+     "matvec": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0},
+     "matvec_1": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0},
+     "axpby": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0}
+    },
+    "units": {
+     "mul": {"firings": 0, "pushes": 0},
+     "sum": {"firings": 0, "pushes": 0},
+     "mul_1": {"firings": 0, "pushes": 0},
+     "sum_1": {"firings": 0, "pushes": 0},
+     "axpby": {"firings": 0, "pushes": 0}
+    },
+    "movers": {
+     "mul_1_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "mul_1_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "sum_1_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "axpby_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "axpby_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "axpby_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "mul_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "mul_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "sum_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 0.0,
+     "control": 0.0,
+     "streamers": 10.928890218362605,
+     "crossbar": 8.249137417348997,
+     "memory": 0.0,
+     "dma": 10.831121866599997
+    },
+    "total": 30.009149502311598,
+    "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 0}
+   },
+   "background": {
+    "leak_design": 176.40599382752072,
+    "leak_core": 27.168356206487992,
+    "leak_rest": 128.78608755311578,
+    "idle": 60.22827026300022
+   }
+  },
+  {
+   "index": 1,
+   "mark": 1,
+   "kind": "run",
+   "label": "program window",
+   "first": 3206,
+   "last": 4106,
+   "cycles": 900,
+   "counters": {
+    "inputs": {
+     "mul_a.lane0": {"grants": 512, "stalls": 14},
+     "mul_b.lane0": {"grants": 512, "stalls": 17},
+     "sum_out.lane0": {"grants": 32, "stalls": 2},
+     "mul_1_a.lane0": {"grants": 512, "stalls": 4},
+     "mul_1_b.lane0": {"grants": 512, "stalls": 3},
+     "sum_1_out.lane0": {"grants": 32, "stalls": 2},
+     "axpby_a.lane0": {"grants": 8, "stalls": 0},
+     "axpby_a.lane1": {"grants": 8, "stalls": 0},
+     "axpby_a.lane2": {"grants": 8, "stalls": 0},
+     "axpby_a.lane3": {"grants": 8, "stalls": 0},
+     "axpby_b.lane0": {"grants": 8, "stalls": 1},
+     "axpby_b.lane1": {"grants": 8, "stalls": 1},
+     "axpby_b.lane2": {"grants": 8, "stalls": 1},
+     "axpby_b.lane3": {"grants": 8, "stalls": 1},
+     "axpby_out.lane0": {"grants": 8, "stalls": 0},
+     "axpby_out.lane1": {"grants": 8, "stalls": 0},
+     "axpby_out.lane2": {"grants": 8, "stalls": 0},
+     "axpby_out.lane3": {"grants": 8, "stalls": 0},
+     "core0": {"grants": 0, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 163, "writes": 36, "conflicts": 6},
+     {"reads": 163, "writes": 36, "conflicts": 4},
+     {"reads": 163, "writes": 36, "conflicts": 5},
+     {"reads": 163, "writes": 36, "conflicts": 2},
+     {"reads": 163, "writes": 36, "conflicts": 4},
+     {"reads": 163, "writes": 36, "conflicts": 5},
+     {"reads": 163, "writes": 36, "conflicts": 2},
+     {"reads": 163, "writes": 36, "conflicts": 3},
+     {"reads": 35, "writes": 35, "conflicts": 1},
+     {"reads": 35, "writes": 35, "conflicts": 2},
+     {"reads": 35, "writes": 35, "conflicts": 1},
+     {"reads": 35, "writes": 35, "conflicts": 2},
+     {"reads": 35, "writes": 35, "conflicts": 1},
+     {"reads": 35, "writes": 35, "conflicts": 0},
+     {"reads": 35, "writes": 35, "conflicts": 1},
+     {"reads": 35, "writes": 35, "conflicts": 1},
+     {"reads": 35, "writes": 35, "conflicts": 0},
+     {"reads": 35, "writes": 35, "conflicts": 0},
+     {"reads": 35, "writes": 35, "conflicts": 0},
+     {"reads": 35, "writes": 35, "conflicts": 2},
+     {"reads": 35, "writes": 35, "conflicts": 0},
+     {"reads": 35, "writes": 35, "conflicts": 0},
+     {"reads": 35, "writes": 35, "conflicts": 1},
+     {"reads": 35, "writes": 35, "conflicts": 0},
+     {"reads": 35, "writes": 35, "conflicts": 0},
+     {"reads": 35, "writes": 35, "conflicts": 0},
+     {"reads": 35, "writes": 35, "conflicts": 1},
+     {"reads": 35, "writes": 35, "conflicts": 0},
+     {"reads": 35, "writes": 35, "conflicts": 0},
+     {"reads": 35, "writes": 35, "conflicts": 1},
+     {"reads": 35, "writes": 35, "conflicts": 0},
+     {"reads": 35, "writes": 35, "conflicts": 0}
+    ],
+    "groups": {
+     "matvec": {"busy": 529, "stall_in": 3, "stall_out": 0, "flush": 1},
+     "matvec_1": {"busy": 515, "stall_in": 4, "stall_out": 0, "flush": 1},
+     "axpby": {"busy": 8, "stall_in": 3, "stall_out": 0, "flush": 0}
+    },
+    "units": {
+     "mul": {"firings": 512, "pushes": 512},
+     "sum": {"firings": 512, "pushes": 64},
+     "mul_1": {"firings": 512, "pushes": 512},
+     "sum_1": {"firings": 512, "pushes": 64},
+     "axpby": {"firings": 8, "pushes": 8}
+    },
+    "movers": {
+     "mul_1_a": {"busy": 512, "stall_xbar": 4, "stall_fifo": 0, "idle": 7},
+     "mul_1_b": {"busy": 512, "stall_xbar": 3, "stall_fifo": 0, "idle": 8},
+     "sum_1_out": {"busy": 32, "stall_xbar": 2, "stall_fifo": 487, "idle": 2},
+     "axpby_a": {"busy": 8, "stall_xbar": 0, "stall_fifo": 0, "idle": 6},
+     "axpby_b": {"busy": 8, "stall_xbar": 1, "stall_fifo": 0, "idle": 5},
+     "axpby_out": {"busy": 8, "stall_xbar": 0, "stall_fifo": 4, "idle": 2},
+     "mul_a": {"busy": 512, "stall_xbar": 14, "stall_fifo": 0, "idle": 10},
+     "mul_b": {"busy": 512, "stall_xbar": 17, "stall_fifo": 0, "idle": 7},
+     "sum_out": {"busy": 32, "stall_xbar": 2, "stall_fifo": 500, "idle": 2}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 12.391829312000002,
+     "control": 0.7595107520000002,
+     "streamers": 10.320044461233993,
+     "crossbar": 6.340108726244859,
+     "memory": 14.538170560000003,
+     "dma": 10.285879034968268
+    },
+    "total": 54.63554284644712,
+    "counts": {
+     "fires": 3208,
+     "cycles": 1064,
+     "beats": 2179.0,
+     "requests": 2254,
+     "reads": 2144,
+     "writes": 1128
+    }
+   },
+   "background": {
+    "leak_design": 49.52133326411998,
+    "leak_core": 7.626799933199998,
+    "leak_rest": 36.15329968739994,
+    "idle": 16.90749945000006
+   }
+  },
+  {
+   "index": 2,
+   "mark": 2,
+   "kind": "check",
+   "label": "check",
+   "first": 4106,
+   "last": 7001,
+   "cycles": 2895,
+   "counters": {
+    "inputs": {
+     "mul_a.lane0": {"grants": 0, "stalls": 0},
+     "mul_b.lane0": {"grants": 0, "stalls": 0},
+     "sum_out.lane0": {"grants": 0, "stalls": 0},
+     "mul_1_a.lane0": {"grants": 0, "stalls": 0},
+     "mul_1_b.lane0": {"grants": 0, "stalls": 0},
+     "sum_1_out.lane0": {"grants": 0, "stalls": 0},
+     "axpby_a.lane0": {"grants": 0, "stalls": 0},
+     "axpby_a.lane1": {"grants": 0, "stalls": 0},
+     "axpby_a.lane2": {"grants": 0, "stalls": 0},
+     "axpby_a.lane3": {"grants": 0, "stalls": 0},
+     "axpby_b.lane0": {"grants": 0, "stalls": 0},
+     "axpby_b.lane1": {"grants": 0, "stalls": 0},
+     "axpby_b.lane2": {"grants": 0, "stalls": 0},
+     "axpby_b.lane3": {"grants": 0, "stalls": 0},
+     "axpby_out.lane0": {"grants": 0, "stalls": 0},
+     "axpby_out.lane1": {"grants": 0, "stalls": 0},
+     "axpby_out.lane2": {"grants": 0, "stalls": 0},
+     "axpby_out.lane3": {"grants": 0, "stalls": 0},
+     "core0": {"grants": 6, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0}
+    ],
+    "groups": {
+     "matvec": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0},
+     "matvec_1": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0},
+     "axpby": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0}
+    },
+    "units": {
+     "mul": {"firings": 0, "pushes": 0},
+     "sum": {"firings": 0, "pushes": 0},
+     "mul_1": {"firings": 0, "pushes": 0},
+     "sum_1": {"firings": 0, "pushes": 0},
+     "axpby": {"firings": 0, "pushes": 0}
+    },
+    "movers": {
+     "mul_1_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "mul_1_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "sum_1_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "axpby_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "axpby_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "axpby_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "mul_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "mul_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "sum_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 0.0,
+     "control": 0.0,
+     "streamers": 9.868726507223874,
+     "crossbar": 7.448924773307969,
+     "memory": 0.0,
+     "dma": 9.780442234499997
+    },
+    "total": 27.098093515031838,
+    "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 0}
+   },
+   "background": {
+    "leak_design": 159.29362199958595,
+    "leak_core": 24.532873118459996,
+    "leak_rest": 116.29311399446979,
+    "idle": 54.385789897500196
+   }
+  }
+ ],
+ "total": {
+  "datapath": 12.391829312000002,
+  "control": 0.7595107520000002,
+  "streamers": 31.11766118682047,
+  "crossbar": 22.038170916901827,
+  "memory": 14.538170560000003,
+  "dma": 30.89744313606826
+ },
+ "program": {
+  "datapath": 12.391829312000002,
+  "control": 0.7595107520000002,
+  "streamers": 10.320044461233993,
+  "crossbar": 6.340108726244859,
+  "memory": 14.538170560000003,
+  "dma": 10.285879034968268
+ },
+ "static": {
+  "parts": {
+   "datapath": 12.391829312000002,
+   "control": 0.7409712128000001,
+   "streamers": 9.002552145178191,
+   "crossbar": 5.367355566007114,
+   "memory": 14.538170560000003,
+   "dma": 9.008847199168269
+  },
+  "total": 51.04972599515358,
+  "counts": {
+   "fires": 3208,
+   "cycles": 1036,
+   "beats": 2136.0,
+   "requests": 2208,
+   "reads": 2144,
+   "writes": 1128
+  }
+ },
+ "background": {
+  "design_uw": 5502.370362679998,
+  "core_uw": 847.4222147999999,
+  "rest_uw": 4017.033298599993,
+  "idle_pj_cycle": 18.786110500000067,
+  "clock_ns": 10.0
+ },
+ "background_total": {
+  "leak_design": 385.22094909122666,
+  "leak_core": 59.328029258147986,
+  "leak_rest": 281.23250123498553,
+  "idle": 131.52155961050047
+ }
+}
