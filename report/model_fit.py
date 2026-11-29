@@ -10,7 +10,7 @@ dma group in the CALIBRATION points' dma_in and dma_out windows less f_dma a cyc
 accesses SNAX-GVSoC's energy run counts beyond its priced ones, over the superbank's banks): e_l2. SNAX-GVSoC's runs
 are read as priced before the terms, the first file of GE_ORDER that has the point: ge/csyn2/ (CSYN2's tier A),
 ge/ge1/ (GE1's dot3, the program their power runs used), then ge/ (the runs with the current prices).
-Refusals (X116): from the blocks alone, results/strm/<tech>/refusal.json (report/refusal_fit.py): r_strm the
+Refusals (X121): from the blocks alone, results/strm/<tech>/refusal.json (report/refusal_fit.py): r_strm the
 reader grid's mean (each reader's own in streamer.csv's r_refused), r_xbar the interconnect's refused-against-apart
 r_more (a refused request's further cycles, as a stalled streamer's), clamped at 0. REF_PAIR's own fit (X111: the
 netlist difference per part less the floor over the extra cycles, over SNAX-GVSoC's refusals at the granted price)
@@ -178,7 +178,7 @@ def pair(en: dict, tech: str, a: str, b: str, floor: dict, paper: dict, parts: d
 
 
 def blocks(tech: str) -> dict:
-    """The refusal fractions from refusal.json (X116): the reader grid's mean r and range, the interconnect's
+    """The refusal fractions from refusal.json (X121): the reader grid's mean r and range, the interconnect's
     r_first and r_more (xbar and xbar_mix together); r_xbar is r_more."""
     f = json.loads((ROOT / "results" / "strm" / tech / "refusal.json").read_text())
     s = f["sets"]["streamer"]
@@ -193,7 +193,7 @@ def blocks(tech: str) -> dict:
 
 
 def fit_refusal(en: dict, tech: str, floor: dict, paper: dict, parts: dict) -> dict:
-    """The blocks' r (X116), and both refusal pairs as checks: REF_PAIR's own r beside it (X111's fit)."""
+    """The blocks' r (X121), and both refusal pairs as checks: REF_PAIR's own r beside it (X111's fit)."""
     b = blocks(tech)
     r = {"streamers": b["r_strm"], "crossbar": b["r_xbar"]}
     fit = pair(en, tech, *REF_PAIR, floor, paper, parts)

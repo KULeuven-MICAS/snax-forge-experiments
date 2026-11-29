@@ -5,7 +5,7 @@
 
 Re-prices each tier A point's energy run as CSYN2 priced it (model_fit's _ge: ge/csyn2/, ge/ge1/, then ge/) over the
 program window with model_fit.json's terms, adding one per STEPS: refusals at r_xbar and each mover's r (its reader's, from ge/<point>.json's prices where
-they carry one, else the readers' mean r_strm; X116) of the granted price (D203), the idle floor of the
+they carry one, else the readers' mean r_strm; X121) of the granted price (D203), the idle floor of the
 streamers, crossbar and DMA (D205), the L2 <-> L1 transfers' bank accesses and e_l2 (D204), the copy at the dma
 group's e_burst (dma_copy.json) with no crossbar access (X113). Per step, the six parts' total over the netlist's
 (energy.json), the pairs PAIRS' changes at both levels, and per kernel the dynamic top-1 and tau-a against the
@@ -34,7 +34,7 @@ PAIRS = (("mvt_contiguous_w8", "mvt_padded_w8"), ("bicg_sequential_contiguous_w8
 def steps(ge: dict, marks: set[int], fit: dict, e_burst: float, sh: dict,
           r_movers: dict[str, float] | None = None) -> dict[str, dict[str, float]]:
     """The six parts' nJ after each step, cumulative; a mover's refusals at its own r_movers (its reader's
-    r_refused, X116) where given, at the readers' mean r_strm otherwise."""
+    r_refused, X121) where given, at the readers' mean r_strm otherwise."""
     ws = [w for w in ge["windows"] if w["mark"] in marks]
     e = {p: sum(w["energy"]["parts"].get(p, 0.0) for w in ws) for p in tc.DYN}
     out = {"committed": dict(e)}

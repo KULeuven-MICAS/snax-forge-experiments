@@ -5,7 +5,8 @@
 
 A point is one snax-forge recipe at one W, named as hls-exercises names its points (done/dot/forge3_w4); patterns
 are shell globs over those names. Per point, in the snax-forge checkout (SNAX_FORGE, default ../snax-forge):
-sandbox, design and bundle, packed into <DIR>/<point>.zip (DIR rtl/forge/) with point.json (recipe, W, sets,
+sandbox, design and bundle (a set starting with design., platform. or memory. goes to the design step, every other
+to the sandbox: split_sets), packed into <DIR>/<point>.zip (DIR rtl/forge/) with point.json (recipe, W, sets,
 dtypes, commit, dirty, date). A dirty bundle is refused unless --allow-dirty. find_recipe finds a recipe by name
 under recipes/ (also used by forge/query.py). The steps, the environment and the dtypes are in forge/README.md.
 Standard library and arc/arc.py only.
@@ -105,26 +106,57 @@ def point_sets(p: dict, sets: list[str]) -> list[str]:
     return [*own, *sets]
 
 
+DESIGN_HEADS = ("design", "platform", "memory")      # snax-forge's design step takes these --set paths (TOOL.md)
+
+
+def split_sets(sets: list[str]) -> tuple[list[str], list[str]]:
+    """(the sandbox's sets, the design step's): a set whose name starts with design., platform. or memory.
+    (design.narrow_mul=true, design.data=full) is the design step's, the rest (N=2048, types=i8, dtypes.C=int16)
+    the recipe's. snax-forge's sandbox refuses a design set, and its design step reads only these."""
+    design = [x for x in sets if x.split("=", 1)[0].split(".", 1)[0] in DESIGN_HEADS and "." in x.split("=", 1)[0]]
+    return [x for x in sets if x not in design], design
+
+
 def work_name(p: dict, sets: list[str]) -> str:
     extra = "".join("_" + re.sub(r"[^A-Za-z0-9]", "", s) for s in sets)
     extra += "".join(f"_{d}" for d in sorted(set(p.get("dtypes", {}).values())))
+    extra += "".join(f"_{re.sub(r'[^A-Za-z0-9]', '', b['implementation'])}" for b in binds(p).values())
     return f"{p['recipe']}_w{p['W']}{extra}"
+
+
+def binds(p: dict) -> dict:
+    """A point's `bind` ({node: implementation} or {node: {brm, implementation}}): the recipe's bind step of that
+    node with another implementation of its BRM, or another BRM (vsum's fold as `chisel_serial`, R8b)."""
+    out = {}
+    for node, v in p.get("bind", {}).items():
+        v = {"implementation": v} if isinstance(v, str) else dict(v)
+        if not isinstance(v.get("implementation"), str) or set(v) - {"brm", "implementation"}:
+            raise ValueError(f"{p['point']}: bind {node}: give an implementation (and a brm), got {v!r}")
+        out[node] = v
+    return out
 
 
 RECIPES_TMP = ROOT / "tmp" / "forge_recipes"
 
 
 def recipe_arg(p: dict, name: str) -> str:
-    """The sandbox's recipe: snax-forge's file (relative to the checkout), or with the point's `dtypes` a copy
-    of it with that field set, tmp/forge_recipes/<name>.json (absolute; run_point deletes it)."""
+    """The sandbox's recipe: snax-forge's file (relative to the checkout), or with the point's `dtypes` or `bind` a
+    copy of it with that field set or those bind steps changed, tmp/forge_recipes/<name>.json (absolute; run_point
+    deletes it)."""
     rel = find_recipe(p["recipe"])
-    dts = p.get("dtypes")
-    if not dts:
+    dts, bnd = p.get("dtypes"), binds(p)
+    if not dts and not bnd:
         return str(rel)
-    if not isinstance(dts, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in dts.items()):
+    if dts and (not isinstance(dts, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in dts.items())):
         raise ValueError(f"{p['point']}: dtypes must map container names to dtype names, got {dts!r}")
     r = json.loads((FORGE / rel).read_text())
-    r["dtypes"] = {**r.get("dtypes", {}), **dts}
+    if dts:
+        r["dtypes"] = {**r.get("dtypes", {}), **dts}
+    for node, v in bnd.items():
+        steps = [st for st in r["steps"] if st["transform"] == "bind" and st["params"].get("node") == node]
+        if len(steps) != 1:
+            raise ValueError(f"{p['point']}: bind {node}: the recipe {p['recipe']} has {len(steps)} bind steps of it")
+        steps[0]["params"].update(v)
     RECIPES_TMP.mkdir(parents=True, exist_ok=True)
     f = RECIPES_TMP / f"{name}.json"
     f.write_text(json.dumps(r, indent=1) + "\n")
@@ -145,11 +177,15 @@ def steps(p: dict, sets: list[str], out: Path) -> tuple[list[str], list[str], li
     name = work_name(p, sets)
     sandbox = f"out/sandbox/syn1/{name}"
     design = f"out/design/syn1/{name}"
-    s1 = [recipe_arg(p, name), "--set", f"W={p['W']}"]
-    for s in sets:
+    own, design_sets = split_sets(sets)
+    s1 = [recipe_arg(p, name), "--set", f"{p.get('w_param', 'W')}={p['W']}"]      # mvt_v5's width is W_x1
+    for s in own:
         s1 += ["--set", s]
     s1 += ["--out", sandbox]
-    s2 = ["<last .snaxdfg of " + sandbox + ">", "--platform", PLATFORM, "--out", design]
+    s2 = ["<last .snaxdfg of " + sandbox + ">", "--platform", PLATFORM]
+    for s in design_sets:
+        s2 += ["--set", s]
+    s2 += ["--out", design]
     s3 = [f"{design}/design_point.json", "--out", str(out / p["point"])]
     return s1, s2, s3
 
@@ -163,7 +199,7 @@ def run_point(p: dict, args) -> dict:
         print(f"failed: recipe  {p['point']}: {e}", flush=True)
         return {"point": p["point"], "status": f"failed: recipe ({e})", "seconds": 0.0, "commit": "", "dirty": "",
                 "error": str(e)}
-    sandbox, design = Path(FORGE / s1[-1]), Path(FORGE / s2[-1])
+    sandbox, design = Path(FORGE / s1[-1]), Path(FORGE / s2[-1])      # each step's --out is its last argument
     res = {"point": p["point"], "status": "", "seconds": 0.0, "commit": "", "dirty": "", "error": ""}
     if dest.exists():
         shutil.rmtree(dest)
@@ -201,6 +237,7 @@ def run_point(p: dict, args) -> dict:
                         "point": p["point"], "recipe": p["recipe"], "W": p["W"],
                         "snax_forge_commit": b["snax_forge_commit"], "dirty": b["dirty"],
                         "sets": point_sets(p, args.set), "dtypes": p.get("dtypes", {}),
+                        **({"bind": binds(p)} if binds(p) else {}),
                         "recipe_file": str(find_recipe(p["recipe"])), "date": dt.datetime.now().isoformat(timespec="seconds"),
                     }, indent=2) + "\n")
                     res["status"] = "made" + (" (dirty, allowed)" if b["dirty"] else "")
@@ -230,7 +267,8 @@ def main() -> int:
     ap.add_argument("-j", "--jobs", type=int, default=1, help="points at once (default 1)")
     ap.add_argument("--allow-dirty", action="store_true", help="keep a bundle whose bundle.json says dirty")
     ap.add_argument("--set", action="append", default=[], metavar="K=V",
-                    help="more --set for the sandbox step (e.g. N=2048); also tags the sandbox and design folders")
+                    help="more --set (e.g. N=2048 for the sandbox, design.narrow_mul=true for the design step); "
+                         "also tags the sandbox and design folders")
     ap.add_argument("--out", type=Path, default=ROOT / "rtl" / "forge",
                     help="where the bundles go, one zip per point (default rtl/forge)")
     args = ap.parse_args()

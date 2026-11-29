@@ -6,7 +6,7 @@ Rules:
 
 - An entry is a choice someone may want to reverse: what was decided, why, and where the detail lives. A change is written into the entry, not chained after it.
 - Entries merged into one keep all their numbers in its heading, so a cite of any of them still finds it. A number is never changed or reused; a removed entry's text is in git history.
-- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X117**.
+- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X122**.
 
 Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26, X27, X35 and X43 under "Retired" at the end.
 
@@ -208,7 +208,7 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 
 ### X29 — The block grid
 
-- **Decided:** 27 int64 points: SimdLanes add, mul and the accumulating Mac at W = 1, 8, 32; TreeAccumulate W = 1–32; SerialAccumulate W = 2–32; LinkBuffer D = 1–16 (W = 1), D = 1 at W = 8, 32; beside them X89, X94, X97, X98, X99.
+- **Decided:** 27 int64 points: SimdLanes add, mul and the accumulating Mac at W = 1, 8, 32; TreeAccumulate W = 1–32; SerialAccumulate W = 2–32; LinkBuffer D = 1–16 (W = 1), D = 1 at W = 8, 32; beside them X89, X94, X97, X98, X99, X116.
 - **Why:** the forms forge uses, enough for a first-order model.
 - **Where:** `char/points.json`.
 
@@ -250,9 +250,9 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 
 ### X89 — The type axis
 
-- **Decided:** each compute block at its 10 width pairs (8 to 64, w_out ≥ w_in) at one lane count (W0 = 1 for SimdLanes, 8 for the folds), FifoPacker at int32, int16, int8; over lanes `copy` for lane-copy blocks, `slope` (int64 per-lane cost x w_in / 64) for narrow folds; LinkBuffer x w / 64.
+- **Decided:** each compute block at its 10 width pairs (8 to 64, w_out ≥ w_in) at one lane count (W0 = 1 for SimdLanes, 8 for the folds), FifoPacker one point per type and lanes in (int32, int16 at one lane in, int8 at 1, 2 and 4: the lanes a design packs below a word), made at a snax-forge commit of its own as X94's slicer (`source.snax_forge_FifoPacker`); over lanes `copy` for lane-copy blocks, `slope` (int64 per-lane cost x w_in / 64) for narrow folds; LinkBuffer x w / 64.
 - **Why:** DC trims sign bits differently per block (shared ratios missed by 2x); the slope lands within 1 to 5 % on area.
-- **Where:** `results/char/char_table.md`, "The type axis"; `results/char/runs/2026-11-16_char2_r2.md`, `_r4.md`.
+- **Where:** `results/char/char_table.md`, "The type axis"; `results/char/runs/2026-11-16_char2_r2.md`, `_r4.md`, `2026-11-28_e2e1_a5b.md`.
 
 ### X94 — The input slicer
 
@@ -277,6 +277,18 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Decided:** the seven SimdLanes scalar forms snax-forge's estimate looks up, each its own `char.json` entry at W = 1 keyed by its scalars, `copy` over lanes, gated, built at their own snax-forge commit (`source.snax_forge_scalar`): one stream with k (`mul` by k from a CSR at int64 and at int8 → int32, `max` with k = 0 baked at int32) and axpby with k1 and k2 (both from CSRs at int64 and int32, k1 from a CSR alone, k1 baked to 3, at int32). A scalar from a CSR is an input pin of opType's width that the testbench holds at one random full-width value a window (drawn after the data, applied at the window's lead-in), outside the toggle check; `char_table` lists the forms after the plain SimdLanes rows, the scalars in the op column, and sets each beside the plain SimdLanes at its pair and W.
 - **Why:** gesummv's forms scale a matrix by a CSR scalar or end in one axpby, and axpy and relu have scalars too; `char.json` had no SimdLanes with a scalar, so the estimate priced all of them at 0 (`char.missing`). Measured, a scale by a CSR k is the plain multiplier's netlist (the int8 one X98's int8 × int32 mul) at 0.79 to 0.80 of its energy a fire, k held; axpby with both scalars from CSRs is two multipliers and an add in area (2.03 to 2.04 muls beyond the add) at 1.34 to 1.44 muls of energy; k1 baked to 3 is a second adder; relu's max with 0 a quarter of an add.
 - **Where:** `results/char/runs/2026-11-25_tiera4_x1.md`; `results/char/char_table.md`, "Scalar forms"; `power.md`, "Char".
+
+### X116 — SimdLanes' requant, axpbypcz and threshold, and the halo link
+
+- **Decided:** the five SimdLanes forms E2E1 uses, each its own `char.json` entry at W = 1 at its exact params, its own types kept (uint8, uint16) and every slot (k1, k2, k3, d, lo, hi, the Csr pins), `copy` over lanes, gated, at snax-forge `aac5c21` (`source.snax_forge_e2e1`): requant int32 → int8 at d 1024 and 512 (lo 0, hi 127), axpbypcz of three uint8 at uint16 → uint8 for gray (k 77, 150, 29, d 256) and the blurs (k2 2, d 4), threshold uint8 at int16 → uint8 (k from a CSR, hi 255, its k X117); their W = 8 points check the copy rule and are not exported. The halo link (`HaloLink`, snax-forge D206) has no entry: snax-forge's lookup gives comb 0 and energy 0, found `wires`, its flops priced from the catalogue as every block's. The char testbench's kind `halo` drives it: one `stream` window, a load every cycle after a fill of H loads.
+- **Why:** E2E1's int8 MLP and gray-blur-threshold pipeline, whose blocks had no entry, so every E2E1 design raised `char.missing`; snax-forge's lookup keys these ops at their own types and slots (a shift keeps a sum's high bits, a clamp or compare reads all of opType), not at the width pair. Measured at W = 1: requant 19.4 µm², 0.072 pJ a fire (d 512: 18.9 µm², 0.060 pJ), gray 331.4 µm², 0.534 pJ (2.53 int8 muls of area), blur 60.9 µm², 0.131 pJ, threshold 59.9 µm², 0.121 pJ. At W = 8 each is within 4 % of 8 × its W = 1 point but the threshold, which the rule prices high by 7 % in area, 8 % in energy and 27 % in leakage: DC builds its W = 8 from full adders that leak less per µm² (0.0207 against 0.0245 µW/µm²). Leakage is outside the default estimate and the paper's figures (COST2), so it moves no reported number. The halo link's comb is one reset inverter a flop (0.532 µm², DFFR_X1's reset is active low; 34.0 of 403.5 µm², 8.4 %, at W = 8) and its stream e_comb 0: the taps are wires and the load a clock gate. The inverters are left out of its price as they are a flop's, not the link's, and no lanes rule fits them (the link holds H = 2 beats at W = 1, 1 at W ≥ 2).
+- **Where:** `results/char/runs/2026-11-27_e2e1_a5.md`; `results/char/char_table.md`, "E2E1 forms" and "HaloLink"; `power.md`, "Char"; snax-forge's `snax_forge/char/__init__.py` (`WIRES`).
+
+### X117 — A threshold's k inside the data's range
+
+- **Decided:** a SimdLanes threshold reading k from its CSR holds one value a window uniform over a's range above its least value (1 to 255 for uint8), from a generator of its own (`default_rng([seed, 1])`, `sim/pwr.py`'s `threshold_k`), not X99's full-width value drawn after the data; every other scalar as X99.
+- **Why:** a full-width int16 k lies outside 1 to 256 in 99.6 % of draws, and then every lane's output is constant (k `0xb804` at W = 1 and `0xb1c6` at W = 8 gave 255 through busy); drawn after the data, W = 1 and W = 8 also held different values, and the W = 8 point came out at 0.62 of its copy rule. Inside the range both hold k = 134 in busy and 227 in idle, the output takes 0 and 255, and W = 8 lands at 0.917.
+- **Where:** `sim/pwr.py` (`threshold_k`); `power.md`, "Char"; `results/char/runs/2026-11-27_e2e1_a5.md`.
 
 ### X52 · X82 — Reader and interconnect characterized
 
@@ -393,6 +405,24 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Decided:** each one-port Vitis RAM becomes a CACTI macro (`ram/vitis_ram.py`), else the point parks or `--with-ram` builds it from flops; counted energy (X50) in `e_ram_pj`.
 - **Why:** unparks the dace points; only the memory differs.
 - **Where:** `syn/README.md`, "Sources"; `results/hls/runs/2026-11-10_csyn1_r3.md`.
+
+### X118 — E7 at int8, one spec for every tool
+
+- **Decided:** E7 runs at forge's `i8` preset (int8 in; int32 products, sums and outputs), W = 8, 4096 elements a stream (levels 1 and 2) or 64 × 64 (tier A), data uniform over each type; cases Vitis opt, Bambu, XLS (dace out: W = 1 only, X62's RAM). Cycles from the first input beat accepted to the last output beat, on the ports, the same for every tool. Operands used again are streamed again in forge's order, and an HLS block holds no more storage than forge's engine. forge's engine per kernel: its form with the lowest energy per task among those within 1 % of the fewest cycles, control and datapath (X63). Amends X24 and the windows of X12 and X44 for E7; the int64 rows stay until the int8 rows replace them.
+- **Why:** one spec, the type and width §C uses, and cycles every tool counts alike.
+- **Where:** hls-exercises `docs/HLS_VS_FORGE.md`; `results/compare/README.md`.
+
+### X119 — E7's narrow streams and the port window
+
+- **Decided:** for E7 (X118) the HLS sources take each stream's element from `params.json` (inputs at `dtype`, outputs at `acc_dtype`), lanes = TDATA bits / its bits; each input uniform over its dtype from X19's seed; the reference is snax-forge's kernel at the point's type preset (`forge/query.py types`, `ref`), as forge's own check; such a point runs its `params.json` size (n4096) and `b64`, no n2048. Forge points bundle at n4096 with `design.` sets passed to snax-forge's design step (`design.data=full`, `design.narrow_mul=true`). Every TB prints a port window, the first input beat accepted to the last output beat accepted (`cycles_ports` beside `cycles` in `power_pt.csv`); the energy window stays each source's. forge's stream adapters (FifoSlicer, FifoPacker) are their own area part, `adapt_um2`. Amends X12, X19, X23 and X44 for E7; int64 points build as before.
+- **Why:** one spec and one cycle count for every tool; the adapters exist only at narrow types, so they must not hide in ctrl, datapath or glue.
+- **Where:** `power.md`, "Narrow streams and the port window"; `syn/README.md`; `results/compare/runs/2026-11-28_hcmp1_r4b.md`.
+
+### X120 — forge's programs and the HLS streams entries
+
+- **Decided:** a forge point whose program is more than one accelerator task of one group (several jobs, groups or accelerators, a chain's `JOBS_<SINK>`, ROWS, a forked input, a copy) is driven as its program: `forge/query.py program` walks snax-forge's task list as the C backend does (default build) and checks it against the bundle's `main.c`; the TB (`sim/tb/csr_prog_seq.sv`) issues every CSR write, scalar (int32 one word, int64 two), START, wait (a group's done pulses equal its starts: the program's poll on STATUS) and BUSY_COUNTER read in that order; each wrapper port is one stream carrying its streamer tasks in program order (a container read twice is two streams; one unit run on A then B is one), each task's beats offered only once its job's START is (`sim/tb/axis_seg_src.sv`, as the streamer starts a mover with its job: offered early, a slicer takes the next job's first word and the START drops it, HCMP1 R8b). Its data: inputs drawn at their dtype from X19's seed, every other container (an intermediate, a copy's destination) from snax-forge's executor on the design point's graph (`dfg/execute.py`, `forge/query.py run`), whose outputs must equal the kernel's; a read between two writes of an element is refused. The DMA is left out: a copy between jobs (mvt_v4_1_1's and atax_v1_2's `transpose_A_T`) is not run, its destination read as the graph gives it (the copy is §C's). The window is the first START to the last run's end; expected cycles from each job's `group_counter` in program order, each job's BUSY_COUNTER against its own. The one-task points build as before. On the HLS side, a narrow point's stream element is snax-forge's dtype of the array the port carries (amends X119's `dtype` / `acc_dtype`: axpy's `y` and mvt's `x1_in` are int32 inputs), a port with an hls-exercises `params.json` `streams` entry follows it (array, lanes, beats, index; each array drawn once), `narrow_ref` checks each stream's array, scalar pins and XLS cfg fields are drawn at their dtype, and XLS's cfg widths are 32 bits for loop_count and len and the container's for a scalar. The input-toggle check is enforced only where every lane carries 64 distinct draws.
+- **Why:** tier A's forms are programs, not one task; the HLS ports of matvec_col and tier A carry arrays in their own orders, some again for every row.
+- **Where:** `power.md`, "Programs and streams entries"; `forge/README.md`; `results/compare/runs/2026-11-28_hcmp1_r8a.md`, `2026-11-29_hcmp1_r8b.md`.
 
 ## Cluster
 
@@ -520,7 +550,7 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 
 - **Decided:** a refused request costs $r$ of a granted one per part, fitted on `mvt_contiguous_w8_cg` against `mvt_padded_w8_cg` (one netlist, equal grants, 23 637 more refusals): the netlist's difference less the fitted floor (X112) over the 2 729 extra cycles, over SNAX-GVSoC's difference at the granted price: $r_{strm}$ = 0.085, $r_{xbar}$ = 0 (−0.026, clamped); the banks pay nothing (−0.33 nJ). Checked on `bicg_pipeline_contiguous_w8_cg` against its sequential twin: streamers and crossbar −2.37 nJ at the netlist, −1.89 in the model.
 - **Why:** pricing a refusal as a grant made SNAX-GVSoC's contiguous mvt 32 % above its padded twin against the netlist's 10 %; the stall cycles' cost is the floor's.
-- **Where:** `report/model_fit.py`; `cost_tables.md`, "The model's gate-level terms"; `results/cluster/runs/2026-11-27_cost3_r1.md`. Amended by X116 (the price from the blocks alone, these two pairs its checks).
+- **Where:** `report/model_fit.py`; `cost_tables.md`, "The model's gate-level terms"; `results/cluster/runs/2026-11-27_cost3_r1.md`. Amended by X121 (the price from the blocks alone, these two pairs its checks).
 
 ### X112 — The idle floor and the L2 ↔ L1 transfers
 
@@ -546,7 +576,7 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Why:** today's dot3 programs are not the ones their netlists ran (window cycles, `stall_in`, a `copies` counter), so a new dot3 run would not match its power reports; the fits must read the runs as priced before the terms, which the new runs already include (Ryan, 28 Nov).
 - **Where:** `report/model_fit.py`, `report/ablation.py`, `cluster/README.md` ("ge"); `results/cluster/runs/2026-11-28_cost3_r3.md`.
 
-### X116 — A refused request's price from the blocks alone
+### X121 — A refused request's price from the blocks alone
 
 - **Decided:** $r$ is measured on the streamer reader and the interconnect alone, on the whole grant grid (168 readers, 17 interconnects, 18 `xbar_mix` points, gated), each point also run idle (nothing requested) and refused (requests held while refused: a reader's TCDM `ready` random each cycle, the interconnect's inputs paired on one bank in step): $r = (E_{ref} - E_{grant} - (C_{ref} - C_{grant})\thinspace e_{idle}) / (R\thinspace e_{grant})$, $R$ the refused request-cycles, $e_{grant}$ a lane's or an access's granted price. One $r$ per block when every point is within ±20 % of its set's mean, else a table beside the grant prices; clamped at 0. The `mvt_v4` and `bicg_v2` pairs become checks. The interconnect's refused runs are also run against `apart` runs (the same grants, cycles and request fields, one input of a group valid at a time), at 2 and 4 inputs a bank, to split a refusal's energy into its first cycle and each further one. The result: the streamer's $r$ per reader, `streamer.csv`'s `r_refused` (0.072–0.262, not within ±20 %; `r_strm` its mean, 0.1505); the interconnect's $r$ its further cycles' share, 0.0018 (its first cycle's −0.002). Amends X111.
 - **Why:** X111's $r$ was fitted on one of the two pairs it is checked on; the grant grid gives each point its own grant price on the same netlist and testbench (Ryan, 28 Nov). The idle runs also check the floor (X112) block by block, a check only. The first grid (COST3 R6): the streamer's $r$ 0.151 (0.072–0.262, falling with depth and channels) passes both pairs better than X111's, but the interconnect's 0.853 (3.2–3.9 pJ a refusal on `xbar`) puts mvt's pair at −18.4 % against the netlist's −10.1 %, where the cluster's 23 637 extra refusals cost about nothing above the floor; the refused-against-apart runs test whether the block's refusals cost in their first cycle, where the cluster's long-held ones would not (Ryan, 28 Nov). They cost nothing in either (R6c): R6's 3.2–3.9 pJ was the extra half-busy cycles' energy above idle.

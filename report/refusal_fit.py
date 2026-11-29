@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""report/refusal_fit.py - a refused request's price from the streamer and interconnect blocks alone (X116).
+"""report/refusal_fit.py - a refused request's price from the streamer and interconnect blocks alone (X121).
 
     pixi run refusal-fit [--tech nangate45] [--md]
 
@@ -35,7 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SETS = {"streamer": ("depth", "loops", "channels"), "xbar": ("inputs", "banks"),
         "xbar_mix": ("inputs", "banks", "ro", "wo")}
-SPREAD = 0.20  # a set's points all within this of its mean: one r for the set, else a table (X116)
+SPREAD = 0.20  # a set's points all within this of its mean: one r for the set, else a table (X121)
 
 
 def _rows(path: Path) -> dict[str, dict]:

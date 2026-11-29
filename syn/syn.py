@@ -148,7 +148,10 @@ COLUMNS = ["point", "top", "tech", "clock_ns", "clk_gate", "status", "errors", "
            "e_total_pj", "leak_clk_uw", "leak_reg_uw", "leak_seq_uw", "leak_comb_uw", "lib_md5", "dc_version",
            "date", "run"]
 FORGE_COLUMNS = ["recipe", "W", "snax_forge_commit",   # after COLUMNS, forge rows only
-                 "csr_um2", "ctrl_um2", "datapath_um2", "glue_um2"]
+                 "csr_um2", "ctrl_um2", "datapath_um2", "adapt_um2", "glue_um2"]
+# forge's stream adapters (X119): the modules that turn the 64-bit stream words into the datapath's lanes and back,
+# FifoSlicer on an input and FifoPacker on an output, instantiated by the wrapper beside csr, ctrl and datapath
+ADAPTERS = re.compile(r"^(FifoSlicer|FifoPacker)_")
 CHAR_COLUMNS = ["datapath", "lanes", "depth", "op", "form", "in_type", "out_type",
                 "snax_forge_commit"]  # after COLUMNS, char rows only
 BAMBU_COLUMNS = ["ctrl_um2", "datapath_um2", "glue_um2"]  # after COLUMNS, bambu rows only
@@ -409,8 +412,11 @@ def char_extra(point: str) -> dict:
     params = pj.get("params", {})
     form = ""
     if pj.get("datapath") == "SimdLanes":     # its scalars (X99): kcsr, k=0, k1csr_k2csr, k1=3; none for a plain op
-        form = "_".join(f"{n}csr" if params.get(f"{n}Csr") else f"{n}={params[n]}" for n in ("k", "k1", "k2")
+        form = "_".join(f"{n}csr" if params.get(f"{n}Csr") else f"{n}={params[n]}"   # and X116's k3, d, lo, hi
+                        for n in ("k", "k1", "k2", "k3", "d", "lo", "hi")
                         if params.get(f"{n}Csr") or params.get(n) is not None)
+    if pj.get("datapath") == "HaloLink":      # its taps (X116)
+        form = f"t{params['taps']}"
     if pj.get("datapath") == "Mac":
         form = "acc" if params.get("accumulate") else "reg" if params.get("regOut") else "plain"
         if params.get("rows", 1) > 1:
@@ -791,19 +797,29 @@ def licence_error(get) -> str:
 
 
 def module_shares(tech: dict, point: str, clock: str, total: str) -> dict:
-    """forge: csr_um2, ctrl_um2, datapath_um2 (bundle.json's three modules, by design name, from
-    read_modules) and glue_um2 = total - the three; '' where a module has no row."""
-    designs = list(forge_json(point, "bundle.json").get("modules", {}))
+    """forge: csr_um2, ctrl_um2, datapath_um2 (bundle.json's three modules, by design name, from read_modules),
+    adapt_um2 (every instance of bundle.json's FifoSlicer and FifoPacker modules, DC's uniquified copies too, X119; 0
+    when it lists none) and
+    glue_um2 = total - the four; '' where a module has no row."""
+    listed = list(forge_json(point, "bundle.json").get("modules", {}))
+    adapters = [d for d in listed if ADAPTERS.match(d)]
+    designs = [d for d in listed if d not in adapters]
     keys = ["csr_um2", "ctrl_um2", "datapath_um2"]
-    area = {m["design"]: float(m["area_um2"]) for m in read_modules(tech, point, clock)}
-    out = {k: "" for k in [*keys, "glue_um2"]}
+    mods = read_modules(tech, point, clock)
+    area = {m["design"]: float(m["area_um2"]) for m in mods}
+    out = {k: "" for k in [*keys, "adapt_um2", "glue_um2"]}
     if len(designs) != 3 or not total:
         return out
     for k, d in zip(keys, designs):
         if d in area:
             out[k] = f"{area[d]:.4f}"
-    if all(out[k] for k in keys):
-        out["glue_um2"] = f"{float(total) - sum(float(out[k]) for k in keys):.4f}"
+    # DC uniquifies a module instantiated twice (atax_v1_2's two FifoPacker_n1_i32_w1: _0 and _1, PITFALLS DC23)
+    base = {m["design"]: m["design"] if m["design"] in adapters else re.sub(r"_\d+$", "", m["design"]) for m in mods}
+    hits = [m for m in mods if base[m["design"]] in adapters]
+    if {base[m["design"]] for m in hits} == set(adapters):
+        out["adapt_um2"] = f"{sum(float(m['area_um2']) for m in hits):.4f}"
+    if all(out[k] for k in [*keys, "adapt_um2"]):
+        out["glue_um2"] = f"{float(total) - sum(float(out[k]) for k in [*keys, 'adapt_um2']):.4f}"
     return out
 
 
@@ -974,6 +990,21 @@ def cmd_list(args) -> int:
     return 0
 
 
+def hdl_format(point: str, filelist: Path) -> str:
+    """DC's reader for the point: its source's, but sverilog for an XLS point whose Verilog has a loop-header
+    genvar (`for (genvar i = 0; ...)`, XLS's array updates in tier A's mvt), which the verilog reader refuses
+    (VER-720, PITFALLS DC22); the XLS points without one are read as before."""
+    fmt = SOURCES[SOURCE]["format"]
+    if SOURCE != "xls" or not filelist.is_file():
+        return fmt
+    for ln in filelist.read_text().splitlines():
+        f = filelist.parent / ln.strip()
+        if ln.strip() and not ln.lstrip().startswith("#") and f.is_file() \
+                and re.search(r"\bfor\s*\(\s*genvar\b", f.read_text(errors="replace")):
+            return "sverilog"
+    return fmt
+
+
 def dc_env(tech: dict, res: dict, point: str, args) -> dict:
     src = SOURCES[SOURCE]
     filelist = (run_dir(tech["name"], point, args.clock) / "filelist.f" if SOURCE in BUNDLED
@@ -992,7 +1023,7 @@ def dc_env(tech: dict, res: dict, point: str, args) -> dict:
         "SYN_WIRE_LOAD": tech["wire_load"],
         "SYN_CLOCK_NS": args.clock,
         "SYN_CORES": str(args.cores),
-        "SYN_FORMAT": src["format"],
+        "SYN_FORMAT": hdl_format(point, filelist),
         "SYN_CLK_PORT": src["clk"],
         "SYN_RST_PORT": src["rst"],
         **({"SYN_WRITE_SDF": "1"} if getattr(args, "sdf", False) else {}),   # no SDF unless asked

@@ -11,7 +11,7 @@ Every command by job, one example each; flows in the folder READMEs and [`power.
 | Make the memories | `ram-build`, `ram` | 5 |
 | Make the tables HWCOST reads | `strm-table`, `xbar-kinds`, `refusal-fit`, `char-export`, `char-table`, `cluster-fixed` | 6 |
 | Take a design through the whole cluster | `cluster`, `cluster/batch.sh`, `cluster-hwcost`, `cluster-breakdown`, `cluster-energy`, `cluster-sweep`, `ge-check`, `tier-check`, `model-fit`, `ablation`, `bank-counts`, `snb`, `snb-report`, `dma-copy` | 7 |
-| Compare forge with the HLS tools | `compare`, `compare-hls` | 8 |
+| Compare forge with the HLS tools | `compare`, `compare-hls`, `compare-e7` | 8 |
 | Keep the repository clean | `arc`, `test`, `lint` | 9 |
 
 ## 1. Set up
@@ -55,7 +55,7 @@ Testbenches, windows and checks per source are in [`power.md`](power.md).
 | Command | What it does |
 |---|---|
 | `pwr tbjson POINT [--source S] [--tech T]` | print `tb.json` |
-| `pwr run PATTERN ... --tech nangate45 [--source S] [--size TAG\|all] [--seed N] [--stim rand64\|forge] [-j N] [--cores C] [--clk-gate] [--initreg-seed N] [--mode grant\|idle\|refused\|apart] [--group G]` | runs into `sim/runs/`, rows in `power_pt.csv`, `power_pt_modules.csv`, `power_reports/`; `--mode idle` or `refused` (streamer, xbar, xbar_mix) into `power_pt_<mode>.csv`, the runs and report zips suffixed `_<mode>`; `apart` and `--group G` (xbar, xbar_mix) suffixed `_<mode>_g<G>` when G is not 2 (X116) |
+| `pwr run PATTERN ... --tech nangate45 [--source S] [--size TAG\|all] [--seed N] [--stim rand64\|forge] [-j N] [--cores C] [--clk-gate] [--initreg-seed N] [--mode grant\|idle\|refused\|apart] [--group G]` | runs into `sim/runs/`, rows in `power_pt.csv`, `power_pt_modules.csv`, `power_reports/`; `--mode idle` or `refused` (streamer, xbar, xbar_mix) into `power_pt_<mode>.csv`, the runs and report zips suffixed `_<mode>`; `apart` and `--group G` (xbar, xbar_mix) suffixed `_<mode>_g<G>` when G is not 2 (X121) |
 | `pwr setup-check --tech nangate45 [--source S] [--point P]` | PT against DC, a diagnostic (X25) |
 | `pwr summary [PATTERN ...] [--source S] [--tech T]` | print `power_pt.csv` |
 | `pwr modules --source S --tech T` | fill old rows' size column (one-off) |
@@ -91,7 +91,7 @@ snax-forge copies them with `pixi run import-costs`; meanings in [`cost_tables.m
 - **`xbar-kinds`** (`report/xbar_kinds.py`): `xbar_kinds.json`, area forms (X71) and energy factors (X93). Example: `pixi run xbar-kinds`.
 - **`char-export`** (`report/char_export.py`): `char.json` from gated rows (X37, X83 · X85). Example: `pixi run char-export`.
 - **`char-table`** (`report/char_table.py`): `results/char/char_table.md`. Example: `pixi run char-table`.
-- **`refusal-fit`** (`report/refusal_fit.py`): a refused request's price from the blocks' grant, idle and refused runs, per point and per set, and the idle energy against the floor; for the interconnect also refused against apart at 2 and 4 inputs a bank (a refusal's first cycle and each further one); `results/strm/<tech>/refusal.json` (X116). Example: `pixi run refusal-fit --md`.
+- **`refusal-fit`** (`report/refusal_fit.py`): a refused request's price from the blocks' grant, idle and refused runs, per point and per set, and the idle energy against the floor; for the interconnect also refused against apart at 2 and 4 inputs a bank (a refusal's first cycle and each further one); `results/strm/<tech>/refusal.json` (X121). Example: `pixi run refusal-fit --md`.
 - **`cluster-fixed`** (`report/cluster_fixed.py`): `results/cluster/<tech>/cluster_fixed.json`, the cluster's fixed parts (X103). Example: `pixi run cluster-fixed --md`.
 
 ## 7. Take a design through the whole cluster
@@ -133,6 +133,7 @@ results/cluster/nangate45/breakdown.json: dot3_w8_cg, dot3_w2_cg, dot3_w4_cg, do
 
 - **`compare`** (`report/compare.py`): `compare_done.csv`, `compare_untiered.csv` from gated rows (X45 · X55 · X61); `--check` only checks. Example: `pixi run compare` prints `compare: written, done 325 rows, untiered 281 rows`.
 - **`compare-hls`** (`report/compare_hls.py`): `results/compare/` pages and figures (X64, X77). Example: `pixi run compare-hls`; `python report/compare_summary.py [REV]` prints the summary's ratios.
+- **`compare-e7`** (`report/compare_e7.py`): E7 at X118's spec, `results/compare/e7/points.csv` (every point) and `picks.csv` (per kernel forge's pick and the three HLS cases, each a ratio to the best HLS case), the data of §B's figure; forge on control + datapath, the pick within 1 % of the fewest `cycles_ports` at the lowest energy. Example: `pixi run compare-e7` prints one line per kernel, `gesummv  forge gesummv_v3_1   area 3.57x energy 0.81x cycles 1.023x`, then `compare_e7: 59 points, 40 picks -> results/compare/e7`.
 
 ## 9. Keep the repository clean
 

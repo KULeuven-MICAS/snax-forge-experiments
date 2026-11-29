@@ -281,7 +281,7 @@ $$e_{l2} = \frac{\sum (E - C\thinspace f_{dma})}{\sum n}$$
 
 54.48 pJ a beat on all five points, the AXI's share in the rest (42–50 pJ a beat) and the superbank muxes' (`tcdm_logic`, about 14) outside the six parts. PT puts the banks there at 4.17 pJ an access against CACTI's 3.39 (read) and 6.45 (write); that is averaged PT's macro bias on the DMA's correlated request and write enable (PITFALLS PT7, X96), so the model keeps CACTI's prices.
 
-**A refused request** (X116). Measured on the blocks alone, on the grant grid (`report/refusal_fit.py`, `power.md`, "Streamer and interconnect"). A reader runs three times: granted, idle and refused (its TCDM `ready` random each cycle). With $E$ and $C$ a run's window energy and cycles, $e_{idle}$ the idle run's energy a cycle, $R$ the refused request-cycles and $e_{lane}$ a lane's granted price (the beat over the channels):
+**A refused request** (X121). Measured on the blocks alone, on the grant grid (`report/refusal_fit.py`, `power.md`, "Streamer and interconnect"). A reader runs three times: granted, idle and refused (its TCDM `ready` random each cycle). With $E$ and $C$ a run's window energy and cycles, $e_{idle}$ the idle run's energy a cycle, $R$ the refused request-cycles and $e_{lane}$ a lane's granted price (the beat over the channels):
 
 $$r = \frac{E_{ref} - E_{grant} - (C_{ref} - C_{grant})\thinspace e_{idle}}{R\thinspace e_{lane}}$$
 

@@ -54,7 +54,7 @@ SYN_RUNS = ROOT / "syn" / "runs" / "hls"
 RESULTS = ROOT / "results" / "hls"
 TB_DIR = SIM / "tb"
 TB_FILES = {"hls": ["ap_ctrl_hs_seq.sv", "axis_src.sv", "axis_sink.sv"],
-            "forge": ["csr_seq.sv", "axis_src.sv", "axis_sink.sv"],
+            "forge": ["csr_seq.sv", "csr_prog_seq.sv", "axis_src.sv", "axis_seg_src.sv", "axis_sink.sv"],
             "bambu": ["bambu_seq.sv", "axis_src.sv", "axis_sink.sv"],
             "xls": ["xls_seq.sv", "axis_src.sv", "axis_sink.sv"]}
 # The sources: each a tb.json adapter sim/sources/<name>.py, imported when used
@@ -74,7 +74,7 @@ TOGGLE_BEATS = 64           # the input-toggle check fails a run from this many 
 # Questa cell models, next to each technology's .db, with the vlog options they need
 CELL_MODELS = {"nangate45": ("NangateOpenCellLibrary.v", [])}
 COLUMNS = ["point", "top", "tech", "clock_ns", "clk_gate", "W", "size", "config", "beats", "seed", "cycles",
-           "expected_cycles", "expected_diff",
+           "cycles_ports", "expected_cycles", "expected_diff",
            "e_clk_pj", "e_reg_pj", "e_seq_pj", "e_comb_pj", "e_flop_pj", "e_dyn_pj", "p_dyn_uw",
            "e_comb_fire_pj", "e_flop_fire_pj", "e_run_pj", "flop_bits", "e_bit_pj", "status"]
 FORGE_COLUMNS = ["recipe", "snax_forge_commit", "counter", "counter_diff"]
@@ -87,8 +87,9 @@ HLS_PWR_COLUMNS = ["ram_kind", "ram_reads", "ram_writes", "e_ram_pj", "e_ram_pt_
 CYCLES_TOL = 0.05
 MODULE_COLUMNS = ["point", "tech", "clk_gate", "size", "path", "design", "e_dyn_pj"]
 # power_pt_modules.csv holds the modules of each point's default run and of every n2048 run (the reference
-# task), one set of rows per point and size; the default run stays where it is (b64, rowsum m8_n64)
-MODULE_SIZES = ("n2048",)
+# task) and n4096 run (X118's E7 task, X119), one set of rows per point and size; the default run stays where it is
+# (b64, rowsum m8_n64)
+MODULE_SIZES = ("n2048", "n4096")
 KEPT = ("power.rpt", "power_hierarchy.rpt", "switching_activity.rpt")
 LICENCE_ERR = re.compile(r"(?i)(licen[sc]\w*\s+(error|fail\w*|not available|denied|checkout)|unable to check\s*out"
                          r"|could not check\s*out|cannot check\s*out|feature removed|license server)")
@@ -290,41 +291,81 @@ def sname(s: dict) -> str:
     return s.get("name", s["arg"])
 
 
+def lane_bits(s: dict) -> int:
+    """Bits a lane of a stream's beat: an axis stream's element (hls.BITS of its dtype, X119); forge's streams are
+    num_ch 64-bit words (their elements are packed into the words, X90)."""
+    return hls.BITS[s["dtype"]] if s["kind"] == "axis" else 64
+
+
+def stream_dw(s: dict) -> int:
+    return lane_bits(s) * s["lanes"]
+
+
+def sink_ew(s: dict) -> str:
+    """The sink's lane width parameter, written only when it is not 64 (an int64 point's tb.sv as before)."""
+    return "" if lane_bits(s) == 64 else f".EW({lane_bits(s)}), "
+
+
+def hs_lines(tb: dict) -> list[str]:
+    """in_hs and out_hs for the sequencer's port window (X119): valid and ready on any input (output) stream; the
+    top declares the two wires with its others, before the sequencer uses them."""
+    def any_of(side: str) -> str:
+        terms = [f"({s['valid']} & {s['ready']})" for s in tb["streams"] if s["dir"] == side]
+        return " | ".join(terms) or "1'b0"
+    return [f"    assign in_hs = {any_of('in')};", f"    assign out_hs = {any_of('out')};", ""]
+
+
 def stream_block(tb: dict, s: dict, clk: str, rst: str, go: str = "go") -> tuple[list[str], str | None]:
-    dw, n = 64 * s["lanes"], sname(s)
+    dw, n = stream_dw(s), sname(s)
     L = [f"    wire [{dw - 1}:0] {s['data']};", f"    wire {s['valid']}, {s['ready']};"]
+    if s["dir"] == "in" and "segments" in s:     # a program's port: each segment from its job's START (X120)
+        L += [f"    axis_seg_src #(.DW({dw}), .NJ({n_jobs(tb)}), .NAME(\"{n}\")) src_{n} (.clk({clk}), "
+              f".started(started), .tdata({s['data']}), .tvalid({s['valid']}), .tready({s['ready']}));"]
+        return L, None
     if s["dir"] == "in":
         L += [f"    axis_src #(.DW({dw}), .NAME(\"{n}\")) src_{n} (.clk({clk}), "
               f".go({go}), .tdata({s['data']}), .tvalid({s['valid']}), .tready({s['ready']}));"]
         return L, None
     L += [f"    wire complete_{n};",
-          f"    axis_sink #(.DW({dw}), .NAME(\"{n}\")) snk_{n} (.clk({clk}), "
+          f"    axis_sink #(.DW({dw}), {sink_ew(s)}.NAME(\"{n}\")) snk_{n} (.clk({clk}), "
           f".rst_n({rst}), .tdata({s['data']}), .tvalid({s['valid']}), .tready({s['ready']}), "
           f".complete(complete_{n}));"]
     return L, f"complete_{n}"
 
 
+def n_jobs(tb: dict) -> int:
+    """A program's jobs (its one size's), 1 for a one-task point."""
+    return len(next(iter(tb["sizes"].values())).get("jobs", [None]))
+
+
 def tb_top_forge(tb: dict, netlist: Path) -> str:
-    """The forge top: csr_seq on the wrapper's CSR port, the streams as for HLS (axis_src, axis_sink)."""
+    """The forge top: csr_seq on the wrapper's CSR port, the streams as for HLS (axis_src, axis_sink); a program
+    (several jobs, groups or accelerators, X120) csr_prog_seq with every group's done pin."""
     c, clk, rst, L = tb["control"], tb["clock"]["port"], tb["reset"]["port"], []
+    groups = c.get("groups")
+    pins = [x for g in groups for x in (g["busy"], g["done"])] if groups else [c["busy"], c["done"]]
+    seq = (f"    csr_prog_seq #(.T_NS({CLOCK_NS}), .NG({len(groups)}), .NJ({n_jobs(tb)})) seq (.started(started), "
+           if groups else f"    csr_seq #(.T_NS({CLOCK_NS})) seq (")
+    done = "{" + ", ".join(g["done"] for g in reversed(groups)) + "}" if groups else c["done"]
     L += ["// Generated by sim/pwr.py from tb.json (source forge): do not edit.", "`timescale 1ns/1ps", "",
           f"module {TB_TOP};",
-          f"    wire {clk}, {rst}, go, sinks_complete;",
+          f"    wire {clk}, {rst}, go, sinks_complete, in_hs, out_hs;",
           f"    wire [31:0] {c['req_addr']}, {c['req_data']}, {c['rsp_data']};",
           f"    wire {c['req_write']}, {c['req_valid']}, {c['req_ready']}, {c['rsp_valid']}, {c['rsp_ready']};",
-          f"    wire {c['busy']}, {c['done']};", "",
-          f"    csr_seq #(.T_NS({CLOCK_NS})) seq (.clk({clk}), .rst_n({rst}), .go(go), .req_addr({c['req_addr']}), "
+          f"    wire {', '.join(pins)};", *([f"    wire [{n_jobs(tb) - 1}:0] started;"] if groups else []), "",
+          f"{seq}.clk({clk}), .rst_n({rst}), .go(go), .req_addr({c['req_addr']}), "
           f".req_data({c['req_data']}), .req_write({c['req_write']}), .req_valid({c['req_valid']}), "
           f".req_ready({c['req_ready']}), .rsp_data({c['rsp_data']}), .rsp_valid({c['rsp_valid']}), "
-          f".rsp_ready({c['rsp_ready']}), .done({c['done']}), .sinks_complete(sinks_complete));", ""]
+          f".rsp_ready({c['rsp_ready']}), .done({done}), .sinks_complete(sinks_complete), "
+          f".in_hs(in_hs), .out_hs(out_hs));", ""]
     done = []
     for s in tb["streams"]:
         lines, comp = stream_block(tb, s, clk, rst)
         L += lines + [""]
         if comp:
             done.append(comp)
-    L += [f"    assign sinks_complete = {' & '.join(done)};", ""]
-    ports = [clk, rst, c["busy"], c["done"]]
+    L += [f"    assign sinks_complete = {' & '.join(done)};", ""] + hs_lines(tb)
+    ports = [clk, rst, *pins]
     ports += [c[k] for k in ("req_addr", "req_data", "req_write", "req_valid", "req_ready", "rsp_data", "rsp_valid",
                              "rsp_ready")]
     ports += [s[k] for s in tb["streams"] for k in ("data", "valid", "ready")]
@@ -345,17 +386,17 @@ def tb_top_bambu(tb: dict, netlist: Path) -> str:
     c, clk, rst, L = tb["control"], tb["clock"]["port"], tb["reset"]["port"], []
     L += ["// Generated by sim/pwr.py from tb.json (source bambu): do not edit.", "`timescale 1ns/1ps", "",
           f"module {TB_TOP};",
-          f"    wire {clk}, {rst}, {c['start']}, go, sinks_complete;",
+          f"    wire {clk}, {rst}, {c['start']}, go, sinks_complete, in_hs, out_hs;",
           f"    wire {c['done']}, {c['idle']};", "",
           f"    bambu_seq #(.T_NS({CLOCK_NS})) seq (.clk({clk}), .rst_n({rst}), .go(go), .start({c['start']}), "
-          f".done({c['done']}), .sinks_complete(sinks_complete));", ""]
+          f".done({c['done']}), .sinks_complete(sinks_complete), .in_hs(in_hs), .out_hs(out_hs));", ""]
     done = []
     for s in tb["streams"]:
         lines, comp = stream_block(tb, s, clk, rst)       # reset is active low: the sinks' rst_n
         L += lines + [""]
         if comp:
             done.append(comp)
-    L += [f"    assign sinks_complete = {' & '.join(done)};", ""]
+    L += [f"    assign sinks_complete = {' & '.join(done)};", ""] + hs_lines(tb)
     for p in tb["pins"]:
         L += [f"    logic [{p['bits'] - 1}:0] {p['port']};",
               f"    initial if (!$value$plusargs(\"PIN_{p['port']}=%h\", {p['port']})) "
@@ -373,19 +414,19 @@ def tb_top_xls(tb: dict, netlist: Path) -> str:
     c, clk, rst, L = tb["control"], tb["clock"]["port"], tb["reset"]["port"], []
     L += ["// Generated by sim/pwr.py from tb.json (source xls): do not edit.", "`timescale 1ns/1ps", "",
           f"module {TB_TOP};",
-          f"    wire {clk}, rst_n, {rst}, go, sinks_complete;",
+          f"    wire {clk}, rst_n, {rst}, go, sinks_complete, in_hs, out_hs;",
           f"    wire [{c['bits'] - 1}:0] {c['data']};", f"    wire {c['valid']}, {c['ready']};",
           f"    assign {rst} = ~rst_n;", "",
           f"    xls_seq #(.T_NS({CLOCK_NS}), .CW({c['bits']})) seq (.clk({clk}), .rst_n(rst_n), .go(go), "
           f".cfg_data({c['data']}), .cfg_valid({c['valid']}), .cfg_ready({c['ready']}), "
-          f".sinks_complete(sinks_complete));", ""]
+          f".sinks_complete(sinks_complete), .in_hs(in_hs), .out_hs(out_hs));", ""]
     done = []
     for s in tb["streams"]:
         lines, comp = stream_block(tb, s, clk, "rst_n")
         L += lines + [""]
         if comp:
             done.append(comp)
-    L += [f"    assign sinks_complete = {' & '.join(done)};", ""]
+    L += [f"    assign sinks_complete = {' & '.join(done)};", ""] + hs_lines(tb)
     ports = [clk, rst, c["data"], c["valid"], c["ready"]]
     ports += [s[k] for s in tb["streams"] for k in ("data", "valid", "ready")]
     L += _dut(tb, ports) + dump_block(tb, netlist) + ["endmodule", ""]
@@ -408,25 +449,25 @@ def tb_top(tb: dict, netlist: Path) -> str:
     L += ["// Generated by sim/pwr.py from tb.json: do not edit.", "`timescale 1ns/1ps", "",
           f"module {TB_TOP};",
           f"    wire {tb['clock']['port']}, {tb['reset']['port']}, {c['start']}, pin_vld, go;",
-          f"    wire {c['done']}, {c['idle']}, {c['ready']}, sinks_complete;", ""]
+          f"    wire {c['done']}, {c['idle']}, {c['ready']}, sinks_complete, in_hs, out_hs;", ""]
     L += [f"    ap_ctrl_hs_seq #(.T_NS({CLOCK_NS})) seq (.clk({tb['clock']['port']}), .rst_n({tb['reset']['port']}), "
           f".go(go), .ap_start({c['start']}), .vld(pin_vld), .ap_done({c['done']}), .ap_ready({c['ready']}), "
-          f".sinks_complete(sinks_complete));", ""]
+          f".sinks_complete(sinks_complete), .in_hs(in_hs), .out_hs(out_hs));", ""]
     done = []
     for s in tb["streams"]:
-        dw = 64 * s["lanes"]
+        dw = stream_dw(s)
         L += [f"    wire [{dw - 1}:0] {s['data']};", f"    wire {s['valid']}, {s['ready']};"]
         if s["dir"] == "in":
             L += [f"    axis_src #(.DW({dw}), .NAME(\"{s['arg']}\")) src_{s['arg']} (.clk({tb['clock']['port']}), "
                   f".go(go), .tdata({s['data']}), .tvalid({s['valid']}), .tready({s['ready']}));"]
         else:
             L += [f"    wire complete_{s['arg']};",
-                  f"    axis_sink #(.DW({dw}), .NAME(\"{s['arg']}\")) snk_{s['arg']} (.clk({tb['clock']['port']}), "
+                  f"    axis_sink #(.DW({dw}), {sink_ew(s)}.NAME(\"{s['arg']}\")) snk_{s['arg']} (.clk({tb['clock']['port']}), "
                   f".rst_n({tb['reset']['port']}), .tdata({s['data']}), .tvalid({s['valid']}), .tready({s['ready']}), "
                   f".complete(complete_{s['arg']}));"]
             done.append(f"complete_{s['arg']}")
         L.append("")
-    L += [f"    assign sinks_complete = {' & '.join(done)};", ""]
+    L += [f"    assign sinks_complete = {' & '.join(done)};", ""] + hs_lines(tb)
     for p in tb["pins"]:
         L += [f"    logic [{p['bits'] - 1}:0] {p['port']} = '0, pv_{p['port']};",
               f"    assign {p['vld']} = pin_vld;",
@@ -448,13 +489,15 @@ def tb_top(tb: dict, netlist: Path) -> str:
 
 
 # ---------------------------------------------------------------- stimulus, reference, cycles
-def beats_hex(x: np.ndarray, lanes: int) -> str:
-    out = []
+def beats_hex(x: np.ndarray, lanes: int, bits: int = 64) -> str:
+    """One beat a line of `lanes` lanes of `bits` bits (an int8 or int32 axis element, X119; 64 otherwise), lane 0 in
+    the low bits, each value wrapped to its lane."""
+    out, mask = [], (1 << bits) - 1
     for b in range(len(x) // lanes):
         v = 0
         for lane in range(lanes):
-            v |= (int(x[b * lanes + lane]) & MASK64) << (64 * lane)
-        out.append(f"{v:0{lanes * 16}x}\n")
+            v |= (int(x[b * lanes + lane]) & mask) << (bits * lane)
+        out.append(f"{v:0{lanes * bits // 4}x}\n")
     return "".join(out)
 
 
@@ -465,6 +508,14 @@ def words(x: np.ndarray, num_slc: int) -> np.ndarray:
     bits = 64 // num_slc
     u = (x.astype(np.int64).reshape(-1, num_slc).view(np.uint64) & np.uint64((1 << bits) - 1))
     return np.bitwise_or.reduce(u << (np.arange(num_slc, dtype=np.uint64) * np.uint64(bits)), axis=1).view(np.int64)
+
+
+def distinct_per_lane(idx: np.ndarray) -> int:
+    """The fewest distinct draws a lane carries: idx [beats, lanes(, slots)] the element each lane's beat holds (a
+    forge channel's word its slots). A lane seeing a few elements again and again (gesummv's x for every row) can
+    leave a bit 0 with any seed, so the input-toggle check is enforced only from TOGGLE_BEATS distinct draws."""
+    idx = idx.reshape(idx.shape[0], idx.shape[1], -1)
+    return min(len({tuple(r) for r in idx[:, lane, :].tolist()}) for lane in range(idx.shape[1]))
 
 
 def untoggled_bits(x: np.ndarray, beats: int, lanes: int) -> int:
@@ -482,17 +533,19 @@ def stimulus_forge(tb: dict, size: str, seed: int) -> dict:
     output wrapped to it (the kernel's int32 out and OP_TYPE), and moves num_slc elements a word, little-endian, a
     packed output's slices past its last result 0 (order -1); the data are those 64-bit words."""
     z = tb["sizes"][size]
+    if "program" in z:
+        return stimulus_forge_program(tb, size, seed)
     ins_s = [s for s in tb["streams"] if s["dir"] == "in"]
     rng = np.random.default_rng(seed)
-    info = np.iinfo(np.int64)
     ins = {}
     for s in ins_s:
         if s["arg"] not in ins:
             dinfo = np.iinfo(s.get("dtype", "int64"))
             ins[s["arg"]] = rng.integers(dinfo.min, dinfo.max, size=int(np.prod(s["shape"])), dtype=np.int64,
                                          endpoint=True)
-    pins = {sc["container"]: int(rng.integers(info.min, info.max, dtype=np.int64, endpoint=True))
-            for sc in tb.get("scalars", [])}
+    pins = {sc["container"]: int(rng.integers(np.iinfo(sc["dtype"]).min, np.iinfo(sc["dtype"]).max, dtype=np.int64,
+                                              endpoint=True))
+            for sc in tb.get("scalars", [])}      # at its dtype: int64 as before, axpy's alpha int32 at i8
     pins.update({c: int(v) for c, v in tb.get("baked", {}).items()})
     shape = {k.lower(): v for k, v in z["shape"].items()}         # sim/ref.py's rowsum takes m
     got = ref(tb["kernel"], ins, {**shape, **pins})
@@ -520,6 +573,78 @@ def stimulus_forge(tb: dict, size: str, seed: int) -> dict:
                 if s["beats"] >= TOGGLE_BEATS:
                     raise Fail(f"stimulus: {k} bits of {sname(s)} never toggle")
     return {"ins": ins, "pins": pins, "outs": outs, "data": data, "beats": ins_s[0]["beats"], "untoggled": untoggled}
+
+
+def stimulus_forge_program(tb: dict, size: str, seed: int) -> dict:
+    """A program's stimulus (X120): every container a stream reads at its initial contents drawn full-range at its
+    dtype, seed `seed`, container by container in the order tb.json's streams first read them, then each scalar
+    at its dtype (a baked one its value); snax-forge's executor on the design point's graph (forge/query.py run)
+    gives every container's final contents, transients (tmp2, a copy's A_T) included, and its kernel's outputs
+    must equal the kernel body's (forge/query.py ref) on the same inputs. Each stream's data: its segments in
+    program order, each the initial or the final contents of its container (tb.json's value) in the order its
+    streamer visits them, num_slc elements a 64-bit word, little-endian."""
+    import tempfile
+
+    rng = np.random.default_rng(seed)
+    ins = {}
+    for s in tb["streams"]:
+        for g in s["segments"]:
+            if s["dir"] == "in" and g["value"] == "initial" and not g["transient"] and g["container"] not in ins:
+                d = np.iinfo(s["dtype"])
+                ins[g["container"]] = rng.integers(d.min, d.max, size=int(np.prod(g["shape"])), dtype=np.int64,
+                                                   endpoint=True)
+    pins = {}
+    for sc in tb.get("scalars", []):
+        if sc["container"] not in pins:
+            d = np.iinfo(sc["dtype"])
+            pins[sc["container"]] = int(rng.integers(d.min, d.max, dtype=np.int64, endpoint=True))
+    pins.update({c: int(v) for c, v in tb.get("baked", {}).items()})
+    args = {**{c: v.reshape(next(g["shape"] for t in tb["streams"] for g in t["segments"] if g["container"] == c))
+               for c, v in ins.items()}, **{c: np.array(v, dtype=np.int64) for c, v in pins.items()}}
+    (ROOT / "tmp").mkdir(exist_ok=True)
+    work = Path(tempfile.mkdtemp(prefix="forge_prog_", dir=ROOT / "tmp"))
+    try:
+        final = forge_src.graph_run(tb["design_point"], args, work / "run")
+        kern = forge_src.kernel_ref(tb["kernel"], args, work / "ref", tb.get("symbols"), tb.get("dtypes"))
+    except ValueError as e:
+        raise Fail(f"reference: {e}") from None
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    equal = {a: bool(a in final and np.array_equal(np.asarray(v).ravel(), final[a].ravel()))
+             for a, v in kern["outs"].items()}
+    if not all(equal.values()):
+        raise Fail(f"snax-forge's executor on the design point differs from its kernel {kern['info']['func']}: {equal}")
+    data, outs, untoggled = {}, {}, {}
+    for s in tb["streams"]:
+        parts = []
+        for g in s["segments"]:
+            c = g["container"]
+            if g["value"] == "initial":
+                x = ins[c] if c in ins else np.zeros(int(np.prod(g["shape"])), dtype=np.int64)
+            else:
+                x = final[c].ravel().astype(np.int64)
+            if g["order"] is not None:
+                x = np.append(x, 0)[np.asarray(g["order"], dtype=np.int64)]      # -1: a packed word's empty slice
+            if len(x) != g["beats"] * s["elems"]:
+                raise Fail(f"stream {sname(s)}: {g['task']} gives {len(x)} values, {g['beats']} beats of {s['elems']}")
+            parts.append(x)
+        x = np.concatenate(parts)
+        if s["dir"] == "out":
+            outs[sname(s)] = x
+        data[sname(s)] = np.ascontiguousarray(words(x, s["num_slc"]))
+        if s["dir"] == "in":
+            k = untoggled_bits(data[sname(s)], s["beats"], s["lanes"])
+            if k:
+                untoggled[sname(s)] = k
+                # each channel's words: the element ids it carries, a container apart from another's
+                ids = np.concatenate([(np.arange(g["beats"] * s["elems"]) if g["order"] is None
+                                       else np.asarray(g["order"])) + (j << 40)
+                                      for j, g in enumerate(s["segments"])])
+                if distinct_per_lane(ids.reshape(s["beats"], s["lanes"], -1)) >= TOGGLE_BEATS:
+                    raise Fail(f"stimulus: {k} bits of {sname(s)} never toggle")
+    return {"ins": ins, "pins": pins, "outs": outs, "data": data, "untoggled": untoggled,
+            "beats": next(s["beats"] for s in tb["streams"] if s["dir"] == "in"),
+            "ref_check": {"against": kern["info"]["func"], "executor": "snax_forge.dfg.execute", "equal": equal}}
 
 
 # The forge reference check: sim/ref.py against snax-forge's kernel body (forge/query.py ref), once per kernel,
@@ -557,14 +682,24 @@ def stimulus(tb: dict, size: str, stim: str, seed: int) -> dict:
     data_pins = [p["port"] for p in tb["pins"] if p["from"].startswith("data:")]
     data_pins += [f["name"] for f in tb["control"].get("fields", []) if f["from"].startswith("data:")]   # xls cfg
     pins = dict(cfg)
+    # a data pin's dtype: a narrow point's scalar at snax-forge's (alpha int32 at i8, X120), else int64 (X19)
+    pin_dt = {p["port"]: p.get("dtype", "int64") for p in tb["pins"]}
+    pin_dt |= {f["name"]: f.get("dtype", "int64") for f in tb["control"].get("fields", [])}
+    if stim == "rand64" and "dims" in tb:
+        return stimulus_follow(tb, size, seed, data_pins, pin_dt)
     if stim == "rand64":
         rng = np.random.default_rng(seed)
-        info = np.iinfo(np.int64)
-        ins = {s["arg"]: rng.integers(info.min, info.max, size=beats * s["lanes"], dtype=np.int64, endpoint=True)
-               for s in ins_s}
+        # each input uniform over its stream's dtype (X119; at int64 X19's full-range draws, in the same order)
+        ins = {}
+        for s in ins_s:
+            d = np.iinfo(s["dtype"])
+            ins[s["arg"]] = rng.integers(d.min, d.max, size=beats * s["lanes"], dtype=np.int64, endpoint=True)
         for p in data_pins:
-            pins[p] = int(rng.integers(info.min, info.max, dtype=np.int64, endpoint=True))
+            d = np.iinfo(pin_dt[p])
+            pins[p] = int(rng.integers(d.min, d.max, dtype=np.int64, endpoint=True))
     elif stim == "forge":
+        if "ref" in tb:
+            raise Fail("forge stimulus: hls-exercises' data.h is read for int64 points only (a narrow point: rand64)")
         f = hls.data_h(tb["point"], size)
         if not f.is_file():
             raise Fail(f"forge stimulus: no {f}")
@@ -577,7 +712,7 @@ def stimulus(tb: dict, size: str, stim: str, seed: int) -> dict:
                 raise Fail(f"forge stimulus: IN_{s['arg']} has {len(ins[s['arg']])} values, not {beats} beats")
     else:
         raise Fail(f"stimulus {stim} unknown")
-    outs = ref(tb["kernel"], ins, pins)
+    outs = narrow_outs(tb, ins, {p: pins[p] for p in data_pins}) if "ref" in tb else ref(tb["kernel"], ins, pins)
     if stim == "forge":
         prm = hls.params_of(tb["point"])
         inv = {v: k for k, v in prm.get("dace", {}).get("split_inout", {}).items()}
@@ -590,9 +725,10 @@ def stimulus(tb: dict, size: str, stim: str, seed: int) -> dict:
     # W = 32 is 2 beats) cannot pass with any seed; below that the count is recorded.
     untoggled = {}
     for s in ins_s:
-        x = ins[s["arg"]].view(np.uint64).reshape(beats, s["lanes"])
+        eb = lane_bits(s)          # an int8 lane has 8 bits to toggle
+        x = (ins[s["arg"]].view(np.uint64) & np.uint64((1 << eb) - 1)).reshape(beats, s["lanes"])
         seen = np.bitwise_or.reduce(x, axis=0)
-        n = sum(64 - bin(int(v)).count("1") for v in seen)
+        n = sum(eb - bin(int(v)).count("1") for v in seen)
         if n:
             untoggled[s["arg"]] = n
             if beats >= TOGGLE_BEATS:
@@ -601,6 +737,111 @@ def stimulus(tb: dict, size: str, stim: str, seed: int) -> dict:
         if s["dir"] == "out" and len(outs[s["arg"]]) % s["lanes"]:
             raise Fail(f"reference {s['arg']}: {len(outs[s['arg']])} values do not fill {s['lanes']} lanes")
     return {"ins": ins, "pins": pins, "outs": outs, "beats": beats, "config": cfg, "untoggled": untoggled}
+
+
+# A narrow HLS point's reference (X119): snax-forge's kernel at the point's types, once per kernel, dtypes and inputs
+# in a batch (Vitis, Bambu and XLS of one kernel draw the same inputs)
+NARROW_REF: dict = {}
+
+
+def narrow_arrays(tb: dict, ins: dict, scalars: dict | None = None, symbols: dict | None = None) -> dict:
+    """{container: flat array}: snax-forge's kernel body (forge/query.py ref through sim/sources/forge.py's
+    kernel_ref, as the forge source checks) at tb.json's ref dtypes on these inputs (each a container), its
+    scalars (alpha, as 0-d arrays) and the size's symbols (M, N: the 2-D arrays' shapes; none: 1-D)."""
+    import hashlib
+    import tempfile
+
+    r = tb["ref"]
+    args = {**ins, **{k: np.array(v, dtype=np.int64) for k, v in (scalars or {}).items()}}
+    h = hashlib.sha256()
+    for a in sorted(args):
+        h.update(a.encode() + np.ascontiguousarray(args[a], dtype=np.int64).tobytes())
+    key = (r["kernel"], json.dumps(r["dtypes"], sort_keys=True), json.dumps(symbols or {}, sort_keys=True),
+           h.hexdigest())
+    with REF_LOCK:
+        if key not in NARROW_REF:
+            (ROOT / "tmp").mkdir(exist_ok=True)
+            work = Path(tempfile.mkdtemp(prefix="narrow_ref_", dir=ROOT / "tmp"))
+            try:
+                got = forge_src.kernel_ref(r["kernel"], args, work / "ref", symbols or {}, r["dtypes"])
+            except ValueError as e:
+                raise Fail(f"reference: {e}") from None
+            finally:
+                shutil.rmtree(work, ignore_errors=True)
+            NARROW_REF[key] = {a: np.asarray(v).ravel().copy() for a, v in got["outs"].items()}
+        return NARROW_REF[key]
+
+
+def narrow_outs(tb: dict, ins: dict, scalars: dict | None = None) -> dict:
+    """{output arg: int64 array}: narrow_arrays on these inputs (keyed by port), each output port the container it
+    carries (hls.stream_array: axpy's y_out is y) at its dtype."""
+    r = tb["ref"]
+    got = narrow_arrays(tb, {hls.stream_array(s, r["dtypes"]): v for s in tb["streams"] if s["dir"] == "in"
+                             for a, v in ins.items() if a == s["arg"]}, scalars)
+    outs = {}
+    for s in tb["streams"]:
+        if s["dir"] == "out":
+            a = hls.stream_array(s, r["dtypes"])
+            if a not in got:
+                raise Fail(f"reference: snax-forge's {r['kernel']} gives {sorted(got)}, no {a} ({s['arg']})")
+            outs[s["arg"]] = got[a].astype(s["dtype"]).astype(np.int64)
+    return outs
+
+
+def stimulus_follow(tb: dict, size: str, seed: int, data_pins: list, pin_dt: dict) -> dict:
+    """rand64 at a point whose streams follow params.json's streams entries (X120): each array a port carries,
+    drawn once, full-range at its dtype, from seed `seed`, array by array in the order the input ports first carry
+    them (as many elements as the ports index), then the data pins at their dtypes; each port's beats its array's
+    elements at its index (lane l of beat b), an input from the drawn array, an output from snax-forge's kernel at
+    the point's types on them (the size's symbols, M and N, shaping the 2-D arrays). A port without an entry
+    carries its array in turn, loop_count beats."""
+    cfg, dims, w = dict(tb["sizes"][size]), tb["dims"][size], tb["W"]
+    dts = tb["ref"]["dtypes"]
+    plan = {}
+    for s in tb["streams"]:
+        if "follows" in s:
+            beats, idx = hls.follow(s, dims, w)
+        else:
+            beats = cfg["loop_count"]
+            idx = np.arange(beats * s["lanes"], dtype=np.int64).reshape(beats, s["lanes"])
+        plan[s["arg"]] = (hls.stream_array(s, dts), beats, idx)
+    elems: dict = {}
+    for a, _, idx in plan.values():
+        elems[a] = max(elems.get(a, 0), int(idx.max()) + 1)
+    rng = np.random.default_rng(seed)
+    arrays = {}
+    for s in tb["streams"]:
+        a = plan[s["arg"]][0]
+        if s["dir"] == "in" and a not in arrays:
+            d = np.iinfo(s["dtype"])
+            arrays[a] = rng.integers(d.min, d.max, size=elems[a], dtype=np.int64, endpoint=True)
+    pins = dict(cfg)
+    for p in data_pins:
+        d = np.iinfo(pin_dt[p])
+        pins[p] = int(rng.integers(d.min, d.max, dtype=np.int64, endpoint=True))
+    got = narrow_arrays(tb, arrays, {p: pins[p] for p in data_pins}, {k.upper(): v for k, v in dims.items()})
+    ins, outs, untoggled = {}, {}, {}
+    for s in tb["streams"]:
+        a, beats, idx = plan[s["arg"]]
+        if s["dir"] == "in":
+            ins[s["arg"]] = arrays[a][idx.ravel()]
+            eb = lane_bits(s)
+            x = (ins[s["arg"]].view(np.uint64) & np.uint64((1 << eb) - 1)).reshape(beats, s["lanes"])
+            n = sum(eb - bin(int(v)).count("1") for v in np.bitwise_or.reduce(x, axis=0))
+            if n:
+                untoggled[s["arg"]] = n
+                # enforced where every lane carries TOGGLE_BEATS distinct draws: gesummv's x, again for every
+                # row, has 8 a lane, which leave a bit 0 with probability 2^-8 (PITFALLS SIM12)
+                if distinct_per_lane(idx) >= TOGGLE_BEATS:
+                    raise Fail(f"stimulus: {n} bits of {s['arg']} never toggle")
+        else:
+            if a not in got:
+                raise Fail(f"reference: snax-forge's {tb['ref']['kernel']} gives {sorted(got)}, no {a} ({s['arg']})")
+            if got[a].size < elems[a]:
+                raise Fail(f"reference: {a} has {got[a].size} elements, port {s['arg']} indexes {elems[a]}")
+            outs[s["arg"]] = got[a][idx.ravel()].astype(s["dtype"]).astype(np.int64)
+    return {"ins": ins, "pins": pins, "outs": outs, "beats": cfg["loop_count"], "config": cfg, "untoggled": untoggled,
+            "arrays": {a: int(v.size) for a, v in arrays.items()}}
 
 
 def cosim(tb: dict) -> dict:
@@ -834,6 +1075,46 @@ def compile_point(tb: dict, tech: str, pdir: Path, netlist: Path, cells: Path, r
             raise Fail(f"{name} (logs/{name}.log)")
 
 
+def program_files(tb: dict, cfg: dict, st: dict, stim: Path) -> tuple[list[str], list]:
+    """A program's (X120) ops file for csr_prog_seq.sv and each input port's segments file for axis_seg_src.sv:
+    their plusargs, and the ops as run (each scalar's CSR words, low word first at 64 bits)."""
+    lines, ops = [], []
+    jobs = [j["task"] for j in cfg["jobs"]]
+    for o in cfg["program"]:
+        if o[0] == "scalar":
+            sc = tb["scalars"][o[1]]
+            v = st["pins"][sc["container"]] & MASK64
+            for (off, name), wv in zip(sc["csrs"], [v & 0xFFFFFFFF, v >> 32]):
+                lines.append((0, off, wv))
+                ops.append(["write", name, wv])
+        elif o[0] == "write":
+            lines.append((0, o[1], o[2]))
+            ops.append(["write", o[3], o[2]])
+        elif o[0] == "start":
+            lines.append((1, o[1], (jobs.index(o[3]) << 16) | o[2]))
+            ops.append(["start", o[3]])
+        elif o[0] == "wait":
+            lines.append((2, o[1], 0))
+            ops.append(["wait", tb["control"]["groups"][o[1]]["name"]])
+        else:
+            lines.append((3, o[1], o[2]))
+            ops.append(["counter", o[3]])
+    f = stim / "ops.hex"
+    f.write_text("".join(f"{k:08x}{a:08x}{b & 0xFFFFFFFF:08x}\n" for k, a, b in lines))
+    plus = [f"+OPS_HEX={f}", f"+OPS_N={len(lines)}"]
+    for s in tb["streams"]:
+        if s["dir"] != "in":
+            continue
+        end, rows = 0, []
+        for g in s["segments"]:
+            end += g["beats"]
+            rows.append(f"{end:08x}{g['job']:08x}\n")
+        f = stim / f"{sname(s)}.segs"
+        f.write_text("".join(rows))
+        plus += [f"+{sname(s)}_SEGS={f}", f"+{sname(s)}_NSEG={len(rows)}"]
+    return plus, ops
+
+
 def run_one(tb: dict, tech: str, pdir: Path, size: str, stim: str, seed: int, threads: int, times: dict,
             row: dict, syn_d: Path, ram: dict | None = None) -> dict:
     """One run; fills `row` as it goes, so a failed run keeps what it got (cycles). Returns its info.
@@ -844,7 +1125,10 @@ def run_one(tb: dict, tech: str, pdir: Path, size: str, stim: str, seed: int, th
     (rdir / "stim").mkdir(parents=True)
     cfg = tb["sizes"][size]
     forge = tb["control"]["kind"] == "forge_csr"
-    if forge:
+    if forge and "program" in cfg:
+        row.update({"config": " ".join(f"{o[3]}={o[2]}" for o in cfg["program"] if o[0] == "write"),
+                    "beats": next(s["beats"] for s in tb["streams"] if s["dir"] == "in")})
+    elif forge:
         row.update({"config": " ".join(f"{name}={v}" for _, v, name in cfg["writes"][:-1]),
                     "beats": next(s["beats"] for s in tb["streams"] if s["dir"] == "in")})
     else:
@@ -854,7 +1138,11 @@ def run_one(tb: dict, tech: str, pdir: Path, size: str, stim: str, seed: int, th
     t = time.time()
     st = stimulus_forge(tb, size, seed) if forge else stimulus(tb, size, stim, seed)
     plus = []
-    if forge:
+    if forge and "program" in cfg:
+        info["ref_check"] = st["ref_check"]
+        p, info["csr_ops"] = program_files(tb, cfg, st, rdir / "stim")
+        plus += p
+    elif forge:
         info["ref_check"] = forge_ref_check(tb, size, seed, st, rdir)
         # JOBS and the JOB_BEATS, then each scalar's CSRs (C§17: low word first at 64 bits), START last
         scal = []
@@ -874,7 +1162,7 @@ def run_one(tb: dict, tech: str, pdir: Path, size: str, stim: str, seed: int, th
         else:
             x = st["ins"][s["arg"]] if s["dir"] == "in" else st["outs"][s["arg"]]
         f = rdir / "stim" / f"{sname(s)}.hex"
-        f.write_text(beats_hex(x, s["lanes"]))
+        f.write_text(beats_hex(x, s["lanes"], lane_bits(s)))
         plus += [f"+{sname(s)}_HEX={f}", f"+{sname(s)}_BEATS={len(x) // s['lanes']}"]
     for p in tb["pins"]:
         plus.append(f"+PIN_{p['port']}={st['pins'][p['port']] & ((1 << p['bits']) - 1):x}")
@@ -916,6 +1204,15 @@ def run_one(tb: dict, tech: str, pdir: Path, size: str, stim: str, seed: int, th
         cycles = int(win.group(3))
         row["cycles"] = cycles
         info["window_ns"] = [float(win.group(1)), float(win.group(2))]
+        # the port window (X119): first input beat accepted to the last output beat accepted, both included;
+        # recorded beside the energy window, which stays the source's (X12, X23, X44)
+        pw = re.search(r"TB: ports first_in (-?\d+) last_out (-?\d+)", log)
+        if not pw or int(pw.group(1)) < 1 or int(pw.group(2)) < int(pw.group(1)):
+            raise Fail("sim: no port window (the 'TB: ports' line, vsim.log)")
+        first_in, last_out = int(pw.group(1)), int(pw.group(2))
+        row["cycles_ports"] = last_out - first_in + 1
+        info["ports"] = {"first_in": first_in, "last_out": last_out, "cycles_ports": row["cycles_ports"],
+                         "le_cycles_plus_1": row["cycles_ports"] <= cycles + 1}
         if ram and ram["macros"]:       # each macro instance's RAMCOUNT line (the whole run: idle outside it)
             counts = re.findall(r"RAMCOUNT\s+(\S+)\s+(\S+)\s+reads\s+(\d+)\s+writes\s+(\d+)", log)
             cells = {m["cell"]: m for m in ram["macros"]}
@@ -926,7 +1223,20 @@ def run_one(tb: dict, tech: str, pdir: Path, size: str, stim: str, seed: int, th
             raise Fail("sim: " + re.search(r"TB: FAIL: (.*)", log).group(1))
         # the window is the measurement; the expected count (and forge's BUSY_COUNTER) beside it, failing only
         # past CYCLES_TOL of the window
-        if forge:
+        if forge and "program" in cfg:          # each job's BUSY_COUNTER against its group_counter
+            got = {int(j): int(v) for j, v in re.findall(r"TB: counter (\d+) (\d+)", log)}
+            jobs = cfg["jobs"]
+            if sorted(got) != list(range(len(jobs))):
+                raise Fail(f"cycles: BUSY_COUNTER read back for jobs {sorted(got)}, the program has {len(jobs)}")
+            info["counters"] = [{"task": j["task"], "counter": got[i], "expected": j["cycles"]}
+                                for i, j in enumerate(jobs)]
+            for i, j in enumerate(jobs):
+                if abs(got[i] - j["cycles"]) > CYCLES_TOL * max(j["cycles"], 1):
+                    raise Fail(f"cycles: {j['task']} BUSY_COUNTER {got[i]}, its group_counter {j['cycles']}, "
+                               f"over {CYCLES_TOL:.0%} apart")
+            info["counter"] = sum(got.values())
+            row["counter"], row["counter_diff"] = info["counter"], info["counter"] - cycles
+        elif forge:
             cnt = re.search(r"TB: busy_counter (\d+)", log)
             info["counter"] = int(cnt.group(1)) if cnt else None
             if info["counter"] is None:
@@ -1062,7 +1372,8 @@ def _do_point(stack: contextlib.ExitStack, point: str, tech: str, runs: list, th
     try:
         rams = syn.rams_of(point) if SOURCE in HLS_TOOLS else []
         ram = None
-        if rams and SOURCE == "hls" and syn_zip(tech, point).is_file():     # a macro or flops, from DC's plan
+        # a macro or flops, from DC's plan (syn.py --with-ram: Bambu mvt's one-word bank as flops, HCMP1 R8b)
+        if rams and SOURCE in HLS_TOOLS and syn_zip(tech, point).is_file():
             tj = json.loads(arc.read(syn_zip(tech, point), "tech.json"))
             if tj.get("resolved", {}).get("ram"):
                 rams = []
@@ -1270,6 +1581,9 @@ def tb_top_char(tb: dict, netlist: Path) -> str:
         sw = max(1, pins.get("wslot", {}).get("bits", 0))
         params.update({"D": tb["depth"], "SW": sw})
         wires = [("load", 1), ("wslot", sw), ("rslot", sw)]
+    elif kind == "halo":
+        params["H"] = tb["held"]
+        wires = [("load", 1)]
     elif kind == "pack":
         wires = [("in_valid", 1), ("out_ready", 1), ("clear", 1), ("last", 1)]
     elif kind == "slice":
@@ -1315,6 +1629,22 @@ def char_seq_cells(tech: str, point: str) -> int | None:
     return None
 
 
+THRESHOLD_K_STREAM = 1     # threshold_k's generator: default_rng([seed, THRESHOLD_K_STREAM])
+
+
+def threshold_k(tb: dict, seed: int) -> dict:
+    """A SimdLanes threshold's held k (X117), {window: {"k": bits at opType}}: per window in tb.json's order one value
+    uniform over a's range above its least value (1 to 255 for uint8), so a lane's output is hi for some a and 0 for
+    others, as a workload's threshold is; from its own generator (seeded [seed, THRESHOLD_K_STREAM], not after the
+    data), so the point's W = 1 and W = 8 hold the same k."""
+    ta, bits = tb["params"]["inTypes"][0], tb["scalars"]["k"]["bits"]
+    w = int(ta.removeprefix("u").removeprefix("int"))
+    lo, hi = (0, (1 << w) - 1) if ta.startswith("u") else (-(1 << (w - 1)), (1 << (w - 1)) - 1)
+    rng = np.random.default_rng([seed, THRESHOLD_K_STREAM])
+    return {win["name"]: {"k": int(rng.integers(lo + 1, hi, endpoint=True)) & ((1 << bits) - 1)}
+            for win in tb["windows"]}
+
+
 def char_stimulus(tb: dict, slots: list[dict], seed: int) -> dict:
     """rand64: per data input port in tb.json order, one stream of full-range int64, as many values as the
     slots take new beats, each value the port's low bits; the expected outputs from sim/ref.py's char_ref. Every
@@ -1325,7 +1655,8 @@ def char_stimulus(tb: dict, slots: list[dict], seed: int) -> dict:
     A SimdLanes' scalar pins (tb.json's scalars), a CSR the program writes once and holds: drawn after the data
     streams from the same generator (the data as without them), per window in tb.json's order one full-range int64
     per pin, its low bits, applied at the window's lead-in slot and held through the window (0 while settling). They
-    hold, so they are not in the toggle check; `ks` gives {window: {pin: value}}."""
+    hold, so they are not in the toggle check; `ks` gives {window: {pin: value}}. A threshold's k from its CSR is
+    threshold_k's instead (X117): inside a's range, from a generator of its own, so every lanes count holds the same."""
     n_new = sum(1 for s in slots if s["new"])
     rng = np.random.default_rng(seed)
     info = np.iinfo(np.int64)
@@ -1335,6 +1666,8 @@ def char_stimulus(tb: dict, slots: list[dict], seed: int) -> dict:
     scalars = tb.get("scalars", {})
     ks = {w["name"]: {n: int(rng.integers(info.min, info.max, dtype=np.int64, endpoint=True)) & ((1 << p["bits"]) - 1)
                       for n, p in scalars.items()} for w in tb["windows"]} if scalars else {}
+    if scalars and tb["params"].get("op") == "threshold":
+        ks = threshold_k(tb, seed)
     if scalars:     # each slot's pins with the scalars it sees: a window's from its lead-in slot on
         held, ref_slots = {n: 0 for n in scalars}, []
         for i, s in enumerate(slots):
@@ -1919,16 +2252,40 @@ def run_strm(points: list[str], tech: str, seed: int, j: int, threads: int) -> i
 
 # ---------------------------------------------------------------- commands
 def cmd_tbjson(args) -> int:
+    global CLK_GATE
     use_source(args.source)
+    CLK_GATE = args.clk_gate          # the _cg netlist's ports (the same as the ungated one's)
+    syn.use_clk_gate(CLK_GATE)
     if args.source == "hls":
         tb = hls.build(args.point)
         hls.check(tb)
+    elif args.rtl_ports:    # a dry check before synthesis: the ports of the source's RTL top, not the netlist's
+        with contextlib.ExitStack() as stack:
+            bundle = stack.enter_context(arc.unpacked(syn.bundle_zip(args.point))) if SOURCE == "forge" else None
+            tb = build_tb(args.point, rtl_top_file(args.point, bundle), bundle)
     else:       # forge, char, bambu, xls: from the netlist's ports (and the bundle), unpacked into tmp/
         with contextlib.ExitStack() as stack:
             _, netlist, bundle = point_inputs(stack, args.tech, args.point)
             tb = build_tb(args.point, netlist, bundle)
     print(json.dumps(tb, indent=1))
     return 0
+
+
+def rtl_top_file(point: str, bundle: Path | None) -> Path:
+    """The file that defines the point's top in its source's RTL (forge: the bundle's SV; Bambu: hls-exercises'
+    rtl/<point>/; XLS: dslx-exercises' rtl/<point>/): `pwr tbjson --rtl-ports` reads its ports there."""
+    if SOURCE == "forge":
+        top, files = json.loads((bundle / "bundle.json").read_text())["top"], sorted((bundle / "rtl").rglob("*.sv"))
+    elif SOURCE == "bambu":
+        top, files = hls.filelist(point)["top"], sorted((hls.RTL / point).glob("*.v"))
+    elif SOURCE == "xls":
+        top, files = src().filelist(point), sorted((src().RTL / point).glob("*.v"))
+    else:
+        raise Fail(f"--rtl-ports: the {SOURCE} source reads its RTL already")
+    for f in files:
+        if re.search(rf"^\s*module\s+{re.escape(top)}\b", f.read_text(errors="replace"), re.M):
+            return f
+    raise Fail(f"{point}: no file defines {top}")
 
 
 def cmd_run(args) -> int:
@@ -1984,6 +2341,7 @@ def cmd_run(args) -> int:
         for r, info in res:
             tt = info.get("times", {})
             print(f"{r['point']} {r['size']} {r['seed']}: {r['status']}  cycles {r.get('cycles', '')}  "
+                  f"cycles_ports {r.get('cycles_ports', '')}  "
                   f"e_dyn {_num(r['e_dyn_pj']) if r.get('e_dyn_pj') != '' else '-'} pJ  "
                   f"({', '.join(f'{k} {v:.1f}' for k, v in tt.items())} s)", flush=True)
         return res
@@ -2161,6 +2519,9 @@ def main() -> int:
     p.add_argument("--source", choices=list(SOURCES), default="hls")
     p.add_argument("--tech", choices=syn.tech_names(), default="nangate45",
                    help="forge: the netlist whose ports tb.json covers (the same on both technologies)")
+    p.add_argument("--clk-gate", action="store_true", help="the clock-gated netlist's ports (<point>_cg.zip)")
+    p.add_argument("--rtl-ports", action="store_true",
+                   help="forge, bambu, xls: the ports of the RTL's top, not the netlist's (a dry check before synthesis)")
     p.set_defaults(fn=cmd_tbjson)
     p = sub.add_parser("run", help="simulate and run PrimePower on points")
     p.add_argument("patterns", nargs="+")
