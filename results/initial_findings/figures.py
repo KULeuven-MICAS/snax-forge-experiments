@@ -1,8 +1,10 @@
 """CSYN2's first look: area and energy of the tier A points, ADFG static estimate against SNAX-GVSoC and the netlist.
 
-Reads cluster/points.json, results/cluster/<tech>/{breakdown,energy}.json and ge/<point>.json, and snax-forge's
-paper/data/{forms,limits}.csv (through SNAX_FORGE, default ../snax-forge). Writes, beside this file, the five
-figures and numbers.csv (README.md says what each shows).
+Reads cluster/points.json, results/cluster/<tech>/{breakdown,energy,ablation}.json and ge/<point>.json, and
+snax-forge's paper/data/{forms,limits}.csv (through SNAX_FORGE, default ../snax-forge). Over the program window,
+SNAX-GVSoC's parts are ablation.json's last step (the run as CSYN2 counted it, priced with model_fit.json's terms)
+and the netlist's banks its counted ones (X114) where ablation.json has the point. Writes, beside this file, the
+six figures and numbers.csv (README.md says what each shows).
 
     pixi run python results/initial_findings/figures.py [--tech nangate45]
 """
@@ -88,6 +90,15 @@ def load(tech: str) -> tuple[list[dict], dict, dict]:
             "dma_io_nj": sum(sum(w["groups"][g] for g in design) * w["cycles"] / 1e3 for w in ws
                              if w["kind"] in ("dma_in", "dma_out")),
         })
+    abl = res / "ablation.json"
+    abl = json.loads(abl.read_text())["rows"] if abl.is_file() else {}
+    for r in rows:
+        a = abl.get(r["id"])
+        if a is None:
+            continue
+        last = a["steps"][list(a["steps"])[-1]]["parts"]
+        r["gv_all"] = {k: sum(last[p_] for p_ in ps) for k, ps in E_PARTS.items()}
+        r["nl_all"] = {k: sum(a["netlist_parts"][p_] for p_ in ps) for k, ps in E_PARTS.items()}
     return rows, paper, {r["id"]: r for r in rows}
 
 
@@ -121,8 +132,13 @@ def split(rows):
     return [(small, "int8 forms"), ([r for r in rows if r not in small], "int64 forms and DMA copies")]
 
 
-def energy_fig(rows, key_gv, key_nl, leak, title, fname):
-    fig, axes = plt.subplots(3, 1, figsize=(15, 13), gridspec_kw={"height_ratios": [1, 1, 0.75]})
+def energy_fig(rows, key_gv, key_nl, leak, title, fname, ratio=True):
+    """The stacked bars of both groups; with ratio, a third row of the totals over the netlist. Writes fname, and a
+    PDF of the same name when there is no ratio row."""
+    if ratio:
+        fig, axes = plt.subplots(3, 1, figsize=(15, 13), gridspec_kw={"height_ratios": [1, 1, 0.75]})
+    else:
+        fig, axes = plt.subplots(2, 1, figsize=(15, 9.5))
     keys = (("est_e", "est_leak", "ADFG"), (key_gv, "gv_leak", "GVSoC"), (key_nl, "nl_leak", "netlist"))
     tot = lambda r, k, lk: sum(r[k].values()) + (r[lk] if leak else 0.0)  # noqa: E731
     for ax, (grp, sub) in zip(axes[:2], split(rows)):
@@ -141,11 +157,34 @@ def energy_fig(rows, key_gv, key_nl, leak, title, fname):
         ax.set_ylim(0, max(tot(r, k, lk) for r in grp for k, lk, _ in keys) * 1.3)
         ax.set_title(f"{title}: {sub} (bars per design: ADFG static | SNAX-GVSoC | netlist)", loc="left", fontsize=10)
     axes[0].legend(ncol=6, frameon=False, loc="upper left")
-    nl = [tot(r, key_nl, "nl_leak") for r in rows]
-    ratio_panel(axes[2], rows, [tot(r, "est_e", "est_leak") / n for r, n in zip(rows, nl)],
-                [tot(r, key_gv, "gv_leak") / n for r, n in zip(rows, nl)],
-                "ratio of the totals to the netlist (1 = equal)")
-    fig.tight_layout(); fig.savefig(HERE / fname, dpi=130); plt.close(fig)
+    if ratio:
+        nl = [tot(r, key_nl, "nl_leak") for r in rows]
+        ratio_panel(axes[2], rows, [tot(r, "est_e", "est_leak") / n for r, n in zip(rows, nl)],
+                    [tot(r, key_gv, "gv_leak") / n for r, n in zip(rows, nl)],
+                    "ratio of the totals to the netlist (1 = equal)")
+    fig.tight_layout(); fig.savefig(HERE / fname, dpi=130)
+    if not ratio:
+        fig.savefig((HERE / fname).with_suffix(".pdf"))
+    plt.close(fig)
+
+
+def parts_fig(rows):
+    """Per part, each level over the netlist over the program window: where the totals' agreement comes from."""
+    fig, axes = plt.subplots(2, 1, figsize=(15, 8.5), sharex=True)
+    x = np.arange(len(rows))
+    for ax, key, title in ((axes[0], "gv_all", "SNAX-GVSoC over the netlist, per part"),
+                           (axes[1], "est_e", "ADFG static estimate over the netlist, per part")):
+        ax.axhspan(0.9, 1.1, color="#eeeeee", zorder=0)
+        ax.axhline(1.0, color="#888", linewidth=1)
+        for k in E_PARTS:
+            ax.plot(x, [r[key][k] / r["nl_all"][k] for r in rows], "o", color=COL[k], markersize=6, label=k)
+        ax.plot(x, [sum(r[key].values()) / sum(r["nl_all"].values()) for r in rows], "s", color="#333",
+                markersize=7, mfc="none", markeredgewidth=2, label="total")
+        ax.set_ylabel("level / netlist"); ax.set_ylim(0, 2.0)
+        ax.set_title(f"{title} (the band is ±10 %)", loc="left", fontsize=10)
+    axes[0].legend(ncol=6, frameon=False, loc="upper left")
+    axes[1].set_xticks(x, [short(r["id"]) for r in rows], rotation=20, ha="right")
+    fig.tight_layout(); fig.savefig(HERE / "energy_parts.png", dpi=130); plt.close(fig)
 
 
 def area_fig(rows):
@@ -177,7 +216,7 @@ def trends_fig(by_id, paper):
     def side(pid):
         r = paper[pid]; n = by_id.get(pid)
         return {"ADFG static": (float(r["static_nj"]), float(r["static_leak_nj"])),
-                "SNAX-GVSoC": (float(r["dynamic_nj"]), float(r["leak_design_nj"])),
+                "SNAX-GVSoC": ((sum(n["gv_all"].values()) if n else float(r["dynamic_nj"])), float(r["leak_design_nj"])),
                 "netlist": (sum(n["nl_all"].values()), n["nl_leak"]) if n else None}
 
     fig, axes = plt.subplots(2, len(PAIRS), figsize=(16, 7.2))
@@ -229,13 +268,15 @@ def main() -> None:
                          "grid.color": "#e6e6e6", "grid.linewidth": 0.6, "axes.axisbelow": True})
     rows, paper, by_id = load(args.tech)
     energy_fig(rows, "gv_run", "nl_run", False, "Energy in the run windows", "energy_run_windows.png")
-    energy_fig(rows, "gv_all", "nl_all", False, "Energy over the program window", "energy_program_window.png")
+    energy_fig(rows, "gv_all", "nl_all", False, "Energy over the program window", "energy_program_window.png",
+               ratio=False)
     energy_fig(rows, "gv_all", "nl_all", True, "Program window, dynamic + leakage of the six parts",
                "energy_program_window_leak.png")
+    parts_fig(rows)
     area_fig(rows)
     trends_fig(by_id, paper)
     numbers(rows)
-    print(f"{HERE.relative_to(ROOT)}: 5 figures and numbers.csv, {len(rows)} designs")
+    print(f"{HERE.relative_to(ROOT)}: 6 figures, energy_program_window.pdf and numbers.csv, {len(rows)} designs")
 
 
 if __name__ == "__main__":
