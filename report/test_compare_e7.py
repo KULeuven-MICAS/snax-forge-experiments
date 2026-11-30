@@ -32,12 +32,14 @@ def test_names():
     assert ce.forge_form("done/dot/forge3nm_w8_i8_n4096") == "3nm"
     assert ce.forge_form("a/mvt/forge6_1nm_w8_i8_m64_n64") == "6_1nm"
     assert ce.forge_form("done/vecadd/forge_w8_i8_n4096") == ""
+    assert ce.forge_form("untiered/matvec_row/forge3nm_w8_i8_m64_n64") == "3nm"
     assert ce.pipelined(514, 512) and ce.pipelined(526, 512) and not ce.pipelined(1024, 512)
 
 
 def test_committed():
     picks = ce.picks(ce.points())
     kernels = [k for _, _, k, _ in ce.KERNELS]
+    assert len(kernels) == 11 and kernels[5:7] == ["dot", "matvec_row"], kernels   # level 2: dot and matvec's row form
     assert [r["kernel"] for r in picks] == [k for k in kernels for _ in range(4)]
     for k in kernels:
         rows = [r for r in picks if r["kernel"] == k]

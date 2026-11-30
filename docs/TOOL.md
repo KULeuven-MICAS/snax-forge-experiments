@@ -126,7 +126,7 @@ results/cluster/nangate45/breakdown.json: dot3_w8_cg, dot3_w2_cg, dot3_w4_cg, do
 
 - **`compare`** (`report/compare.py`): `compare_done.csv`, `compare_untiered.csv` from gated rows (X45 · X55 · X61); `--check` only checks. Example: `pixi run compare` prints `compare: written, done 325 rows, untiered 281 rows`.
 - **`compare-hls`** (`report/compare_hls.py`): `results/compare/` pages and figures (X64, X77). Example: `pixi run compare-hls`; `python report/compare_summary.py [REV]` prints the summary's ratios.
-- **`compare-e7`** (`report/compare_e7.py`): E7 at X118's spec, `results/compare/e7/points.csv` (every point) and `picks.csv` (per kernel forge's pick and the three HLS cases, each a ratio to the best HLS case), the data of §B's figure; forge on control + datapath, the pick within 1 % of the fewest `cycles_ports` at the lowest energy. Example: `pixi run compare-e7` prints one line per kernel, `gesummv  forge gesummv_v3_1   area 3.57x energy 0.81x cycles 1.023x`, then `compare_e7: 59 points, 40 picks -> results/compare/e7`.
+- **`compare-e7`** (`report/compare_e7.py`): E7 at X118's spec, `results/compare/e7/points.csv` (every point) and `picks.csv` (per kernel forge's pick and the three HLS cases, each a ratio to the best HLS case), the data of §B's figure; forge on control + datapath, the pick within 1 % of the fewest `cycles_ports` at the lowest energy. Example: `pixi run compare-e7` prints one line per kernel, `gesummv    forge gesummv_v3_1   area 3.57x energy 0.81x cycles 1.023x`, then `compare_e7: 63 points, 44 picks -> results/compare/e7`.
 
 ## 9. Keep the repository clean
 

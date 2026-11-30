@@ -4,12 +4,13 @@
   pixi run compare-e7
 
 Reads results/{hls,bambu,xls,forge}/nangate45/{synth_dc,power_pt,power_pt_modules}.csv, clock-gated rows of the X118
-points only: int8 in, W = 8, levels 1 and 2 at n4096, tier A at m64_n64 (gesummv n64). Every HLS case counts whole;
-forge counts its control + datapath, its CSR file, peripherals, stream adapters and glue apart (X118). Energy per task is
-the dynamic energy over the tool's task window (e_dyn x cycles); cycles are `cycles_ports` (X119). forge's pick: among
-its forms within 1 % of their fewest cycles, the lowest energy; a kernel with narrow-multiplier forms (`nm`) counts
-those only (R5's choice). Writes results/compare/e7/points.csv (every point) and picks.csv (per kernel, the pick and the
-three HLS cases with their ratios to the best HLS case), the data of §B's figure.
+points only: int8 in, W = 8, levels 1 and 2 at n4096 (matvec's row form at m64_n64, X123), tier A at m64_n64 (gesummv
+n64). Every HLS case counts whole; forge counts its control + datapath, its CSR file, peripherals, stream adapters and
+glue apart (X118). Energy per task is the dynamic energy over the tool's task window (e_dyn x cycles); cycles are
+`cycles_ports` (X119). forge's pick: among its forms within 1 % of their fewest cycles, the lowest energy; a kernel
+with narrow-multiplier forms (`nm`) counts those only (R5's choice). Writes results/compare/e7/points.csv (every point)
+and picks.csv (per kernel, the pick and the three HLS cases with their ratios to the best HLS case), the data of §B's
+figure.
 """
 from __future__ import annotations
 
@@ -26,8 +27,8 @@ CYCLES_SLACK = 1.01  # within 1 % of the fewest cycles
 # (level, tier, kernel, size)
 KERNELS = [(1, "done", "vecadd", "n4096"), (1, "done", "vecmul", "n4096"), (1, "untiered", "relu", "n4096"),
            (1, "untiered", "axpy", "n4096"), (1, "done", "vsum", "n4096"), (2, "done", "dot", "n4096"),
-           (3, "a", "mvt", "m64_n64"), (3, "a", "bicg", "m64_n64"), (3, "a", "atax", "m64_n64"),
-           (3, "a", "gesummv", "n64")]
+           (2, "untiered", "matvec_row", "m64_n64"), (3, "a", "mvt", "m64_n64"), (3, "a", "bicg", "m64_n64"),
+           (3, "a", "atax", "m64_n64"), (3, "a", "gesummv", "n64")]
 HLS = [("vitis", "hls", "opt"), ("bambu", "bambu", "bambu"), ("xls", "xls", "xls")]  # case, results folder, point stem
 POINT_COLS = ["level", "kernel", "case", "point", "form", "recipe", "size", "status", "pipelined", "area_um2", "energy_pj",
               "cycles_ports", "cycles", "beats", "whole_area_um2", "whole_energy_pj", "in_window", "pick"]
@@ -194,7 +195,7 @@ def main() -> int:
     write(OUT / "picks.csv", PICK_COLS, chosen)
     for r in chosen:
         if r["case"] == "forge":
-            print(f"{r['kernel']:8s} forge {r['recipe']:14s} area {r['area_x']:.2f}x energy {r['energy_x']:.2f}x "
+            print(f"{r['kernel']:10s} forge {r['recipe']:14s} area {r['area_x']:.2f}x energy {r['energy_x']:.2f}x "
                   f"cycles {r['cycles_x']:.3f}x")
     print(f"compare_e7: {len(rows)} points, {len(chosen)} picks -> {OUT.relative_to(ROOT)}")
     return 0
