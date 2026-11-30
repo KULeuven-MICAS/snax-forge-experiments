@@ -466,7 +466,7 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 
 - **Decided:** a cluster's macros as averaged PT measures them (PT7's bias noted), no counts.
 - **Why:** comparing measured with HWCOST's counts is the point (banks within 1 % on `dot3_w16`).
-- **Where:** `cluster/README.md`.
+- **Where:** `cluster/README.md`. Amended by X114.
 
 ### X78 · X80 · X86 — Cluster sweep over W
 
@@ -502,7 +502,7 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 
 - **Decided:** a copy's engine (the iDMA, its AXI-to-memory, the wide AXI path) costs `e_burst_pj` per burst on top of D184's L1 accesses: the `dma` and `axi` groups' energy in the copy's run window less their floor with the DMA idle (`dot3_w8_cg`'s run window), per burst, the mean of the int8 and int64 copies: 106.40 pJ (`dma_copy.json`'s `engine`).
 - **Why:** X95's copy cost 3× D184; the engine is about 106 pJ a burst, the rest is paid every cycle whatever runs (X103).
-- **Where:** `report/dma_copy.py`; `cost_tables.md`, "The DMA engine"; `results/runs/2026-11-26_cost2_r1c.md`.
+- **Where:** `report/dma_copy.py`; `cost_tables.md`, "The DMA engine"; `results/runs/2026-11-26_cost2_r1c.md`. Amended by X113.
 
 ### X103 — The cluster's fixed parts
 
@@ -551,6 +551,50 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Decided:** the cluster driver's clean check on snax-forge and snax_cluster ignores untracked files (`git status --untracked-files=no`), as forge's bundle `dirty` flag does; a tracked change still refuses the run.
 - **Why:** the editor's Save writes Ryan's own recipes into `recipes/custom/`; they change no bundle.
 - **Where:** `cluster/cluster.py` (`check_repos`).
+
+### X111 — A refused request's price
+
+- **Decided:** a refused request costs $r$ of a granted one per part, fitted on `mvt_contiguous_w8_cg` against `mvt_padded_w8_cg` (one netlist, equal grants, 23 637 more refusals): the netlist's difference less the fitted floor (X112) over the 2 729 extra cycles, over SNAX-GVSoC's difference at the granted price: $r_{strm}$ = 0.085, $r_{xbar}$ = 0 (−0.026, clamped); the banks pay nothing (−0.33 nJ). Checked on `bicg_pipeline_contiguous_w8_cg` against its sequential twin: streamers and crossbar −2.37 nJ at the netlist, −1.89 in the model.
+- **Why:** pricing a refusal as a grant made SNAX-GVSoC's contiguous mvt 32 % above its padded twin against the netlist's 10 %; the stall cycles' cost is the floor's.
+- **Where:** `report/model_fit.py`; `cost_tables.md`, "The model's gate-level terms"; `results/cluster/runs/2026-11-27_cost3_r1.md`. Amended by X121 (the price from the blocks alone, these two pairs its checks).
+
+### X112 — The idle floor and the L2 ↔ L1 transfers
+
+- **Decided:** the floor per cycle of the parts that stay clocked, from the configuration window (accelerators and DMA idle) of the five `dot3_w*_cg` points: the streamers 0.126 pJ a mover or channel (least squares through 0), the crossbar 1.424 + 0.0574 pJ an input (least squares), the DMA 3.378 pJ. A transfer beat (a DMA access to a superbank of 8 banks) costs the `dma` group's energy in the points' `dma_in` and `dma_out` windows less the DMA's floor, per beat: $e_{l2}$ = 54.48 pJ (54.47–54.49 on the five). Its bank accesses keep CACTI's prices: PT puts the banks there at 4.17 pJ an access against CACTI's 3.39 and 6.45, PT7's bias on the DMA's correlated `req_i` and `we_i` (as X96's copy, 23.4 % under its counts), not a price to fit.
+- **Why:** the configuration window is the one every point has with nothing moving; counts the estimate knows exactly beat areas, the streamers' estimated area being 6–35 % under DC's on tier A. Held out on tier A: the floor within −17 to +6 % (streamers), −5 to +22 % (crossbar), −2 to +4 % (DMA); $e_{l2}$ 54.3–59.7 pJ.
+- **Where:** `report/model_fit.py`; `cost_tables.md`, "The model's gate-level terms"; `results/cluster/runs/2026-11-27_cost3_r1.md`.
+- Amended by X122: fitted on every cluster netlist, not the five `dot3` points.
+
+### X113 — The DMA engine per burst, the DMA alone
+
+- **Decided:** `e_burst_pj` is the `dma` group alone, less its floor in `dot3_w8_cg`'s configuration window (3.37 pJ a cycle, X112's), per burst, the mean of X102's two copies: 78.08 pJ (76.18 at int8, 79.99 at int64). A copy's beat takes no crossbar access: the copies' crossbar sits at its floor (−0.06 and 1.11 pJ a burst above it, against D184's 3.29). Amends X102.
+- **Why:** the netlist books the AXI in the rest, so X102's 106.40 pJ put the AXI's share in the DMA part and the copies at 1.22 of the netlist's DMA; the DMA reaches the banks through its own superbank port.
+- **Where:** `report/dma_copy.py`, `report/model_fit.py`; `cost_tables.md`, "The DMA engine"; `results/cluster/runs/2026-11-27_cost3_r1.md`.
+
+### X114 — A cluster's banks counted from its SAIFs
+
+- **Decided:** a cluster's TCDM banks cost their reads and writes, counted per window from the SAIF, at the bank's `ram_table.csv` prices: writes = T1(`we_i`) / $t_{clk}$, reads = (T1(`req_i`) − T1(`we_i`)) / $t_{clk}$, exact because a bank writes only with `req_i` high; PT's averaged number kept beside it (`bank_counts.json`). The logic stays averaged PT (X20 · X60 · X74). Amends X75.
+- **Why:** averaged PT takes `req_i` and `we_i` as independent (PITFALLS PT7) and puts the DMA's accesses 34–67 % under their price; the macro's Liberty model is CACTI's energy per access, so counts × prices is what time-based PT gives for it. Ryan, 27 Nov: counted on all 17 tier A points, with one time-based cross-check. The cross-check (COST3 R3, `mvt_column_cg`, `cluster pwr --time-based`): time-based PT's banks are 1.0046 of the counts over the program's 13 windows (1.0000 on every `dma_in`, within 1.1 % on every window), averaged PT's 0.828 (0.53–0.59 on `dma_in`); the counts equal SNAX-GVSoC's bank counters on 21 of 22 points.
+- **Where:** `report/bank_counts.py`; `results/cluster/runs/2026-11-27_cost3_r1.md`, `2026-11-28_cost3_r3.md`.
+
+### X115 — SNAX-GVSoC's runs by pricing: `ge/csyn2/`, `ge/ge1/`, `ge/`
+
+- **Decided:** `ge/csyn2/` keeps CSYN2's energy runs of the 17 tier A points, `ge/ge1/` GE1's of the five `dot3_w*_cg` points (snax-forge `0416557`, bundles `b29bf0c`: the program their power runs used), and `ge/` the runs with the current prices (`cluster ge`, tier A only). `model-fit` and `ablation` read a point's run in that order (`model_fit.py`'s `GE_ORDER`); `ablation`'s `run` column is `ge/<point>.json` when it is not that run.
+- **Why:** today's dot3 programs are not the ones their netlists ran (window cycles, `stall_in`, a `copies` counter), so a new dot3 run would not match its power reports; the fits must read the runs as priced before the terms, which the new runs already include (Ryan, 28 Nov).
+- **Where:** `report/model_fit.py`, `report/ablation.py`, `cluster/README.md` ("ge"); `results/cluster/runs/2026-11-28_cost3_r3.md`.
+- Amended by X122: `ge/` also holds COST3 R9's ten points, whose runs are priced with the terms; the fits read their beats from the priced `dma` part.
+
+### X121 — A refused request's price from the blocks alone
+
+- **Decided:** $r$ is measured on the streamer reader and the interconnect alone, on the whole grant grid (168 readers, 17 interconnects, 18 `xbar_mix` points, gated), each point also run idle (nothing requested) and refused (requests held while refused: a reader's TCDM `ready` random each cycle, the interconnect's inputs paired on one bank in step): $r = (E_{ref} - E_{grant} - (C_{ref} - C_{grant})\thinspace e_{idle}) / (R\thinspace e_{grant})$, $R$ the refused request-cycles, $e_{grant}$ a lane's or an access's granted price. One $r$ per block when every point is within ±20 % of its set's mean, else a table beside the grant prices; clamped at 0. The `mvt_v4` and `bicg_v2` pairs become checks. The interconnect's refused runs are also run against `apart` runs (the same grants, cycles and request fields, one input of a group valid at a time), at 2 and 4 inputs a bank, to split a refusal's energy into its first cycle and each further one. The result: the streamer's $r$ per reader, `streamer.csv`'s `r_refused` (0.072–0.262, not within ±20 %; `r_strm` its mean, 0.1505); the interconnect's $r$ its further cycles' share, 0.0018 (its first cycle's −0.002). Amends X111.
+- **Why:** X111's $r$ was fitted on one of the two pairs it is checked on; the grant grid gives each point its own grant price on the same netlist and testbench (Ryan, 28 Nov). The idle runs also check the floor (X112) block by block, a check only. The first grid (COST3 R6): the streamer's $r$ 0.151 (0.072–0.262, falling with depth and channels) passes both pairs better than X111's, but the interconnect's 0.853 (3.2–3.9 pJ a refusal on `xbar`) puts mvt's pair at −18.4 % against the netlist's −10.1 %, where the cluster's 23 637 extra refusals cost about nothing above the floor; the refused-against-apart runs test whether the block's refusals cost in their first cycle, where the cluster's long-held ones would not (Ryan, 28 Nov). They cost nothing in either (R6c): R6's 3.2–3.9 pJ was the extra half-busy cycles' energy above idle.
+- **Where:** `sim/sources/strm.py` (the modes), `sim/pwr.py` (`--mode`, `--group`), `report/refusal_fit.py`; `power.md`, "Streamer and interconnect"; `results/strm/runs/2026-11-28_cost3_r5.md` to `2026-11-28_cost3_r6c.md`; `report/strm_table.py` (`r_refused`), `report/model_fit.py`.
+
+### X122 — The floor and transfers fitted on every cluster netlist, checked by leaving a kernel out
+
+- **Decided:** `model-fit` fits the floor and $e_{l2}$ (X112's forms, unchanged) on every point of `energy.json`: 32 cluster netlists of 12 kernels (`dot3`, tier A, COST3 R9's two twins and eight other kernels). The floor reads the 28 points with a configuration window; $e_{l2}$ is pooled over every transfer window's beats, so the long transfers set it. The result: $k_s$ 0.1303 pJ, $a_x$ 1.251 + $b_x$ 0.0596 pJ an input, $f_{dma}$ 3.358 pJ, $e_{l2}$ 55.1 pJ (on `dot3` alone 0.126, 1.424 + 0.0574, 3.378, 54.48). `ablation` reports every point and, per kernel, its designs priced with the terms fitted without that kernel (leave-one-kernel-out). Not priced: an intercept for the streamers' floor and an extra price per transfer. Amends X112 and the fit input of X115.
+- **Why:** the terms are an average over many designs rather than one sweep of one kernel (Ryan, 28 Nov). Leaving a kernel out moves the terms by about 2 % and its designs by under 0.4 % (0.906–1.105 of the netlist), so the fit is not tuned to any one kernel. The two effects the small designs show change no total by more than 3 %: an intercept only moves about 0.2 pJ a cycle between the streamers and the crossbar, and transfers of 1–8 beats cost up to 76 pJ a beat with no constant per-transfer part (Ryan, 30 Nov). The small designs read 0.90–0.97 of the netlist mostly because SNAX-GVSoC runs them 5–14 % faster than the RTL, which no price fixes.
+- **Where:** `report/model_fit.py`, `report/ablation.py` (`loko`); `cost_tables.md`, "The model's gate-level terms"; `results/cluster/runs/2026-11-29_cost3_r9.md`, `results/cluster/runs/2026-11-30_cost3_r10.md`.
 
 ## Reports and comparison
 

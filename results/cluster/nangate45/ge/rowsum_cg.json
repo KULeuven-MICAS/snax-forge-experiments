@@ -1,0 +1,671 @@
+{
+ "tech": "nangate45",
+ "source": {
+  "snax_forge": "04165576384c4f3031e3b2d27d0ee9c058498b51",
+  "snax_forge_FifoPacker": "3b1e6af1de6f2d4d6976fca5ae2874d7ccee57db",
+  "snax_forge_FifoSlicer": "c5c7d3bad1eb1ccf2e4e4a3d841fea749677d3f3",
+  "snax_forge_mixed": "90e9fba98c080676b22e7c95137d26a0faa9636d",
+  "snax_forge_scalar": "8d9128c4452542956aeb715c24a3b0f9742040bf",
+  "snax_forge_e2e1": "aac5c2115f841032c869f09ea4694ad3b3de2769",
+  "snax_forge_experiments": "75efb5f7893389d3af042e543024496e28872a19",
+  "stimulus": "rand64 seed 0",
+  "clk_gate": "1"
+ },
+ "prices": {
+  "units": {"acc": {"span": 1, "e_fire": 4.5607168}},
+  "links": {},
+  "slicers": {},
+  "ctrl_bits": 67,
+  "group_ctrl_bits": {"acc": 67},
+  "e_ctrl": 0.005449600000000001,
+  "movers": {
+   "acc_a": {"write": false, "channels": 4, "e_beat": 11.54413, "r": 0.122891},
+   "acc_out": {"write": true, "channels": 4, "e_beat": 11.44502, "r": 0.125796}
+  },
+  "e_xbar_ro": 1.8392993176799999,
+  "e_xbar_wo": 1.454512707945,
+  "e_rd": 3.38552,
+  "e_wr": 6.45356,
+  "superbank_banks": 8,
+  "e_dma_burst": 78.0825561190845,
+  "r_strm": 0.15051708047732332,
+  "r_xbar": 0.0017749005306149125,
+  "floor": {
+   "streamers": 1.3030622805925793,
+   "crossbar": 1.8467484130463583,
+   "dma": 3.358245362142856
+  },
+  "e_l2": 55.10456645704668
+ },
+ "windows": [
+  {
+   "index": 0,
+   "mark": 0,
+   "kind": "boot",
+   "label": "boot",
+   "first": 0,
+   "last": 2592,
+   "cycles": 2592,
+   "counters": {
+    "inputs": {
+     "acc_a.lane0": {"grants": 0, "stalls": 0},
+     "acc_a.lane1": {"grants": 0, "stalls": 0},
+     "acc_a.lane2": {"grants": 0, "stalls": 0},
+     "acc_a.lane3": {"grants": 0, "stalls": 0},
+     "acc_out.lane0": {"grants": 0, "stalls": 0},
+     "acc_out.lane1": {"grants": 0, "stalls": 0},
+     "acc_out.lane2": {"grants": 0, "stalls": 0},
+     "acc_out.lane3": {"grants": 0, "stalls": 0},
+     "core0": {"grants": 38, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0}
+    ],
+    "groups": {"acc": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0}},
+    "units": {"acc": {"firings": 0, "pushes": 0}},
+    "movers": {
+     "acc_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "acc_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 0.0,
+     "control": 0.0,
+     "streamers": 3.377537431295966,
+     "crossbar": 4.78677188661616,
+     "memory": 0.0,
+     "dma": 8.704571978674283
+    },
+    "total": 16.86888129658641,
+    "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 0}
+   },
+   "background": {
+    "leak_design": 76.45292205249594,
+    "leak_core": 21.965183807615993,
+    "leak_rest": 104.12150309971182,
+    "idle": 48.69359841600018
+   }
+  },
+  {
+   "index": 1,
+   "mark": 1,
+   "kind": "dma_in",
+   "label": "dma load_A",
+   "first": 2592,
+   "last": 2703,
+   "cycles": 111,
+   "counters": {
+    "inputs": {
+     "acc_a.lane0": {"grants": 0, "stalls": 0},
+     "acc_a.lane1": {"grants": 0, "stalls": 0},
+     "acc_a.lane2": {"grants": 0, "stalls": 0},
+     "acc_a.lane3": {"grants": 0, "stalls": 0},
+     "acc_out.lane0": {"grants": 0, "stalls": 0},
+     "acc_out.lane1": {"grants": 0, "stalls": 0},
+     "acc_out.lane2": {"grants": 0, "stalls": 0},
+     "acc_out.lane3": {"grants": 0, "stalls": 0},
+     "core0": {"grants": 0, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0},
+     {"reads": 0, "writes": 16, "conflicts": 0}
+    ],
+    "groups": {"acc": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0}},
+    "units": {"acc": {"firings": 0, "pushes": 0}},
+    "movers": {
+     "acc_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "acc_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 0.0,
+     "control": 0.0,
+     "streamers": 0.14463991314577632,
+     "crossbar": 0.20498907384814577,
+     "memory": 3.3042227200000003,
+     "dma": 3.899457488448845
+    },
+    "total": 7.553309195442767,
+    "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 512}
+   },
+   "background": {
+    "leak_design": 3.274025597155497,
+    "leak_core": 0.9406386584279999,
+    "leak_rest": 4.458906961445993,
+    "idle": 2.0852582655000074
+   }
+  },
+  {
+   "index": 2,
+   "mark": 2,
+   "kind": "streamer_config",
+   "label": "streamer config acc",
+   "first": 2703,
+   "last": 2747,
+   "cycles": 44,
+   "counters": {
+    "inputs": {
+     "acc_a.lane0": {"grants": 0, "stalls": 0},
+     "acc_a.lane1": {"grants": 0, "stalls": 0},
+     "acc_a.lane2": {"grants": 0, "stalls": 0},
+     "acc_a.lane3": {"grants": 0, "stalls": 0},
+     "acc_out.lane0": {"grants": 0, "stalls": 0},
+     "acc_out.lane1": {"grants": 0, "stalls": 0},
+     "acc_out.lane2": {"grants": 0, "stalls": 0},
+     "acc_out.lane3": {"grants": 0, "stalls": 0},
+     "core0": {"grants": 0, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0}
+    ],
+    "groups": {"acc": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0}},
+    "units": {"acc": {"firings": 0, "pushes": 0}},
+    "movers": {
+     "acc_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "acc_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 0.0,
+     "control": 0.0,
+     "streamers": 0.05733474034607349,
+     "crossbar": 0.08125693017403976,
+     "memory": 0.0,
+     "dma": 0.14776279593428565
+    },
+    "total": 0.2863544664543989,
+    "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 0}
+   },
+   "background": {
+    "leak_design": 1.2978119484219988,
+    "leak_core": 0.3728657745119999,
+    "leak_rest": 1.7674946513839969,
+    "idle": 0.8265888620000029
+   }
+  },
+  {
+   "index": 3,
+   "mark": 3,
+   "kind": "acc_config",
+   "label": "acc config acc",
+   "first": 2747,
+   "last": 2750,
+   "cycles": 3,
+   "counters": {
+    "inputs": {
+     "acc_a.lane0": {"grants": 0, "stalls": 0},
+     "acc_a.lane1": {"grants": 0, "stalls": 0},
+     "acc_a.lane2": {"grants": 0, "stalls": 0},
+     "acc_a.lane3": {"grants": 0, "stalls": 0},
+     "acc_out.lane0": {"grants": 0, "stalls": 0},
+     "acc_out.lane1": {"grants": 0, "stalls": 0},
+     "acc_out.lane2": {"grants": 0, "stalls": 0},
+     "acc_out.lane3": {"grants": 0, "stalls": 0},
+     "core0": {"grants": 0, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0}
+    ],
+    "groups": {"acc": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0}},
+    "units": {"acc": {"firings": 0, "pushes": 0}},
+    "movers": {
+     "acc_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "acc_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 0.0,
+     "control": 0.0,
+     "streamers": 0.003909186841777738,
+     "crossbar": 0.005540245239139075,
+     "memory": 0.0,
+     "dma": 0.010074736086428566
+    },
+    "total": 0.01952416816734538,
+    "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 0}
+   },
+   "background": {
+    "leak_design": 0.08848717830149992,
+    "leak_core": 0.025422666443999993,
+    "leak_rest": 0.1205109989579998,
+    "idle": 0.056358331500000206
+   }
+  },
+  {
+   "index": 4,
+   "mark": 4,
+   "kind": "run",
+   "label": "run acc",
+   "first": 2750,
+   "last": 2908,
+   "cycles": 158,
+   "counters": {
+    "inputs": {
+     "acc_a.lane0": {"grants": 128, "stalls": 0},
+     "acc_a.lane1": {"grants": 128, "stalls": 1},
+     "acc_a.lane2": {"grants": 128, "stalls": 2},
+     "acc_a.lane3": {"grants": 128, "stalls": 3},
+     "acc_out.lane0": {"grants": 2, "stalls": 0},
+     "acc_out.lane1": {"grants": 2, "stalls": 0},
+     "acc_out.lane2": {"grants": 2, "stalls": 0},
+     "acc_out.lane3": {"grants": 2, "stalls": 1},
+     "core0": {"grants": 0, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 16, "writes": 1, "conflicts": 3},
+     {"reads": 16, "writes": 1, "conflicts": 0},
+     {"reads": 16, "writes": 1, "conflicts": 0},
+     {"reads": 16, "writes": 1, "conflicts": 1},
+     {"reads": 16, "writes": 1, "conflicts": 0},
+     {"reads": 16, "writes": 1, "conflicts": 0},
+     {"reads": 16, "writes": 1, "conflicts": 0},
+     {"reads": 16, "writes": 1, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0},
+     {"reads": 16, "writes": 0, "conflicts": 0}
+    ],
+    "groups": {"acc": {"busy": 128, "stall_in": 5, "stall_out": 0, "flush": 1}},
+    "units": {"acc": {"firings": 128, "pushes": 2}},
+    "movers": {
+     "acc_a": {"busy": 131, "stall_xbar": 0, "stall_fifo": 0, "idle": 6},
+     "acc_out": {"busy": 3, "stall_xbar": 0, "stall_fifo": 132, "idle": 2}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 0.5837717504,
+     "control": 0.048926508800000004,
+     "streamers": 1.7089104592873527,
+     "crossbar": 1.2451657706324313,
+     "memory": 1.7850147200000002,
+     "dma": 0.5306027672185712
+    },
+    "total": 5.902391976338356,
+    "counts": {
+     "fires": 128,
+     "cycles": 134,
+     "beats": 131.75,
+     "requests": 527,
+     "reads": 512,
+     "writes": 8
+    }
+   },
+   "background": {
+    "leak_design": 4.660324723878995,
+    "leak_core": 1.3389270993839997,
+    "leak_rest": 6.346912611787989,
+    "idle": 2.9682054590000106
+   }
+  },
+  {
+   "index": 5,
+   "mark": 5,
+   "kind": "dma_out",
+   "label": "dma store_y",
+   "first": 2908,
+   "last": 2957,
+   "cycles": 49,
+   "counters": {
+    "inputs": {
+     "acc_a.lane0": {"grants": 0, "stalls": 0},
+     "acc_a.lane1": {"grants": 0, "stalls": 0},
+     "acc_a.lane2": {"grants": 0, "stalls": 0},
+     "acc_a.lane3": {"grants": 0, "stalls": 0},
+     "acc_out.lane0": {"grants": 0, "stalls": 0},
+     "acc_out.lane1": {"grants": 0, "stalls": 0},
+     "acc_out.lane2": {"grants": 0, "stalls": 0},
+     "acc_out.lane3": {"grants": 0, "stalls": 0},
+     "core0": {"grants": 2, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 1, "writes": 0, "conflicts": 0},
+     {"reads": 1, "writes": 0, "conflicts": 0},
+     {"reads": 1, "writes": 0, "conflicts": 0},
+     {"reads": 1, "writes": 0, "conflicts": 0},
+     {"reads": 1, "writes": 0, "conflicts": 0},
+     {"reads": 1, "writes": 0, "conflicts": 0},
+     {"reads": 1, "writes": 0, "conflicts": 0},
+     {"reads": 1, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0}
+    ],
+    "groups": {"acc": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0}},
+    "units": {"acc": {"firings": 0, "pushes": 0}},
+    "movers": {
+     "acc_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "acc_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 0.0,
+     "control": 0.0,
+     "streamers": 0.0638500517490364,
+     "crossbar": 0.09049067223927156,
+     "memory": 0.02708416,
+     "dma": 0.21965858920204662
+    },
+    "total": 0.40108347319035453,
+    "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 8, "writes": 0}
+   },
+   "background": {
+    "leak_design": 1.4452905789244987,
+    "leak_core": 0.4152368852519999,
+    "leak_rest": 1.9683463163139963,
+    "idle": 0.9205194145000033
+   }
+  },
+  {
+   "index": 6,
+   "mark": 6,
+   "kind": "check",
+   "label": "check",
+   "first": 2957,
+   "last": 4001,
+   "cycles": 1044,
+   "counters": {
+    "inputs": {
+     "acc_a.lane0": {"grants": 0, "stalls": 0},
+     "acc_a.lane1": {"grants": 0, "stalls": 0},
+     "acc_a.lane2": {"grants": 0, "stalls": 0},
+     "acc_a.lane3": {"grants": 0, "stalls": 0},
+     "acc_out.lane0": {"grants": 0, "stalls": 0},
+     "acc_out.lane1": {"grants": 0, "stalls": 0},
+     "acc_out.lane2": {"grants": 0, "stalls": 0},
+     "acc_out.lane3": {"grants": 0, "stalls": 0},
+     "core0": {"grants": 8, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0}
+    ],
+    "groups": {"acc": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0}},
+    "units": {"acc": {"firings": 0, "pushes": 0}},
+    "movers": {
+     "acc_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "acc_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 0.0,
+     "control": 0.0,
+     "streamers": 1.3603970209386527,
+     "crossbar": 1.928005343220398,
+     "memory": 0.0,
+     "dma": 3.5060081580771416
+    },
+    "total": 6.794410522236193,
+    "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 0}
+   },
+   "background": {
+    "leak_design": 30.79353804892197,
+    "leak_core": 8.847087922511998,
+    "leak_rest": 41.937827637383926,
+    "idle": 19.61269936200007
+   }
+  }
+ ],
+ "total": {
+  "datapath": 0.5837717504,
+  "control": 0.048926508800000004,
+  "streamers": 6.716578803604635,
+  "crossbar": 8.342219921969585,
+  "memory": 5.116321600000001,
+  "dma": 17.0181365136416
+ },
+ "program": {
+  "datapath": 0.5837717504,
+  "control": 0.048926508800000004,
+  "streamers": 1.9786443513700167,
+  "crossbar": 1.6274426921330274,
+  "memory": 5.116321600000001,
+  "dma": 4.807556376890178
+ },
+ "static": {
+  "parts": {
+   "datapath": 0.5837717504,
+   "control": 0.0471008928,
+   "streamers": 1.6686337141964427,
+   "crossbar": 1.1915878975987002,
+   "memory": 5.1163216,
+   "dma": 4.015010471424462
+  },
+  "total": 12.622426326419605,
+  "counts": {
+   "fires": 128,
+   "cycles": 129,
+   "beats": 130.0,
+   "requests": 520,
+   "reads": 520,
+   "writes": 520
+  }
+ },
+ "background": {
+  "design_uw": 2949.5726100499974,
+  "core_uw": 847.4222147999999,
+  "rest_uw": 4017.033298599993,
+  "idle_pj_cycle": 18.786110500000067,
+  "clock_ns": 10.0
+ },
+ "background_total": {
+  "leak_design": 118.01240012810041,
+  "leak_core": 33.90536281414799,
+  "leak_rest": 160.72150227698572,
+  "idle": 75.16322811050027
+ }
+}

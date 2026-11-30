@@ -2,10 +2,12 @@
  "tech": "nangate45",
  "source": {
   "snax_forge": "04165576384c4f3031e3b2d27d0ee9c058498b51",
+  "snax_forge_FifoPacker": "3b1e6af1de6f2d4d6976fca5ae2874d7ccee57db",
   "snax_forge_FifoSlicer": "c5c7d3bad1eb1ccf2e4e4a3d841fea749677d3f3",
   "snax_forge_mixed": "90e9fba98c080676b22e7c95137d26a0faa9636d",
   "snax_forge_scalar": "8d9128c4452542956aeb715c24a3b0f9742040bf",
-  "snax_forge_experiments": "2237a048526f2a3c7bf08f364df270489c67b547",
+  "snax_forge_e2e1": "aac5c2115f841032c869f09ea4694ad3b3de2769",
+  "snax_forge_experiments": "75efb5f7893389d3af042e543024496e28872a19",
   "stimulus": "rand64 seed 0",
   "clk_gate": "1"
  },
@@ -27,21 +29,29 @@
   "group_ctrl_bits": {"mvt": 132, "mac_x2": 67},
   "e_ctrl": 0.005449600000000001,
   "movers": {
-   "vmul_x1_a": {"write": false, "channels": 1, "e_beat": 3.291861},
-   "vmul_x1_b": {"write": false, "channels": 1, "e_beat": 3.291861},
-   "vsum_x1_seed": {"write": false, "channels": 1, "e_beat": 3.229712},
-   "vsum_x1_out": {"write": true, "channels": 1, "e_beat": 3.229712},
-   "mac_x2_a": {"write": false, "channels": 1, "e_beat": 3.291861},
-   "mac_x2_b": {"write": false, "channels": 1, "e_beat": 3.291861},
-   "mac_x2_seed": {"write": false, "channels": 4, "e_beat": 11.44502},
-   "mac_x2_out": {"write": true, "channels": 4, "e_beat": 11.44502}
+   "vmul_x1_a": {"write": false, "channels": 1, "e_beat": 3.291861, "r": 0.198128},
+   "vmul_x1_b": {"write": false, "channels": 1, "e_beat": 3.291861, "r": 0.198128},
+   "vsum_x1_seed": {"write": false, "channels": 1, "e_beat": 3.229712, "r": 0.209732},
+   "vsum_x1_out": {"write": true, "channels": 1, "e_beat": 3.229712, "r": 0.209732},
+   "mac_x2_a": {"write": false, "channels": 1, "e_beat": 3.291861, "r": 0.198128},
+   "mac_x2_b": {"write": false, "channels": 1, "e_beat": 3.291861, "r": 0.198128},
+   "mac_x2_seed": {"write": false, "channels": 4, "e_beat": 11.44502, "r": 0.125796},
+   "mac_x2_out": {"write": true, "channels": 4, "e_beat": 11.44502, "r": 0.125796}
   },
   "e_xbar_ro": 1.8392993176799999,
   "e_xbar_wo": 1.454512707945,
   "e_rd": 3.38552,
   "e_wr": 6.45356,
   "superbank_banks": 8,
-  "e_dma_burst": 106.40343564547366
+  "e_dma_burst": 78.0825561190845,
+  "r_strm": 0.15051708047732332,
+  "r_xbar": 0.0017749005306149125,
+  "floor": {
+   "streamers": 2.8667370173036746,
+   "crossbar": 2.2044038362435443,
+   "dma": 3.358245362142856
+  },
+  "e_l2": 55.10456645704668
  },
  "windows": [
   {
@@ -130,19 +140,19 @@
     "parts": {
      "datapath": 0.0,
      "control": 0.0,
-     "streamers": 0.0,
-     "crossbar": 0.0,
+     "streamers": 7.866326375481283,
+     "crossbar": 6.048884126652286,
      "memory": 0.0,
-     "dma": 0.0
+     "dma": 9.215025273719997
     },
-    "total": 0.0,
+    "total": 23.130235775853563,
     "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 0}
    },
    "background": {
     "leak_design": 116.10350929196944,
     "leak_core": 23.253265574111996,
     "leak_rest": 110.22739371358381,
-    "idle": 64.75715337336018
+    "idle": 51.54908721200018
    }
   },
   {
@@ -231,26 +241,26 @@
     "parts": {
      "datapath": 10.7700019264,
      "control": 0.5776793984,
-     "streamers": 5.887565089000001,
-     "crossbar": 3.2827339830443396,
-     "memory": 6.04653312,
-     "dma": 0.0
+     "streamers": 8.307367667412295,
+     "crossbar": 5.157715017948329,
+     "memory": 10.083713920000001,
+     "dma": 7.571219483665684
     },
-    "total": 26.564513516844343,
+    "total": 42.467697413826315,
     "counts": {
      "fires": 2688,
      "cycles": 1067,
      "beats": 1746.5,
      "requests": 1799,
-     "reads": 1664,
-     "writes": 64
+     "reads": 1728,
+     "writes": 656
     }
    },
    "background": {
     "leak_design": 38.46140304169104,
     "leak_core": 7.703067932531999,
     "leak_rest": 36.514832684273934,
-    "idle": 21.451987032210063
+    "idle": 17.07657444450006
    }
   },
   {
@@ -339,60 +349,68 @@
     "parts": {
      "datapath": 0.0,
      "control": 0.0,
-     "streamers": 0.0,
-     "crossbar": 0.0,
+     "streamers": 15.331309568540052,
+     "crossbar": 11.789151716230476,
      "memory": 0.0,
-     "dma": 0.0
+     "dma": 17.95989619673999
     },
-    "total": 0.0,
+    "total": 45.08035748151052,
     "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 0}
    },
    "background": {
     "leak_design": 226.28337015067513,
     "leak_core": 45.320140047504,
     "leak_rest": 214.8309408091276,
-    "idle": 126.21037035012036
+    "idle": 100.46811895400036
    }
   }
  ],
  "total": {
   "datapath": 10.7700019264,
   "control": 0.5776793984,
-  "streamers": 5.887565089000001,
-  "crossbar": 3.2827339830443396,
-  "memory": 6.04653312,
-  "dma": 0.0
+  "streamers": 31.50500361143363,
+  "crossbar": 22.99575086083109,
+  "memory": 10.083713920000001,
+  "dma": 34.74614095412567
+ },
+ "program": {
+  "datapath": 10.7700019264,
+  "control": 0.5776793984,
+  "streamers": 8.307367667412295,
+  "crossbar": 5.157715017948329,
+  "memory": 10.083713920000001,
+  "dma": 7.571219483665684
  },
  "static": {
   "parts": {
    "datapath": 10.7700019264,
    "control": 0.5574177856000001,
-   "streamers": 5.656799488,
-   "crossbar": 3.153682877928,
-   "memory": 6.04653312,
-   "dma": 0.0
+   "streamers": 7.130302314894088,
+   "crossbar": 4.286746449757182,
+   "memory": 10.083713920000001,
+   "dma": 6.244712565619254
   },
-  "total": 26.184435197928,
+  "total": 39.072894962270524,
   "counts": {
    "fires": 2688,
    "cycles": 1028,
    "beats": 1680.0,
    "requests": 1728,
-   "reads": 1664,
-   "writes": 64
+   "reads": 1728,
+   "writes": 656
   }
  },
  "background": {
   "design_uw": 4231.177452331248,
   "core_uw": 847.4222147999999,
   "rest_uw": 4017.033298599993,
-  "idle_pj_cycle": 23.599545690000067,
+  "idle_pj_cycle": 18.786110500000067,
   "clock_ns": 10.0
  },
  "background_total": {
   "leak_design": 380.84828248433564,
   "leak_core": 76.276473554148,
   "leak_rest": 361.5731672069853,
-  "idle": 212.41951075569062
+  "idle": 169.0937806105006
  }
 }

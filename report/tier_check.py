@@ -6,7 +6,8 @@
 For every point of cluster/points.json whose id is a row of snax-forge's paper/data/{forms,limits}.csv (read through
 SNAX_FORGE, default ../snax-forge), over the program window (the quiet build's windows from the first mark to the
 check's): cycles; area in the eight parts (groups.json's `parts`; a point with `netlist_of` takes its twin's);
-dynamic energy in the six parts the graph prices and in the core and the rest; leakage apart (X106). Per kernel, the
+dynamic energy in the six parts the graph prices and in the core and the rest, the netlist's banks counted from the
+SAIFs where bank_counts.json has the point (X114, PT's beside as memory_pt); leakage apart (X106). Per kernel, the
 order of its designs at each level in four metrics (cycles, dynamic, dynamic + the design's leakage, + the fixed
 cluster) and area: top-1 and Kendall's tau-a per pair of levels, a pair within TIE_PCT tied; pooled over every
 design too. "Where they differ" lists every cycle gap over GAP_PCT between levels (spans and windows) and every pair
@@ -184,6 +185,8 @@ def check(tech: str) -> dict:
     res = ROOT / "results" / "cluster" / tech
     br, en = json.loads((res / "breakdown.json").read_text()), json.loads((res / "energy.json").read_text())
     paper = paper_rows()
+    bcf = res / "bank_counts.json"
+    counted = json.loads(bcf.read_text())["points"] if bcf.is_file() else {}
     rows, missing = [], []
     for p in points:
         name = p["point"]
@@ -197,6 +200,11 @@ def check(tech: str) -> dict:
             continue
         ge = json.loads(ge_path.read_text())
         n = netlist_side(en[name], area, parts)
+        n["banks"] = "PT"
+        if name in counted:
+            n["memory_pt_nj"] = n["dyn_nj"]["memory"]
+            n["dyn_nj"]["memory"] = counted[name]["total"]["counted_nj"]
+            n["banks"] = "counted"
         g = gvsoc_side(ge, set(n["windows"]))
         e = estimate_side(paper[pid], ge["background"])
         rows.append({"id": pid, "point": name, "kernel": kernel_of(pid), "estimate": e, "gvsoc": g, "netlist": n,

@@ -1,6 +1,6 @@
 # The cost tables
 
-snax-forge's first-order cost model (HWCOST) prices a design from four files made in this repo, all on Nangate 45 nm: the SRAM banks (`results/ram/nangate45/ram_table.csv`), the streamer's data mover (`results/strm/nangate45/streamer.csv`), the TCDM sparse interconnect (`results/strm/nangate45/xbar.csv`) and its read-only and write-only inputs (`results/strm/nangate45/xbar_kinds.json`). This page explains, for each one, what a number means, how it was measured, how a cost is read between grid points and how far that can be trusted, then the leakage every table carries (X101), the DMA engine's price per burst (X102) and the cluster's fixed parts (X103). The costs are for comparing design variants with each other, not for sign-off. Dynamic energy and leakage are kept apart: snax-forge shows leakage only when asked. Every table comes from clock-gated synthesis (X83 · X85), `xbar_kinds.json`'s factors included.
+snax-forge's first-order cost model (HWCOST) prices a design from four files made in this repo, all on Nangate 45 nm: the SRAM banks (`results/ram/nangate45/ram_table.csv`), the streamer's data mover (`results/strm/nangate45/streamer.csv`), the TCDM sparse interconnect (`results/strm/nangate45/xbar.csv`) and its read-only and write-only inputs (`results/strm/nangate45/xbar_kinds.json`). This page explains, for each one, what a number means, how it was measured, how a cost is read between grid points and how far that can be trusted, then the leakage every table carries (X101), the DMA engine's price per burst (X113), the cluster's fixed parts (X103) and the model's terms fitted at gate level (X111, X112). The costs are for comparing design variants with each other, not for sign-off. Dynamic energy and leakage are kept apart: snax-forge shows leakage only when asked. Every table comes from clock-gated synthesis (X83 · X85), `xbar_kinds.json`'s factors included.
 
 ## Symbols
 
@@ -243,13 +243,13 @@ Example: a reader at $D$ = 8, $L$ = 2, $C$ = 4 leaks 0.018 µW/µm² of its area
 
 ## The DMA engine
 
-**What it gives.** `results/snb/nangate45/dma_copy.json`'s `engine.e_burst_pj`: the energy one burst of a DMA copy inside L1 costs in the engine (the iDMA, its AXI-to-memory and the wide AXI path), on top of the burst's bank and crossbar accesses (snax-forge D184): 106.40 pJ (X102).
+**What it gives.** `results/snb/nangate45/dma_copy.json`'s `engine.e_burst_pj`: the energy one burst of a DMA copy inside L1 costs in the DMA (the iDMA, its AXI-to-memory and its own interconnect to the superbanks), on top of the burst's bank accesses (snax-forge D184): 78.08 pJ (X113). The AXI's share is in the rest, as the netlist books it.
 
-**How it is found.** From the gate-level copy of a 64 × 64 matrix (`snitch1_cg_dma_transpose_int8` and `_int64`, X95): the `dma` and `axi` groups' energy in the copy's window, less what they spend per cycle with the DMA idle (their floor in `dot3_w8_cg`'s run window: 4.81 and 6.03 pJ a cycle), per burst:
+**How it is found.** From the gate-level copy of a 64 × 64 matrix (`snitch1_cg_dma_transpose_int8` and `_int64`, X95): the `dma` group's energy in the copy's window, less its floor (its pJ a cycle in `dot3_w8_cg`'s configuration window, the accelerators and the DMA idle: 3.37), per burst:
 
-$$e_{\mathrm{burst}} = \frac{(E_{\mathrm{dma}} - C\thinspace p^{\mathrm{idle}}_{\mathrm{dma}}) + (E_{\mathrm{axi}} - C\thinspace p^{\mathrm{idle}}_{\mathrm{axi}})}{N_{\mathrm{burst}}}$$
+$$e_{\mathrm{burst}} = \frac{E_{\mathrm{dma}} - C\thinspace p^{\mathrm{idle}}_{\mathrm{dma}}}{N_{\mathrm{burst}}}$$
 
-with $C$ = 10,967 cycles and $N_{\mathrm{burst}}$ = 4,096: 72.32 + 30.41 = 102.73 pJ at int8, 76.13 + 33.94 = 110.07 pJ at int64, the mean 106.40 pJ. The element's size moves it by 7 %, so one price serves every type.
+with $C$ = 10,967 cycles and $N_{\mathrm{burst}}$ = 4,096: 76.18 pJ at int8, 79.99 pJ at int64, the mean 78.08 pJ. The element's size moves it by 5 %, so one price serves every type.
 
 ## The cluster's fixed parts
 
@@ -264,6 +264,45 @@ with $C$ = 10,967 cycles and $N_{\mathrm{burst}}$ = 4,096: 72.32 + 30.41 = 102.7
 | rest | 227,921 | 4,017 | 14.03 |
 
 At 10 ns the fixed parts cost $6.27\ \mathrm{mW} \cdot 10\ \mathrm{ns} + 23.6\ \mathrm{pJ} \approx 86$ pJ a cycle. Their area is exactly what HWCOST leaves out of the synthesized cluster but its banks (`breakdown.json`'s `not_costed_um2`).
+
+## The model's gate-level terms
+
+**What it gives.** `results/cluster/nangate45/model_fit.json` (`pixi run model-fit`): three terms an event-priced model leaves out. The floor and the transfers are fitted on every cluster netlist (32 points of 12 kernels: `dot3`, tier A, COST3's ten) and shown representative by leaving each kernel out of the fit in turn (X112 · X122); the refusals are measured on the blocks alone (X121). Every number comes from committed reports; no tool runs.
+
+**The idle floor.** What a part spends a cycle with its clock running and nothing to do: the clock tree to its gates, the enables, the arbiters. Only the parts that stay clocked have one; the accelerator's datapath and control are gated (at most 0.27 pJ a cycle together) and the banks spend nothing idle. Each point's configuration window gives a part's pJ a cycle $p$ (28 points; a pipelined program has none); with $n_s$ the streamers' movers plus their channels and $n_x$ the crossbar's inputs:
+
+$$p_{strm} = k_s\thinspace n_s, \qquad p_{xbar} = a_x + b_x\thinspace n_x, \qquad p_{dma} = f_{dma}$$
+
+$k_s$ by least squares through 0, $a_x$ and $b_x$ by least squares, $f_{dma}$ the mean: 0.1303 pJ, 1.251 + 0.0596 pJ an input, 3.358 pJ (on the five `dot3` points alone, before X122: 0.126, 1.424 + 0.0574, 3.378). Example: `mvt_column` (8 movers, 14 channels, 16 inputs) has $p$ = 2.87 + 2.20 + 3.36 = 8.43 pJ a cycle (measured 2.88, 2.10, 3.37). Streamers and crossbar together fit every point within −9 to +7 %, the DMA within ±3 %.
+
+**An L2 ↔ L1 transfer.** A beat is a DMA access to a superbank of $B$ = 8 banks. Over every point's `dma_in` and `dma_out` windows, $n$ beats (in a run priced before the terms, the bank accesses beyond the priced ones over $B$; in a run priced with them, its `dma` part less its floor and copies over its $e_{l2}$) and the `dma` group's energy $E$ over $C$ cycles, pooled:
+
+$$e_{l2} = \frac{\sum (E - C\thinspace f_{dma})}{\sum n}$$
+
+55.1 pJ a beat (54.48 on `dot3` alone); the long transfers (500 beats or more a point) give 54.3–54.7, so they set it. The AXI's share in the rest (42–50 pJ a beat) and the superbank muxes' (`tcdm_logic`, about 14) outside the six parts. PT puts the banks there at 4.17 pJ an access against CACTI's 3.39 (read) and 6.45 (write); that is averaged PT's macro bias on the DMA's correlated request and write enable (PITFALLS PT7, X96), so the model keeps CACTI's prices.
+
+**A refused request** (X121). Measured on the blocks alone, on the grant grid (`report/refusal_fit.py`, `power.md`, "Streamer and interconnect"). A reader runs three times: granted, idle and refused (its TCDM `ready` random each cycle). With $E$ and $C$ a run's window energy and cycles, $e_{idle}$ the idle run's energy a cycle, $R$ the refused request-cycles and $e_{lane}$ a lane's granted price (the beat over the channels):
+
+$$r = \frac{E_{ref} - E_{grant} - (C_{ref} - C_{grant})\thinspace e_{idle}}{R\thinspace e_{lane}}$$
+
+The extra cycles pay the idle energy, as the model's floor pays every cycle. On the 168 readers $r$ is 0.072–0.262, falling with depth (0.23 at 2, 0.10 at 16) and channels; it is `streamer.csv`'s `r_refused`, read like the other columns, and `model_fit.json`'s `r_strm` is its mean, 0.1505. Example: depth 8, 4 channels, 3 loops, 0.119.
+
+The interconnect's refused run is set against an `apart` run with the same grants, cycles, banks and request fields and one input of a group valid at a time, at 2 and at 4 inputs a bank. With $F$ the first refused cycles:
+
+$$E_{ref} - E_{apart} = e_{first}\thinspace F + e_{more}\thinspace(R - F)$$
+
+On the 35 points $e_{first}$ is −0.009 pJ and $e_{more}$ +0.007 pJ (−0.002 and +0.002 of an access): a refused request costs the interconnect nothing. `r_xbar` is $e_{more}$ over the access, 0.0018. The first measurement, against the grant and idle runs, gave 3.2–3.9 pJ a refusal: that was the extra half-busy cycles' energy above idle, not the refusals'.
+
+**Leaving a kernel out** (X122). For each of the 12 kernels the floor and $e_{l2}$ are fitted on the other kernels' points and that kernel's designs priced with them: the terms move by about 2 % at most ($k_s$ 0.1295–0.1328, $a_x$ 1.227–1.272, $e_{l2}$ 54.98–55.46), and every held-out design lands within 0.4 % of where the fit on all points puts it (0.906–1.105 of the netlist).
+
+**What the terms leave out** (X122). Two effects show on the small designs and are not priced, since neither moves a design by more than 3 %:
+
+- *The split between streamers and crossbar.* On the eight small kernels (4–15 movers and channels) $k_s n_s$ is up to 27 % under the streamers' measured floor and $a_x + b_x n_x$ up to 20 % over the crossbar's; together they are within −9 to +5 %. An intercept for the streamers (about 0.22 + 0.125 pJ a unit on COST3's ten points, the crossbar's then about 1.20) would only move about 0.2 pJ a cycle from one part to the other, not change a total. Their configuration windows are 2–9 cycles, so each reading is also noisy.
+- *A short transfer.* Transfers of 1–8 beats cost 59–76 pJ a beat against the pooled 55.1, as if each carried an extra 16–56 pJ; that is not constant, and it adds at most 0.2 nJ to a design (under 3 % of the smallest).
+
+The small designs' totals are 0.90–0.97 of the netlist mostly for a third reason no price fixes: SNAX-GVSoC runs their 170–270 cycle programs 5–14 % faster than the RTL, so it pays the per-cycle floor fewer times (`results/cluster/runs/2026-11-29_cost3_r9.md`).
+
+The pair `mvt_contiguous_w8_cg` and `mvt_padded_w8_cg` (one netlist, equal grants) is a check, as is `bicg_v2` int64. Its own fit (X111), the netlist's difference less its floor over the extra cycles, over SNAX-GVSoC's extra refusals at the granted price, gives streamers (13.23 − 7.58) / 66.67 = 0.085 and crossbar (5.88 − 7.02) / 43.46 < 0.
 
 ## Reading a table
 
