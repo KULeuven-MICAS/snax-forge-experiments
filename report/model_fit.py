@@ -3,20 +3,20 @@
 
     pixi run model-fit [--tech nangate45] [--md]
 
-From committed results only. The idle floor (X112): each CALIBRATION point's configuration window (energy.json; the
-accelerators and the DMA idle) per cycle against the design's shape: the streamers k_s (movers + channels) by least
-squares through 0, the crossbar a_x + b_x inputs by least squares, the DMA's mean f_dma. The transfers (X112): the
-dma group in the CALIBRATION points' dma_in and dma_out windows less f_dma a cycle, over their beats (the bank
-accesses SNAX-GVSoC's energy run counts beyond its priced ones, over the superbank's banks): e_l2. SNAX-GVSoC's runs
-are read as priced before the terms, the first file of GE_ORDER that has the point: ge/csyn2/ (CSYN2's tier A),
-ge/ge1/ (GE1's dot3, the program their power runs used), then ge/ (the runs with the current prices).
+From committed results only, fitted on every cluster netlist in energy.json (X122). The idle floor (X112): each
+point's configuration window (the accelerators and the DMA idle) per cycle against the design's shape: the streamers
+k_s (movers + channels) by least squares through 0, the crossbar a_x + b_x inputs by least squares, the DMA's mean
+f_dma. The transfers (X112): the dma group in the points' dma_in and dma_out windows less f_dma a cycle, pooled over
+their beats: e_l2. A beat is a DMA access to the superbank's banks: in a run priced before the terms, the bank
+accesses beyond its priced ones; in a run priced with them, its dma part less its floor and copies over its e_l2.
+SNAX-GVSoC's runs are read from the first file of GE_ORDER that has the point: ge/csyn2/ (CSYN2's tier A), ge/ge1/
+(GE1's dot3, the program their power runs used), then ge/ (the runs with the current prices).
 Refusals (X121): from the blocks alone, results/strm/<tech>/refusal.json (report/refusal_fit.py): r_strm the
 reader grid's mean (each reader's own in streamer.csv's r_refused), r_xbar the interconnect's refused-against-apart
 r_more (a refused request's further cycles, as a stalled streamer's), clamped at 0. REF_PAIR's own fit (X111: the
 netlist difference per part less the floor over the extra cycles, over SNAX-GVSoC's refusals at the granted price)
-stays beside it as a check. Checks on tier A (cluster/points.json, the crossbar's inputs from SNAX_FORGE's
-paper/data/): the floor per point, e_l2 per point, both refusal pairs with the blocks' r, and the copies' crossbar
-above its floor (X113). Writes results/cluster/<tech>/model_fit.json; --md prints tables.
+stays beside it as a check. Per point: the floor and e_l2 against the fit, both refusal pairs with the blocks' r,
+and the copies' crossbar above its floor (X113). Writes results/cluster/<tech>/model_fit.json; --md prints tables.
 """
 
 from __future__ import annotations
@@ -31,7 +31,6 @@ sys.path[:0] = [str(ROOT / "report")]
 import dma_copy as dc  # noqa: E402
 import tier_check as tc  # noqa: E402
 
-CALIBRATION = ("dot3_w2_cg", "dot3_w4_cg", "dot3_w8_cg", "dot3_w16_cg", "dot3_w32_cg")
 GE_ORDER = ("csyn2", "ge1", "")  # ge/'s subfolders _ge reads a point's energy run from, first found
 REF_PAIR = ("mvt_contiguous_w8_cg", "mvt_padded_w8_cg")  # one netlist, equal grants, refusals the difference
 REF_CHECK = ("bicg_pipeline_contiguous_w8_cg", "bicg_sequential_contiguous_w8_cg")
@@ -51,19 +50,28 @@ def config_window(en: dict, pt: str) -> dict | None:
     return next((w for w in en[pt]["windows"] if w["name"] == name), None)
 
 
-def shape(ge: dict, xbar_inputs: int) -> dict:
+def shape(ge: dict) -> dict:
     """What the floor counts: the streamers' movers plus their channels (an address generator each, a FIFO each),
-    and the crossbar's inputs."""
+    and the crossbar's inputs (the run's input counters, one per input)."""
     mv = ge["prices"]["movers"]
-    return {"streamer_units": len(mv) + sum(v["channels"] for v in mv.values()), "xbar_inputs": xbar_inputs}
+    return {"streamer_units": len(mv) + sum(v["channels"] for v in mv.values()),
+            "xbar_inputs": len(ge["windows"][0]["counters"]["inputs"])}
 
 
-def fit_floor(en: dict, tech: str) -> dict:
+def kernel(pt: str) -> str:
+    """The point's kernel: its recipe's name before the version (dot_v3 and dot_v4 are both dot)."""
+    rec = {p["point"]: p["recipe"] for p in json.loads(tc.POINTS.read_text())["points"]}
+    return rec[pt].split("_v")[0]
+
+
+def fit_floor(en: dict, tech: str, points: list[str]) -> dict:
+    """The floor's terms over the points with a configuration window."""
     pts = {}
-    for pt in CALIBRATION:
-        hw = json.loads((_res(tech) / "hwcost" / f"{pt}.json").read_text())["cost"]
+    for pt in points:
         w = config_window(en, pt)
-        pts[pt] = {"shape": shape(_ge(tech, pt), hw["xbar"]["inputs"]),
+        if w is None:
+            continue
+        pts[pt] = {"shape": shape(_ge(tech, pt)), "cycles": w["cycles"],
                    "pj_cycle": {p: w["groups"][g] for p, g in FLOOR_GROUPS.items()}}
     n_s = [p["shape"]["streamer_units"] for p in pts.values()]
     f_s = [p["pj_cycle"]["streamers"] for p in pts.values()]
@@ -93,21 +101,38 @@ def l2_accesses(w: dict) -> tuple[int, int]:
     return max(rd, 0), max(wr, 0)
 
 
+def beats(w: dict, prices: dict) -> float:
+    """A SNAX-GVSoC window's L2 <-> L1 beats. Priced before the terms: its unpriced bank accesses over the
+    superbank. Priced with them (prices carry e_l2): its dma part less the floor and the copies' bursts, over e_l2."""
+    if "e_l2" not in prices:
+        return sum(l2_accesses(w)) / SUPERBANK
+    bursts = w["counters"].get("copies", {"reads": 0})["reads"]
+    dma_pj = w["energy"]["parts"].get("dma", 0.0) * 1e3 - prices["floor"]["dma"] * w["cycles"]
+    return max(dma_pj - bursts * prices.get("e_dma_burst", 0.0), 0.0) / prices["e_l2"]
+
+
 def transfer_windows(en: dict, ge: dict, pt: str, f_dma: float) -> dict:
     """The point's dma_in and dma_out windows: beats and the dma group's nJ above f_dma."""
     gw = {w["mark"]: w for w in ge["windows"]}
-    beats = nj = 0.0
+    n = nj = 0.0
     for w in en[pt]["windows"]:
         if w["kind"] in TRANSFER:
-            beats += sum(l2_accesses(gw[w["mark"]])) / SUPERBANK
+            n += beats(gw[w["mark"]], ge["prices"])
             nj += (w["groups"]["dma"] - f_dma) * w["cycles"] / 1e3
-    return {"beats": beats, "dma_above_floor_nj": nj, "pj": nj * 1e3 / beats if beats else None}
+    return {"beats": n, "dma_above_floor_nj": nj, "pj": nj * 1e3 / n if n else None}
 
 
-def fit_l2(en: dict, tech: str, f_dma: float) -> dict:
-    pts = {pt: transfer_windows(en, _ge(tech, pt), pt, f_dma) for pt in CALIBRATION}
+def fit_l2(en: dict, tech: str, f_dma: float, points: list[str]) -> dict:
+    """e_l2 pooled over the points' transfer windows: the long transfers set it."""
+    pts = {pt: t for pt in points if (t := transfer_windows(en, _ge(tech, pt), pt, f_dma))["beats"]}
     return {"e_l2_pj": sum(p["dma_above_floor_nj"] for p in pts.values()) * 1e3 / sum(p["beats"] for p in pts.values()),
             "points": pts}
+
+
+def fit(en: dict, tech: str, points: list[str]) -> dict:
+    """The floor and e_l2 on the given points."""
+    floor = fit_floor(en, tech, points)
+    return {"floor": floor, "l2": fit_l2(en, tech, floor["dma"]["pj"], points)}
 
 
 def ge_path(tech: str, pt: str) -> Path:
@@ -157,15 +182,15 @@ def program(en: dict, pt: str, parts: dict) -> dict:
             "nj": {p: sum(sum(w["groups"][g] for g in parts[p]) * w["cycles"] / 1e3 for w in ws) for p in tc.DYN}}
 
 
-def shape_of(tech: str, paper: dict, pt: str) -> dict:
-    return shape(_ge(tech, pt), int(paper[pt.removesuffix("_cg")]["xbar_inputs"]))
+def shape_of(tech: str, pt: str) -> dict:
+    return shape(_ge(tech, pt))
 
 
-def pair(en: dict, tech: str, a: str, b: str, floor: dict, paper: dict, parts: dict) -> dict:
+def pair(en: dict, tech: str, a: str, b: str, floor: dict, parts: dict) -> dict:
     """Two points' differences a - b: the netlist's per part, the extra cycles, the floor over them, refusals."""
     na, nb = program(en, a, parts), program(en, b, parts)
     ra, rb = (refused(_ge(tech, p), {w["mark"] for w in en[p]["windows"]}) for p in (a, b))
-    f = floor_pj(floor, shape_of(tech, paper, a))
+    f = floor_pj(floor, shape_of(tech, a))
     dc = na["cycles"] - nb["cycles"]
     out = {"points": [a, b], "d_cycles": dc, "d_refusals": ra["refusals"] - rb["refusals"],
            "grants": [ra["grants"], rb["grants"]], "parts": {}}
@@ -192,14 +217,14 @@ def blocks(tech: str) -> dict:
             "xbar": {"points": len(ab), "r_first": first, "r_more": more}}
 
 
-def fit_refusal(en: dict, tech: str, floor: dict, paper: dict, parts: dict) -> dict:
+def fit_refusal(en: dict, tech: str, floor: dict, parts: dict) -> dict:
     """The blocks' r (X121), and both refusal pairs as checks: REF_PAIR's own r beside it (X111's fit)."""
     b = blocks(tech)
     r = {"streamers": b["r_strm"], "crossbar": b["r_xbar"]}
-    fit = pair(en, tech, *REF_PAIR, floor, paper, parts)
+    fit = pair(en, tech, *REF_PAIR, floor, parts)
     if fit["grants"][0] != fit["grants"][1]:
         raise SystemExit(f"{REF_PAIR}: the grants differ ({fit['grants']}), refusals are not the only difference")
-    chk = pair(en, tech, *REF_CHECK, floor, paper, parts)
+    chk = pair(en, tech, *REF_CHECK, floor, parts)
     for side in (fit, chk):
         for p, v in side["parts"].items():
             v["raw"] = (v["d_netlist_nj"] - v["d_floor_nj"]) / v["d_granted_nj"]   # the pair's own r
@@ -208,20 +233,12 @@ def fit_refusal(en: dict, tech: str, floor: dict, paper: dict, parts: dict) -> d
             "check": chk}
 
 
-def tier_a(en: dict) -> list[dict]:
-    pts = json.loads(tc.POINTS.read_text())["points"]
-    return [p for p in pts if p["point"] in en and p["point"] not in CALIBRATION]
-
-
-def checks(en: dict, tech: str, floor: dict, e_l2: float, paper: dict) -> dict:
-    """The floor and e_l2 on every tier A point with its own configuration and transfer windows; the copies'
-    crossbar above its floor per burst against D184's two accesses."""
+def checks(en: dict, tech: str, floor: dict, e_l2: float) -> dict:
+    """The fitted floor and e_l2 against every point's own configuration and transfer windows; the copies' crossbar
+    above its floor per burst against D184's two accesses."""
     out = {"floor": {}, "l2": {}, "copy_crossbar": {}}
-    for p in tier_a(en):
-        pt = p["point"]
-        if pt.removesuffix("_cg") not in paper:
-            continue
-        f = floor_pj(floor, shape_of(tech, paper, pt))
+    for pt in en:
+        f = floor_pj(floor, shape_of(tech, pt))
         w = config_window(en, pt)
         if w is not None:
             out["floor"][pt] = {q: {"fitted": f[q], "measured": w["groups"][g]} for q, g in FLOOR_GROUPS.items()}
@@ -242,12 +259,10 @@ def checks(en: dict, tech: str, floor: dict, e_l2: float, paper: dict) -> dict:
 def report(tech: str) -> dict:
     en = json.loads((_res(tech) / "energy.json").read_text())
     parts = json.loads(tc.GROUPS.read_text())["parts"]
-    paper = tc.paper_rows()
-    floor = fit_floor(en, tech)
-    l2 = fit_l2(en, tech, floor["dma"]["pj"])
-    return {"tech": tech, "calibration": list(CALIBRATION), "floor": floor, "l2": l2,
-            "refusal": fit_refusal(en, tech, floor, paper, parts),
-            "check": checks(en, tech, floor, l2["e_l2_pj"], paper)}
+    f = fit(en, tech, list(en))
+    return {"tech": tech, "calibration": list(en), **f,
+            "refusal": fit_refusal(en, tech, f["floor"], parts),
+            "check": checks(en, tech, f["floor"], f["l2"]["e_l2_pj"])}
 
 
 def _pct(a: float, b: float) -> str:

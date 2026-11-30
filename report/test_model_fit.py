@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""report/model_fit.py: the floor, e_l2 and the refusal fractions from the committed dot3 and mvt_v4 runs.
+"""report/model_fit.py: the floor and e_l2 from every committed cluster netlist, the refusal fractions from the blocks.
 
     pixi run python report/test_model_fit.py
 """
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -16,26 +17,41 @@ import model_fit as mf  # noqa: E402
 REP = mf.report("nangate45")
 
 
-def test_floor_fits_calibration():
+def test_the_fit_set_is_every_cluster_netlist():
+    en = json.loads((ROOT / "results" / "cluster" / "nangate45" / "energy.json").read_text())
+    assert REP["calibration"] == list(en) and len(en) >= 32
+    assert set(REP["floor"]["points"]) == {pt for pt in en if mf.config_window(en, pt) is not None}
+    assert mf.kernel("dot3_w8_cg") == mf.kernel("dot4_cg") == "dot" and mf.kernel("vsum_i8_cg") == "vsum"
+
+
+def test_floor_fits_every_point():
+    """The streamers and crossbar together within 10 % on every point and the DMA within 5 %; a small design's
+    2-9 cycle window splits the two parts less well (X122), so each alone within 30 %."""
     fl = REP["floor"]
-    for pt, p in fl["points"].items():
-        f = mf.floor_pj(fl, p["shape"])
-        for q in ("streamers", "crossbar", "dma"):
-            assert abs(f[q] / p["pj_cycle"][q] - 1) < 0.15, (pt, q, f[q], p["pj_cycle"][q])
     assert 3.2 < fl["dma"]["pj"] < 3.5, fl["dma"]
-
-
-def test_floor_held_out():
     for pt, v in REP["check"]["floor"].items():
-        for q in ("streamers", "crossbar", "dma"):
-            assert abs(v[q]["fitted"] / v[q]["measured"] - 1) < 0.25, (pt, q, v[q])
+        fit = v["streamers"]["fitted"] + v["crossbar"]["fitted"]
+        assert abs(fit / (v["streamers"]["measured"] + v["crossbar"]["measured"]) - 1) < 0.10, (pt, v)
+        assert abs(v["dma"]["fitted"] / v["dma"]["measured"] - 1) < 0.05, (pt, v["dma"])
+        for q in ("streamers", "crossbar"):
+            assert abs(v[q]["fitted"] / v[q]["measured"] - 1) < 0.30, (pt, q, v[q])
 
 
 def test_l2():
+    """Pooled over every point's beats; the long transfers within 2 % of it, the short ones above (X122)."""
     l2 = REP["l2"]
-    assert 50 < l2["e_l2_pj"] < 60, l2["e_l2_pj"]
-    assert all(abs(p["pj"] / l2["e_l2_pj"] - 1) < 0.01 for p in l2["points"].values())
-    assert all(abs(v["pj"] / l2["e_l2_pj"] - 1) < 0.12 for v in REP["check"]["l2"].values())
+    assert 54 < l2["e_l2_pj"] < 57, l2["e_l2_pj"]
+    for pt, p in l2["points"].items():
+        if p["beats"] >= 500:
+            assert abs(p["pj"] / l2["e_l2_pj"] - 1) < 0.02, (pt, p)
+        assert -0.02 < p["pj"] / l2["e_l2_pj"] - 1 < 0.40, (pt, p)
+
+
+def test_beats_of_a_run_priced_with_the_terms():
+    """A priced run's beats from its dma part: R9's relu moves 2 x 4 beats; bicg's padded twin the 552 its netlist's
+    bank counts give."""
+    for pt, want in (("relu_cg", 8), ("bicg_sequential_padded_w8_cg", 552)):
+        assert abs(REP["l2"]["points"][pt]["beats"] - want) < 0.01, (pt, REP["l2"]["points"][pt])
 
 
 def test_refusal():

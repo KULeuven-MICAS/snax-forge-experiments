@@ -118,8 +118,8 @@ Steps and checks in [`cluster/README.md`](../cluster/README.md); one cluster run
 | `snb syn CONFIG [--cores 16] [--again]` | a config's netlist, adopted with no DC if its sha256 matches |
 | `snb-report [--md]` | E11's numbers into `e11.json` (X92) |
 | `dma-copy [--md]` | `dma_transpose` against D184 into `dma_copy.json` (X95), and the engine's price per burst `e_burst_pj` (X113) |
-| `model-fit [--md]` | the idle floor, $e_{l2}$ and the refusal fractions from the committed `dot3` and `mvt_v4` runs, checked on tier A; `model_fit.json` (X111, X112) |
-| `ablation [--md]` | tier A's energy runs re-priced one term at a time against the netlist (its banks counted where `bank_counts.json` has them); `ablation.json` |
+| `model-fit [--md]` | the idle floor and $e_{l2}$ fitted on every cluster netlist in `energy.json`, the refusal fractions from the blocks, each point and both refusal pairs checked; `model_fit.json` (X112, X121, X122) |
+| `ablation [--md]` | every cluster point's energy run re-priced one term at a time against the netlist (its banks counted where `bank_counts.json` has them), the pairs, tier A's top-1 and leave-one-kernel-out; `ablation.json` (X122) |
 | `bank-counts [--points A,B] [--md]` | the TCDM banks' reads and writes from each window's SAIF in the run zips, at CACTI's prices, beside PT's; `bank_counts.json` (X114; the server) |
 
 `snb`'s steps: [`cluster/README.md`](../cluster/README.md#snb-the-snitch-only-clusters).

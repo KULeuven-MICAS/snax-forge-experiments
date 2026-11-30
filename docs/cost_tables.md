@@ -267,19 +267,19 @@ At 10 ns the fixed parts cost $6.27\ \mathrm{mW} \cdot 10\ \mathrm{ns} + 23.6\ \
 
 ## The model's gate-level terms
 
-**What it gives.** `results/cluster/nangate45/model_fit.json` (`pixi run model-fit`): three terms an event-priced model leaves out, fitted on points §D does not report and checked on tier A (X111, X112). Every number comes from committed reports; no tool runs.
+**What it gives.** `results/cluster/nangate45/model_fit.json` (`pixi run model-fit`): three terms an event-priced model leaves out. The floor and the transfers are fitted on every cluster netlist (32 points of 12 kernels: `dot3`, tier A, COST3's ten) and shown representative by leaving each kernel out of the fit in turn (X112 · X122); the refusals are measured on the blocks alone (X121). Every number comes from committed reports; no tool runs.
 
-**The idle floor.** What a part spends a cycle with its clock running and nothing to do: the clock tree to its gates, the enables, the arbiters. Only the parts that stay clocked have one; the accelerator's datapath and control are gated (at most 0.27 pJ a cycle together) and the banks spend nothing idle. Each `dot3_w*_cg` point's configuration window gives a part's pJ a cycle $p$; with $n_s$ the streamers' movers plus their channels and $n_x$ the crossbar's inputs:
+**The idle floor.** What a part spends a cycle with its clock running and nothing to do: the clock tree to its gates, the enables, the arbiters. Only the parts that stay clocked have one; the accelerator's datapath and control are gated (at most 0.27 pJ a cycle together) and the banks spend nothing idle. Each point's configuration window gives a part's pJ a cycle $p$ (28 points; a pipelined program has none); with $n_s$ the streamers' movers plus their channels and $n_x$ the crossbar's inputs:
 
 $$p_{strm} = k_s\thinspace n_s, \qquad p_{xbar} = a_x + b_x\thinspace n_x, \qquad p_{dma} = f_{dma}$$
 
-$k_s$ by least squares through 0, $a_x$ and $b_x$ by least squares, $f_{dma}$ the mean: 0.126 pJ, 1.424 + 0.0574 pJ an input, 3.378 pJ. Example: `mvt_column` (8 movers, 14 channels, 16 inputs) has $p$ = 2.78 + 2.34 + 3.38 = 8.50 pJ a cycle (measured 2.88, 2.10, 3.37).
+$k_s$ by least squares through 0, $a_x$ and $b_x$ by least squares, $f_{dma}$ the mean: 0.1303 pJ, 1.251 + 0.0596 pJ an input, 3.358 pJ (on the five `dot3` points alone, before X122: 0.126, 1.424 + 0.0574, 3.378). Example: `mvt_column` (8 movers, 14 channels, 16 inputs) has $p$ = 2.87 + 2.20 + 3.36 = 8.43 pJ a cycle (measured 2.88, 2.10, 3.37). Streamers and crossbar together fit every point within −9 to +7 %, the DMA within ±3 %.
 
-**An L2 ↔ L1 transfer.** A beat is a DMA access to a superbank of $B$ = 8 banks. Over `dot3`'s `dma_in` and `dma_out` windows, $n$ beats (the bank accesses beyond the priced ones, over $B$) and the `dma` group's energy $E$ over $C$ cycles:
+**An L2 ↔ L1 transfer.** A beat is a DMA access to a superbank of $B$ = 8 banks. Over every point's `dma_in` and `dma_out` windows, $n$ beats (in a run priced before the terms, the bank accesses beyond the priced ones over $B$; in a run priced with them, its `dma` part less its floor and copies over its $e_{l2}$) and the `dma` group's energy $E$ over $C$ cycles, pooled:
 
 $$e_{l2} = \frac{\sum (E - C\thinspace f_{dma})}{\sum n}$$
 
-54.48 pJ a beat on all five points, the AXI's share in the rest (42–50 pJ a beat) and the superbank muxes' (`tcdm_logic`, about 14) outside the six parts. PT puts the banks there at 4.17 pJ an access against CACTI's 3.39 (read) and 6.45 (write); that is averaged PT's macro bias on the DMA's correlated request and write enable (PITFALLS PT7, X96), so the model keeps CACTI's prices.
+55.1 pJ a beat (54.48 on `dot3` alone); the long transfers (500 beats or more a point) give 54.3–54.7, so they set it. The AXI's share in the rest (42–50 pJ a beat) and the superbank muxes' (`tcdm_logic`, about 14) outside the six parts. PT puts the banks there at 4.17 pJ an access against CACTI's 3.39 (read) and 6.45 (write); that is averaged PT's macro bias on the DMA's correlated request and write enable (PITFALLS PT7, X96), so the model keeps CACTI's prices.
 
 **A refused request** (X121). Measured on the blocks alone, on the grant grid (`report/refusal_fit.py`, `power.md`, "Streamer and interconnect"). A reader runs three times: granted, idle and refused (its TCDM `ready` random each cycle). With $E$ and $C$ a run's window energy and cycles, $e_{idle}$ the idle run's energy a cycle, $R$ the refused request-cycles and $e_{lane}$ a lane's granted price (the beat over the channels):
 
@@ -292,6 +292,15 @@ The interconnect's refused run is set against an `apart` run with the same grant
 $$E_{ref} - E_{apart} = e_{first}\thinspace F + e_{more}\thinspace(R - F)$$
 
 On the 35 points $e_{first}$ is −0.009 pJ and $e_{more}$ +0.007 pJ (−0.002 and +0.002 of an access): a refused request costs the interconnect nothing. `r_xbar` is $e_{more}$ over the access, 0.0018. The first measurement, against the grant and idle runs, gave 3.2–3.9 pJ a refusal: that was the extra half-busy cycles' energy above idle, not the refusals'.
+
+**Leaving a kernel out** (X122). For each of the 12 kernels the floor and $e_{l2}$ are fitted on the other kernels' points and that kernel's designs priced with them: the terms move by about 2 % at most ($k_s$ 0.1295–0.1328, $a_x$ 1.227–1.272, $e_{l2}$ 54.98–55.46), and every held-out design lands within 0.4 % of where the fit on all points puts it (0.906–1.105 of the netlist).
+
+**What the terms leave out** (X122). Two effects show on the small designs and are not priced, since neither moves a design by more than 3 %:
+
+- *The split between streamers and crossbar.* On the eight small kernels (4–15 movers and channels) $k_s n_s$ is up to 27 % under the streamers' measured floor and $a_x + b_x n_x$ up to 20 % over the crossbar's; together they are within −9 to +5 %. An intercept for the streamers (about 0.22 + 0.125 pJ a unit on COST3's ten points, the crossbar's then about 1.20) would only move about 0.2 pJ a cycle from one part to the other, not change a total. Their configuration windows are 2–9 cycles, so each reading is also noisy.
+- *A short transfer.* Transfers of 1–8 beats cost 59–76 pJ a beat against the pooled 55.1, as if each carried an extra 16–56 pJ; that is not constant, and it adds at most 0.2 nJ to a design (under 3 % of the smallest).
+
+The small designs' totals are 0.90–0.97 of the netlist mostly for a third reason no price fixes: SNAX-GVSoC runs their 170–270 cycle programs 5–14 % faster than the RTL, so it pays the per-cycle floor fewer times (`results/cluster/runs/2026-11-29_cost3_r9.md`).
 
 The pair `mvt_contiguous_w8_cg` and `mvt_padded_w8_cg` (one netlist, equal grants) is a check, as is `bicg_v2` int64. Its own fit (X111), the netlist's difference less its floor over the extra cycles, over SNAX-GVSoC's extra refusals at the granted price, gives streamers (13.23 − 7.58) / 66.67 = 0.085 and crossbar (5.88 − 7.02) / 43.46 < 0.
 
