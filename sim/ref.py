@@ -23,6 +23,7 @@ REF = {
     "dot":    lambda i, p: {"out": np.array([(i["A"] * i["B"]).sum(dtype=np.int64)], dtype=np.int64)},
     "relu":   lambda i, p: {"B": np.maximum(i["A"], 0)},
     "rowsum": lambda i, p: {"y": _rows(i["A"], p).sum(axis=1, dtype=np.int64)},
+    "matvec": lambda i, p: {"q": (_rows(i["A"], p) * i["p"]).sum(axis=1, dtype=np.int64)},   # the row form (X123)
     "axpy":   lambda i, p: {"y_out": np.int64(p["alpha"]) * i["x"] + i["y"]},
 }
 

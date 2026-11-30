@@ -5,6 +5,7 @@ level,kernel,case,point,form,recipe,size,status,pipelined,area_um2,energy_pj,cyc
 1,axpy,vitis,untiered/axpy/opt_w8,,,n4096,ok,True,9445.7,7458.4,513,514,512,9445.7,7458.4,,
 1,vsum,vitis,done/vsum/opt_w8,,,n4096,ok,True,1938.6,883.7,513,514,512,1938.6,883.7,,
 2,dot,vitis,done/dot/opt_w8,,,n4096,ok,True,4188.4,2719.0,513,514,512,4188.4,2719.0,,
+2,matvec_row,vitis,untiered/matvec_row/opt_w8,,,m64_n64,ok,True,4188.4,2848.1,513,514,512,4188.4,2848.1,,
 3,mvt,vitis,a/mvt/opt_w8,,,m64_n64,ok,True,26718.4,14747.4,513,514,512,26718.4,14747.4,,
 3,bicg,vitis,a/bicg/opt_w8,,,m64_n64,ok,True,24829.2,13152.4,513,514,512,24829.2,13152.4,,
 3,atax,vitis,a/atax/opt_w8,,,m64_n64,ok,True,40077.2,15331.1,524,526,512,40077.2,15331.1,,
@@ -15,6 +16,7 @@ level,kernel,case,point,form,recipe,size,status,pipelined,area_um2,energy_pj,cyc
 1,axpy,bambu,untiered/axpy/bambu_w8,,,n4096,ok,True,11623.1,9556.2,513,514,512,11623.1,9556.2,,
 1,vsum,bambu,done/vsum/bambu_w8,,,n4096,ok,True,2138.6,1423.6,513,514,512,2138.6,1423.6,,
 2,dot,bambu,done/dot/bambu_w8,,,n4096,ok,True,4730.3,3821.9,513,514,512,4730.3,3821.9,,
+2,matvec_row,bambu,untiered/matvec_row/bambu_w8,,,m64_n64,ok,True,4730.3,3921.3,513,514,512,4730.3,3921.3,,
 3,mvt,bambu,a/mvt/bambu_w8,,,m64_n64,ok,False,61448.7,50062.1,3072,3073,512,61448.7,50062.1,,
 3,bicg,bambu,a/bicg/bambu_w8,,,m64_n64,ok,False,54372.3,28731.2,2048,2049,512,54372.3,28731.2,,
 3,atax,bambu,a/atax/bambu_w8,,,m64_n64,ok,False,83859.2,59107.6,2065,2066,512,83859.2,59107.6,,
@@ -25,6 +27,7 @@ level,kernel,case,point,form,recipe,size,status,pipelined,area_um2,energy_pj,cyc
 1,axpy,xls,untiered/axpy/xls_w8,,,n4096,ok,True,7979.5,6352.4,512,513,512,7979.5,6352.4,,
 1,vsum,xls,done/vsum/xls_w8,,,n4096,ok,True,1394.4,733.2,512,513,512,1394.4,733.2,,
 2,dot,xls,done/dot/xls_w8,,,n4096,ok,True,3499.8,2562.0,512,513,512,3499.8,2562.0,,
+2,matvec_row,xls,untiered/matvec_row/xls_w8,,,m64_n64,ok,True,3504.6,2638.3,512,513,512,3504.6,2638.3,,
 3,mvt,xls,a/mvt/xls_w8,,,m64_n64,ok,True,22717.7,12187.9,512,513,512,22717.7,12187.9,,
 3,bicg,xls,a/bicg/xls_w8,,,m64_n64,ok,True,20818.0,10570.8,512,513,512,20818.0,10570.8,,
 3,atax,xls,a/atax/xls_w8,,,m64_n64,ok,True,28943.5,15033.7,520,521,512,28943.5,15033.7,,
@@ -40,6 +43,7 @@ level,kernel,case,point,form,recipe,size,status,pipelined,area_um2,energy_pj,cyc
 2,dot,forge,done/dot/forge4nm_w8_i8_n4096,4nm,dot_v4,n4096,ok,True,6945.8,3747.2,514,514,512,8156.4,4057.7,True,False
 2,dot,forge,done/dot/forge5nm_w8_i8_n4096,5nm,dot_v5,n4096,ok,True,6442.3,3439.1,521,521,512,7652.8,3754.9,False,False
 2,dot,forge,done/dot/forge6nm_w8_i8_n4096,6nm,dot_v6,n4096,ok,True,7951.0,3484.6,522,522,512,9161.6,3801.0,False,False
+2,matvec_row,forge,untiered/matvec_row/forge3nm_w8_i8_m64_n64,3nm,matvec_v3,m64_n64,ok,True,3752.5,2608.2,513,513,512,4963.0,3052.6,True,True
 3,mvt,forge,a/mvt/forge4_1_1nm_w8_i8_m64_n64,4_1_1nm,mvt_v4_1_1,m64_n64,ok,True,6168.5,8608.0,1033,1033,1024,7751.0,9548.7,False,False
 3,mvt,forge,a/mvt/forge5nm_w8_i8_m64_n64,5nm,mvt_v5,m64_n64,ok,False,11913.1,8455.0,1034,1034,512,14607.1,9468.0,False,False
 3,mvt,forge,a/mvt/forge6_1nm_w8_i8_m64_n64,6_1nm,mvt_v6_1,m64_n64,ok,True,22715.3,11368.9,514,514,512,25198.7,11891.0,True,True

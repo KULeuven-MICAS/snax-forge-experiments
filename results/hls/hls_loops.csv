@@ -30,6 +30,7 @@ untiered,matadd,dace,m16_n32,4,10,module_matadd_0_0_Pipeline_VITIS_LOOP_20_2,VIT
 untiered,matadd,dace,m16_n32,8,10,module_matadd_0_0_Pipeline_VITIS_LOOP_20_2,VITIS_LOOP_20_2,?,?,2,1,1,?,yes
 untiered,matadd,dace,m16_n32,16,10,module_matadd_0_0_Pipeline_VITIS_LOOP_20_2,VITIS_LOOP_20_2,?,?,2,1,1,?,yes
 untiered,matvec_col,opt,m64_n64,8,10,matvec_col,BEAT,512,512,2,1,1,512,yes
+untiered,matvec_row,opt,m64_n64,8,10,matvec_row,BEAT,512,512,2,1,1,512,yes
 untiered,relu,opt,n4096,8,10,relu,BEAT,512,512,2,1,1,512,yes
 untiered,rowsum,opt,m4_n16,1,10,rowsum,BEAT,64,64,2,1,1,64,yes
 untiered,rowsum,opt,m4_n16,2,10,rowsum,BEAT,32,32,2,1,1,32,yes

@@ -104,6 +104,7 @@ Tool behaviour that gives wrong numbers, or none, without an error: one line eac
 - **E8.** `forge/query.py ref` runs the checkout's kernel body, so a branch changing one (PACK1a's `OP_TYPE = int32`) fails it: forge power on main, record branch and HEAD (CG5 R1); since CHAR2 R7 axpy and matadd carry `OP_TYPE` int64, older bundles do not.
 - **E9.** `syn.py`, `pwr.py` write CRLF while forge's CSVs are LF since the CG5 merge: `sed -i 's/\r$//'` and check `git diff --stat` (CHAR2 R7); other sources stay CRLF.
 - **E10.** `bundle.json` names its design point inside snax-forge's `out/` (scratch), so once that is cleaned `pwr tbjson` on an older bundle stops ("the design point bundle.json names is not there"), and its DC netlist may predate a top rename (`snax_forge_vecmul_shell_wrapper`, now `_v1_`): for a before/after `tb.json` check, rebundle into a scratch `--out` and build from the wrapper's port list (`results/compare/runs/2026-11-28_hcmp1_r4b.md`).
+- **E11.** hls-exercises' `bench.py` writes its cycle rows and `report_<tier>.md` into `../snax-forge-experiments/results/hls/`, the sibling named so, not the checkout a round works in: from a worktree (`snax-forge-experiments-<task>`) it changes another round's checkout. Set `HLS_RESULTS=<worktree>/results/hls` before `bench.py run`, `collect` or `report` (`results/compare/runs/2026-11-30_hcmp1_r11.md`).
 
 ## snax_cluster's generators
 
