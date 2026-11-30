@@ -2,10 +2,12 @@
  "tech": "nangate45",
  "source": {
   "snax_forge": "04165576384c4f3031e3b2d27d0ee9c058498b51",
+  "snax_forge_FifoPacker": "3b1e6af1de6f2d4d6976fca5ae2874d7ccee57db",
   "snax_forge_FifoSlicer": "c5c7d3bad1eb1ccf2e4e4a3d841fea749677d3f3",
   "snax_forge_mixed": "90e9fba98c080676b22e7c95137d26a0faa9636d",
   "snax_forge_scalar": "8d9128c4452542956aeb715c24a3b0f9742040bf",
-  "snax_forge_experiments": "2237a048526f2a3c7bf08f364df270489c67b547",
+  "snax_forge_e2e1": "aac5c2115f841032c869f09ea4694ad3b3de2769",
+  "snax_forge_experiments": "75efb5f7893389d3af042e543024496e28872a19",
   "stimulus": "rand64 seed 0",
   "clk_gate": "1"
  },
@@ -40,11 +42,11 @@
   "r_strm": 0.15051708047732332,
   "r_xbar": 0.0017749005306149125,
   "floor": {
-   "streamers": 1.8938258505515013,
-   "crossbar": 2.056125897983873,
-   "dma": 3.378391099999999
+   "streamers": 1.954593420888869,
+   "crossbar": 1.9063576502458892,
+   "dma": 3.358245362142856
   },
-  "e_l2": 54.476143195250145
+  "e_l2": 55.10456645704668
  },
  "windows": [
   {
@@ -126,12 +128,12 @@
     "parts": {
      "datapath": 0.0,
      "control": 0.0,
-     "streamers": 5.187189004660562,
-     "crossbar": 5.631728834577828,
+     "streamers": 5.353631379814612,
+     "crossbar": 5.221513604023491,
      "memory": 0.0,
-     "dma": 9.253413222899997
+     "dma": 9.198234046909281
     },
-    "total": 20.07233106213839,
+    "total": 19.773379030747385,
     "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 0}
    },
    "background": {
@@ -220,12 +222,12 @@
     "parts": {
      "datapath": 0.0,
      "control": 0.0,
-     "streamers": 0.21210849526176814,
-     "crossbar": 0.23028610057419377,
+     "streamers": 0.21891446313955332,
+     "crossbar": 0.2135120568275396,
      "memory": 3.3042227200000003,
-     "dma": 3.864852967696009
+     "dma": 3.9028157338109875
     },
-    "total": 7.611470283531972,
+    "total": 7.639464973778081,
     "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 512}
    },
    "background": {
@@ -314,12 +316,12 @@
     "parts": {
      "datapath": 0.0,
      "control": 0.0,
-     "streamers": 0.04545182041323603,
-     "crossbar": 0.04934702155161295,
+     "streamers": 0.04691024210133286,
+     "crossbar": 0.04575258360590134,
      "memory": 0.051628480000000004,
-     "dma": 0.1355575295952501
+     "dma": 0.13570245514847523
     },
-    "total": 0.2819848515600991,
+    "total": 0.27999376085570943,
     "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 8}
    },
    "background": {
@@ -408,12 +410,12 @@
     "parts": {
      "datapath": 0.0,
      "control": 0.0,
-     "streamers": 0.07385920817150855,
-     "crossbar": 0.08018891002137105,
+     "streamers": 0.07622914341466588,
+     "crossbar": 0.07434794835958967,
      "memory": 0.0,
-     "dma": 0.13175725289999998
+     "dma": 0.13097156912357139
     },
-    "total": 0.2858053710928796,
+    "total": 0.28154866089782693,
     "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 0}
    },
    "background": {
@@ -502,12 +504,12 @@
     "parts": {
      "datapath": 0.0,
      "control": 0.0,
-     "streamers": 0.022725910206618016,
-     "crossbar": 0.024673510775806474,
+     "streamers": 0.02345512105066643,
+     "crossbar": 0.02287629180295067,
      "memory": 0.0,
-     "dma": 0.04054069319999999
+     "dma": 0.040298944345714266
     },
-    "total": 0.08794011418242448,
+    "total": 0.08663035719933136,
     "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 0}
    },
    "background": {
@@ -596,12 +598,12 @@
     "parts": {
      "datapath": 6.054547488,
      "control": 0.37190250240000006,
-     "streamers": 4.509035868258328,
-     "crossbar": 3.0505865317792367,
+     "streamers": 4.542154194092193,
+     "crossbar": 2.968962836762035,
      "memory": 3.6732864,
-     "dma": 1.8412231494999993
+     "dma": 1.8302437223678565
     },
-    "total": 19.500581939937565,
+    "total": 19.441097143622084,
     "counts": {
      "fires": 1600,
      "cycles": 517,
@@ -697,12 +699,12 @@
     "parts": {
      "datapath": 0.0,
      "control": 0.0,
-     "streamers": 0.062496253068199545,
-     "crossbar": 0.0678521546334678,
+     "streamers": 0.06450158288933266,
+     "crossbar": 0.06290980245811434,
      "memory": 0.10833664,
-     "dma": 0.3293914790810006
+     "dma": 0.33124036277890095
     },
-    "total": 0.568076526782668,
+    "total": 0.566988388126348,
     "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 32, "writes": 0}
    },
    "background": {
@@ -791,12 +793,12 @@
     "parts": {
      "datapath": 0.0,
      "control": 0.0,
-     "streamers": 0.062496253068199545,
-     "crossbar": 0.0678521546334678,
+     "streamers": 0.06450158288933266,
+     "crossbar": 0.06290980245811434,
      "memory": 0.051628480000000004,
-     "dma": 0.16596304949525012
+     "dma": 0.1659266634077609
     },
-    "total": 0.34793993719691746,
+    "total": 0.34496652875520795,
     "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 8}
    },
    "background": {
@@ -885,12 +887,12 @@
     "parts": {
      "datapath": 0.0,
      "control": 0.0,
-     "streamers": 0.07575303402206005,
-     "crossbar": 0.0822450359193549,
+     "streamers": 0.07818373683555475,
+     "crossbar": 0.07625430600983557,
      "memory": 0.0,
-     "dma": 0.13513564399999994
+     "dma": 0.1343298144857142
     },
-    "total": 0.2931337139414149,
+    "total": 0.28876785733110455,
     "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 0}
    },
    "background": {
@@ -979,12 +981,12 @@
     "parts": {
      "datapath": 0.0,
      "control": 0.0,
-     "streamers": 0.022725910206618016,
-     "crossbar": 0.024673510775806474,
+     "streamers": 0.02345512105066643,
+     "crossbar": 0.02287629180295067,
      "memory": 0.0,
-     "dma": 0.04054069319999999
+     "dma": 0.040298944345714266
     },
-    "total": 0.08794011418242448,
+    "total": 0.08663035719933136,
     "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 0}
    },
    "background": {
@@ -1073,12 +1075,12 @@
     "parts": {
      "datapath": 4.6547700736,
      "control": 0.1884035712,
-     "streamers": 3.0088041638812393,
-     "crossbar": 2.2142352542666046,
+     "streamers": 3.0415578842930806,
+     "crossbar": 2.133510168735831,
      "memory": 2.1565734400000003,
-     "dma": 1.8209528028999995
+     "dma": 1.8100942501949995
     },
-    "total": 14.043739305847843,
+    "total": 13.984909388023913,
     "counts": {
      "fires": 1024,
      "cycles": 516,
@@ -1174,12 +1176,12 @@
     "parts": {
      "datapath": 0.0,
      "control": 0.0,
-     "streamers": 0.1230986802858476,
-     "crossbar": 0.13364818336895173,
+     "streamers": 0.12704857235777647,
+     "crossbar": 0.12391324726598281,
      "memory": 0.10833664,
-     "dma": 0.4374999942810005
+     "dma": 0.4387042143674723
     },
-    "total": 0.8025834979357998,
+    "total": 0.7980026739912316,
     "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 32, "writes": 0}
    },
    "background": {
@@ -1268,12 +1270,12 @@
     "parts": {
      "datapath": 0.0,
      "control": 0.0,
-     "streamers": 9.105514689451619,
-     "crossbar": 9.885853317506461,
+     "streamers": 9.39768516763368,
+     "crossbar": 9.165767582382236,
      "memory": 0.0,
-     "dma": 16.243304408799997
+     "dma": 16.14644370118285
     },
-    "total": 35.23467241575808,
+    "total": 34.709896451198766,
     "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 0}
    },
    "background": {
@@ -1287,29 +1289,29 @@
  "total": {
   "datapath": 10.709317561599999,
   "control": 0.5603060736000001,
-  "streamers": 22.511259290955802,
-  "crossbar": 21.54317052038416,
+  "streamers": 23.05822819156245,
+  "crossbar": 20.19510652249457,
   "memory": 9.4540128,
-  "dma": 34.4401328875485
+  "dma": 34.305304422469305
  },
  "program": {
   "datapath": 10.709317561599999,
   "control": 0.5603060736000001,
-  "streamers": 8.218555596843624,
-  "crossbar": 6.025588368299874,
+  "streamers": 8.306911644114154,
+  "crossbar": 5.807825336088846,
   "memory": 9.4540128,
-  "dma": 8.94341525584851
+  "dma": 8.960626674377169
  },
  "static": {
   "parts": {
    "datapath": 10.709317561599999,
    "control": 0.5574177856000001,
-   "streamers": 7.408741518366943,
-   "crossbar": 5.149665144723901,
+   "streamers": 7.471210580673756,
+   "crossbar": 4.995703386049254,
    "memory": 9.454012800000001,
-   "dma": 7.50422064724851
+   "dma": 7.53001415010431
   },
-  "total": 40.78337545753936,
+  "total": 40.71767626402732,
   "counts": {
    "fires": 2624,
    "cycles": 1028,
