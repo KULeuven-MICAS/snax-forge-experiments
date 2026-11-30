@@ -103,12 +103,13 @@ def l2_accesses(w: dict) -> tuple[int, int]:
 
 def beats(w: dict, prices: dict) -> float:
     """A SNAX-GVSoC window's L2 <-> L1 beats. Priced before the terms: its unpriced bank accesses over the
-    superbank. Priced with them (prices carry e_l2): its dma part less the floor and the copies' bursts, over e_l2."""
+    superbank. Priced with them (prices carry e_l2): its dma part less the floor and the copies' bursts, over e_l2,
+    rounded to 1e-6 so the count does not move with the run's own e_l2."""
     if "e_l2" not in prices:
         return sum(l2_accesses(w)) / SUPERBANK
     bursts = w["counters"].get("copies", {"reads": 0})["reads"]
     dma_pj = w["energy"]["parts"].get("dma", 0.0) * 1e3 - prices["floor"]["dma"] * w["cycles"]
-    return max(dma_pj - bursts * prices.get("e_dma_burst", 0.0), 0.0) / prices["e_l2"]
+    return round(max(dma_pj - bursts * prices.get("e_dma_burst", 0.0), 0.0) / prices["e_l2"], 6)
 
 
 def transfer_windows(en: dict, ge: dict, pt: str, f_dma: float) -> dict:
