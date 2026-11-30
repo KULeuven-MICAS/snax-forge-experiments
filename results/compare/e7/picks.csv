@@ -23,6 +23,10 @@ level,kernel,case,point,form,recipe,pipelined,area_um2,energy_pj,cycles_ports,ar
 2,dot,vitis,done/dot/opt_w8,,,True,4188.4,2719.0,513,1.1968,1.0613,1.0020,3499.8,2562.0,512
 2,dot,bambu,done/dot/bambu_w8,,,True,4730.3,3821.9,513,1.3516,1.4918,1.0020,3499.8,2562.0,512
 2,dot,xls,done/dot/xls_w8,,,True,3499.8,2562.0,512,1.0000,1.0000,1.0000,3499.8,2562.0,512
+2,matvec_row,forge,untiered/matvec_row/forge3nm_w8_i8_m64_n64,3nm,matvec_v3,True,3752.5,2608.2,513,1.0707,0.9886,1.0020,3504.6,2638.3,512
+2,matvec_row,vitis,untiered/matvec_row/opt_w8,,,True,4188.4,2848.1,513,1.1951,1.0795,1.0020,3504.6,2638.3,512
+2,matvec_row,bambu,untiered/matvec_row/bambu_w8,,,True,4730.3,3921.3,513,1.3498,1.4863,1.0020,3504.6,2638.3,512
+2,matvec_row,xls,untiered/matvec_row/xls_w8,,,True,3504.6,2638.3,512,1.0000,1.0000,1.0000,3504.6,2638.3,512
 3,mvt,forge,a/mvt/forge6_1nm_w8_i8_m64_n64,6_1nm,mvt_v6_1,True,22715.3,11368.9,514,0.9999,0.9328,1.0039,22717.7,12187.9,512
 3,mvt,vitis,a/mvt/opt_w8,,,True,26718.4,14747.4,513,1.1761,1.2100,1.0020,22717.7,12187.9,512
 3,mvt,bambu,a/mvt/bambu_w8,,,False,61448.7,50062.1,3072,2.7049,4.1075,6.0000,22717.7,12187.9,512

@@ -6,7 +6,7 @@ Rules:
 
 - An entry is a choice someone may want to reverse: what was decided, why, and where the detail lives. A change is written into the entry, not chained after it.
 - Entries merged into one keep all their numbers in its heading, so a cite of any of them still finds it. A number is never changed or reused; a removed entry's text is in git history.
-- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X121**.
+- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X124**.
 
 Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26, X27, X35 and X43 under "Retired" at the end.
 
@@ -423,6 +423,12 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Decided:** a forge point whose program is more than one accelerator task of one group (several jobs, groups or accelerators, a chain's `JOBS_<SINK>`, ROWS, a forked input, a copy) is driven as its program: `forge/query.py program` walks snax-forge's task list as the C backend does (default build) and checks it against the bundle's `main.c`; the TB (`sim/tb/csr_prog_seq.sv`) issues every CSR write, scalar (int32 one word, int64 two), START, wait (a group's done pulses equal its starts: the program's poll on STATUS) and BUSY_COUNTER read in that order; each wrapper port is one stream carrying its streamer tasks in program order (a container read twice is two streams; one unit run on A then B is one), each task's beats offered only once its job's START is (`sim/tb/axis_seg_src.sv`, as the streamer starts a mover with its job: offered early, a slicer takes the next job's first word and the START drops it, HCMP1 R8b). Its data: inputs drawn at their dtype from X19's seed, every other container (an intermediate, a copy's destination) from snax-forge's executor on the design point's graph (`dfg/execute.py`, `forge/query.py run`), whose outputs must equal the kernel's; a read between two writes of an element is refused. The DMA is left out: a copy between jobs (mvt_v4_1_1's and atax_v1_2's `transpose_A_T`) is not run, its destination read as the graph gives it (the copy is §C's). The window is the first START to the last run's end; expected cycles from each job's `group_counter` in program order, each job's BUSY_COUNTER against its own. The one-task points build as before. On the HLS side, a narrow point's stream element is snax-forge's dtype of the array the port carries (amends X119's `dtype` / `acc_dtype`: axpy's `y` and mvt's `x1_in` are int32 inputs), a port with an hls-exercises `params.json` `streams` entry follows it (array, lanes, beats, index; each array drawn once), `narrow_ref` checks each stream's array, scalar pins and XLS cfg fields are drawn at their dtype, and XLS's cfg widths are 32 bits for loop_count and len and the container's for a scalar. The input-toggle check is enforced only where every lane carries 64 distinct draws.
 - **Why:** tier A's forms are programs, not one task; the HLS ports of matvec_col and tier A carry arrays in their own orders, some again for every row.
 - **Where:** `power.md`, "Programs and streams entries"; `forge/README.md`; `results/compare/runs/2026-11-28_hcmp1_r8a.md`, `2026-11-29_hcmp1_r8b.md`.
+
+### X123 — E7's level 2 takes matvec's row form
+
+- **Decided:** E7's level 2 (X118) is dot and matvec's row form. The row form is each tool's dot engine as its own top, `matvec_row`, run with `len` = N / W (one int32 result a row) over an M × N matrix at m64_n64, W = 8: A row by row, p streamed again for every row, q one int32 a row (hls-exercises `bench/tier_untiered/matvec_row`, dslx-exercises `kernels/untiered/matvec_row`, forge `matvec_v3`, each row a `dot_v3` group, as dot's pick in E7 is `dot_v3`; no other forge form). matvec's column form stays out of E7: forge cannot pack its lanes at int8 (HCMP1 R8a).
+- **Why:** the paper's kernel table lists matvec at level 2; the row form is the one every tool builds as it builds dot, so it is measured at the same spec.
+- **Where:** `report/compare_e7.py` (`KERNELS`); `results/compare/README.md`; `results/compare/runs/2026-11-30_hcmp1_r11.md`.
 
 ## Cluster
 
