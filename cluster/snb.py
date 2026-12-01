@@ -525,6 +525,9 @@ def syn(c: dict, pts: dict, args) -> int:
         syn_env = synpy.dc_env(tech, res, point, sargs)
         syn_env.pop("SYN_FILELIST")
         dbs = [rdir / "macros" / f"{m}.db" for m in macros]
+        db_ok, db_rows = cl.check.db_check({m: arc.read(cl.ram_zip(m), f"{m}.db") for m in macros})
+        if not db_ok:                                      # NB (X107): DC links the lstp macros only
+            raise cl.Stop(f"a macro's .db is not the lstp one: {db_rows}")
         syn_env.update({"SYN_FLIST_TCL": str(rdir / "syn_flist.tcl"), "SYN_TOP": n.top,
                         "SYN_EXTRA_SDC": str(rdir / "cluster.sdc"), "SYN_POST_TCL": str(cl.CHECK_TCL),
                         "SYN_RAM_DBS": " ".join(str(d) for d in dbs), "SYN_IGNORE_LOAD": "1"})
