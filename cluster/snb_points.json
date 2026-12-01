@@ -1,5 +1,5 @@
 {
-  "about": "The Snitch-only clusters and their programs, read by cluster/snb.py and report/snb_report.py. A config is one of snax_cluster's cfg/snax_snitch_cluster_<n>.hjson, synthesized clock-gated as forge's cluster points (one netlist per config, netlist_sha256 the one the runs use). A run is <config>_<kernel>_<type>: the kernel's snitch-forge program at its sizes below and seed 42 on that config. n_op is the kernel's operations from its maths (a multiply-accumulate counts two), in the grammar of +, -, *, // over the sizes. A kernel with e11 false is not E11's: dma_transpose, the DMA's transposed copy alone (int8 or int64, its n_op the elements moved), measured against snax-forge's price of a copy (X95).",
+  "about": "snax_cluster's own clusters and their programs, read by cluster/snb.py and report/snb_report.py: the Snitch-only clusters (cfg/snax_snitch_cluster_<n>.hjson) and gemmx_cg, the KUL cluster with its GeMMX as it is (X124). A config is one cfg file, synthesized clock-gated as forge's cluster points (one netlist per config, netlist_sha256 the one the runs use, empty before its first DC run); its top and testbench instance follow the cfg's cluster name. A run is <config>_<kernel>_<type>: the kernel's snitch-forge program at its sizes below and seed 42 on that config. n_op is the kernel's operations from its maths (a multiply-accumulate counts two), in the grammar of +, -, *, // over the sizes. A kernel's program is the snitch-forge folder that builds it (default its name; mlp_int_small and mlp_int_b8 are mlp_int at other sizes), and a config's programs maps a program to that config's own (gemmx_cg runs mlp_int_gemmx). A kernel with e11 false is not E11's: dma_transpose, the DMA's transposed copy alone (int8 or int64, its n_op the elements moved), measured against snax-forge's price of a copy (X95), and mlp_int_b8, the MLP at batch 8, run on the RTL only.",
   "images": {"snax_cluster": "c5db84ad7bce"},
   "seed": 42,
   "types": ["int64", "i32", "i16", "i8", "int32", "int8", "u8"],
@@ -12,7 +12,17 @@
      "netlist_sha256": "c5f73fc7276e5a78c2b1ce03849404d33be60701ca21971975333532b8ce9a5f"},
     {"config": "snitch9_cg", "cfg": "cfg/snax_snitch_cluster_9.hjson", "cores": 9, "workers": 8, "syn": {"clk_gate": true},
      "srams": {"sram_d128_w256_m8": 2, "sram_d128_w39": 2, "sram_d512_w64_m8": 32},
-     "netlist_sha256": "191add787ac6b3dde34d1c0b71561df6b10f26a1c5b1b842a40ea44c662d0b19"}
+     "netlist_sha256": "191add787ac6b3dde34d1c0b71561df6b10f26a1c5b1b842a40ea44c662d0b19"},
+    {"config": "gemmx_cg", "cfg": "cfg/snax_KUL_cluster.hjson", "cores": 2, "workers": 1, "syn": {"clk_gate": true},
+     "programs": {"mlp_int": "mlp_int_gemmx"},
+     "groups": [
+      {"name": "gemmx_array", "label": "GeMMX: the array (GeMM, rescale SIMD, C and D converters) and its CSR manager",
+       "rules": [{"path": "i_snax_core_\\d+_acc_\\d+_snax_streamer_gemmX/i_snax_streamer_gemmX_(shell|csrman)_wrapper"}]},
+      {"name": "gemmx_streamer", "label": "GeMMX's streamer",
+       "rules": [{"path": "i_snax_core_\\d+_acc_\\d+_snax_streamer_gemmX/i_snax_streamer_gemmX_streamer_wrapper"}]},
+      {"name": "xdma", "label": "XDMA (idle in the MLP), with its AXI adapter", "rules": [{"path": "i_snax_core_\\d+_xdma"}]}],
+     "srams": {"sram_d128_w256_m8": 2, "sram_d128_w39": 2, "sram_d512_w64_m8": 32},
+     "netlist_sha256": "972f1980a080f08b863964d32e1f02d29cea29a548c20eda0cd67696abeabfc7"}
   ],
   "kernels": {
     "vecadd": {"sizes": {"N": 2048}, "n_op": "N"},
@@ -29,6 +39,8 @@
     "bicg":   {"sizes": {"M": 64, "N": 64}, "n_op": "4*M*N"},
     "gesummv": {"sizes": {"N": 64}, "n_op": "4*N*N+3*N"},
     "mlp_int": {"sizes": {"D0": 256, "D1": 256, "D2": 128, "D3": 16}, "n_op": "2*(D0*D1+D1*D2+D2*D3)"},
+    "mlp_int_small": {"program": "mlp_int", "sizes": {"D0": 64, "D1": 64, "D2": 64, "D3": 32}, "n_op": "2*(D0*D1+D1*D2+D2*D3)"},
+    "mlp_int_b8": {"program": "mlp_int", "sizes": {"D0": 256, "D1": 256, "D2": 128, "D3": 16, "BATCH": 8}, "n_op": "2*BATCH*(D0*D1+D1*D2+D2*D3)", "e11": false},
     "gray_blur_threshold": {"sizes": {"ROWS": 128, "COLS": 128}, "n_op": "5*ROWS*COLS+4*ROWS*(COLS-2)+5*(ROWS-2)*(COLS-2)"},
     "dma_transpose": {"sizes": {"M": 64, "N": 64}, "n_op": "M*N", "e11": false}
   }

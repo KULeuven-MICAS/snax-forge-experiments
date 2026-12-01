@@ -65,7 +65,8 @@ SOURCES = {
     # driven by cluster/cluster.py, not by `syn run`; the point's bundle zip names it
     "cluster": {"rtl": Path(os.environ.get("SYN_RTL_CLUSTER", ROOT / "rtl" / "cluster")),
                 "format": "sverilog", "clk": "clk_i", "rst": "rst_ni", "top": "snax_forge_cluster_wrapper"},
-    # the Snitch-only clusters, driven by cluster/snb.py: a cluster run with snax_cluster's own cluster file
+    # snax_cluster's own clusters, driven by cluster/snb.py: a cluster run with the cluster's own cfg file; the top
+    # is the config's wrapper (use_source's top), this one the Snitch-only clusters'
     "snb": {"rtl": Path(os.environ.get("SYN_RTL_SNB", ROOT / "rtl" / "snb")),
             "format": "sverilog", "clk": "clk_i", "rst": "rst_ni", "top": "snax_snitch_cluster_wrapper"},
 }
@@ -82,11 +83,13 @@ SOURCE = "hls"
 RTL = SOURCES["hls"]["rtl"].resolve()
 RUNS = SYN / "runs" / "hls"
 RESULTS = ROOT / "results" / "hls"
+# a cluster source's top for this invocation, when its driver names one (cluster/snb.py: the config's wrapper)
+TOP: str | None = None
 
 
-def use_source(name: str) -> None:
-    global SOURCE, RTL, RUNS, RESULTS
-    SOURCE, RTL = name, SOURCES[name]["rtl"].resolve()
+def use_source(name: str, top: str | None = None) -> None:
+    global SOURCE, RTL, RUNS, RESULTS, TOP
+    SOURCE, RTL, TOP = name, SOURCES[name]["rtl"].resolve(), top
     RUNS, RESULTS = SYN / "runs" / name, ROOT / "results" / name
 
 SCRIPT = SYN / "scripts" / "dc_syn.tcl"
@@ -441,7 +444,7 @@ def select(patterns: list[str]) -> list[str]:
 
 def top_of(point: str) -> str:
     if SOURCE in CLUSTERS:
-        return SOURCES[SOURCE]["top"]
+        return TOP or SOURCES[SOURCE]["top"]
     if SOURCE == "forge":
         return forge_json(point, "bundle.json").get("top", "")
     if SOURCE == "char":
