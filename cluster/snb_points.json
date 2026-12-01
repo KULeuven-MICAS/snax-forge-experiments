@@ -15,6 +15,12 @@
      "netlist_sha256": "191add787ac6b3dde34d1c0b71561df6b10f26a1c5b1b842a40ea44c662d0b19"},
     {"config": "gemmx_cg", "cfg": "cfg/snax_KUL_cluster.hjson", "cores": 2, "workers": 1, "syn": {"clk_gate": true},
      "programs": {"mlp_int": "mlp_int_gemmx"},
+     "groups": [
+      {"name": "gemmx_array", "label": "GeMMX: the array (GeMM, rescale SIMD, C and D converters) and its CSR manager",
+       "rules": [{"path": "i_snax_core_\\d+_acc_\\d+_snax_streamer_gemmX/i_snax_streamer_gemmX_(shell|csrman)_wrapper"}]},
+      {"name": "gemmx_streamer", "label": "GeMMX's streamer",
+       "rules": [{"path": "i_snax_core_\\d+_acc_\\d+_snax_streamer_gemmX/i_snax_streamer_gemmX_streamer_wrapper"}]},
+      {"name": "xdma", "label": "XDMA (idle in the MLP), with its AXI adapter", "rules": [{"path": "i_snax_core_\\d+_xdma"}]}],
      "srams": {"sram_d128_w256_m8": 2, "sram_d128_w39": 2, "sram_d512_w64_m8": 32},
      "netlist_sha256": "972f1980a080f08b863964d32e1f02d29cea29a548c20eda0cd67696abeabfc7"}
   ],

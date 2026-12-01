@@ -488,9 +488,9 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 
 ### X124 — The KUL cluster's GeMMX as an snb config
 
-- **Decided:** `gemmx_cg` is snax_cluster's `cfg/snax_KUL_cluster.hjson` as it is (GeMMX with its streamer, the XDMA, two cores), one gated netlist through `snb`'s four steps; a config's DC top, netlist member and testbench instance follow its cfg's cluster name. The XDMA is idle in the MLP and kept as a group of its own, so a report can give the cluster without its cells. Amends X91, whose configs were Snitch-only.
-- **Why:** GMX1's question is a compute cluster built by hand around a GeMM, as it exists; one DC run (3–4 h), and the XDMA subtracted in the report rather than a second netlist.
-- **Where:** `cluster/snb.py` (`names`), `cluster/snb_points.json`; `cluster/README.md`, "snb".
+- **Decided:** `gemmx_cg` is snax_cluster's `cfg/snax_KUL_cluster.hjson` as it is (GeMMX with its streamer, the XDMA, two cores), one gated netlist through `snb`'s four steps; a config's DC top, netlist member and testbench instance follow its cfg's cluster name. Its area groups (the GeMMX array with its CSR manager, its streamer, the XDMA) are its own in `snb_points.json`, ahead of `groups.json`'s, and E11 sums them into two more coarse parts, accelerator and xdma, so a report gives the cluster without the XDMA's cells (idle in the MLP). Its netlist linked the lstp macros, the Snitch-only ones the hp (598 µm² apart, not synthesized again); PT prices the lstp ones for all. Amends X91, whose configs were Snitch-only.
+- **Why:** GMX1's question is a compute cluster built by hand around a GeMM, as it exists; one DC run (55 min), and the XDMA subtracted in the report rather than a second netlist.
+- **Where:** `cluster/snb.py` (`names`), `cluster/snb_points.json`, `report/snb_report.py` (`config_groups`, `COARSE`); `cluster/README.md`, "snb"; `results/snb/runs/2026-12-01_gmx1_r3a.md`.
 
 ### X95 — A copy's energy against D184
 

@@ -19,6 +19,7 @@ import snb_report as sr  # noqa: E402
 
 arc, cb, tree = sr.arc, sr.cb, sr.tree
 CFG = json.loads(sr.GROUPS.read_text())
+PTS = json.loads(sr.POINTS.read_text())
 COMMITTED = ROOT / "results" / "snb" / "nangate45"
 
 POWER = """                        Internal             Switching            Leakage              Total
@@ -60,7 +61,7 @@ def test_rounded():
 def test_coarse():
     areas = {g["name"]: 1.0 for g in CFG["groups"]}
     p = sr.coarse(areas)
-    assert p == {"memory": 2.0, "interconnect": 1.0, "cores": 4.0, "rest": 4.0}
+    assert p == {"memory": 2.0, "interconnect": 1.0, "cores": 4.0, "accelerator": 0.0, "xdma": 0.0, "rest": 4.0}
     assert sum(p.values()) + len(sr.NONE_HERE) == len(areas)      # every group once, the accelerator's in none
     try:
         sr.coarse({**areas, "new_group": 1.0})
@@ -86,10 +87,23 @@ def test_committed_snitch9():
     assert round(a["groups_um2"]["tcdm_interconnect"]) == 54565 and round(a["total_um2"]) == 1185665
     assert a["sum_check"]["ok"] and a["accelerator_groups"]["ok"]
     assert {k: round(v) for k, v in a["parts_um2"].items()} == {
-        "memory": 486391, "interconnect": 54565, "cores": 398964, "rest": 245744}
+        "memory": 486391, "interconnect": 54565, "cores": 398964, "accelerator": 0, "xdma": 0, "rest": 245744}
     assert round(a["groups_um2"]["acc_interface"]) == 14358         # the cores' SNAX CSR translators, in rest
     row = next(r for r in sr.read_csv(COMMITTED / "synth_dc.csv") if r["point"] == "snitch9_cg")
     assert abs(a["groups_um2"]["tcdm_banks"] + a["groups_um2"]["icache_macros"] - float(row["macro_um2"])) < 1.0
+
+
+def test_committed_gemmx():
+    # gemmx_cg's own groups (snb_points.json) ahead of groups.json's: the GeMMX shell and CSR manager, its streamer
+    # and the XDMA in their parts, forge's accelerator groups empty, the parts adding up (X124)
+    c = next(x for x in PTS["configs"] if x["config"] == "gemmx_cg")
+    z = COMMITTED / "reports" / "gemmx_cg.zip"
+    a = sr.config_area(tree.parse(arc.read_text(z, "area_hierarchy.rpt", errors="replace")), sr.config_groups(CFG, c))
+    assert round(a["total_um2"]) == 1673186 and a["sum_check"]["ok"] and a["accelerator_groups"]["ok"]
+    g = {k: round(v) for k, v in a["groups_um2"].items()}
+    assert (g["gemmx_array"], g["gemmx_streamer"], g["xdma"]) == (347078, 137112, 178669)  # shell 342 837 + CSR manager 4 240
+    assert round(a["parts_um2"]["accelerator"]) == 484189 and round(a["parts_um2"]["xdma"]) == 178669
+    assert sr.config_groups(CFG, {})["groups"] == CFG["groups"]           # the Snitch-only configs: groups.json's
 
 
 def test_leakage():
@@ -104,13 +118,10 @@ def test_leakage():
 
 
 def test_report_end_to_end():
-    # runs.csv, power_pt.csv and a power report zip made up, the Snitch-only configs' committed DC reports copied in
-    # (gemmx_cg's groups are not mapped yet, X124)
+    # runs.csv, power_pt.csv and a power report zip made up, the committed DC reports copied in
     with tempfile.TemporaryDirectory() as d:
         res = Path(d)
-        (res / "reports").mkdir()
-        for c in ("snitch1_cg", "snitch5_cg", "snitch9_cg"):
-            shutil.copy(COMMITTED / "reports" / f"{c}.zip", res / "reports")
+        shutil.copytree(COMMITTED / "reports", res / "reports")
         shutil.copy(COMMITTED / "synth_dc.csv", res / "synth_dc.csv")
         with (res / "runs.csv").open("w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=["run", "config", "kernel", "type", "sizes", "workers", "n_op",
@@ -132,8 +143,9 @@ def test_report_end_to_end():
                   {"2_run/power.rpt": POWER.encode(), "2_run/units.rpt": UNITS.encode()})
         sr.results = lambda tech: res          # noqa: E731  the made-up folder in place of results/snb/<tech>
         rep = sr.report("nangate45")
-        assert list(rep["configs"]) == ["snitch1_cg", "snitch5_cg", "snitch9_cg"]
-        assert all(c["synth_dc"]["ok"] for c in rep["configs"].values())
+        assert list(rep["configs"]) == ["snitch1_cg", "snitch5_cg", "snitch9_cg", "gemmx_cg"]
+        assert all(c["synth_dc"]["ok"] and c["sum_check"]["ok"] and c["accelerator_groups"]["ok"]
+                   for c in rep["configs"].values())
         assert list(rep["runs"]) == ["snitch9_cg_dot_int64"]          # the failed RTL run is left out
         r = rep["runs"]["snitch9_cg_dot_int64"]
         assert (r["n_op"], r["c_run"], r["c_run_gls"], r["window_cycles"]) == (4096, 11944, 11944, 11950)
@@ -142,7 +154,8 @@ def test_report_end_to_end():
         assert close(r["e_run_macro_pj"], 30.0 * 11950)
         assert close(r["e_leak_pj"], 93042.96 * 11950 * 10 / 1000)    # µW x cycles x ns, in pJ
         md = sr.markdown(rep)
-        assert "| snitch9_cg | 1,185,665 | 486,391 | 54,565 | 398,964 | 245,744 | yes |" in md
+        assert "| snitch9_cg | 1,185,665 | 486,391 | 54,565 | 398,964 | 0 | 0 | 245,744 | yes |" in md
+        assert "| gemmx_cg | 1,673,186 | 486,677 | 107,771 | 142,405 | 484,189 | 178,669 | 273,474 | yes |" in md
         assert "| snitch9_cg_dot_int64 | 4096 | 11944 | 11944 | 0.0289 | 2390.00 | 0.00171 | 11118.63 |" in md, md
 
 

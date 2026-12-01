@@ -168,13 +168,15 @@ Left out against a forge point (X91): the plain RTL run beside the macro run, D1
 
 `report/snb_report.py` reads the committed results only and writes `results/snb/nangate45/e11.json` (`--md` prints the tables).
 
-- **Area,** $A$: DC's total of the config, and its groups (`groups.json`, the logarithmic interconnect's rule included) in four coarse parts that add up to it; forge's four accelerator groups must be empty here.
+- **Area,** $A$: DC's total of the config, and its groups in coarse parts that add up to it: `groups.json`'s (the logarithmic interconnect's rule included), after the config's own `groups` in `snb_points.json`, which match first (`gemmx_cg`'s GeMMX array with its CSR manager, its streamer and the XDMA, X124). Forge's four accelerator groups must be empty here; the accelerator and XDMA parts are 0 on the Snitch-only clusters. The cluster less the XDMA is its total less the XDMA part, its cells alone: its ports on the wide interconnect stay in `axi`. The Snitch-only netlists linked the hp macros, `gemmx_cg`'s the lstp ones (X107), 598 µm² less over the same 36 macros; PT prices the lstp macros for every config.
 
 | Part | Groups |
 |---|---|
 | memory | `tcdm_banks`, `tcdm_logic` |
 | interconnect | `tcdm_interconnect` |
 | cores | `cores` (with the shared mul/div), `icache_macros`, `icache_logic`, `peripherals` |
+| accelerator | `gemmx_array` (GeMMX's shell and CSR manager), `gemmx_streamer` |
+| xdma | `xdma` (with its AXI adapter) |
 | rest | `dma`, `axi`, `others`, `acc_interface` (the cores' SNAX CSR translators, 1,595 µm² per core) |
 
 - **Operations,** $n_\text{op}$: from the kernel's maths at its sizes (`snb_points.json`'s `n_op`), never from instructions, so the extra instructions int64 takes on RV32 are cost and not work; a multiply-accumulate counts two.
