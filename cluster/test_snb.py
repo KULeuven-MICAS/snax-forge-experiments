@@ -45,6 +45,8 @@ def test_n_op_table():
             "rowsum": 16 * 127, "matvec": 2 * 16 * 512, "matadd": 32 * 64, "mvt": 4 * 64 * 64,
             "atax": 4 * 64 * 64, "bicg": 4 * 64 * 64, "gesummv": 4 * 64 * 64 + 3 * 64,
             "mlp_int": 2 * (256 * 256 + 256 * 128 + 128 * 16),
+            # gray 5 a pixel, each blur 4 a pixel of its output, the threshold 1
+            "gray_blur_threshold": 5 * 128 * 128 + 4 * 128 * 126 + 5 * 126 * 126,
             "dma_transpose": 64 * 64}  # the elements the copy moves (X95), not E11's
     got = {k: snb.n_op(v["n_op"], v["sizes"]) for k, v in PTS["kernels"].items()}
     assert got == want, got
