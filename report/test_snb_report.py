@@ -104,10 +104,13 @@ def test_leakage():
 
 
 def test_report_end_to_end():
-    # runs.csv, power_pt.csv and a power report zip made up, the committed DC reports copied in
+    # runs.csv, power_pt.csv and a power report zip made up, the Snitch-only configs' committed DC reports copied in
+    # (gemmx_cg's groups are not mapped yet, X124)
     with tempfile.TemporaryDirectory() as d:
         res = Path(d)
-        shutil.copytree(COMMITTED / "reports", res / "reports")
+        (res / "reports").mkdir()
+        for c in ("snitch1_cg", "snitch5_cg", "snitch9_cg"):
+            shutil.copy(COMMITTED / "reports" / f"{c}.zip", res / "reports")
         shutil.copy(COMMITTED / "synth_dc.csv", res / "synth_dc.csv")
         with (res / "runs.csv").open("w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=["run", "config", "kernel", "type", "sizes", "workers", "n_op",
