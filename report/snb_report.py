@@ -4,7 +4,8 @@
     pixi run snb-report [--tech nangate45] [--md]
 
 Per config of cluster/snb_points.json with its DC reports (results/snb/<tech>/reports/<config>.zip), the area in
-cluster/groups.json's groups summed into four coarse parts (COARSE). Per run of results/snb/<tech>/runs.csv with
+cluster/groups.json's groups, after the config's own groups (gemmx_cg's GeMMX and XDMA), summed into coarse parts
+(COARSE). Per run of results/snb/<tech>/runs.csv with
 a PASS RTL run, n_op from its kernel's maths, C_run (the plain RTL run's `cycles run`) and eta_A; where
 power_pt.csv has the run window, E_run (its dynamic energy), eta_E and, as a side number, E_leak from the window's
 power.rpt (X92). Writes results/snb/<tech>/e11.json; --md prints the tables. The measures are in cluster/README.md,
@@ -32,6 +33,8 @@ T_CLK_NS = 10.0
 COARSE = {"memory": ("tcdm_banks", "tcdm_logic"),
           "interconnect": ("tcdm_interconnect",),
           "cores": ("cores", "icache_macros", "icache_logic", "peripherals"),
+          "accelerator": ("gemmx_array", "gemmx_streamer"),   # a config's own groups (snb_points.json), 0 elsewhere
+          "xdma": ("xdma",),
           "rest": ("dma", "axi", "others", "acc_interface")}
 NONE_HERE = ("acc_datapath", "acc_control", "acc_csr", "streamers")     # forge's accelerator: zero in these clusters
 SUM_TOL_UM2 = 1.0
@@ -40,12 +43,18 @@ NUM = r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?"
 
 # ---------------------------------------------------------------- area
 def coarse(areas: dict[str, float]) -> dict[str, float]:
-    """groups.json's groups summed into COARSE's four parts; every group in exactly one part or in NONE_HERE."""
+    """The groups summed into COARSE's parts; every group in exactly one part or in NONE_HERE, a part's group
+    that the config does not have counting 0."""
     named = [g for gs in COARSE.values() for g in gs] + list(NONE_HERE)
     left = sorted(set(areas) - set(named))
     if left or len(named) != len(set(named)):
         raise ValueError(f"groups not in exactly one coarse part: {left or 'a group twice'}")
-    return {k: sum(areas[g] for g in gs) for k, gs in COARSE.items()}
+    return {k: sum(areas.get(g, 0.0) for g in gs) for k, gs in COARSE.items()}
+
+
+def config_groups(cfg: dict, c: dict) -> dict:
+    """groups.json with a config's own groups (snb_points.json's `groups`) ahead of its own, so they match first."""
+    return {**cfg, "groups": c.get("groups", []) + cfg["groups"]}
 
 
 def config_area(rows: list[dict], cfg: dict) -> dict:
@@ -126,7 +135,7 @@ def report(tech: str) -> dict:
         z = res / "reports" / f"{c['config']}.zip"
         if not z.is_file():
             continue
-        a = config_area(tree.parse(arc.read_text(z, "area_hierarchy.rpt", errors="replace")), cfg)
+        a = config_area(tree.parse(arc.read_text(z, "area_hierarchy.rpt", errors="replace")), config_groups(cfg, c))
         row = syn.get(c["config"])
         if row is not None:
             a["synth_dc"] = {"area_um2": float(row["area_um2"]), "macro_um2": float(row["macro_um2"]),
@@ -161,12 +170,12 @@ def _g(x: float | None) -> str:
 
 
 def markdown(rep: dict) -> str:
-    out = ["### Area", "", "| config | total µm² | memory | interconnect | cores | rest | parts add up |",
-           "|---|---|---|---|---|---|---|"]
+    out = ["### Area", "", "| config | total µm² | " + " | ".join(COARSE) + " | parts add up |",
+           "|---|---|" + "---|" * len(COARSE) + "---|"]
     for name, c in rep["configs"].items():
         p = c["parts_um2"]
-        out.append(f"| {name} | {_n(c['total_um2'])} | {_n(p['memory'])} | {_n(p['interconnect'])} | "
-                   f"{_n(p['cores'])} | {_n(p['rest'])} | {'yes' if c['sum_check']['ok'] else 'NO'} |")
+        out.append(f"| {name} | {_n(c['total_um2'])} | " + " | ".join(_n(p[k]) for k in COARSE)
+                   + f" | {'yes' if c['sum_check']['ok'] else 'NO'} |")
     out += ["", "### Runs", "", f"$t_\\text{{clk}}$ = {rep['t_clk_ns']:g} ns; C_run is the plain RTL run's run section.",
             "", "| run | n_op | C_run | GLS C_run | η_A (GOPS/mm²) | E_run (nJ) | η_E (op/pJ) | E_leak (nJ) |",
             "|---|---|---|---|---|---|---|---|"]

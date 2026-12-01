@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cluster/snb.py - snax_cluster's Snitch-only clusters through the cluster flow, `pixi run snb <step> <name>`.
+"""cluster/snb.py - snax_cluster's own clusters (Snitch-only, and the KUL cluster) through the cluster flow, `pixi run snb <step> <name>`.
 
   pixi run snb rtl <run> [--allow-branch]        the run's plain and quiet ELF, then the plain one on the RTL with macros
   pixi run snb syn <config> [--cores N] [--again] [--allow-branch]   DC on the whole cluster (a kept netlist adopted)
@@ -31,6 +31,7 @@ import signal
 import subprocess
 import sys
 import time
+import traceback
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -47,12 +48,7 @@ RUN_ZIPS = ROOT / "sim" / "runs" / "snb" / TECH
 TMP = ROOT / "tmp" / "snb"
 RESULTS = ROOT / "results" / "snb" / TECH
 RUNS_CSV = RESULTS / "runs.csv"
-TOP = synpy.SOURCES["snb"]["top"]                       # snax_snitch_cluster_wrapper
-NETLIST = f"out/{TOP}_mapped.v"
-TB_TOP = "tb_bin/i_dut/i_snax_snitch_cluster"           # the wrapper's instance in the testbench
-WRAP = "/" + TB_TOP
 APPS = "sw/apps/snitch-forge"                           # under snax_cluster's target/snitch_cluster
-SITE = pw.Site("snb pwr", RUN_ZIPS, TMP, NETLIST, TB_TOP, RESULTS / "power_pt.csv", RESULTS / "power_reports")
 TIMEOUT = {"rtl-gen": 3600, "clustergen": 600, "sw": 1800, "vsim_preparation": 1800, "vsim_build": 4 * 3600,
            "run": 8 * 3600, "gen-syn": 1800, "clean": 600}
 SUCCESS, FAILURE = "[SUCCESS] Program finished successfully", "[FAILURE]"
@@ -62,6 +58,35 @@ RUN_COLUMNS = ["run", "config", "kernel", "type", "sizes", "workers", "n_op",
                "gls_status", "gls_dma_in", "gls_run", "gls_dma_out", "gls_compute", "gls_errors", "gls_run_diff",
                "elf_sha256", "quiet_elf_sha256", "netlist_sha256", "snax_cluster_commit", "rtl_date", "gls_date"]
 GLS_COLUMNS = [c for c in RUN_COLUMNS if c.startswith("gls_")] + ["netlist_sha256"]
+
+
+# ---------------------------------------------------------------- a config's cluster
+def cluster_name(cfg_text: str) -> str:
+    """The cluster's name in a snax_cluster cfg file: its first `name:` line, cluster.name."""
+    m = re.search(r'^\s*name:\s*"(\w+)"', cfg_text, re.M)
+    if m is None:
+        raise ValueError("no name: line")
+    return m.group(1)
+
+
+def names(c: dict) -> SimpleNamespace:
+    """What a config's cluster name fixes (snax_cluster's testharness.sv.tpl and snitch_cluster_wrapper.sv.tpl): the
+    wrapper (DC's top), the netlist's member in the DC run zip and the wrapper's instance in the testbench. The name
+    is the cfg file's cluster.name, read from snax_cluster."""
+    cfg = TB_DIR / c["cfg"]
+    if not cfg.is_file():
+        sys.exit(f"no {cfg}: set SNAX_CLUSTER to a snax_cluster checkout")
+    return names_of(cluster_name(cfg.read_text()))
+
+
+def names_of(cluster: str) -> SimpleNamespace:
+    top, tb = f"{cluster}_wrapper", f"tb_bin/i_dut/i_{cluster}"
+    return SimpleNamespace(cluster=cluster, top=top, netlist=f"out/{top}_mapped.v", tb_top=tb, wrap="/" + tb)
+
+
+def site(n: SimpleNamespace) -> pw.Site:
+    """Where part 2 of snb pwr reads and writes, for a config's names."""
+    return pw.Site("snb pwr", RUN_ZIPS, TMP, n.netlist, n.tb_top, RESULTS / "power_pt.csv", RESULTS / "power_reports")
 
 
 # ---------------------------------------------------------------- points (cluster/test_snb.py)
@@ -92,8 +117,15 @@ def config_of(pts: dict, name: str) -> dict:
     return cs[name]
 
 
+def program_of(c: dict, k: dict, kernel: str) -> str:
+    """The snitch-forge folder that builds a kernel on a config: the kernel's program (default its name), unless
+    the config's programs maps that program to one of its own (gemmx_cg's mlp_int_gemmx)."""
+    prog = k.get("program", kernel)
+    return c.get("programs", {}).get(prog, prog)
+
+
 def run_of(pts: dict, name: str) -> dict:
-    """<config>_<kernel>_<type> as a run: the config, the kernel's sizes and n_op, the seed."""
+    """<config>_<kernel>_<type> as a run: the config, the kernel's program, sizes and n_op, the seed."""
     for c in pts["configs"]:
         rest = name.removeprefix(c["config"] + "_")
         if rest == name or "_" not in rest:
@@ -102,7 +134,8 @@ def run_of(pts: dict, name: str) -> dict:
         if kernel not in pts["kernels"] or typ not in pts["types"]:
             break
         k = pts["kernels"][kernel]
-        return {"run": name, "config": c, "kernel": kernel, "type": typ, "sizes": dict(k["sizes"]),
+        return {"run": name, "config": c, "kernel": kernel, "program": program_of(c, k, kernel), "type": typ,
+                "sizes": dict(k["sizes"]),
                 "n_op": n_op(k["n_op"], k["sizes"]), "seed": pts["seed"]}
     sys.exit(f"{name!r} is not <config>_<kernel>_<type> of {POINTS.name} (configs "
              f"{', '.join(c['config'] for c in pts['configs'])}; kernels {', '.join(pts['kernels'])}; types "
@@ -121,8 +154,8 @@ def make_args(r: dict) -> str:
 
 
 def data_line(r: dict) -> str:
-    """data.h's first line for the run (snitch_forge_data.py's write)."""
-    return f"// {r['kernel']}'s data, generated by datagen.py: {size_text(r['sizes'])}, TYPE={r['type']}, seed {r['seed']}"
+    """data.h's first line for the run (snitch_forge_data.py's write), which names the program."""
+    return f"// {r['program']}'s data, generated by datagen.py: {size_text(r['sizes'])}, TYPE={r['type']}, seed {r['seed']}"
 
 
 # ---------------------------------------------------------------- the program's output (cluster/test_snb.py)
@@ -155,9 +188,9 @@ def parse_output(text: str) -> dict:
 
 
 def program_checks(out: dict, r: dict) -> dict:
-    """The run's gates: [SUCCESS] and no [FAILURE], errors 0, the header the run's (kernel, type, sizes, workers),
+    """The run's gates: [SUCCESS] and no [FAILURE], errors 0, the header the run's (program, type, sizes, workers),
     the three sections' cycles, one compute line per worker."""
-    want = {"kernel": r["kernel"], "type": r["type"], "sizes": r["sizes"], "workers": r["config"]["workers"]}
+    want = {"kernel": r["program"], "type": r["type"], "sizes": r["sizes"], "workers": r["config"]["workers"]}
     ok = lambda b: "PASS" if b else "FAIL"  # noqa: E731
     return {"success": {"status": ok(out["success"] and not out["failure"]), "success": out["success"],
                         "failure": out["failure"]},
@@ -307,15 +340,17 @@ def fail_note(res: dict, e: Exception, step: str, name: str, work: Path) -> None
         res["failed"] = str(e)
         print(f"snb {step} {name}: FAIL: {e}", flush=True)
     else:
+        where = traceback.format_exception(e)
         res["failed"] = f"driver: {e!r}"
-        print(f"snb {step} {name}: FAIL in the driver: {e!r}", flush=True)
+        res["failed_tail"] = "".join(where[-TAIL:])
+        print(f"snb {step} {name}: FAIL in the driver: {e!r}\n{res['failed_tail']}", flush=True)
 
 
 # ---------------------------------------------------------------- rtl
 def build_sw(steps, r: dict, work: Path, repos: dict, images: dict) -> dict:
     """The run's plain and quiet ELF in snax_cluster's image, right after the config's own runtime (make clean-sw,
     make sw), into rtl/snb/<run>.zip with data.h, the marks' legend and provenance.json; copied to work/sw/."""
-    k, cfg, args = r["kernel"], r["config"]["cfg"], make_args(r)
+    k, cfg, args = r["program"], r["config"]["cfg"], make_args(r)
     cmd = "\n".join([f"make clean-sw CFG_OVERRIDE={cfg}", f"make sw CFG_OVERRIDE={cfg}",
                      f"make -C {APPS}/{k} {args}", f"make -C {APPS}/{k} {args} QUIET=1"])
     log = steps.image("sw", "snax_cluster", TB_DIR, cmd, TIMEOUT["sw"])
@@ -331,7 +366,8 @@ def build_sw(steps, r: dict, work: Path, repos: dict, images: dict) -> dict:
     (work / "sw").mkdir()
     for n, f in files.items():
         shutil.copy(f, work / "sw" / n)
-    prov = {"run": r["run"], "config": r["config"]["config"], "cfg": cfg, "kernel": k, "type": r["type"],
+    prov = {"run": r["run"], "config": r["config"]["config"], "cfg": cfg, "kernel": r["kernel"], "program": k,
+            "type": r["type"],
             "sizes": r["sizes"], "seed": r["seed"], "command": cmd, "snax_cluster_commit": repos["snax_cluster"],
             "image": images["snax_cluster"], "image_id": images["snax_cluster_id"],
             "elf_sha256": sha(files["plain.elf"].read_bytes()), "quiet_elf_sha256": sha(files["quiet.elf"].read_bytes()),
@@ -360,8 +396,9 @@ def rtl(r: dict, pts: dict, args) -> int:
            "images": {k: images[k] for k in ("snax_cluster", "snax_cluster_id")}}
     out = None
     try:
-        res["sw"] = build_sw(steps, r, work, repos, images)
+        # rtl-gen first: an accelerator's library headers (sw/snax/<lib>/include) are rtl-gen's, and make sw needs them
         impl, macros = memories(steps, work, c)
+        res["sw"] = build_sw(steps, r, work, repos, images)
         q = shlex.quote
         opts = f" SRAM_IMPL={q(str(impl))} SRAM_MODELS={q(str(work / 'mem' / 'sram_models.f'))}"
         steps.image("vsim_preparation", "snax_cluster", TB_DIR, f"make vsim_preparation CFG_OVERRIDE={c['cfg']}{opts}",
@@ -434,9 +471,10 @@ def syn_row(config: str) -> dict | None:
 def adoptable(z: Path, c: dict) -> tuple[bool, str]:
     """A kept DC run is used as it is when its netlist is the config's netlist_sha256, its row is ok and snax_cluster
     changed no RTL since its commit."""
-    if not arc.has(z, NETLIST) or not arc.has(z, "tech.json"):
-        return False, f"no {NETLIST} in {z.relative_to(ROOT)}"
-    got = sha(arc.read(z, NETLIST))
+    netlist = names(c).netlist
+    if not arc.has(z, netlist) or not arc.has(z, "tech.json"):
+        return False, f"no {netlist} in {z.relative_to(ROOT)}"
+    got = sha(arc.read(z, netlist))
     if got != c["netlist_sha256"]:
         return False, f"its netlist {got[:12]} is not {POINTS.name}'s {c['netlist_sha256'][:12]}"
     row = syn_row(c["config"])
@@ -452,8 +490,8 @@ def adoptable(z: Path, c: dict) -> tuple[bool, str]:
 def syn(c: dict, pts: dict, args) -> int:
     signal.signal(signal.SIGTERM, cl._sigterm)
     repos, images = check_sc(args.allow_branch), with_ids(pts["images"])
-    point = c["config"]
-    synpy.use_source("snb")
+    point, n = c["config"], names(c)
+    synpy.use_source("snb", top=n.top)
     z = synpy.run_zip(TECH, point, synpy.DEFAULT_CLOCK)
     if not args.again:
         ok, why = adoptable(z, c)
@@ -490,7 +528,10 @@ def syn(c: dict, pts: dict, args) -> int:
         syn_env = synpy.dc_env(tech, res, point, sargs)
         syn_env.pop("SYN_FILELIST")
         dbs = [rdir / "macros" / f"{m}.db" for m in macros]
-        syn_env.update({"SYN_FLIST_TCL": str(rdir / "syn_flist.tcl"), "SYN_TOP": TOP,
+        db_ok, db_rows = cl.check.db_check({m: arc.read(cl.ram_zip(m), f"{m}.db") for m in macros})
+        if not db_ok:                                      # NB (X107): DC links the lstp macros only
+            raise cl.Stop(f"a macro's .db is not the lstp one: {db_rows}")
+        syn_env.update({"SYN_FLIST_TCL": str(rdir / "syn_flist.tcl"), "SYN_TOP": n.top,
                         "SYN_EXTRA_SDC": str(rdir / "cluster.sdc"), "SYN_POST_TCL": str(cl.CHECK_TCL),
                         "SYN_RAM_DBS": " ".join(str(d) for d in dbs), "SYN_IGNORE_LOAD": "1"})
         if c.get("syn", {}).get("clk_gate"):
@@ -535,7 +576,7 @@ def syn(c: dict, pts: dict, args) -> int:
     if row is None:
         print(f"snb syn {point}: FAIL: {why or 'stopped'} ({total:.0f} s)", flush=True)
         return 1
-    got = sha(arc.read(z, NETLIST)) if arc.has(z, NETLIST) else None
+    got = sha(arc.read(z, n.netlist)) if arc.has(z, n.netlist) else None
     print(f"snb syn {point}: {row['status']}, area {row['area_um2']} um2 (macros {row['macro_um2']} um2: "
           f"{row['macros']}), slack {row['slack_ns']} ns, errors {row['errors']}; DC {steps.times.get('dc', 0):.0f} s, "
           f"total {total:.0f} s; netlist {got}", flush=True)
@@ -565,11 +606,12 @@ def preflight(r: dict, pts: dict, args, need_gls: bool = False) -> dict:
     for m, key in (("plain.elf", "elf_sha256"), ("quiet.elf", "quiet_elf_sha256")):
         if sha(arc.read(elfz, m)) != prov[key] or rtl_res["sw"][key] != prov[key]:
             sys.exit(f"{m} of {elfz.relative_to(ROOT)} is not the one rtl/ built and ran: run pixi run snb rtl {name}")
-    synpy.use_source("snb")
+    n = names(c)
+    synpy.use_source("snb", top=n.top)
     synz = synpy.run_zip(TECH, c["config"], synpy.DEFAULT_CLOCK)
-    if not arc.has(synz, NETLIST):
-        sys.exit(f"no {NETLIST} in {synz.relative_to(ROOT)}: run pixi run snb syn {c['config']}")
-    netlist_sha = sha(arc.read(synz, NETLIST))
+    if not arc.has(synz, n.netlist):
+        sys.exit(f"no {n.netlist} in {synz.relative_to(ROOT)}: run pixi run snb syn {c['config']}")
+    netlist_sha = sha(arc.read(synz, n.netlist))
     if netlist_sha != c["netlist_sha256"]:
         sys.exit(f"the netlist in {synz.relative_to(ROOT)} is {netlist_sha}, not {POINTS.name}'s {c['config']} "
                  f"netlist_sha256: set it there if this netlist is the one to use")
@@ -583,7 +625,7 @@ def preflight(r: dict, pts: dict, args, need_gls: bool = False) -> dict:
     cells = pwr.cell_model(TECH)
     if not cells.is_file():
         sys.exit(f"no cell models at {cells}")
-    return {"repos": repos, "images": images, "runz": runz, "elfz": elfz, "rtl": rtl_res, "gls": gls_res,
+    return {"names": n, "repos": repos, "images": images, "runz": runz, "elfz": elfz, "rtl": rtl_res, "gls": gls_res,
             "prov": prov, "synz": synz, "netlist_sha": netlist_sha, "quiet_sha": prov["quiet_elf_sha256"],
             "netlist_commit": dc["snax_cluster_commit"], "cells": cells}
 
@@ -596,9 +638,10 @@ def build_netlist(steps, work: Path, r: dict, pre: dict) -> tuple[Path, dict]:
     (work / "sw").mkdir()
     for m in ("plain.elf", "quiet.elf", "obs_marks.json"):
         (work / "sw" / m).write_bytes(arc.read(pre["elfz"], m))
-    netlist = work / "netlist" / Path(NETLIST).name
+    n = pre["names"]
+    netlist = work / "netlist" / Path(n.netlist).name
     netlist.parent.mkdir()
-    netlist.write_bytes(arc.read(pre["synz"], NETLIST))
+    netlist.write_bytes(arc.read(pre["synz"], n.netlist))
     impl, _ = memories(steps, work, r["config"])
     if impl.read_bytes() != arc.read(pre["runz"], "rtl/tc_sram_impl.sv"):
         raise cl.Stop(f"{impl} differs from rtl/tc_sram_impl.sv in {pre['runz'].relative_to(ROOT)}")
@@ -616,11 +659,11 @@ def build_netlist(steps, work: Path, r: dict, pre: dict) -> tuple[Path, dict]:
         keep_vsim_logs(work / "build")
     cell_names = set(re.findall(r"^\s*module\s+(\w+)", cells.read_text(errors="replace"), re.M))
     vopt, vlog = cl._text(work / "build" / "vopt.log"), cl._text(work / "build" / "vlog.log")
-    sw = cl.swap_check(vopt, vlog, "", netlist, cell_names, top=TOP)
+    sw = cl.swap_check(vopt, vlog, "", netlist, cell_names, top=n.top)
     if sw["status"] != "PASS":
         raise cl.StepFailed("swap", work / "build" / "vopt.log", f"the netlist did not take the RTL's place: "
                             f"{ {k: v for k, v in sw.items() if k != 'vopt_command'} }")
-    print(f"  swap                         PASS: {TOP} from {sw['wrapper_from']}, {sw['cells_loaded']} cells, "
+    print(f"  swap                         PASS: {n.top} from {sw['wrapper_from']}, {sw['cells_loaded']} cells, "
           f"{sw['netlist_modules_loaded']} netlist modules", flush=True)
     return netlist, sw
 
@@ -639,7 +682,7 @@ def gls(r: dict, pts: dict, args) -> int:
     t0 = time.monotonic()
     res = {"run": name, "config": r["config"]["config"], "tech": TECH, "status": "FAIL", "failed": None, **repos,
            "snax_cluster_commit": repos["snax_cluster"],
-           "netlist": {"zip": str(pre["synz"].relative_to(ROOT)), "member": NETLIST, "sha256": pre["netlist_sha"],
+           "netlist": {"zip": str(pre["synz"].relative_to(ROOT)), "member": pre["names"].netlist, "sha256": pre["netlist_sha"],
                        "snax_cluster_commit": pre["netlist_commit"]},
            "elf_sha256": pre["prov"]["elf_sha256"], "cells": str(pre["cells"]),
            "images": {k: pre["images"][k] for k in ("snax_cluster", "snax_cluster_id")}}
@@ -708,7 +751,7 @@ def part1_head(name: str, pre: dict, marks: list[dict]) -> dict:
     repos = pre["repos"]
     return {"point": name, "tech": TECH, "part": 1, "status": "FAIL", "failed": None, **repos,
             "snax_cluster_commit": repos["snax_cluster"],
-            "netlist": {"zip": str(pre["synz"].relative_to(ROOT)), "member": NETLIST, "sha256": pre["netlist_sha"]},
+            "netlist": {"zip": str(pre["synz"].relative_to(ROOT)), "member": pre["names"].netlist, "sha256": pre["netlist_sha"]},
             "netlist_snax_cluster_commit": pre["netlist_commit"],
             "snax_forge_experiments_commit": cl.git(ROOT, "rev-parse", "HEAD").stdout.strip(),
             "elf_sha256": pre["prov"]["elf_sha256"], "quiet_elf_sha256": pre["quiet_sha"], "cells": str(pre["cells"]),
@@ -738,10 +781,10 @@ def part1(r: dict, pre: dict) -> dict:
         netlist, sw = build_netlist(steps, work, r, pre)
         res["swap"] = {k: v for k, v in sw.items() if k != "vopt_command"}
         res["seconds"]["setup_and_build"] = round(time.monotonic() - t, 1)
-        scopes = pwr.scopes(netlist, TOP)
-        adds = pw.vcd_add_lines(scopes, WRAP)
+        scopes = pwr.scopes(netlist, pre["names"].top)
+        adds = pw.vcd_add_lines(scopes, pre["names"].wrap)
         (pdir / "vcd_add.do").write_text("\n".join(adds) + "\n")
-        (pdir / "pwr.do").write_text(pw.do_file(pdir, chk["mark"], WRAP))
+        (pdir / "pwr.do").write_text(pw.do_file(pdir, chk["mark"], pre["names"].wrap))
         res["scopes"] = {"vcd_add": len(adds), "design_scopes": len(scopes), "escaped": sum("\\" in s for s in scopes)}
         script = (TB_DIR / "bin" / "snitch_cluster.vsim").read_text()
         (pdir / "vsim_cmd.sh").write_text(pw.vsim_command(script, pdir / "pwr.do", work / "sw" / "quiet.elf"))
@@ -784,7 +827,7 @@ def part1(r: dict, pre: dict) -> dict:
             raise cl.StepFailed("vcd scopes", vtxt, f"{h['scopes']} $scope in dut.vcd, not {want}: a vcd add missed")
         res["vcd2saif"] = (subprocess.run([pwr.tool("vcd2saif"), "-help"], capture_output=True, text=True,
                                           check=False).stdout.splitlines() or ["unknown"])[0]
-        pw.saif_jobs(vcd, wins, pdir, res, instance=TB_TOP)
+        pw.saif_jobs(vcd, wins, pdir, res, instance=pre["names"].tb_top)
         bad = [n for n, i in res["saif"].items() if i["status"] != "PASS"]
         res["status"], res["failed"] = ("PASS" if not bad else "FAIL"), ", ".join(f"saif {n}" for n in bad) or None
         if bad:
@@ -832,7 +875,7 @@ def pwr_step(r: dict, pts: dict, args) -> int:
     print(f"snb pwr {name} (part 2): PT on {len(res1['windows'])} windows; work {TMP / name}", flush=True)
     pre2 = {"images": pre["images"], "repos": pre["repos"], "prov": {"snax_forge_commit": ""}, "synz": pre["synz"],
             "netlist_sha": pre["netlist_sha"], "quiet_sha": pre["quiet_sha"]}
-    res2 = pw.part2({"point": name, "srams": r["config"]["srams"]}, pre2, args, res1, SITE)
+    res2 = pw.part2({"point": name, "srams": r["config"]["srams"]}, pre2, args, res1, site(pre["names"]))
     print(pw.summary2(name, res2).replace("cluster pwr", "snb pwr", 1) + f" (pack {res2.get('pack_s', 0):.0f} s)",
           flush=True)
     if res2["status"] != "PASS" and res2.get("failed_tail"):

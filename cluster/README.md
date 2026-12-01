@@ -149,9 +149,9 @@ over the m points' pairs, $n_c$ the pairs both series order the same way, $n_d$ 
 
 ## snb: the Snitch-only clusters
 
-snax_cluster's own clusters with no accelerator (`cfg/snax_snitch_cluster_{1,5,9}.hjson`: 1, 5 or 9 rv32ima cores in one hive, the logarithmic TCDM interconnect, forge's 128 KiB L1), running snitch-forge's plain C kernels, as E11's baseline (X91, X92). `snb.py` drives them through the same four steps as a forge point, with cluster.py's and power.py's helpers; what differs is where the program comes from and what is checked.
+snax_cluster's own clusters with no accelerator (`cfg/snax_snitch_cluster_{1,5,9}.hjson`: 1, 5 or 9 rv32ima cores in one hive, the logarithmic TCDM interconnect, forge's 128 KiB L1), running snitch-forge's plain C kernels, as E11's baseline (X91, X92). `gemmx_cg` (X124) is the KUL cluster as it is (`cfg/snax_KUL_cluster.hjson`: GeMMX's 8 × 8 × 8 int8 array behind its streamer, the XDMA, a GeMMX core and a DMA core), a hand-built cluster beside them. A config's DC top, the netlist's member in its run zip and the wrapper's instance in the testbench follow the cfg's cluster name (`snb.names`): `snax_snitch_cluster_wrapper` and `tb_bin/i_dut/i_snax_snitch_cluster` for the Snitch-only ones, `snax_KUL_cluster_wrapper` and `tb_bin/i_dut/i_snax_KUL_cluster` for `gemmx_cg`. `snb.py` drives them through the same four steps as a forge point, with cluster.py's and power.py's helpers; what differs is where the program comes from and what is checked.
 
-`snb_points.json` has the configs and the kernels. A config is one netlist (`snitch1_cg`, `snitch5_cg`, `snitch9_cg`, clock-gated as forge's points), with its cfg path, cores, workers (compute cores; the one core of `_1` computes too), macros and the sha256 of the netlist the runs use. A run is `<config>_<kernel>_<type>` (e.g. `snitch1_cg_dot_int64`): the kernel's snitch-forge program at its sizes in the file and seed 42. Every make call names the config by its relative path (`CFG_OVERRIDE=cfg/snax_snitch_cluster_<n>.hjson`), as snax_cluster's apps Makefile builds snitch-forge only then.
+`snb_points.json` has the configs and the kernels. A config is one netlist (`snitch1_cg`, `snitch5_cg`, `snitch9_cg`, clock-gated as forge's points), with its cfg path, cores, workers (compute cores; the one core of `_1` computes too), macros and the sha256 of the netlist the runs use. A run is `<config>_<kernel>_<type>` (e.g. `snitch1_cg_dot_int64`): the kernel's snitch-forge program at its sizes in the file and seed 42. A kernel's program is the snitch-forge folder that builds it, its own name unless it names another (`mlp_int_small` and `mlp_int_b8` are `mlp_int` at 64-64-64-32 and at batch 8), and a config's `programs` maps a program to its own: `gemmx_cg` builds `mlp_int` as `mlp_int_gemmx`, so `gemmx_cg_mlp_int_i8` is the MLP on GeMMX with `mlp_int`'s `n_op`. data.h's first line and the program's header name the program. Every make call names the config by its relative path (`CFG_OVERRIDE=cfg/snax_snitch_cluster_<n>.hjson`), as snax_cluster's apps Makefile builds snitch-forge only then.
 
 | Step | What it does | Gates | Kept |
 |---|---|---|---|
@@ -168,13 +168,15 @@ Left out against a forge point (X91): the plain RTL run beside the macro run, D1
 
 `report/snb_report.py` reads the committed results only and writes `results/snb/nangate45/e11.json` (`--md` prints the tables).
 
-- **Area,** $A$: DC's total of the config, and its groups (`groups.json`, the logarithmic interconnect's rule included) in four coarse parts that add up to it; forge's four accelerator groups must be empty here.
+- **Area,** $A$: DC's total of the config, and its groups in coarse parts that add up to it: `groups.json`'s (the logarithmic interconnect's rule included), after the config's own `groups` in `snb_points.json`, which match first (`gemmx_cg`'s GeMMX array with its CSR manager, its streamer and the XDMA, X124). Forge's four accelerator groups must be empty here; the accelerator and XDMA parts are 0 on the Snitch-only clusters. The cluster less the XDMA is its total less the XDMA part, its cells alone: its ports on the wide interconnect stay in `axi`. The Snitch-only netlists linked the hp macros, `gemmx_cg`'s the lstp ones (X107), 598 µm² less over the same 36 macros; PT prices the lstp macros for every config.
 
 | Part | Groups |
 |---|---|
 | memory | `tcdm_banks`, `tcdm_logic` |
 | interconnect | `tcdm_interconnect` |
 | cores | `cores` (with the shared mul/div), `icache_macros`, `icache_logic`, `peripherals` |
+| accelerator | `gemmx_array` (GeMMX's shell and CSR manager), `gemmx_streamer` |
+| xdma | `xdma` (with its AXI adapter) |
 | rest | `dma`, `axi`, `others`, `acc_interface` (the cores' SNAX CSR translators, 1,595 µm² per core) |
 
 - **Operations,** $n_\text{op}$: from the kernel's maths at its sizes (`snb_points.json`'s `n_op`), never from instructions, so the extra instructions int64 takes on RV32 are cost and not work; a multiply-accumulate counts two.
