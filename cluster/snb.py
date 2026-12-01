@@ -31,6 +31,7 @@ import signal
 import subprocess
 import sys
 import time
+import traceback
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -339,8 +340,10 @@ def fail_note(res: dict, e: Exception, step: str, name: str, work: Path) -> None
         res["failed"] = str(e)
         print(f"snb {step} {name}: FAIL: {e}", flush=True)
     else:
+        where = traceback.format_exception(e)
         res["failed"] = f"driver: {e!r}"
-        print(f"snb {step} {name}: FAIL in the driver: {e!r}", flush=True)
+        res["failed_tail"] = "".join(where[-TAIL:])
+        print(f"snb {step} {name}: FAIL in the driver: {e!r}\n{res['failed_tail']}", flush=True)
 
 
 # ---------------------------------------------------------------- rtl
