@@ -393,8 +393,9 @@ def rtl(r: dict, pts: dict, args) -> int:
            "images": {k: images[k] for k in ("snax_cluster", "snax_cluster_id")}}
     out = None
     try:
-        res["sw"] = build_sw(steps, r, work, repos, images)
+        # rtl-gen first: an accelerator's library headers (sw/snax/<lib>/include) are rtl-gen's, and make sw needs them
         impl, macros = memories(steps, work, c)
+        res["sw"] = build_sw(steps, r, work, repos, images)
         q = shlex.quote
         opts = f" SRAM_IMPL={q(str(impl))} SRAM_MODELS={q(str(work / 'mem' / 'sram_models.f'))}"
         steps.image("vsim_preparation", "snax_cluster", TB_DIR, f"make vsim_preparation CFG_OVERRIDE={c['cfg']}{opts}",
