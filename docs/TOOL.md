@@ -10,7 +10,7 @@ Every command by job, one example each; flows in the folder READMEs and [`power.
 | Measure the energy | `pwr` | 4 |
 | Make the memories | `ram-build`, `ram` | 5 |
 | Make the tables HWCOST reads | `strm-table`, `xbar-kinds`, `refusal-fit`, `char-export`, `char-table`, `cluster-fixed` | 6 |
-| Take a design through the whole cluster | `cluster`, `cluster/batch.sh`, `cluster-hwcost`, `cluster-breakdown`, `cluster-energy`, `cluster-sweep`, `ge-check`, `tier-check`, `model-fit`, `ablation`, `bank-counts`, `snb`, `snb-report`, `dma-copy` | 7 |
+| Take a design through the whole cluster | `cluster`, `cluster/batch.sh`, `cluster-hwcost`, `cluster-breakdown`, `cluster-energy`, `cluster-sweep`, `ge-check`, `tier-check`, `clock-scale`, `model-fit`, `ablation`, `bank-counts`, `snb`, `snb-report`, `dma-copy` | 7 |
 | Compare forge with the HLS tools | `compare`, `compare-hls`, `compare-e7` | 8 |
 | Keep the repository clean | `arc`, `test`, `lint` | 9 |
 
@@ -111,6 +111,7 @@ Steps and checks in [`cluster/README.md`](../cluster/README.md); one cluster run
 | `cluster-breakdown [--md]` | area in groups, `breakdown.json` (X72) |
 | `cluster-energy [--md]` | energy per window in groups, leakage per group beside it (X106), `energy.json` |
 | `tier-check [--md]` | tier A, gemm and the workloads' picks at three levels (the estimate from `$SNAX_FORGE`'s `paper/data/` forms, limits, gemm and e2e, SNAX-GVSoC, the netlist with its banks counted where `bank_counts.json` has them, X114) over the program window, per part, the order per kernel; `tier_check.json` |
+| `clock-scale [--md]` | the designs' orders with leakage at 10, 4 and 2 ns from the 10 ns netlists (leakage energy times T / 10, the lower bound at T): the netlist's from `tier_check.json`, the model's from `$SNAX_FORGE`'s `paper/data/`; `clock_scale.json` |
 | `pixi run python results/initial_findings/figures.py` | the tier A points' area and energy at three levels as figures, with `numbers.csv` (`results/initial_findings/README.md`) |
 | `cluster-sweep [--recipe dot_v3] [--points A,B,... --out NAME] [--md]` | `sweep.csv` and figures (X78 · X80 · X86) |
 | `ge-check [--recipe dot_v3] [--md]` | snax-forge's D177 energy against hwcost and the netlist, Kendall's tau (cluster/README.md, "ge-check") |
