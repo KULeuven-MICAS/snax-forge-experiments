@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""report/tier_check.py - tier A's designs at three levels: the graph's estimate, SNAX-GVSoC and the netlist.
+"""report/tier_check.py - the designs at three levels: the graph's estimate, SNAX-GVSoC and the netlist.
 
     pixi run tier-check [--tech nangate45] [--md]
 
-For every point of cluster/points.json whose id is a row of snax-forge's paper/data/{forms,limits}.csv (read through
-SNAX_FORGE, default ../snax-forge), over the program window (the quiet build's windows from the first mark to the
+For every point of cluster/points.json whose id is a row of snax-forge's paper/data/{forms,limits,gemm,e2e}.csv
+(read through SNAX_FORGE, default ../snax-forge), over the program window (the quiet build's windows from the first mark to the
 check's): cycles; area in the eight parts (groups.json's `parts`; a point with `netlist_of` takes its twin's);
 dynamic energy in the six parts the graph prices and in the core and the rest, the netlist's banks counted from the
 SAIFs where bank_counts.json has the point (X114, PT's beside as memory_pt); leakage apart (X106). Per kernel, the
@@ -39,7 +39,7 @@ GAP_PCT = 20.0
 
 def paper_rows() -> dict[str, dict]:
     out = {}
-    for s in ("forms", "limits"):
+    for s in ("forms", "limits", "gemm", "e2e"):
         p = FORGE / "paper" / "data" / f"{s}.csv"
         if p.is_file():
             with p.open(newline="") as fh:
