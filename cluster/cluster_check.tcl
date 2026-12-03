@@ -77,7 +77,7 @@ puts $fh "# cluster/cluster_check.tcl on [get_object_name [current_design]]: the
 if {[catch {
     set ct_seq [get_cells -hierarchical -quiet -filter "is_hierarchical == false && is_sequential == true"]
     foreach {part pat} $ct_parts {
-        set cs [filter_collection -quiet $ct_seq "full_name =~ $pat"]
+        set cs [filter_collection $ct_seq "full_name =~ $pat"]
         set ncs [sizeof_collection $cs]
         if {$ncs == 0} {
             puts $fh "timing $part to 0 - - - -"
