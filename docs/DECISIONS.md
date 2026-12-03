@@ -495,9 +495,9 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 
 ### X126 — A cluster point at another clock; leakage at a faster clock scaled from 10 ns
 
-- **Decided:** a point's `syn` may set `clock_ns`: DC synthesizes it for that clock (its run zip `<point>_c<ns>.zip`, the point named `_c<ns>_` too), best effort, and its `gls` and `pwr` read that netlist as any other; a twin adopts only a netlist made for its own clock. PrimePower keeps its 10 ns time base: on the zero-delay SAIF a window's dynamic energy per cycle and its leakage power do not depend on the clock PT is given. `clock-scale` scales the 10 ns netlists' leakage energy to T by T / 10, the lower bound at T. Amends X2 for these points.
+- **Decided:** a point's `syn` may set `clock_ns`: DC synthesizes it for that clock, the point named `<…>_c<ns>_cg` (its run and report zips keep the point's name), best effort, and its `gls` and `pwr` read that netlist as any other; a twin adopts only a netlist made for its own clock. PrimePower keeps its 10 ns time base: on the zero-delay SAIF a window's dynamic energy per cycle and its leakage power do not depend on the clock PT is given. `clock-scale` scales the 10 ns netlists' leakage energy to T by T / 10, the lower bound at T. Amends X2 for these points.
 - **Why:** at 10 ns a design's leakage is 0.3–2.7× its dynamic energy, enough to reorder the limits; a faster clock divides it, but needs bigger cells (Nangate 45 has one threshold voltage, so only sizing and buffers). One design synthesized at 2 and 4 ns says how far the scaled bound is off before anything else is synthesized again (Ryan, 3 Dec).
-- **Where:** `cluster/cluster.py` (`SYN_KEYS`, `clock_of`), `cluster/points.json`, `report/clock_scale.py`; `results/cluster/runs/2026-12-03_clk1_a.md`.
+- **Where:** `cluster/cluster.py` (`SYN_KEYS`, `clock_of`), `syn/syn.py` (`point_tag`), `cluster/cluster_check.tcl` (`reports/cluster_timing.rpt`, the worst path into and out of each part), `cluster/points.json`, `report/clock_scale.py`; `results/cluster/runs/2026-12-03_clk1_a.md`.
 
 ### X124 — The KUL cluster's GeMMX as an snb config
 

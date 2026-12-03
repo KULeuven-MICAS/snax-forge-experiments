@@ -123,7 +123,7 @@ KEEP_RUN = ("out/*_mapped.v", "tech.json", "logs/dc_shell.log", "logs/dc_stdout.
             *(f"reports/{r}" for r in KEPT_REPORTS if r != "tech.json"))
 # The cluster source keeps more: its gate and port reports, the area tree, and in the run zip what it ran
 # from; its report zip keeps the hierarchical area and power reports whatever their size (report/cluster_breakdown.py reads them)
-CLUSTER_REPORTS = ("cluster_check.rpt", "cluster_ports.rpt")
+CLUSTER_REPORTS = ("cluster_check.rpt", "cluster_ports.rpt", "cluster_timing.rpt")
 CLUSTER_RUN_FILES = ("syn_flist.tcl", "cluster.sdc", "tc_sram_impl.sv", "tree.txt")
 UNLIMITED_REPORTS = {c: ("area_hierarchy.rpt", "power_hierarchy.rpt") for c in CLUSTERS}
 TOP_MEMBERS = ("tech.json", "tree.txt")   # report zip members at the run zip's top, not in reports/
@@ -483,7 +483,10 @@ def no_run_row(tech: str, point: str, clock: str, status: str) -> dict:
 
 
 def point_tag(point: str, clock: str) -> str:
-    """<point>[_c<clock>][_cg]: the clock tag for a clock other than the default, _cg with --clk-gate."""
+    """<point>[_c<clock>][_cg]: the clock tag for a clock other than the default, _cg with --clk-gate. A cluster
+    point's name is its tag: it names its own clock (`_c<ns>_`, X126) and clock gating (`_cg`)."""
+    if SOURCE in CLUSTERS:
+        return point
     return point + ("" if clock == DEFAULT_CLOCK else "_c" + clock.replace(".", "p")) + (CG_TAG if CLK_GATE else "")
 
 

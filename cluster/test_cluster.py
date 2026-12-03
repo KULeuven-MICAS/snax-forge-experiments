@@ -61,7 +61,9 @@ def test_syn_settings_and_clock():
         old, cl.POINTS = cl.POINTS, pts
         try:
             assert [cl.clock_of(n) for n in ("a_cg", "a_c2_cg", "a_c2p5_cg")] == ["10", "2", "2.5"]
-            assert cl.synpy.point_tag("a_c2_cg", cl.clock_of("a_c2_cg")) == "a_c2_cg_c2"
+            cl.synpy.use_source("cluster")
+            assert cl.synpy.point_tag("a_c2_cg", cl.clock_of("a_c2_cg")) == "a_c2_cg"     # the name says the clock
+            assert cl.synpy.run_zip("nangate45", "a_c2_cg", "2").name == "a_c2_cg.zip"
         finally:
             cl.POINTS = old
 
