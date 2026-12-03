@@ -6,7 +6,7 @@ Rules:
 
 - An entry is a choice someone may want to reverse: what was decided, why, and where the detail lives. A change is written into the entry, not chained after it.
 - Entries merged into one keep all their numbers in its heading, so a cite of any of them still finds it. A number is never changed or reused; a removed entry's text is in git history.
-- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X127**.
+- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X128**.
 
 Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26, X27, X35 and X43 under "Retired" at the end.
 
@@ -614,6 +614,13 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Decided:** `model-fit` fits the floor and $e_{l2}$ (X112's forms, unchanged) on every point of `energy.json`: 32 cluster netlists of 12 kernels (`dot3`, tier A, COST3 R9's two twins and eight other kernels). The floor reads the 28 points with a configuration window; $e_{l2}$ is pooled over every transfer window's beats, so the long transfers set it. The result: $k_s$ 0.1303 pJ, $a_x$ 1.251 + $b_x$ 0.0596 pJ an input, $f_{dma}$ 3.358 pJ, $e_{l2}$ 55.1 pJ (on `dot3` alone 0.126, 1.424 + 0.0574, 3.378, 54.48). `ablation` reports every point and, per kernel, its designs priced with the terms fitted without that kernel (leave-one-kernel-out). Not priced: an intercept for the streamers' floor and an extra price per transfer. Amends X112 and the fit input of X115.
 - **Why:** the terms are an average over many designs rather than one sweep of one kernel (Ryan, 28 Nov). Leaving a kernel out moves the terms by about 2 % and its designs by under 0.4 % (0.906–1.105 of the netlist), so the fit is not tuned to any one kernel. The two effects the small designs show change no total by more than 3 %: an intercept only moves about 0.2 pJ a cycle between the streamers and the crossbar, and transfers of 1–8 beats cost up to 76 pJ a beat with no constant per-transfer part (Ryan, 30 Nov). The small designs read 0.90–0.97 of the netlist mostly because SNAX-GVSoC runs them 5–14 % faster than the RTL, which no price fixes.
 - **Where:** `report/model_fit.py`, `report/ablation.py` (`loko`); `cost_tables.md`, "The model's gate-level terms"; `results/cluster/runs/2026-11-29_cost3_r9.md`, `results/cluster/runs/2026-11-30_cost3_r10.md`.
+- Amended by X127: the fit set is pinned to these 32 netlists; later points are held out.
+
+### X127 — The fit set pinned, later netlists held out
+
+- **Decided:** `model-fit` fits the floor and $e_{l2}$ on `CALIBRATION`, X122's 32 netlists, and prices every point of `energy.json` added later with those terms as a held-out check (`model_fit.json`'s `held_out`); `ablation`'s leave-one-kernel-out fits on the calibration points too. Amends X122.
+- **Why:** E2E1 G1 and GSYN1 added 17 netlists (the workloads' picks, GEMM1's arrays). Fitted on all 49, the crossbar's floor moves from 1.251 + 0.0596 to 1.424 + 0.0463 pJ an input and $e_{l2}$ from 55.1 to 51.7 pJ, without pricing the new points better: seven points then miss the floor by over 10 % (`vsum_i8_cg`, within before, and six new ones), against six new ones and no old one when the new points are held out. Held out, the terms price the 17 within 15 % on the streamers and crossbar together (the crossbar alone 46 % high on the 512 and outer arrays, the streamers 22 % low on the image stages), the DMA within 1 %, the transfers at 48–53 pJ a beat; SNAX-GVSoC with every term reads 1.02–1.17 of their netlists, against 0.91–1.11 on the calibration. A held-out check says more about the model than a refit, and the prices snax-forge uses stay as they are.
+- **Where:** `report/model_fit.py` (`CALIBRATION`), `report/ablation.py` (`loko`), `report/test_model_fit.py` (`test_held_out_points`); `cost_tables.md`, "The model's gate-level terms".
 
 ## Reports and comparison
 

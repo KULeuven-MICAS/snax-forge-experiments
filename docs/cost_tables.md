@@ -267,7 +267,7 @@ At 10 ns the fixed parts cost $6.27\ \mathrm{mW} \cdot 10\ \mathrm{ns} + 23.6\ \
 
 ## The model's gate-level terms
 
-**What it gives.** `results/cluster/nangate45/model_fit.json` (`pixi run model-fit`): three terms an event-priced model leaves out. The floor and the transfers are fitted on every cluster netlist (32 points of 12 kernels: `dot3`, tier A, COST3's ten) and shown representative by leaving each kernel out of the fit in turn (X112 · X122); the refusals are measured on the blocks alone (X121). Every number comes from committed reports; no tool runs.
+**What it gives.** `results/cluster/nangate45/model_fit.json` (`pixi run model-fit`): three terms an event-priced model leaves out. The floor and the transfers are fitted on 32 cluster netlists of 12 kernels (`dot3`, tier A, COST3's ten) and shown representative by leaving each kernel out of the fit in turn (X112 · X122); every later netlist (the workloads' picks, GEMM1's arrays) is held out and priced with them (X127); the refusals are measured on the blocks alone (X121). Every number comes from committed reports; no tool runs.
 
 **The idle floor.** What a part spends a cycle with its clock running and nothing to do: the clock tree to its gates, the enables, the arbiters. Only the parts that stay clocked have one; the accelerator's datapath and control are gated (at most 0.27 pJ a cycle together) and the banks spend nothing idle. Each point's configuration window gives a part's pJ a cycle $p$ (28 points; a pipelined program has none); with $n_s$ the streamers' movers plus their channels and $n_x$ the crossbar's inputs:
 

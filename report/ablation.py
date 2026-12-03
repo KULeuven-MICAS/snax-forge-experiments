@@ -175,11 +175,11 @@ def report(tech: str) -> dict:
 
 
 def loko(en: dict, tech: str, rows: dict) -> dict:
-    """Leave-one-kernel-out (X122): per kernel, the floor and e_l2 fitted on every other kernel's points, and that
-    kernel's designs priced with them over the netlist."""
+    """Leave-one-kernel-out (X122): per kernel, the floor and e_l2 fitted on every other kernel's calibration points
+    (model_fit.CALIBRATION, X127), and that kernel's designs priced with them over the netlist."""
     out = {}
     for k in sorted({r["kernel"] for r in rows.values()}):
-        f = mf.fit(en, tech, [pt for pt in en if mf.kernel(pt) != k])
+        f = mf.fit(en, tech, [pt for pt in mf.CALIBRATION if pt in en and mf.kernel(pt) != k])
         ratio = {pid: sum(price(r["basis"], f).values()) / r["netlist_nj"] for pid, r in rows.items()
                  if r["kernel"] == k}
         out[k] = {"terms": {"k_s": f["floor"]["streamers"]["k_pj"], "a_x": f["floor"]["crossbar"]["a_pj"],
