@@ -6,7 +6,7 @@ Rules:
 
 - An entry is a choice someone may want to reverse: what was decided, why, and where the detail lives. A change is written into the entry, not chained after it.
 - Entries merged into one keep all their numbers in its heading, so a cite of any of them still finds it. A number is never changed or reused; a removed entry's text is in git history.
-- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X128**.
+- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X129**.
 
 Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26, X27, X35 and X43 under "Retired" at the end.
 
@@ -497,7 +497,8 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 
 - **Decided:** a point's `syn` may set `clock_ns`: DC synthesizes it for that clock, the point named `<…>_c<ns>_cg` (its run and report zips keep the point's name), best effort, and its `gls` and `pwr` read that netlist as any other; a twin adopts only a netlist made for its own clock. PrimePower keeps its 10 ns time base: on the zero-delay SAIF a window's dynamic energy per cycle and its leakage power do not depend on the clock PT is given. `clock-scale` scales the 10 ns netlists' leakage energy to T by T / 10, the lower bound at T. Amends X2 for these points.
 - **Why:** at 10 ns a design's leakage is 0.3–2.7× its dynamic energy, enough to reorder the limits; a faster clock divides it, but needs bigger cells (Nangate 45 has one threshold voltage, so only sizing and buffers). One design synthesized at 2 and 4 ns says how far the scaled bound is off before anything else is synthesized again (Ryan, 3 Dec).
-- **Where:** `cluster/cluster.py` (`SYN_KEYS`, `clock_of`), `syn/syn.py` (`point_tag`), `cluster/cluster_check.tcl` (`reports/cluster_timing.rpt`, the worst path into and out of each part), `cluster/points.json`, `report/clock_scale.py`; `results/cluster/runs/2026-12-03_clk1_a.md`.
+- **Where:** `cluster/cluster.py` (`SYN_KEYS`, `clock_of`), `syn/syn.py` (`point_tag`), `cluster/points.json`, `report/clock_scale.py`; `results/cluster/runs/2026-12-03_clk1_a.md`. A per-part timing report (`cluster_timing.rpt`) was tried and dropped: DC refused its queries (PITFALLS DC24).
+- Amended by X128: the scaled leakage is corrected by the 512 array's measured factors.
 
 ### X124 — The KUL cluster's GeMMX as an snb config
 
@@ -623,6 +624,12 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Where:** `report/model_fit.py` (`CALIBRATION`), `report/ablation.py` (`loko`), `report/test_model_fit.py` (`test_held_out_points`); `cost_tables.md`, "The model's gate-level terms".
 
 ## Reports and comparison
+
+### X128 — Leakage at a faster clock: the 10 ns netlists, corrected by one design synthesized for it
+
+- **Decided:** every cluster netlist stays synthesized at 10 ns. Its energy at a period $T$ is $C\thinspace k_\text{dyn}\thinspace e_\text{dyn} + k_\text{leak}\thinspace P_\text{leak}\thinspace C\thinspace T$, with $k_\text{leak}$ and $k_\text{dyn}$ the ratio of `matmul_inner_512_c<T>_cg`'s leakage power and dynamic energy per cycle to `matmul_inner_512_cg`'s over the program window, the design's six parts and the core and the rest apart (`clock-scale`'s `correction`; 1 at a clock without that netlist). Amends X126.
+- **Why:** synthesized for 4 ns the 512 array closes timing; for 2 ns it misses by 0.551 ns (2.41 ns, about 400 MHz, the worst path from core 0's accelerator-request register into a streamer, not the copies). DC only resized logic (registers and macros unchanged, the cluster +2.5 % and +4.9 %). Leakage power rose 3.1 % and 12.1 % (the design's parts 3.1 % and 15.0 %, the crossbar most, 37.8 % at 2 ns), the dynamic energy per cycle 0.2 % and 0.7 % in the run window. With the correction no winner on the netlist or the model changes; a pair comes within 1 % or leaves it in two places, and τ moves by at most 0.10. So the 10 ns netlists, scaled and corrected, stand for every design.
+- **Where:** `report/clock_scale.py` (`correction`, the `_k` views), `results/cluster/nangate45/clock_scale.json`; `results/cluster/runs/2026-12-03_clk1_r2b.md`, `2026-12-03_clk1_r3.md`.
 
 ### X45 · X55 · X61 — Comparison CSVs
 

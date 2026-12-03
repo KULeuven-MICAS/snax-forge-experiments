@@ -51,7 +51,11 @@
   "matmul_inner_128_cg",
   "matmul_inner_128_tiled_cg",
   "matmul_outer_cg",
-  "matmul_column_cg"
+  "matmul_column_cg",
+  "matmul_inner_512_c2_cg",
+  "matmul_inner_512_tiled_c2_cg",
+  "matmul_inner_512_c4_cg",
+  "matmul_inner_512_tiled_c4_cg"
  ],
  "floor": {
   "streamers": {
@@ -1257,6 +1261,62 @@
      "fitted": 3.358245362142856,
      "measured": 3.3366389399999994
     }
+   },
+   "matmul_inner_512_c2_cg": {
+    "streamers": {
+     "fitted": 6.645617631022154,
+     "measured": 6.558125400000123
+    },
+    "crossbar": {
+     "fitted": 4.231117901027599,
+     "measured": 2.912237099999997
+    },
+    "dma": {
+     "fitted": 3.358245362142856,
+     "measured": 3.380671039999999
+    }
+   },
+   "matmul_inner_512_tiled_c2_cg": {
+    "streamers": {
+     "fitted": 6.645617631022154,
+     "measured": 6.558125400000123
+    },
+    "crossbar": {
+     "fitted": 4.231117901027599,
+     "measured": 2.912237099999997
+    },
+    "dma": {
+     "fitted": 3.358245362142856,
+     "measured": 3.380749039999999
+    }
+   },
+   "matmul_inner_512_c4_cg": {
+    "streamers": {
+     "fitted": 6.645617631022154,
+     "measured": 6.559787830000124
+    },
+    "crossbar": {
+     "fitted": 4.231117901027599,
+     "measured": 2.912002399999996
+    },
+    "dma": {
+     "fitted": 3.358245362142856,
+     "measured": 3.3801570399999994
+    }
+   },
+   "matmul_inner_512_tiled_c4_cg": {
+    "streamers": {
+     "fitted": 6.645617631022154,
+     "measured": 6.559787830000124
+    },
+    "crossbar": {
+     "fitted": 4.231117901027599,
+     "measured": 2.912002399999996
+    },
+    "dma": {
+     "fitted": 3.358245362142856,
+     "measured": 3.3801880399999993
+    }
    }
   },
   "l2": {
@@ -1484,6 +1544,26 @@
     "beats": 384.0,
     "dma_above_floor_nj": 20.00159464644286,
     "pj": 52.087486058444945
+   },
+   "matmul_inner_512_c2_cg": {
+    "beats": 384.0,
+    "dma_above_floor_nj": 20.536256528599274,
+    "pj": 53.47983470989394
+   },
+   "matmul_inner_512_tiled_c2_cg": {
+    "beats": 384.0,
+    "dma_above_floor_nj": 20.48085160159927,
+    "pj": 53.33555104583143
+   },
+   "matmul_inner_512_c4_cg": {
+    "beats": 384.0,
+    "dma_above_floor_nj": 19.95122923459928,
+    "pj": 51.956326131768954
+   },
+   "matmul_inner_512_tiled_c4_cg": {
+    "beats": 384.0,
+    "dma_above_floor_nj": 19.901830272599277,
+    "pj": 51.827683001560615
    }
   },
   "copy_crossbar": {
