@@ -6,7 +6,7 @@ Rules:
 
 - An entry is a choice someone may want to reverse: what was decided, why, and where the detail lives. A change is written into the entry, not chained after it.
 - Entries merged into one keep all their numbers in its heading, so a cite of any of them still finds it. A number is never changed or reused; a removed entry's text is in git history.
-- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X126**.
+- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X127**.
 
 Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26, X27, X35 and X43 under "Retired" at the end.
 
@@ -55,6 +55,7 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Decided:** 10 ns on every point; `fmax_mhz` = 1000 / (`clock_ns` − `slack_ns`) is a lower bound.
 - **Why:** one clock makes area and energy per cycle comparable; DC never upsizes for speed at 10 ns.
 - **Where:** `syn/scripts/constraints.sdc`; `results/hls/runs/2026-10-27_done.md`.
+- Amended by X126: a cluster point may name another clock, for CLK1's test of how far a faster clock moves the costs.
 
 ### X3 — No wire load; drive and load
 
@@ -491,6 +492,12 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Decided:** E11's $P_\text{leak}$ is the window's PrimePower leakage less its macros (`black_box` and `memory`), plus the config's macros at `ram_table.csv`'s lstp leakage, as X103 prices the I-cache macros; PT's total and macro numbers stay in `e11.json` beside it. Amends X92.
 - **Why:** SNB1's runs before X107 linked the hp macros: on `snitch1_cg` their 36 macros leak 79.8 mW in PT against 4.8 µW at lstp, so the run window's leakage was 86.1 mW against 6.4 mW on the lstp runs, with the dynamic power alike. The macros' leakage is a table value in both cases, so no run is repeated (Ryan, 3 Dec).
 - **Where:** `report/snb_report.py` (`lstp_leakage`); `cluster/README.md`, "snb"; `results/snb/runs/2026-12-03_gmx1_r4.md`.
+
+### X126 — A cluster point at another clock; leakage at a faster clock scaled from 10 ns
+
+- **Decided:** a point's `syn` may set `clock_ns`: DC synthesizes it for that clock (its run zip `<point>_c<ns>.zip`, the point named `_c<ns>_` too), best effort, and its `gls` and `pwr` read that netlist as any other; a twin adopts only a netlist made for its own clock. PrimePower keeps its 10 ns time base: on the zero-delay SAIF a window's dynamic energy per cycle and its leakage power do not depend on the clock PT is given. `clock-scale` scales the 10 ns netlists' leakage energy to T by T / 10, the lower bound at T. Amends X2 for these points.
+- **Why:** at 10 ns a design's leakage is 0.3–2.7× its dynamic energy, enough to reorder the limits; a faster clock divides it, but needs bigger cells (Nangate 45 has one threshold voltage, so only sizing and buffers). One design synthesized at 2 and 4 ns says how far the scaled bound is off before anything else is synthesized again (Ryan, 3 Dec).
+- **Where:** `cluster/cluster.py` (`SYN_KEYS`, `clock_of`), `cluster/points.json`, `report/clock_scale.py`; `results/cluster/runs/2026-12-03_clk1_a.md`.
 
 ### X124 — The KUL cluster's GeMMX as an snb config
 

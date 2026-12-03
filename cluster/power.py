@@ -273,7 +273,7 @@ def preflight(p: dict, images: dict, args) -> dict:
             sys.exit(f"{name} of {point} is {r.get('status')} ({step1.relative_to(ROOT)}), not PASS")
     cl.synpy.use_source("cluster")
     of = cl.netlist_point(point)
-    synz = cl.synpy.run_zip(TECH, of, cl.synpy.DEFAULT_CLOCK)
+    synz = cl.synpy.run_zip(TECH, of, cl.clock_of(of))
     if not arc.has(synz, cl.NETLIST):
         sys.exit(f"no {cl.NETLIST} in {synz.relative_to(ROOT)}: run pixi run cluster syn {of} first")
     dc = json.loads(arc.read(synz, "tech.json"))["resolved"]["cluster"]

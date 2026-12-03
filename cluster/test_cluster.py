@@ -34,11 +34,47 @@ def test_points_adopt_only_known_twins():
                      "bicg_sequential_padded_w8_cg": "bicg_sequential_contiguous_w8_cg",
                      "gesummv_factor_out_pipeline_cg": "gesummv_factor_out_cg",
                      "matmul_inner_512_tiled_cg": "matmul_inner_512_cg",
-                     "matmul_inner_128_tiled_cg": "matmul_inner_128_cg"}, twins
+                     "matmul_inner_128_tiled_cg": "matmul_inner_128_cg",
+                     "matmul_inner_512_tiled_c2_cg": "matmul_inner_512_c2_cg",
+                     "matmul_inner_512_tiled_c4_cg": "matmul_inner_512_c4_cg"}, twins
     assert all(t in names for t in twins.values())
     order = [p["point"] for p in POINTS]
     assert all(order.index(t) < order.index(a) for a, t in twins.items())      # the twin runs first
     assert all(p["sets"].count("design.data=full") == 1 for p in POINTS if not p["point"].startswith("dot3"))
+
+
+def test_syn_settings_and_clock():
+    ok = {"point": "x", "syn": {"clk_gate": True, "clock_ns": 2}}
+    assert cl.syn_settings(ok) == {"clk_gate": True, "clock_ns": 2}
+    assert cl.syn_settings({"point": "x", "syn": {"clock_ns": 2.5}})["clock_ns"] == 2.5
+    for bad in ({"clock_ns": "2"}, {"clock_ns": True}, {"clock_ns": 0}, {"clk_gate": 1}, {"clock": 2}):
+        try:
+            cl.syn_settings({"point": "x", "syn": bad})
+        except SystemExit:
+            continue
+        raise AssertionError(f"syn {bad} passed")
+    with tempfile.TemporaryDirectory() as d:
+        pts = Path(d) / "points.json"
+        pts.write_text(json.dumps({"points": [{"point": "a_cg", "syn": {"clk_gate": True}},
+                                              {"point": "a_c2_cg", "syn": {"clk_gate": True, "clock_ns": 2}},
+                                              {"point": "a_c2p5_cg", "syn": {"clock_ns": 2.5}}]}))
+        old, cl.POINTS = cl.POINTS, pts
+        try:
+            assert [cl.clock_of(n) for n in ("a_cg", "a_c2_cg", "a_c2p5_cg")] == ["10", "2", "2.5"]
+            assert cl.synpy.point_tag("a_c2_cg", cl.clock_of("a_c2_cg")) == "a_c2_cg_c2"
+        finally:
+            cl.POINTS = old
+
+
+def test_points_clocks_are_named():
+    """A point synthesized at another clock than 10 ns says so in its name (`_c<ns>_`), its twin at the same."""
+    by = {p["point"]: p for p in POINTS}
+    for p in POINTS:
+        ns = cl.syn_settings(p).get("clock_ns")
+        if ns is not None:
+            assert f"_c{float(ns):g}_".replace(".", "p") in p["point"], p["point"]
+        if "netlist_of" in p:
+            assert cl.syn_settings(by[p["netlist_of"]]).get("clock_ns") == ns, p["point"]
 
 
 def test_flow_out_line():

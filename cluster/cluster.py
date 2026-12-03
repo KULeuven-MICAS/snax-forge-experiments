@@ -84,7 +84,12 @@ class StepFailed(Exception):
         self.step, self.log, self.why = step, log, why
 
 
-SYN_KEYS = {"clk_gate": bool}     # a point's optional "syn" settings and their types
+SYN_KEYS = {"clk_gate": bool, "clock_ns": float}     # a point's optional "syn" settings and their types
+
+
+def _is(v, t: type) -> bool:
+    """v is of type t, an int counting as a float and a bool as nothing but a bool."""
+    return isinstance(v, bool) if t is bool else isinstance(v, (int, float)) and not isinstance(v, bool)
 
 
 def syn_settings(p: dict) -> dict:
@@ -92,11 +97,19 @@ def syn_settings(p: dict) -> dict:
     syn = p.get("syn", {})
     if not isinstance(syn, dict):
         sys.exit(f"{POINTS}: {p['point']}: syn must be an object, not {syn!r}")
-    bad = [k for k, v in syn.items() if k not in SYN_KEYS or not isinstance(v, SYN_KEYS[k])]
+    bad = [k for k, v in syn.items() if k not in SYN_KEYS or not _is(v, SYN_KEYS[k]) or (k == "clock_ns" and v <= 0)]
     if bad:
         sys.exit(f"{POINTS}: {p['point']}: syn {bad} not understood (known: "
                  f"{', '.join(f'{k} ({t.__name__})' for k, t in SYN_KEYS.items())})")
     return syn
+
+
+def clock_of(point: str) -> str:
+    """The clock DC synthesizes the point for, as syn.py writes it ("10" unless the point's syn sets clock_ns, X126):
+    it also names the run's zip (syn.py's point_tag)."""
+    pts = {p["point"]: p for p in json.loads(POINTS.read_text())["points"]}
+    ns = syn_settings(pts[point]).get("clock_ns") if point in pts else None
+    return synpy.DEFAULT_CLOCK if ns is None else f"{float(ns):g}"
 
 
 def load(point: str) -> tuple[dict, dict]:
@@ -712,7 +725,11 @@ def adopt(p: dict, step1: Path) -> bool:
     two bundles' hardware is byte-equal; syn/adopted.json in the point's run zip records it. False (and any
     earlier record dropped) when it cannot: the point is then synthesized on its own."""
     point, twin = p["point"], p["netlist_of"]
-    tz = synpy.run_zip(TECH, twin, synpy.DEFAULT_CLOCK)
+    if clock_of(twin) != clock_of(point):
+        print(f"cluster syn {point}: not adopting {twin}'s netlist (made for {clock_of(twin)} ns, the point is for "
+              f"{clock_of(point)} ns); synthesized on its own", flush=True)
+        return False
+    tz = synpy.run_zip(TECH, twin, clock_of(twin))
     why = None if arc.has(tz, NETLIST) else f"no netlist in {tz.relative_to(ROOT)}"
     diff = [] if why else adoption_diff(point, twin)
     if diff:
@@ -751,14 +768,15 @@ def syn(p: dict, images: dict, args) -> int:
     if not Path(res["lib_db"]).is_file():
         sys.exit(f"no library at {res['lib_db']}")
     res["lib_md5"] = synpy.md5_of(Path(res["lib_db"]))
-    sargs = SimpleNamespace(clock=synpy.DEFAULT_CLOCK, cores=min(args.cores, DC_MAX_CORES), sdf=False)
+    sargs = SimpleNamespace(clock=clock_of(p["point"]), cores=min(args.cores, DC_MAX_CORES), sdf=False)
     point = p["point"]
     rdir = synpy.run_dir(TECH, point, sargs.clock)
     work = TMP / point
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)
     print(f"cluster syn {point}: snax_cluster {repos['snax_cluster'][:12]} ({repos['snax_cluster_branch']}), "
-          f"snax-forge {repos['snax_forge'][:12]}, --cores {sargs.cores}; work {work}", flush=True)
+          f"snax-forge {repos['snax_forge'][:12]}, --cores {sargs.cores}, clock {sargs.clock} ns; work {work}",
+          flush=True)
     steps = Steps(work, images)
     t0 = time.monotonic()
     row, failed, dc_start = None, None, None
@@ -982,7 +1000,7 @@ def gls(p: dict, images: dict, args) -> int:
     rtl_run = arc.read_text(step1, "rtl/macro/snax-forge-vsim.txt")
     synpy.use_source("cluster")     # run_zip's folder is the source's
     of = netlist_point(point)
-    synz = synpy.run_zip(TECH, of, synpy.DEFAULT_CLOCK)
+    synz = synpy.run_zip(TECH, of, clock_of(of))
     if not arc.has(synz, NETLIST):
         sys.exit(f"no {NETLIST} in {synz.relative_to(ROOT)}: run pixi run cluster syn {of} first")
     dc = json.loads(arc.read(synz, "tech.json"))["resolved"]["cluster"]
