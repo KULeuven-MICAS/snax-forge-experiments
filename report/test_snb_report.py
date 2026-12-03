@@ -152,11 +152,13 @@ def test_report_end_to_end():
         assert close(r["eta_a_gops_mm2"], 0.028925)
         assert close(r["e_run_pj"], 2390000.0) and close(r["eta_e_op_pj"], 4096 / 2390000.0)
         assert close(r["e_run_macro_pj"], 30.0 * 11950)
-        assert close(r["e_leak_pj"], 93042.96 * 11950 * 10 / 1000)    # µW x cycles x ns, in pJ
+        lstp = 32 * 0.140432 + 2 * 0.134691 + 2 * 0.0253707    # ram_table.csv's 512 x 64, 128 x 256, 128 x 40, in µW
+        assert close(r["p_leak_macro_uw"], lstp) and close(r["p_leak_macro_pt_uw"], 79775.07)   # hp in the report
+        assert close(r["e_leak_pj"], (93042.96 - 79775.07 + lstp) * 11950 * 10 / 1000)    # µW x cycles x ns, in pJ
         md = sr.markdown(rep)
         assert "| snitch9_cg | 1,185,665 | 486,391 | 54,565 | 398,964 | 0 | 0 | 245,744 | yes |" in md
         assert "| gemmx_cg | 1,673,186 | 486,677 | 107,771 | 142,405 | 484,189 | 178,669 | 273,474 | yes |" in md
-        assert "| snitch9_cg_dot_int64 | 4096 | 11944 | 11944 | 0.0289 | 2390.00 | 0.00171 | 11118.63 |" in md, md
+        assert "| snitch9_cg_dot_int64 | 4096 | 11944 | 11944 | 0.0289 | 2390.00 | 0.00171 | 1586.09 |" in md, md
 
 
 if __name__ == "__main__":

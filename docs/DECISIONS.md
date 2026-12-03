@@ -6,7 +6,7 @@ Rules:
 
 - An entry is a choice someone may want to reverse: what was decided, why, and where the detail lives. A change is written into the entry, not chained after it.
 - Entries merged into one keep all their numbers in its heading, so a cite of any of them still finds it. A number is never changed or reused; a removed entry's text is in git history.
-- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X125**.
+- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X126**.
 
 Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26, X27, X35 and X43 under "Retired" at the end.
 
@@ -485,6 +485,12 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Decided:** $E_\text{run}$ and $\eta_E$ from `e_win_pj`; $E_\text{leak} = P_\text{leak}\thinspace C_w\thinspace t_\text{clk}$ reported beside, never added.
 - **Why:** Snitch runs take 50 to 200 times forge's cycles; leakage would swamp the work.
 - **Where:** `cluster/README.md`, "snb"; `report/snb_report.py`.
+
+### X125 — E11's macro leakage from the lstp table
+
+- **Decided:** E11's $P_\text{leak}$ is the window's PrimePower leakage less its macros (`black_box` and `memory`), plus the config's macros at `ram_table.csv`'s lstp leakage, as X103 prices the I-cache macros; PT's total and macro numbers stay in `e11.json` beside it. Amends X92.
+- **Why:** SNB1's runs before X107 linked the hp macros: on `snitch1_cg` their 36 macros leak 79.8 mW in PT against 4.8 µW at lstp, so the run window's leakage was 86.1 mW against 6.4 mW on the lstp runs, with the dynamic power alike. The macros' leakage is a table value in both cases, so no run is repeated (Ryan, 3 Dec).
+- **Where:** `report/snb_report.py` (`lstp_leakage`); `cluster/README.md`, "snb"; `results/snb/runs/2026-12-03_gmx1_r4.md`.
 
 ### X124 — The KUL cluster's GeMMX as an snb config
 
