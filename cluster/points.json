@@ -98,6 +98,14 @@
     {"point": "matmul_outer_cg", "recipe": "matmul_v3", "W": 64, "sets": ["design.data=full", "M=64", "N=64", "K=64", "R=4", "M_u=8"],
      "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}},
     {"point": "matmul_column_cg", "recipe": "matmul_v2", "W": 8, "sets": ["design.data=full", "M=64", "N=64", "K=64", "R=4"],
-     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}}
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}},
+    {"point": "matmul_inner_512_c2_cg", "recipe": "matmul_v4", "W": 512, "sets": ["design.data=full", "M=64", "N=64", "K=64", "M_u=8", "N_u=8", "K_u=8"],
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true, "clock_ns": 2}},
+    {"point": "matmul_inner_512_tiled_c2_cg", "recipe": "matmul_v4", "W": 512, "sets": ["design.data=full", "M=64", "N=64", "K=64", "M_u=8", "N_u=8", "K_u=8", "memory.passes.layout=tiled"],
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true, "clock_ns": 2}, "netlist_of": "matmul_inner_512_c2_cg"},
+    {"point": "matmul_inner_512_c4_cg", "recipe": "matmul_v4", "W": 512, "sets": ["design.data=full", "M=64", "N=64", "K=64", "M_u=8", "N_u=8", "K_u=8"],
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true, "clock_ns": 4}},
+    {"point": "matmul_inner_512_tiled_c4_cg", "recipe": "matmul_v4", "W": 512, "sets": ["design.data=full", "M=64", "N=64", "K=64", "M_u=8", "N_u=8", "K_u=8", "memory.passes.layout=tiled"],
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true, "clock_ns": 4}, "netlist_of": "matmul_inner_512_c4_cg"}
   ]
 }

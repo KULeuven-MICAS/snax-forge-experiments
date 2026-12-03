@@ -6,7 +6,7 @@ Rules:
 
 - An entry is a choice someone may want to reverse: what was decided, why, and where the detail lives. A change is written into the entry, not chained after it.
 - Entries merged into one keep all their numbers in its heading, so a cite of any of them still finds it. A number is never changed or reused; a removed entry's text is in git history.
-- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X126**.
+- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X129**.
 
 Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26, X27, X35 and X43 under "Retired" at the end.
 
@@ -55,6 +55,7 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Decided:** 10 ns on every point; `fmax_mhz` = 1000 / (`clock_ns` − `slack_ns`) is a lower bound.
 - **Why:** one clock makes area and energy per cycle comparable; DC never upsizes for speed at 10 ns.
 - **Where:** `syn/scripts/constraints.sdc`; `results/hls/runs/2026-10-27_done.md`.
+- Amended by X126: a cluster point may name another clock, for CLK1's test of how far a faster clock moves the costs.
 
 ### X3 — No wire load; drive and load
 
@@ -492,6 +493,13 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Why:** SNB1's runs before X107 linked the hp macros: on `snitch1_cg` their 36 macros leak 79.8 mW in PT against 4.8 µW at lstp, so the run window's leakage was 86.1 mW against 6.4 mW on the lstp runs, with the dynamic power alike. The macros' leakage is a table value in both cases, so no run is repeated (Ryan, 3 Dec).
 - **Where:** `report/snb_report.py` (`lstp_leakage`); `cluster/README.md`, "snb"; `results/snb/runs/2026-12-03_gmx1_r4.md`.
 
+### X126 — A cluster point at another clock; leakage at a faster clock scaled from 10 ns
+
+- **Decided:** a point's `syn` may set `clock_ns`: DC synthesizes it for that clock, the point named `<…>_c<ns>_cg` (its run and report zips keep the point's name), best effort, and its `gls` and `pwr` read that netlist as any other; a twin adopts only a netlist made for its own clock. PrimePower keeps its 10 ns time base: on the zero-delay SAIF a window's dynamic energy per cycle and its leakage power do not depend on the clock PT is given. `clock-scale` scales the 10 ns netlists' leakage energy to T by T / 10, the lower bound at T. Amends X2 for these points.
+- **Why:** at 10 ns a design's leakage is 0.3–2.7× its dynamic energy, enough to reorder the limits; a faster clock divides it, but needs bigger cells (Nangate 45 has one threshold voltage, so only sizing and buffers). One design synthesized at 2 and 4 ns says how far the scaled bound is off before anything else is synthesized again (Ryan, 3 Dec).
+- **Where:** `cluster/cluster.py` (`SYN_KEYS`, `clock_of`), `syn/syn.py` (`point_tag`), `cluster/points.json`, `report/clock_scale.py`; `results/cluster/runs/2026-12-03_clk1_a.md`. A per-part timing report (`cluster_timing.rpt`) was tried and dropped: DC refused its queries (PITFALLS DC24).
+- Amended by X128: the scaled leakage is corrected by the 512 array's measured factors.
+
 ### X124 — The KUL cluster's GeMMX as an snb config
 
 - **Decided:** `gemmx_cg` is snax_cluster's `cfg/snax_KUL_cluster.hjson` as it is (GeMMX with its streamer, the XDMA, two cores), one gated netlist through `snb`'s four steps; a config's DC top, netlist member and testbench instance follow its cfg's cluster name. Its area groups (the GeMMX array with its CSR manager, its streamer, the XDMA) are its own in `snb_points.json`, ahead of `groups.json`'s, and E11 sums them into two more coarse parts, accelerator and xdma, so a report gives the cluster without the XDMA's cells (idle in the MLP). Its netlist linked the lstp macros, the Snitch-only ones the hp (598 µm² apart, not synthesized again); PT prices the lstp ones for all. Amends X91, whose configs were Snitch-only.
@@ -607,8 +615,21 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Decided:** `model-fit` fits the floor and $e_{l2}$ (X112's forms, unchanged) on every point of `energy.json`: 32 cluster netlists of 12 kernels (`dot3`, tier A, COST3 R9's two twins and eight other kernels). The floor reads the 28 points with a configuration window; $e_{l2}$ is pooled over every transfer window's beats, so the long transfers set it. The result: $k_s$ 0.1303 pJ, $a_x$ 1.251 + $b_x$ 0.0596 pJ an input, $f_{dma}$ 3.358 pJ, $e_{l2}$ 55.1 pJ (on `dot3` alone 0.126, 1.424 + 0.0574, 3.378, 54.48). `ablation` reports every point and, per kernel, its designs priced with the terms fitted without that kernel (leave-one-kernel-out). Not priced: an intercept for the streamers' floor and an extra price per transfer. Amends X112 and the fit input of X115.
 - **Why:** the terms are an average over many designs rather than one sweep of one kernel (Ryan, 28 Nov). Leaving a kernel out moves the terms by about 2 % and its designs by under 0.4 % (0.906–1.105 of the netlist), so the fit is not tuned to any one kernel. The two effects the small designs show change no total by more than 3 %: an intercept only moves about 0.2 pJ a cycle between the streamers and the crossbar, and transfers of 1–8 beats cost up to 76 pJ a beat with no constant per-transfer part (Ryan, 30 Nov). The small designs read 0.90–0.97 of the netlist mostly because SNAX-GVSoC runs them 5–14 % faster than the RTL, which no price fixes.
 - **Where:** `report/model_fit.py`, `report/ablation.py` (`loko`); `cost_tables.md`, "The model's gate-level terms"; `results/cluster/runs/2026-11-29_cost3_r9.md`, `results/cluster/runs/2026-11-30_cost3_r10.md`.
+- Amended by X127: the fit set is pinned to these 32 netlists; later points are held out.
+
+### X127 — The fit set pinned, later netlists held out
+
+- **Decided:** `model-fit` fits the floor and $e_{l2}$ on `CALIBRATION`, X122's 32 netlists, and prices every point of `energy.json` added later with those terms as a held-out check (`model_fit.json`'s `held_out`); `ablation`'s leave-one-kernel-out fits on the calibration points too. Amends X122.
+- **Why:** E2E1 G1 and GSYN1 added 17 netlists (the workloads' picks, GEMM1's arrays). Fitted on all 49, the crossbar's floor moves from 1.251 + 0.0596 to 1.424 + 0.0463 pJ an input and $e_{l2}$ from 55.1 to 51.7 pJ, without pricing the new points better: seven points then miss the floor by over 10 % (`vsum_i8_cg`, within before, and six new ones), against six new ones and no old one when the new points are held out. Held out, the terms price the 17 within 15 % on the streamers and crossbar together (the crossbar alone 46 % high on the 512 and outer arrays, the streamers 22 % low on the image stages), the DMA within 1 %, the transfers at 48–53 pJ a beat; SNAX-GVSoC with every term reads 1.02–1.17 of their netlists, against 0.91–1.11 on the calibration. A held-out check says more about the model than a refit, and the prices snax-forge uses stay as they are.
+- **Where:** `report/model_fit.py` (`CALIBRATION`), `report/ablation.py` (`loko`), `report/test_model_fit.py` (`test_held_out_points`); `cost_tables.md`, "The model's gate-level terms".
 
 ## Reports and comparison
+
+### X128 — Leakage at a faster clock: the 10 ns netlists, corrected by one design synthesized for it
+
+- **Decided:** every cluster netlist stays synthesized at 10 ns. Its energy at a period $T$ is $C\thinspace k_\text{dyn}\thinspace e_\text{dyn} + k_\text{leak}\thinspace P_\text{leak}\thinspace C\thinspace T$, with $k_\text{leak}$ and $k_\text{dyn}$ the ratio of `matmul_inner_512_c<T>_cg`'s leakage power and dynamic energy per cycle to `matmul_inner_512_cg`'s over the program window, the design's six parts and the core and the rest apart (`clock-scale`'s `correction`; 1 at a clock without that netlist). Amends X126.
+- **Why:** synthesized for 4 ns the 512 array closes timing; for 2 ns it misses by 0.551 ns (2.41 ns, about 400 MHz, the worst path from core 0's accelerator-request register into a streamer, not the copies). DC only resized logic (registers and macros unchanged, the cluster +2.5 % and +4.9 %). Leakage power rose 3.1 % and 12.1 % (the design's parts 3.1 % and 15.0 %, the crossbar most, 37.8 % at 2 ns), the dynamic energy per cycle 0.2 % and 0.7 % in the run window. With the correction no winner on the netlist or the model changes; a pair comes within 1 % or leaves it in two places, and τ moves by at most 0.10. So the 10 ns netlists, scaled and corrected, stand for every design. The paper states its energy at 4 ns (250 MHz), the clock the 512 array closes; 2 ns, which it misses, is not claimed (Ryan, 3 Dec).
+- **Where:** `report/clock_scale.py` (`correction`, the `_k` views), `results/cluster/nangate45/clock_scale.json`; `results/cluster/runs/2026-12-03_clk1_r2b.md`, `2026-12-03_clk1_r3.md`.
 
 ### X45 · X55 · X61 — Comparison CSVs
 

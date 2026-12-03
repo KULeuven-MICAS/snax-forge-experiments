@@ -483,7 +483,10 @@ def no_run_row(tech: str, point: str, clock: str, status: str) -> dict:
 
 
 def point_tag(point: str, clock: str) -> str:
-    """<point>[_c<clock>][_cg]: the clock tag for a clock other than the default, _cg with --clk-gate."""
+    """<point>[_c<clock>][_cg]: the clock tag for a clock other than the default, _cg with --clk-gate. A cluster
+    point's name is its tag: it names its own clock (`_c<ns>_`, X126) and clock gating (`_cg`)."""
+    if SOURCE in CLUSTERS:
+        return point
     return point + ("" if clock == DEFAULT_CLOCK else "_c" + clock.replace(".", "p")) + (CG_TAG if CLK_GATE else "")
 
 

@@ -3,7 +3,8 @@
 
     pixi run model-fit [--tech nangate45] [--md]
 
-From committed results only, fitted on every cluster netlist in energy.json (X122). The idle floor (X112): each
+From committed results only, fitted on CALIBRATION, the 32 cluster netlists of X122; every later point of
+energy.json is priced with those terms as a held-out check, never fitted on (X127). The idle floor (X112): each
 point's configuration window (the accelerators and the DMA idle) per cycle against the design's shape: the streamers
 k_s (movers + channels) by least squares through 0, the crossbar a_x + b_x inputs by least squares, the DMA's mean
 f_dma. The transfers (X112): the dma group in the points' dma_in and dma_out windows less f_dma a cycle, pooled over
@@ -37,6 +38,17 @@ REF_CHECK = ("bicg_pipeline_contiguous_w8_cg", "bicg_sequential_contiguous_w8_cg
 FLOOR_GROUPS = {"streamers": "streamers", "crossbar": "tcdm_interconnect", "dma": "dma"}
 TRANSFER = ("dma_in", "dma_out")
 SUPERBANK = dc.DMA_BITS // 64  # banks a DMA beat reaches: the port over the L1 bank's width (sram_d512_w64), X96
+
+
+CALIBRATION = (
+    "dot3_w8_cg", "dot3_w2_cg", "dot3_w4_cg", "dot3_w16_cg", "dot3_w32_cg", "mvt_column_cg", "mvt_read_once_cg",
+    "bicg_two_pass_cg", "bicg_read_once_cg", "atax_read_once_cg", "atax_column_shared_movers_cg",
+    "gesummv_x_read_once_cg", "gesummv_factor_out_cg", "gesummv_literal_cg", "mvt_dma_copy_cg", "atax_dma_copy_cg",
+    "mvt_contiguous_w8_cg", "mvt_padded_w8_cg", "bicg_sequential_contiguous_w8_cg", "mvt_column_pipeline_cg",
+    "bicg_two_pass_pipeline_cg", "bicg_pipeline_contiguous_w8_cg", "bicg_sequential_padded_w8_cg",
+    "gesummv_factor_out_pipeline_cg", "vecadd_cg", "axpy_cg", "relu_cg", "matadd_cg", "rowsum_cg", "vsum_i8_cg",
+    "dot4_cg", "matvec_acc_cg",
+)   # X122's fit set; points added later are held out (X127)
 
 
 def _res(tech: str) -> Path:
@@ -260,8 +272,9 @@ def checks(en: dict, tech: str, floor: dict, e_l2: float) -> dict:
 def report(tech: str) -> dict:
     en = json.loads((_res(tech) / "energy.json").read_text())
     parts = json.loads(tc.GROUPS.read_text())["parts"]
-    f = fit(en, tech, list(en))
-    return {"tech": tech, "calibration": list(en), **f,
+    cal = [pt for pt in CALIBRATION if pt in en]
+    f = fit(en, tech, cal)
+    return {"tech": tech, "calibration": cal, "held_out": [pt for pt in en if pt not in CALIBRATION], **f,
             "refusal": fit_refusal(en, tech, f["floor"], parts),
             "check": checks(en, tech, f["floor"], f["l2"]["e_l2_pj"])}
 
