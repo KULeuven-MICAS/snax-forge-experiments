@@ -32,7 +32,9 @@ def test_points_adopt_only_known_twins():
                      "bicg_two_pass_pipeline_cg": "bicg_two_pass_cg",
                      "bicg_pipeline_contiguous_w8_cg": "bicg_sequential_contiguous_w8_cg",
                      "bicg_sequential_padded_w8_cg": "bicg_sequential_contiguous_w8_cg",
-                     "gesummv_factor_out_pipeline_cg": "gesummv_factor_out_cg"}, twins
+                     "gesummv_factor_out_pipeline_cg": "gesummv_factor_out_cg",
+                     "matmul_inner_512_tiled_cg": "matmul_inner_512_cg",
+                     "matmul_inner_128_tiled_cg": "matmul_inner_128_cg"}, twins
     assert all(t in names for t in twins.values())
     order = [p["point"] for p in POINTS]
     assert all(order.index(t) < order.index(a) for a, t in twins.items())      # the twin runs first

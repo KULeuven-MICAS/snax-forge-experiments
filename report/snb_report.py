@@ -7,8 +7,8 @@ Per config of cluster/snb_points.json with its DC reports (results/snb/<tech>/re
 cluster/groups.json's groups, after the config's own groups (gemmx_cg's GeMMX and XDMA), summed into coarse parts
 (COARSE). Per run of results/snb/<tech>/runs.csv with
 a PASS RTL run, n_op from its kernel's maths, C_run (the plain RTL run's `cycles run`) and eta_A; where
-power_pt.csv has the run window, E_run (its dynamic energy), eta_E and, as a side number, E_leak from the window's
-power.rpt (X92). Writes results/snb/<tech>/e11.json; --md prints the tables. The measures are in cluster/README.md,
+power_pt.csv has the run window, E_run (its dynamic energy), eta_E and, as a side number, E_leak: the window's
+power.rpt less its macros, plus the config's macros at the lstp table's leakage (X92, X125). Writes results/snb/<tech>/e11.json; --md prints the tables. The measures are in cluster/README.md,
 "snb". Standard library, arc/arc.py and report/cluster_breakdown.py.
 """
 
@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "arc"), str(ROOT / "cluster"), str(ROOT / "report")]
 import arc  # noqa: E402
 import cluster_breakdown as cb  # noqa: E402  groups(), the area's groups
+import cluster_fixed as cf  # noqa: E402  the lstp table's leakage
 import tree  # noqa: E402
 
 POINTS = ROOT / "cluster" / "snb_points.json"
@@ -95,6 +96,15 @@ def leakage(power_rpt: str, units_rpt: str) -> dict:
     return {"p_leak_uw": float(tot.group(1)) * to_uw, "p_leak_macro_uw": macro * to_uw}
 
 
+def lstp_leakage(pt: dict, srams: dict[str, int], table: dict[tuple[int, int], float]) -> dict:
+    """The window's leakage with the macros at the lstp table's (X125): PT's total less PT's macros, plus the config's
+    macros from ram_table.csv; PT's two numbers kept beside (runs priced before X107 linked the hp macros)."""
+    macro = sum(n * table[(int(m[1]), -(-int(m[2]) // 8) * 8)] for name, n in srams.items()
+                for m in [cf._SRAM.fullmatch(name)])
+    return {"p_leak_uw": pt["p_leak_uw"] - pt["p_leak_macro_uw"] + macro, "p_leak_macro_uw": macro,
+            "p_leak_pt_uw": pt["p_leak_uw"], "p_leak_macro_pt_uw": pt["p_leak_macro_uw"]}
+
+
 def run_row(r: dict, k: dict, area_um2: float | None, win: dict | None, leak: dict | None) -> dict:
     """One run's E11 numbers from its runs.csv row, its kernel, its config's area, its run window's power_pt.csv
     row and its leakage."""
@@ -143,6 +153,8 @@ def report(tech: str) -> dict:
                              "ok": abs(float(row["area_um2"]) - a["total_um2"]) < SUM_TOL_UM2}
         out["configs"][c["config"]] = {"cores": c["cores"], "workers": c["workers"], **a}
     wins = {r["point"]: r for r in read_csv(res / "power_pt.csv") if r["kind"] == "run" and r["status"] == "ok"}
+    table = cf.bank_leak_uw(tech)
+    srams = {c["config"]: c["srams"] for c in pts["configs"]}
     for r in read_csv(res / "runs.csv"):
         if r["rtl_status"] != "PASS" or not pts["kernels"][r["kernel"]].get("e11", True):
             continue  # a kernel with e11 false is not E11's (dma_transpose, X95)
@@ -151,7 +163,8 @@ def report(tech: str) -> dict:
         rz = res / "power_reports" / f"{r['run']}.zip"
         if win is not None and rz.is_file():
             n = f"{win['mark']}_{win['kind']}"
-            leak = leakage(arc.read_text(rz, f"{n}/power.rpt"), arc.read_text(rz, f"{n}/units.rpt"))
+            pt = leakage(arc.read_text(rz, f"{n}/power.rpt"), arc.read_text(rz, f"{n}/units.rpt"))
+            leak = lstp_leakage(pt, srams[r["config"]], table)
         out["runs"][r["run"]] = run_row(r, pts["kernels"][r["kernel"]], area, win, leak)
     return out
 
