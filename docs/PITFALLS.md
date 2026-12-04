@@ -120,6 +120,8 @@ Tool behaviour that gives wrong numbers, or none, without an error: one line eac
 - **SC8.** A temporal stride of 0 is repeat mode: unit strides, addresses checked.
 - **SC9.** The loop stride is 16 bits, not 17 (65,536 B becomes 0): larger bounds outermost, refuse over 65,535 B.
 - **SC10.** The synthesis list lacked iDMA: `-t rtl` in `SYN_BENDER`; LINK-5 fails unresolved references.
+- **SC11.** The KUL cluster's sparse interconnect lets channel r of GeMMX's B, C and D8 reach only the banks r mod 8 (A any): a base or temporal stride off a 64-byte line stops the run on `Illegal bank access detected`; keep them on 64-byte lines (`ds_cnn_gemmx`'s datagen refuses otherwise; `results/snb/runs/2026-12-04_conv1_r7.md`).
+- **SC12.** A SNAX CSR write, a start too, does not wait for the accelerator (the CSR manager holds a start until the unit is free): cycles from one start write to the next on the core are not a job's length; read the unit's performance counter after a wait (`results/snb/runs/2026-12-04_conv1_r7b.md`).
 
 ## Zips
 
