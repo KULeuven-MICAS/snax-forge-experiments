@@ -59,6 +59,12 @@ def gvsoc_side(ge: dict, marks: set[int]) -> dict:
     ws = [w for w in ge["windows"] if w["mark"] in marks]
     dyn = {k: sum(w["energy"]["parts"].get(k, 0.0) for w in ws) for k in DYN}
     bg = {k: sum(w["background"][k] for w in ws) for k in ("leak_design", "leak_core", "leak_rest", "idle")}
+    # back to the 10 ns base: a run made at the platform's clock states its background there, with its factors
+    rates = ge["background"]
+    k, back = rates.get("k", pc.ONE), pc.BASE_NS / float(rates["clock_ns"])
+    bg = {"leak_design": bg["leak_design"] * back / k["leak_design"],
+          "leak_core": bg["leak_core"] * back / k["leak_fixed"], "leak_rest": bg["leak_rest"] * back / k["leak_fixed"],
+          "idle": bg["idle"] / k["dyn_fixed"]}
     return {"cycles": sum(w["cycles"] for w in ws), "windows": {w["mark"]: w["cycles"] for w in ws},
             "dyn_nj": dyn, "background_nj": bg, "background_rates": ge["background"]}
 
@@ -83,10 +89,12 @@ def estimate_side(r: dict, rates: dict) -> dict:
     """The graph's static estimate (paper/ CSV), its leakage over its own cycles and the fixed cluster's at the
     energy run's rates (core and rest leakage, idle floor)."""
     c = int(r["est_cycles"])
-    t = float(rates["clock_ns"])
+    t = pc.BASE_NS
     return {"cycles": c,
             "dyn_nj": {k: float(r[f"static_{k}_nj"]) for k in DYN},
-            "leak_uw": float(r["leak_uw"]), "leak_nj": float(r["static_leak_nj"]),
+            # the six parts' leakage at the 10 ns base from its power: a row's own energies are at
+            # its clock_ns (snax-forge D224), every view here is built from 10 ns energies
+            "leak_uw": float(r["leak_uw"]), "leak_nj": float(r["leak_uw"]) * c * pc.BASE_NS * 1e-6,
             "leak_part_uw": {k: float(r[f"leak_{k}_uw"]) for k in AREA if r.get(f"leak_{k}_uw")},
             "fixed_leak_nj": (rates["core_uw"] + rates["rest_uw"]) * c * t * 1e-6,
             "idle_nj": rates["idle_pj_cycle"] * c / 1e3,
