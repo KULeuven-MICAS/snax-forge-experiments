@@ -301,17 +301,24 @@ FORGE_ELF = re.compile(r"^\s*sw\s+(\S+\.elf)\b", re.M)
 PROVENANCE_KEY = ("snax_forge_commit", "image_id", "command")
 
 
+def check_flag(p: dict) -> list[str]:
+    """The point's "check": "last" as forge's and the flow's --check last: the sandbox checks only the last graph,
+    for sizes where each step's check takes minutes (keyword spotting's model)."""
+    return ["--check", p["check"]] if p.get("check", "step") != "step" else []
+
+
 def bundle_command(p: dict) -> str:
     """forge's command for the point: its recipe and its sets, nothing added (X104: W is a label of the point)."""
     recipe = bundles.find_recipe(p["recipe"], FORGE)
-    return " ".join(["pixi", "run", "forge", str(recipe), *(f"--set {shlex.quote(s)}" for s in p.get("sets", []))])
+    return " ".join(["pixi", "run", "forge", str(recipe), *(f"--set {shlex.quote(s)}" for s in p.get("sets", [])),
+                     *check_flag(p)])
 
 
 def flow_command(p: dict) -> str:
     """The point's energy run on SNAX-GVSoC (snax-forge's flow --energy): the quiet build's windows (X108)."""
     recipe = bundles.find_recipe(p["recipe"], FORGE)
     return " ".join(["pixi", "run", "flow", str(recipe), "--platform", "platforms/snax_forge.json",
-                     *(f"--set {shlex.quote(s)}" for s in p.get("sets", [])), "--energy"])
+                     *(f"--set {shlex.quote(s)}" for s in p.get("sets", [])), *check_flag(p), "--energy"])
 
 
 # ---------------------------------------------------------------- a netlist adopted (X105)

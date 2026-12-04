@@ -23,6 +23,9 @@ def test_bundle_command_takes_sets_alone():
     fl = cl.flow_command(mvt)
     assert " flow " in fl and fl.endswith("--set design.schedule=sequential --energy"), fl
     assert "--platform platforms/snax_forge.json" in fl, fl
+    last = {**mvt, "check": "last"}
+    assert cl.bundle_command(last).endswith("--set design.schedule=sequential --check last")
+    assert cl.flow_command(last).endswith("--check last --energy")
 
 
 def test_points_adopt_only_known_twins():

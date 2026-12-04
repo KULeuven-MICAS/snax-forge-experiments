@@ -114,6 +114,10 @@
     {"point": "img_stage_w16_cg", "recipe": "gray_blur_threshold_v1", "W": 16, "sets": ["design.data=full", "ROWS=128", "COLS=128", "W=16"],
      "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}},
     {"point": "img_chain_w16_cg", "recipe": "gray_blur_threshold_v2", "W": 16, "sets": ["design.data=full", "ROWS=128", "COLS=128", "W=16"],
-     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}}
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}},
+    {"point": "kws_separate_cg", "recipe": "ds_cnn_v1", "W": 472, "sets": ["design.data=full", "memory.passes.layout=padded_rows", "H=25", "W=5", "C=64", "N=12"],
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}, "check": "last"},
+    {"point": "kws_shared_cg", "recipe": "ds_cnn_v1_1", "W": 472, "sets": ["design.data=full", "memory.passes.layout=padded_rows", "H=25", "W=5", "C=64", "N=12"],
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}, "check": "last"}
   ]
 }
