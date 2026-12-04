@@ -50,8 +50,10 @@ def netlist_rows(tc_json: dict) -> list[dict]:
     return out
 
 
-def model_rows(forge: Path) -> list[dict]:
-    """One row per passed paper/ design at the model's level (SNAX-GVSoC's energy run, the estimate's rates)."""
+def model_rows(forge: Path, corr: dict[str, dict[str, float]] | None = None) -> list[dict]:
+    """One row per passed paper/ design at the model's level (SNAX-GVSoC's energy run, the estimate's rates), its
+    energies brought back to the 10 ns base: a row states its leakage and idle floor at its own `clock_ns` with that
+    clock's factors (snax-forge D224; corr, report/paper_clock.py), a row without the column at 10 ns."""
     out = []
     for s in SETS:
         p = forge / "paper" / "data" / f"{s}.csv"
@@ -61,9 +63,13 @@ def model_rows(forge: Path) -> list[dict]:
             for r in csv.DictReader(fh):
                 if r.get("status") != "ok" or r.get("passed") not in ("True", "true", "1") or not r.get("dynamic_nj"):
                     continue
+                t = float(r.get("clock_ns") or BASE_NS)
+                k = (corr or {}).get(pc.key(t), ONE) if t != BASE_NS else ONE
+                back = BASE_NS / t
                 out.append({"group": f"{s}/{r['kernel']}", "id": r["id"], "dyn": float(r["dynamic_nj"]),
-                            "leak_design": float(r["leak_design_nj"]), "fixed_dyn": float(r["idle_nj"]),
-                            "leak_fixed": float(r["leak_core_nj"]) + float(r["leak_rest_nj"])})
+                            "leak_design": float(r["leak_design_nj"]) * back / k["leak_design"],
+                            "fixed_dyn": float(r["idle_nj"]) / k["dyn_fixed"],
+                            "leak_fixed": (float(r["leak_core_nj"]) + float(r["leak_rest_nj"])) * back / k["leak_fixed"]})
     return out
 
 
@@ -102,7 +108,7 @@ def scale(tech: str) -> dict:
     corr = pc.correction(tech)
     out = {"tech": tech, "base_ns": BASE_NS, "paper_ns": pc.PAPER_NS, "clocks": list(CLOCKS),
            "snax_forge": tcj.get("snax_forge"), "correction": corr, "netlist": {}, "model": {}}
-    for level, rows in (("netlist", netlist_rows(tcj)), ("model", model_rows(tc.FORGE))):
+    for level, rows in (("netlist", netlist_rows(tcj)), ("model", model_rows(tc.FORGE, corr["k"]))):
         by: dict[str, list[dict]] = {}
         for r in rows:
             by.setdefault(r["group"], []).append(r)
