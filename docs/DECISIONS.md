@@ -631,6 +631,18 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Why:** synthesized for 4 ns the 512 array closes timing; for 2 ns it misses by 0.551 ns (2.41 ns, about 400 MHz, the worst path from core 0's accelerator-request register into a streamer, not the copies). DC only resized logic (registers and macros unchanged, the cluster +2.5 % and +4.9 %). Leakage power rose 3.1 % and 12.1 % (the design's parts 3.1 % and 15.0 %, the crossbar most, 37.8 % at 2 ns), the dynamic energy per cycle 0.2 % and 0.7 % in the run window. With the correction no winner on the netlist or the model changes; a pair comes within 1 % or leaves it in two places, and τ moves by at most 0.10. So the 10 ns netlists, scaled and corrected, stand for every design. The paper states its energy at 4 ns (250 MHz), the clock the 512 array closes; 2 ns, which it misses, is not claimed (Ryan, 3 Dec).
 - **Where:** `report/clock_scale.py` (`correction`, the `_k` views), `results/cluster/nangate45/clock_scale.json`; `results/cluster/runs/2026-12-03_clk1_r2b.md`, `2026-12-03_clk1_r3.md`.
 
+### X130 — The paper's clock: 400 MHz, priced with the 2 ns netlist's factors
+
+- **Decided:** the paper states every energy at 2.5 ns (400 MHz, `report/paper_clock.py`'s `PAPER_NS`). No netlist is synthesized for it: it takes the factors of `matmul_inner_512_c2_cg` (`ADOPT`), $k_\text{leak}$ 1.150 (design) and 1.062 (core and rest), $k_\text{dyn}$ 1.003 and 1.038, and `clock-scale` writes them as `correction.k["2.5"]`, the clock it was taken from in `correction.adopted`. Amends X128 (250 MHz, "2 ns not claimed").
+- **Why:** the 512 array, synthesized for 2 ns, reaches 392 MHz (`fmax_mhz`, X2) with DC's default effort, its worst path in the cluster's own logic; 400 MHz is within what more effort closes, and the leakage a run pays falls with the period. Against 250 MHz no winner on the netlist or the model changes; leakage drops by about a third (Ryan, 4 Dec).
+- **Where:** `report/paper_clock.py`, `report/clock_scale.py`; `results/cluster/nangate45/clock_scale.json`; `results/cluster/runs/2026-12-04_leak1_r2.md`.
+
+### X131 — The reports state the whole cluster at the paper's clock
+
+- **Decided:** `tier-check` adds a metric `total_paper` per level, the whole cluster (the six parts and the core and the rest, dynamic and leakage) at the paper's clock with X130's factors, beside the 10 ns views, with its order per kernel; the estimate's fixed part over its own cycles, SNAX-GVSoC's idle floor as the core's and the rest's dynamic energy. `snb-report` adds `e_paper_pj` per run, its dynamic energy and leakage at the paper's clock on the core and the rest's factors (the Snitch and GeMMX clusters have no six-part split).
+- **Why:** every energy the paper compares across levels and clusters is the whole cluster's at one clock, from a committed report rather than a figure script (snax-forge D224).
+- **Where:** `report/tier_check.py` (`metrics`), `report/snb_report.py` (`run_row`); `tier_check.json`, `e11.json`.
+
 ### X45 · X55 · X61 — Comparison CSVs
 
 - **Decided:** `pixi run compare` writes `compare_done.csv` and `compare_untiered.csv` from committed gated rows only (no ratios), untiered parts from n2048, forge by design name (PITFALLS E5); nothing written on a gap, failure, repeat or split mismatch.

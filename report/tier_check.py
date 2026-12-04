@@ -8,8 +8,8 @@ For every point of cluster/points.json whose id is a row of snax-forge's paper/d
 check's): cycles; area in the eight parts (groups.json's `parts`; a point with `netlist_of` takes its twin's);
 dynamic energy in the six parts the graph prices and in the core and the rest, the netlist's banks counted from the
 SAIFs where bank_counts.json has the point (X114, PT's beside as memory_pt); leakage apart (X106). Per kernel, the
-order of its designs at each level in four metrics (cycles, dynamic, dynamic + the design's leakage, + the fixed
-cluster) and area: top-1 and Kendall's tau-a per pair of levels, a pair within TIE_PCT tied; pooled over every
+order of its designs at each level in five metrics (cycles, dynamic, dynamic + the design's leakage, + the fixed
+cluster, and the whole cluster at the paper's clock, report/paper_clock.py, X131) and area: top-1 and Kendall's tau-a per pair of levels, a pair within TIE_PCT tied; pooled over every
 design too. "Where they differ" lists every cycle gap over GAP_PCT between levels (spans and windows) and every pair
 two levels order oppositely.
 Writes results/cluster/<tech>/tier_check.json; --md prints the tables. Standard library and arc/arc.py.
@@ -26,13 +26,16 @@ from itertools import combinations
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(ROOT / "report")]
+import paper_clock as pc  # noqa: E402  the paper's clock and its correction (X128, X130)
+
 GROUPS = ROOT / "cluster" / "groups.json"
 POINTS = ROOT / "cluster" / "points.json"
 FORGE = Path(os.environ.get("SNAX_FORGE", ROOT.parent / "snax-forge")).resolve()
 DYN = ("datapath", "control", "streamers", "crossbar", "memory", "dma")    # the graph's six energy parts
 AREA = (*DYN, "core", "rest")
 LEVELS = ("estimate", "gvsoc", "netlist")
-METRICS = ("cycles", "dynamic", "dynamic_leak", "total", "area")
+METRICS = ("cycles", "dynamic", "dynamic_leak", "total", "total_paper", "area")
 TIE_PCT = 1.0
 GAP_PCT = 20.0
 
@@ -85,25 +88,32 @@ def estimate_side(r: dict, rates: dict) -> dict:
             "dyn_nj": {k: float(r[f"static_{k}_nj"]) for k in DYN},
             "leak_uw": float(r["leak_uw"]), "leak_nj": float(r["static_leak_nj"]),
             "leak_part_uw": {k: float(r[f"leak_{k}_uw"]) for k in AREA if r.get(f"leak_{k}_uw")},
+            "fixed_leak_nj": (rates["core_uw"] + rates["rest_uw"]) * c * t * 1e-6,
+            "idle_nj": rates["idle_pj_cycle"] * c / 1e3,
             "fixed_nj": (rates["core_uw"] + rates["rest_uw"]) * c * t * 1e-6 + rates["idle_pj_cycle"] * c / 1e3,
             "area_um2": {k: float(r[f"area_{k}_um2"]) for k in AREA}}
 
 
-def metrics(e: dict, g: dict, n: dict) -> dict[str, dict[str, float]]:
+def metrics(e: dict, g: dict, n: dict, k: dict[str, float] = pc.ONE) -> dict[str, dict[str, float]]:
     """Each metric at each level: COST2's views at the program window (A dynamic, C + the design's leakage, D + the
-    fixed cluster), the cycles and the whole area."""
+    fixed cluster) at 10 ns, the whole cluster at the paper's clock corrected by k, the cycles and the whole area."""
+    t = pc.PAPER_NS
     est = {"cycles": e["cycles"], "dynamic": sum(e["dyn_nj"].values())}
     est["dynamic_leak"] = est["dynamic"] + e["leak_nj"]
     est["total"] = est["dynamic_leak"] + e["fixed_nj"]
+    est["total_paper"] = pc.energy(est["dynamic"], e["idle_nj"], e["leak_nj"], e["fixed_leak_nj"], t, k)
     est["area"] = sum(e["area_um2"].values())
     gv = {"cycles": g["cycles"], "dynamic": sum(g["dyn_nj"].values())}
     b = g["background_nj"]
     gv["dynamic_leak"] = gv["dynamic"] + b["leak_design"]
     gv["total"] = gv["dynamic_leak"] + b["leak_core"] + b["leak_rest"] + b["idle"]
+    gv["total_paper"] = pc.energy(gv["dynamic"], b["idle"], b["leak_design"], b["leak_core"] + b["leak_rest"], t, k)
     gv["area"] = None
     nl = {"cycles": n["cycles"], "dynamic": sum(n["dyn_nj"][k] for k in DYN)}
     nl["dynamic_leak"] = nl["dynamic"] + sum(n["leak_nj"][k] for k in DYN)
     nl["total"] = nl["dynamic_leak"] + sum(n["dyn_nj"][k] + n["leak_nj"][k] for k in ("core", "rest"))
+    nl["total_paper"] = pc.energy(nl["dynamic"], sum(n["dyn_nj"][x] for x in ("core", "rest")),
+                                  sum(n["leak_nj"][x] for x in DYN), sum(n["leak_nj"][x] for x in ("core", "rest")), t, k)
     nl["area"] = sum(n["area_um2"].values())
     return {"estimate": est, "gvsoc": gv, "netlist": nl}
 
@@ -187,6 +197,7 @@ def check(tech: str) -> dict:
     paper = paper_rows()
     bcf = res / "bank_counts.json"
     counted = json.loads(bcf.read_text())["points"] if bcf.is_file() else {}
+    kc = pc.correction(tech)["k"][pc.key(pc.PAPER_NS)]
     rows, missing = [], []
     for p in points:
         name = p["point"]
@@ -208,12 +219,13 @@ def check(tech: str) -> dict:
         g = gvsoc_side(ge, set(n["windows"]))
         e = estimate_side(paper[pid], ge["background"])
         rows.append({"id": pid, "point": name, "kernel": kernel_of(pid), "estimate": e, "gvsoc": g, "netlist": n,
-                     "metrics": metrics(e, g, n),
+                     "metrics": metrics(e, g, n, kc),
                      "paper_cycles": int(paper[pid]["cycles"]), "paper_dynamic_nj": float(paper[pid]["dynamic_nj"])})
     kernels = {}
     for k in dict.fromkeys(r["kernel"] for r in rows):
         kernels[k] = order([r for r in rows if r["kernel"] == k])
-    return {"tech": tech, "snax_forge": str(FORGE), "tie_pct": TIE_PCT, "gap_pct": GAP_PCT, "missing": missing,
+    return {"tech": tech, "snax_forge": str(FORGE), "paper_ns": pc.PAPER_NS, "paper_k": kc, "tie_pct": TIE_PCT,
+            "gap_pct": GAP_PCT, "missing": missing,
             "points": rows, "kernels": kernels, "pooled": order(rows), "gaps": gaps(rows)}
 
 
@@ -228,11 +240,11 @@ def _r(a: float | None, b: float | None) -> str:
 def markdown(j: dict) -> str:
     L = ["## Per design, over the program window", "",
          "| design | cycles est / GVSoC / netlist | dynamic nJ est / GVSoC / netlist | + design leakage | + fixed cluster "
-         "| area mm² est / netlist |", "|---|---|---|---|---|---|"]
+         f"| whole cluster at {j['paper_ns']:g} ns | area mm² est / netlist |", "|---|---|---|---|---|---|---|"]
     for r in j["points"]:
         m = r["metrics"]
         L.append(f"| `{r['id']}` | {m['estimate']['cycles']} / {m['gvsoc']['cycles']} / {m['netlist']['cycles']} | "
-                 + " | ".join(" / ".join(_n(m[lv][k]) for lv in LEVELS) for k in ("dynamic", "dynamic_leak", "total"))
+                 + " | ".join(" / ".join(_n(m[lv][k]) for lv in LEVELS) for k in ("dynamic", "dynamic_leak", "total", "total_paper"))
                  + f" | {m['estimate']['area'] / 1e6:.3f} / {m['netlist']['area'] / 1e6:.3f} |")
     L += ["", "## Per part, over the program window (ratio to the netlist)", "",
           "| design | " + " | ".join(DYN) + " | core dyn | rest dyn |", "|---|" + "---|" * (len(DYN) + 2)]
