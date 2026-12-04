@@ -1,0 +1,1362 @@
+{
+ "tech": "nangate45",
+ "source": {
+  "snax_forge": "04165576384c4f3031e3b2d27d0ee9c058498b51",
+  "snax_forge_FifoPacker": "3b1e6af1de6f2d4d6976fca5ae2874d7ccee57db",
+  "snax_forge_FifoSlicer": "c5c7d3bad1eb1ccf2e4e4a3d841fea749677d3f3",
+  "snax_forge_mixed": "90e9fba98c080676b22e7c95137d26a0faa9636d",
+  "snax_forge_scalar": "8d9128c4452542956aeb715c24a3b0f9742040bf",
+  "snax_forge_e2e1": "aac5c2115f841032c869f09ea4694ad3b3de2769",
+  "snax_forge_experiments": "75efb5f7893389d3af042e543024496e28872a19",
+  "stimulus": "rand64 seed 0",
+  "clk_gate": "1"
+ },
+ "prices": {
+  "units": {
+   "gray": {"span": 1, "e_fire": 8.5493328},
+   "rowblur": {"span": 1, "e_fire": 2.096816},
+   "colblur": {"span": 1, "e_fire": 2.096816},
+   "threshold": {"span": 1, "e_fire": 1.9367216}
+  },
+  "links": {
+   "y": {"from": "gray", "e_fire": 2.2803584},
+   "v": {"from": "colblur", "e_fire": 2.2803584}
+  },
+  "slicers": {},
+  "ctrl_bits": 167,
+  "group_ctrl_bits": {"rows": 100, "cols": 67},
+  "e_ctrl": 0.005449600000000001,
+  "movers": {
+   "gray_a": {"write": false, "channels": 2, "e_beat": 6.124621, "r": 0.148842},
+   "gray_b": {"write": false, "channels": 2, "e_beat": 6.124621, "r": 0.148842},
+   "gray_c": {"write": false, "channels": 2, "e_beat": 6.124621, "r": 0.148842},
+   "rowblur_out": {"write": true, "channels": 2, "e_beat": 6.124621, "r": 0.148842},
+   "colblur_a": {"write": false, "channels": 2, "e_beat": 6.124621, "r": 0.148842},
+   "colblur_b": {"write": false, "channels": 2, "e_beat": 6.124621, "r": 0.148842},
+   "colblur_c": {"write": false, "channels": 2, "e_beat": 6.124621, "r": 0.148842},
+   "threshold_out": {"write": true, "channels": 2, "e_beat": 6.124621, "r": 0.148842}
+  },
+  "e_xbar_ro": 1.8392993176799999,
+  "e_xbar_wo": 1.454512707945,
+  "e_rd": 3.38552,
+  "e_wr": 6.45356,
+  "superbank_banks": 8,
+  "e_dma_burst": 78.0825561190845,
+  "r_strm": 0.15051708047732332,
+  "r_xbar": 0.0017749005306149125,
+  "floor": {"streamers": 3.12734947342219, "crossbar": 2.323622310642606, "dma": 3.358245362142856},
+  "e_l2": 55.10456645704668
+ },
+ "windows": [
+  {
+   "index": 0,
+   "mark": 0,
+   "kind": "boot",
+   "label": "boot",
+   "first": 0,
+   "last": 12294,
+   "cycles": 12294,
+   "counters": {
+    "inputs": {
+     "gray_a.lane0": {"grants": 0, "stalls": 0},
+     "gray_a.lane1": {"grants": 0, "stalls": 0},
+     "gray_b.lane0": {"grants": 0, "stalls": 0},
+     "gray_b.lane1": {"grants": 0, "stalls": 0},
+     "gray_c.lane0": {"grants": 0, "stalls": 0},
+     "gray_c.lane1": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane0": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane1": {"grants": 0, "stalls": 0},
+     "colblur_a.lane0": {"grants": 0, "stalls": 0},
+     "colblur_a.lane1": {"grants": 0, "stalls": 0},
+     "colblur_b.lane0": {"grants": 0, "stalls": 0},
+     "colblur_b.lane1": {"grants": 0, "stalls": 0},
+     "colblur_c.lane0": {"grants": 0, "stalls": 0},
+     "colblur_c.lane1": {"grants": 0, "stalls": 0},
+     "threshold_out.lane0": {"grants": 0, "stalls": 0},
+     "threshold_out.lane1": {"grants": 0, "stalls": 0},
+     "core0": {"grants": 38, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0}
+    ],
+    "groups": {
+     "rows": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0},
+     "cols": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0}
+    },
+    "units": {
+     "gray": {"firings": 0, "pushes": 0},
+     "rowblur": {"firings": 0, "pushes": 0},
+     "colblur": {"firings": 0, "pushes": 0},
+     "threshold": {"firings": 0, "pushes": 0}
+    },
+    "movers": {
+     "colblur_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "threshold_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "rowblur_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 0.0,
+     "control": 0.0,
+     "streamers": 38.44763442625241,
+     "crossbar": 28.5666126870402,
+     "memory": 0.0,
+     "dma": 41.28626848218427
+    },
+    "total": 108.30051559547688,
+    "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 0}
+   },
+   "background": {
+    "leak_design": 565.4697155766296,
+    "leak_core": 104.18208708751199,
+    "leak_rest": 493.8540737298831,
+    "idle": 230.95644248700083
+   }
+  },
+  {
+   "index": 1,
+   "mark": 1,
+   "kind": "dma_in",
+   "label": "dma load_R",
+   "first": 12294,
+   "last": 12608,
+   "cycles": 314,
+   "counters": {
+    "inputs": {
+     "gray_a.lane0": {"grants": 0, "stalls": 0},
+     "gray_a.lane1": {"grants": 0, "stalls": 0},
+     "gray_b.lane0": {"grants": 0, "stalls": 0},
+     "gray_b.lane1": {"grants": 0, "stalls": 0},
+     "gray_c.lane0": {"grants": 0, "stalls": 0},
+     "gray_c.lane1": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane0": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane1": {"grants": 0, "stalls": 0},
+     "colblur_a.lane0": {"grants": 0, "stalls": 0},
+     "colblur_a.lane1": {"grants": 0, "stalls": 0},
+     "colblur_b.lane0": {"grants": 0, "stalls": 0},
+     "colblur_b.lane1": {"grants": 0, "stalls": 0},
+     "colblur_c.lane0": {"grants": 0, "stalls": 0},
+     "colblur_c.lane1": {"grants": 0, "stalls": 0},
+     "threshold_out.lane0": {"grants": 0, "stalls": 0},
+     "threshold_out.lane1": {"grants": 0, "stalls": 0},
+     "core0": {"grants": 0, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0}
+    ],
+    "groups": {
+     "rows": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0},
+     "cols": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0}
+    },
+    "units": {
+     "gray": {"firings": 0, "pushes": 0},
+     "rowblur": {"firings": 0, "pushes": 0},
+     "colblur": {"firings": 0, "pushes": 0},
+     "threshold": {"firings": 0, "pushes": 0}
+    },
+    "movers": {
+     "colblur_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "threshold_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "rowblur_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 0.0,
+     "control": 0.0,
+     "streamers": 0.9819877346545677,
+     "crossbar": 0.7296174055417783,
+     "memory": 13.216890880000001,
+     "dma": 15.161258056716806
+    },
+    "total": 30.089754076913152,
+    "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 2048}
+   },
+   "background": {
+    "leak_design": 14.442613526196656,
+    "leak_core": 2.6609057544719996,
+    "leak_rest": 12.613484557603977,
+    "idle": 5.898838697000021
+   }
+  },
+  {
+   "index": 2,
+   "mark": 2,
+   "kind": "dma_in",
+   "label": "dma load_G",
+   "first": 12608,
+   "last": 12886,
+   "cycles": 278,
+   "counters": {
+    "inputs": {
+     "gray_a.lane0": {"grants": 0, "stalls": 0},
+     "gray_a.lane1": {"grants": 0, "stalls": 0},
+     "gray_b.lane0": {"grants": 0, "stalls": 0},
+     "gray_b.lane1": {"grants": 0, "stalls": 0},
+     "gray_c.lane0": {"grants": 0, "stalls": 0},
+     "gray_c.lane1": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane0": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane1": {"grants": 0, "stalls": 0},
+     "colblur_a.lane0": {"grants": 0, "stalls": 0},
+     "colblur_a.lane1": {"grants": 0, "stalls": 0},
+     "colblur_b.lane0": {"grants": 0, "stalls": 0},
+     "colblur_b.lane1": {"grants": 0, "stalls": 0},
+     "colblur_c.lane0": {"grants": 0, "stalls": 0},
+     "colblur_c.lane1": {"grants": 0, "stalls": 0},
+     "threshold_out.lane0": {"grants": 0, "stalls": 0},
+     "threshold_out.lane1": {"grants": 0, "stalls": 0},
+     "core0": {"grants": 0, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0}
+    ],
+    "groups": {
+     "rows": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0},
+     "cols": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0}
+    },
+    "units": {
+     "gray": {"firings": 0, "pushes": 0},
+     "rowblur": {"firings": 0, "pushes": 0},
+     "colblur": {"firings": 0, "pushes": 0},
+     "threshold": {"firings": 0, "pushes": 0}
+    },
+    "movers": {
+     "colblur_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "threshold_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "rowblur_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 0.0,
+     "control": 0.0,
+     "streamers": 0.8694031536113688,
+     "crossbar": 0.6459670023586446,
+     "memory": 13.216890880000001,
+     "dma": 15.040361223679664
+    },
+    "total": 29.77262225964968,
+    "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 2048}
+   },
+   "background": {
+    "leak_design": 12.786772484976659,
+    "leak_core": 2.3558337571439996,
+    "leak_rest": 11.16735257010798,
+    "idle": 5.222538719000019
+   }
+  },
+  {
+   "index": 3,
+   "mark": 3,
+   "kind": "dma_in",
+   "label": "dma load_B",
+   "first": 12886,
+   "last": 13163,
+   "cycles": 277,
+   "counters": {
+    "inputs": {
+     "gray_a.lane0": {"grants": 0, "stalls": 0},
+     "gray_a.lane1": {"grants": 0, "stalls": 0},
+     "gray_b.lane0": {"grants": 0, "stalls": 0},
+     "gray_b.lane1": {"grants": 0, "stalls": 0},
+     "gray_c.lane0": {"grants": 0, "stalls": 0},
+     "gray_c.lane1": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane0": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane1": {"grants": 0, "stalls": 0},
+     "colblur_a.lane0": {"grants": 0, "stalls": 0},
+     "colblur_a.lane1": {"grants": 0, "stalls": 0},
+     "colblur_b.lane0": {"grants": 0, "stalls": 0},
+     "colblur_b.lane1": {"grants": 0, "stalls": 0},
+     "colblur_c.lane0": {"grants": 0, "stalls": 0},
+     "colblur_c.lane1": {"grants": 0, "stalls": 0},
+     "threshold_out.lane0": {"grants": 0, "stalls": 0},
+     "threshold_out.lane1": {"grants": 0, "stalls": 0},
+     "core0": {"grants": 0, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0},
+     {"reads": 0, "writes": 64, "conflicts": 0}
+    ],
+    "groups": {
+     "rows": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0},
+     "cols": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0}
+    },
+    "units": {
+     "gray": {"firings": 0, "pushes": 0},
+     "rowblur": {"firings": 0, "pushes": 0},
+     "colblur": {"firings": 0, "pushes": 0},
+     "threshold": {"firings": 0, "pushes": 0}
+    },
+    "movers": {
+     "colblur_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "threshold_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "rowblur_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 0.0,
+     "control": 0.0,
+     "streamers": 0.8662758041379467,
+     "crossbar": 0.6436433800480018,
+     "memory": 13.216890880000001,
+     "dma": 15.03700297831752
+    },
+    "total": 29.76381304250347,
+    "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 2048}
+   },
+   "background": {
+    "leak_design": 12.740776900498325,
+    "leak_core": 2.3473595349959995,
+    "leak_rest": 11.12718223712198,
+    "idle": 5.203752608500018
+   }
+  },
+  {
+   "index": 4,
+   "mark": 4,
+   "kind": "streamer_config",
+   "label": "streamer config rows",
+   "first": 13163,
+   "last": 13247,
+   "cycles": 84,
+   "counters": {
+    "inputs": {
+     "gray_a.lane0": {"grants": 0, "stalls": 0},
+     "gray_a.lane1": {"grants": 0, "stalls": 0},
+     "gray_b.lane0": {"grants": 0, "stalls": 0},
+     "gray_b.lane1": {"grants": 0, "stalls": 0},
+     "gray_c.lane0": {"grants": 0, "stalls": 0},
+     "gray_c.lane1": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane0": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane1": {"grants": 0, "stalls": 0},
+     "colblur_a.lane0": {"grants": 0, "stalls": 0},
+     "colblur_a.lane1": {"grants": 0, "stalls": 0},
+     "colblur_b.lane0": {"grants": 0, "stalls": 0},
+     "colblur_b.lane1": {"grants": 0, "stalls": 0},
+     "colblur_c.lane0": {"grants": 0, "stalls": 0},
+     "colblur_c.lane1": {"grants": 0, "stalls": 0},
+     "threshold_out.lane0": {"grants": 0, "stalls": 0},
+     "threshold_out.lane1": {"grants": 0, "stalls": 0},
+     "core0": {"grants": 0, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0}
+    ],
+    "groups": {
+     "rows": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0},
+     "cols": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0}
+    },
+    "units": {
+     "gray": {"firings": 0, "pushes": 0},
+     "rowblur": {"firings": 0, "pushes": 0},
+     "colblur": {"firings": 0, "pushes": 0},
+     "threshold": {"firings": 0, "pushes": 0}
+    },
+    "movers": {
+     "colblur_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "threshold_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "rowblur_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 0.0,
+     "control": 0.0,
+     "streamers": 0.262697355767464,
+     "crossbar": 0.19518427409397893,
+     "memory": 0.0,
+     "dma": 0.2820926104199999
+    },
+    "total": 0.7399742402814429,
+    "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 0}
+   },
+   "background": {
+    "leak_design": 3.8636290961799973,
+    "leak_core": 0.7118346604319999,
+    "leak_rest": 3.374307970823994,
+    "idle": 1.5780332820000056
+   }
+  },
+  {
+   "index": 5,
+   "mark": 5,
+   "kind": "acc_config",
+   "label": "acc config rows",
+   "first": 13247,
+   "last": 13249,
+   "cycles": 2,
+   "counters": {
+    "inputs": {
+     "gray_a.lane0": {"grants": 0, "stalls": 0},
+     "gray_a.lane1": {"grants": 0, "stalls": 0},
+     "gray_b.lane0": {"grants": 0, "stalls": 0},
+     "gray_b.lane1": {"grants": 0, "stalls": 0},
+     "gray_c.lane0": {"grants": 0, "stalls": 0},
+     "gray_c.lane1": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane0": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane1": {"grants": 0, "stalls": 0},
+     "colblur_a.lane0": {"grants": 0, "stalls": 0},
+     "colblur_a.lane1": {"grants": 0, "stalls": 0},
+     "colblur_b.lane0": {"grants": 0, "stalls": 0},
+     "colblur_b.lane1": {"grants": 0, "stalls": 0},
+     "colblur_c.lane0": {"grants": 0, "stalls": 0},
+     "colblur_c.lane1": {"grants": 0, "stalls": 0},
+     "threshold_out.lane0": {"grants": 0, "stalls": 0},
+     "threshold_out.lane1": {"grants": 0, "stalls": 0},
+     "core0": {"grants": 0, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0}
+    ],
+    "groups": {
+     "rows": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0},
+     "cols": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0}
+    },
+    "units": {
+     "gray": {"firings": 0, "pushes": 0},
+     "rowblur": {"firings": 0, "pushes": 0},
+     "colblur": {"firings": 0, "pushes": 0},
+     "threshold": {"firings": 0, "pushes": 0}
+    },
+    "movers": {
+     "colblur_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "threshold_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "rowblur_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 0.0,
+     "control": 0.0,
+     "streamers": 0.00625469894684438,
+     "crossbar": 0.0046472446212852125,
+     "memory": 0.0,
+     "dma": 0.006716490724285712
+    },
+    "total": 0.017618434292415303,
+    "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 0}
+   },
+   "background": {
+    "leak_design": 0.0919911689566666,
+    "leak_core": 0.016948444295999995,
+    "leak_rest": 0.08034066597199985,
+    "idle": 0.037572221000000135
+   }
+  },
+  {
+   "index": 6,
+   "mark": 6,
+   "kind": "run",
+   "label": "run rows",
+   "first": 13249,
+   "last": 14289,
+   "cycles": 1040,
+   "counters": {
+    "inputs": {
+     "gray_a.lane0": {"grants": 1024, "stalls": 0},
+     "gray_a.lane1": {"grants": 1024, "stalls": 0},
+     "gray_b.lane0": {"grants": 1024, "stalls": 1},
+     "gray_b.lane1": {"grants": 1024, "stalls": 1},
+     "gray_c.lane0": {"grants": 1024, "stalls": 2},
+     "gray_c.lane1": {"grants": 1024, "stalls": 2},
+     "rowblur_out.lane0": {"grants": 1024, "stalls": 0},
+     "rowblur_out.lane1": {"grants": 1024, "stalls": 0},
+     "colblur_a.lane0": {"grants": 0, "stalls": 0},
+     "colblur_a.lane1": {"grants": 0, "stalls": 0},
+     "colblur_b.lane0": {"grants": 0, "stalls": 0},
+     "colblur_b.lane1": {"grants": 0, "stalls": 0},
+     "colblur_c.lane0": {"grants": 0, "stalls": 0},
+     "colblur_c.lane1": {"grants": 0, "stalls": 0},
+     "threshold_out.lane0": {"grants": 0, "stalls": 0},
+     "threshold_out.lane1": {"grants": 0, "stalls": 0},
+     "core0": {"grants": 0, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 192, "writes": 64, "conflicts": 2},
+     {"reads": 192, "writes": 64, "conflicts": 2},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0},
+     {"reads": 192, "writes": 64, "conflicts": 0}
+    ],
+    "groups": {
+     "rows": {"busy": 1026, "stall_in": 4, "stall_out": 0, "flush": 0},
+     "cols": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0}
+    },
+    "units": {
+     "gray": {"firings": 1024, "pushes": 1024},
+     "rowblur": {"firings": 1024, "pushes": 1024},
+     "colblur": {"firings": 0, "pushes": 0},
+     "threshold": {"firings": 0, "pushes": 0}
+    },
+    "movers": {
+     "colblur_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "threshold_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_a": {"busy": 1024, "stall_xbar": 0, "stall_fifo": 0, "idle": 9},
+     "gray_b": {"busy": 1024, "stall_xbar": 1, "stall_fifo": 0, "idle": 8},
+     "gray_c": {"busy": 1024, "stall_xbar": 2, "stall_fifo": 0, "idle": 7},
+     "rowblur_out": {"busy": 1024, "stall_xbar": 0, "stall_fifo": 7, "idle": 2}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 13.2367433728,
+     "control": 0.5613088,
+     "streamers": 28.341625870875728,
+     "crossbar": 16.696083824205598,
+     "memory": 34.017525760000005,
+     "dma": 3.4925751766285704
+    },
+    "total": 96.34586280450992,
+    "counts": {
+     "fires": 3072,
+     "cycles": 1030,
+     "beats": 4099.0,
+     "requests": 8198,
+     "reads": 6144,
+     "writes": 2048
+    }
+   },
+   "background": {
+    "leak_design": 47.835407857466635,
+    "leak_core": 8.813191033919997,
+    "leak_rest": 41.77714630543993,
+    "idle": 19.537554920000073
+   }
+  },
+  {
+   "index": 7,
+   "mark": 7,
+   "kind": "streamer_config",
+   "label": "streamer config cols",
+   "first": 14289,
+   "last": 14390,
+   "cycles": 101,
+   "counters": {
+    "inputs": {
+     "gray_a.lane0": {"grants": 0, "stalls": 0},
+     "gray_a.lane1": {"grants": 0, "stalls": 0},
+     "gray_b.lane0": {"grants": 0, "stalls": 0},
+     "gray_b.lane1": {"grants": 0, "stalls": 0},
+     "gray_c.lane0": {"grants": 0, "stalls": 0},
+     "gray_c.lane1": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane0": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane1": {"grants": 0, "stalls": 0},
+     "colblur_a.lane0": {"grants": 0, "stalls": 0},
+     "colblur_a.lane1": {"grants": 0, "stalls": 0},
+     "colblur_b.lane0": {"grants": 0, "stalls": 0},
+     "colblur_b.lane1": {"grants": 0, "stalls": 0},
+     "colblur_c.lane0": {"grants": 0, "stalls": 0},
+     "colblur_c.lane1": {"grants": 0, "stalls": 0},
+     "threshold_out.lane0": {"grants": 0, "stalls": 0},
+     "threshold_out.lane1": {"grants": 0, "stalls": 0},
+     "core0": {"grants": 0, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0}
+    ],
+    "groups": {
+     "rows": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0},
+     "cols": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0}
+    },
+    "units": {
+     "gray": {"firings": 0, "pushes": 0},
+     "rowblur": {"firings": 0, "pushes": 0},
+     "colblur": {"firings": 0, "pushes": 0},
+     "threshold": {"firings": 0, "pushes": 0}
+    },
+    "movers": {
+     "colblur_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "threshold_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "rowblur_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 0.0,
+     "control": 0.0,
+     "streamers": 0.31586229681564115,
+     "crossbar": 0.23468585337490322,
+     "memory": 0.0,
+     "dma": 0.33918278157642845
+    },
+    "total": 0.8897309317669728,
+    "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 0}
+   },
+   "background": {
+    "leak_design": 4.645554032311664,
+    "leak_core": 0.8558964369479999,
+    "leak_rest": 4.057203631585993,
+    "idle": 1.8973971605000068
+   }
+  },
+  {
+   "index": 8,
+   "mark": 8,
+   "kind": "acc_config",
+   "label": "acc config cols",
+   "first": 14390,
+   "last": 14395,
+   "cycles": 5,
+   "counters": {
+    "inputs": {
+     "gray_a.lane0": {"grants": 0, "stalls": 0},
+     "gray_a.lane1": {"grants": 0, "stalls": 0},
+     "gray_b.lane0": {"grants": 0, "stalls": 0},
+     "gray_b.lane1": {"grants": 0, "stalls": 0},
+     "gray_c.lane0": {"grants": 0, "stalls": 0},
+     "gray_c.lane1": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane0": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane1": {"grants": 0, "stalls": 0},
+     "colblur_a.lane0": {"grants": 0, "stalls": 0},
+     "colblur_a.lane1": {"grants": 0, "stalls": 0},
+     "colblur_b.lane0": {"grants": 0, "stalls": 0},
+     "colblur_b.lane1": {"grants": 0, "stalls": 0},
+     "colblur_c.lane0": {"grants": 0, "stalls": 0},
+     "colblur_c.lane1": {"grants": 0, "stalls": 0},
+     "threshold_out.lane0": {"grants": 0, "stalls": 0},
+     "threshold_out.lane1": {"grants": 0, "stalls": 0},
+     "core0": {"grants": 0, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0}
+    ],
+    "groups": {
+     "rows": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0},
+     "cols": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0}
+    },
+    "units": {
+     "gray": {"firings": 0, "pushes": 0},
+     "rowblur": {"firings": 0, "pushes": 0},
+     "colblur": {"firings": 0, "pushes": 0},
+     "threshold": {"firings": 0, "pushes": 0}
+    },
+    "movers": {
+     "colblur_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "threshold_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "rowblur_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 0.0,
+     "control": 0.0,
+     "streamers": 0.01563674736711095,
+     "crossbar": 0.01161811155321303,
+     "memory": 0.0,
+     "dma": 0.016791226810714276
+    },
+    "total": 0.044046085731038256,
+    "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 0}
+   },
+   "background": {
+    "leak_design": 0.2299779223916665,
+    "leak_core": 0.042371110739999995,
+    "leak_rest": 0.20085166492999965,
+    "idle": 0.09393055250000033
+   }
+  },
+  {
+   "index": 9,
+   "mark": 9,
+   "kind": "run",
+   "label": "run cols",
+   "first": 14395,
+   "last": 15436,
+   "cycles": 1041,
+   "counters": {
+    "inputs": {
+     "gray_a.lane0": {"grants": 0, "stalls": 0},
+     "gray_a.lane1": {"grants": 0, "stalls": 0},
+     "gray_b.lane0": {"grants": 0, "stalls": 0},
+     "gray_b.lane1": {"grants": 0, "stalls": 0},
+     "gray_c.lane0": {"grants": 0, "stalls": 0},
+     "gray_c.lane1": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane0": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane1": {"grants": 0, "stalls": 0},
+     "colblur_a.lane0": {"grants": 1008, "stalls": 0},
+     "colblur_a.lane1": {"grants": 1008, "stalls": 0},
+     "colblur_b.lane0": {"grants": 1008, "stalls": 0},
+     "colblur_b.lane1": {"grants": 1008, "stalls": 0},
+     "colblur_c.lane0": {"grants": 1008, "stalls": 2},
+     "colblur_c.lane1": {"grants": 1008, "stalls": 2},
+     "threshold_out.lane0": {"grants": 1008, "stalls": 0},
+     "threshold_out.lane1": {"grants": 1008, "stalls": 0},
+     "core0": {"grants": 0, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 189, "writes": 63, "conflicts": 1},
+     {"reads": 189, "writes": 63, "conflicts": 1},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 1},
+     {"reads": 189, "writes": 63, "conflicts": 1},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0},
+     {"reads": 189, "writes": 63, "conflicts": 0}
+    ],
+    "groups": {
+     "rows": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0},
+     "cols": {"busy": 1009, "stall_in": 0, "stall_out": 0, "flush": 0}
+    },
+    "units": {
+     "gray": {"firings": 0, "pushes": 0},
+     "rowblur": {"firings": 0, "pushes": 0},
+     "colblur": {"firings": 1008, "pushes": 1008},
+     "threshold": {"firings": 1008, "pushes": 1008}
+    },
+    "movers": {
+     "colblur_a": {"busy": 1008, "stall_xbar": 0, "stall_fifo": 1, "idle": 12},
+     "colblur_b": {"busy": 1008, "stall_xbar": 0, "stall_fifo": 1, "idle": 12},
+     "colblur_c": {"busy": 1008, "stall_xbar": 2, "stall_fifo": 0, "idle": 11},
+     "threshold_out": {"busy": 1008, "stall_xbar": 0, "stall_fifo": 11, "idle": 2},
+     "gray_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "rowblur_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 6.364407168,
+     "control": 0.3684093088,
+     "streamers": 27.95186587551026,
+     "crossbar": 16.47528377621805,
+     "memory": 33.48600192,
+     "dma": 3.4959334219907126
+    },
+    "total": 88.14190147051903,
+    "counts": {
+     "fires": 3024,
+     "cycles": 1009,
+     "beats": 4034.0,
+     "requests": 8068,
+     "reads": 6048,
+     "writes": 2016
+    }
+   },
+   "background": {
+    "leak_design": 47.88140344194497,
+    "leak_core": 8.821665256067998,
+    "leak_rest": 41.81731663842593,
+    "idle": 19.556341030500068
+   }
+  },
+  {
+   "index": 10,
+   "mark": 10,
+   "kind": "dma_out",
+   "label": "dma store_T",
+   "first": 15436,
+   "last": 15744,
+   "cycles": 308,
+   "counters": {
+    "inputs": {
+     "gray_a.lane0": {"grants": 0, "stalls": 0},
+     "gray_a.lane1": {"grants": 0, "stalls": 0},
+     "gray_b.lane0": {"grants": 0, "stalls": 0},
+     "gray_b.lane1": {"grants": 0, "stalls": 0},
+     "gray_c.lane0": {"grants": 0, "stalls": 0},
+     "gray_c.lane1": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane0": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane1": {"grants": 0, "stalls": 0},
+     "colblur_a.lane0": {"grants": 0, "stalls": 0},
+     "colblur_a.lane1": {"grants": 0, "stalls": 0},
+     "colblur_b.lane0": {"grants": 0, "stalls": 0},
+     "colblur_b.lane1": {"grants": 0, "stalls": 0},
+     "colblur_c.lane0": {"grants": 0, "stalls": 0},
+     "colblur_c.lane1": {"grants": 0, "stalls": 0},
+     "threshold_out.lane0": {"grants": 0, "stalls": 0},
+     "threshold_out.lane1": {"grants": 0, "stalls": 0},
+     "core0": {"grants": 0, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0},
+     {"reads": 63, "writes": 0, "conflicts": 0}
+    ],
+    "groups": {
+     "rows": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0},
+     "cols": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0}
+    },
+    "units": {
+     "gray": {"firings": 0, "pushes": 0},
+     "rowblur": {"firings": 0, "pushes": 0},
+     "colblur": {"firings": 0, "pushes": 0},
+     "threshold": {"firings": 0, "pushes": 0}
+    },
+    "movers": {
+     "colblur_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "threshold_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "rowblur_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 0.0,
+     "control": 0.0,
+     "streamers": 0.9632236378140345,
+     "crossbar": 0.7156756716779227,
+     "memory": 6.82520832,
+     "dma": 14.920690318715764
+    },
+    "total": 23.42479794820772,
+    "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 2016, "writes": 0}
+   },
+   "background": {
+    "leak_design": 14.166640019326657,
+    "leak_core": 2.610060421584,
+    "leak_rest": 12.372462559687978,
+    "idle": 5.786122034000021
+   }
+  },
+  {
+   "index": 11,
+   "mark": 11,
+   "kind": "check",
+   "label": "check",
+   "first": 15744,
+   "last": 541001,
+   "cycles": 525257,
+   "counters": {
+    "inputs": {
+     "gray_a.lane0": {"grants": 0, "stalls": 0},
+     "gray_a.lane1": {"grants": 0, "stalls": 0},
+     "gray_b.lane0": {"grants": 0, "stalls": 0},
+     "gray_b.lane1": {"grants": 0, "stalls": 0},
+     "gray_c.lane0": {"grants": 0, "stalls": 0},
+     "gray_c.lane1": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane0": {"grants": 0, "stalls": 0},
+     "rowblur_out.lane1": {"grants": 0, "stalls": 0},
+     "colblur_a.lane0": {"grants": 0, "stalls": 0},
+     "colblur_a.lane1": {"grants": 0, "stalls": 0},
+     "colblur_b.lane0": {"grants": 0, "stalls": 0},
+     "colblur_b.lane1": {"grants": 0, "stalls": 0},
+     "colblur_c.lane0": {"grants": 0, "stalls": 0},
+     "colblur_c.lane1": {"grants": 0, "stalls": 0},
+     "threshold_out.lane0": {"grants": 0, "stalls": 0},
+     "threshold_out.lane1": {"grants": 0, "stalls": 0},
+     "core0": {"grants": 6, "stalls": 0},
+     "axi": {"grants": 0, "stalls": 0}
+    },
+    "banks": [
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0},
+     {"reads": 0, "writes": 0, "conflicts": 0}
+    ],
+    "groups": {
+     "rows": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0},
+     "cols": {"busy": 0, "stall_in": 0, "stall_out": 0, "flush": 0}
+    },
+    "units": {
+     "gray": {"firings": 0, "pushes": 0},
+     "rowblur": {"firings": 0, "pushes": 0},
+     "colblur": {"firings": 0, "pushes": 0},
+     "threshold": {"firings": 0, "pushes": 0}
+    },
+    "movers": {
+     "colblur_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "colblur_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "threshold_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_a": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_b": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "gray_c": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0},
+     "rowblur_out": {"busy": 0, "stall_xbar": 0, "stall_fifo": 0, "idle": 0}
+    },
+    "copies": {"reads": 0, "writes": 0}
+   },
+   "energy": {
+    "parts": {
+     "datapath": 0.0,
+     "control": 0.0,
+     "streamers": 1642.6622023613193,
+     "crossbar": 1220.4988840212036,
+     "memory": 0.0,
+     "dma": 1763.94188418307
+    },
+    "total": 4627.102970565593,
+    "counts": {"fires": 0, "cycles": 0, "beats": 0.0, "requests": 0, "reads": 0, "writes": 0}
+   },
+   "background": {
+    "leak_design": 24159.502716335912,
+    "leak_core": 4451.1445027920345,
+    "leak_rest": 21099.748593227363,
+    "idle": 9867.536042898535
+   }
+  }
+ ],
+ "total": {
+  "datapath": 19.6011505408,
+  "control": 0.9297181088,
+  "streamers": 1741.6846699630726,
+  "crossbar": 1285.417903251937,
+  "memory": 113.97940864,
+  "dma": 1873.0207569508348
+ },
+ "program": {
+  "datapath": 19.6011505408,
+  "control": 0.9297181088,
+  "streamers": 60.57483317550096,
+  "crossbar": 36.35240654369337,
+  "memory": 113.97940864,
+  "dma": 67.79260428558047
+ },
+ "static": {
+  "parts": {
+   "datapath": 19.6034308992,
+   "control": 0.9275382688000001,
+   "streamers": 56.14507566641416,
+   "crossbar": 33.064448328400736,
+   "memory": 113.97940864,
+   "dma": 63.040687098148325
+  },
+  "total": 286.7605889009632,
+  "counts": {
+   "fires": 6097,
+   "cycles": 2035,
+   "beats": 8128.0,
+   "requests": 16256,
+   "reads": 14208,
+   "writes": 10208
+  }
+ },
+ "background": {
+  "design_uw": 4599.55844783333,
+  "core_uw": 847.4222147999999,
+  "rest_uw": 4017.033298599993,
+  "idle_pj_cycle": 18.786110500000067,
+  "clock_ns": 10.0
+ },
+ "background_total": {
+  "leak_design": 24883.65719836279,
+  "leak_core": 4584.562656290146,
+  "leak_rest": 21732.190315758948,
+  "idle": 10163.304566610535
+ }
+}
