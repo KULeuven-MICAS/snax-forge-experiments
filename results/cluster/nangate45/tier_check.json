@@ -6758,6 +6758,954 @@
    },
    "paper_cycles": 33346,
    "paper_dynamic_nj": 1132.8846
+  },
+  {
+   "id": "mlp_shared_w16",
+   "point": "mlp_shared_w16_cg",
+   "kernel": "mlp",
+   "estimate": {
+    "cycles": 6302,
+    "dyn_nj": {
+     "datapath": 144.1518,
+     "control": 4.5205,
+     "streamers": 95.7651,
+     "crossbar": 61.8695,
+     "memory": 170.3413,
+     "dma": 109.2208
+    },
+    "leak_uw": 4487.3929,
+    "leak_nj": 282.7955,
+    "leak_part_uw": {
+     "datapath": 215.6349,
+     "control": 27.7711,
+     "streamers": 1257.5316,
+     "crossbar": 1574.6005,
+     "memory": 4.4938,
+     "dma": 1407.361,
+     "core": 847.4222,
+     "rest": 4017.0333
+    },
+    "fixed_nj": 424.948054825468,
+    "area_um2": {
+     "datapath": 11014.7671,
+     "control": 1758.3975,
+     "streamers": 67055.4067,
+     "crossbar": 60300.1155,
+     "memory": 432092.8,
+     "dma": 73719.2417,
+     "core": 88914.368,
+     "rest": 227921.3061
+    }
+   },
+   "gvsoc": {
+    "cycles": 8609,
+    "windows": {
+     "1": 1083,
+     "2": 38,
+     "3": 49,
+     "4": 52,
+     "5": 12,
+     "6": 4121,
+     "7": 35,
+     "8": 4,
+     "9": 36,
+     "10": 560,
+     "11": 31,
+     "12": 56,
+     "13": 14,
+     "14": 2063,
+     "15": 33,
+     "16": 4,
+     "17": 41,
+     "18": 70,
+     "19": 33,
+     "20": 52,
+     "21": 14,
+     "22": 148,
+     "23": 60
+    },
+    "dyn_nj": {
+     "datapath": 144.15184705695998,
+     "control": 4.52807264,
+     "streamers": 102.4285322418897,
+     "crossbar": 67.23035239355,
+     "memory": 170.34129919999998,
+     "dma": 116.96823152104842
+    },
+    "background_nj": {
+     "leak_design": 386.3196535382826,
+     "leak_core": 72.95457847213197,
+     "leak_rest": 345.8263966764734,
+     "idle": 161.7296252945006
+    },
+    "background_rates": {
+     "design_uw": 4487.39288579722,
+     "core_uw": 847.4222147999999,
+     "rest_uw": 4017.033298599993,
+     "idle_pj_cycle": 18.786110500000067,
+     "clock_ns": 10.0
+    }
+   },
+   "netlist": {
+    "cycles": 8683,
+    "windows": {
+     "1": 1078,
+     "2": 41,
+     "3": 53,
+     "4": 49,
+     "5": 9,
+     "6": 4131,
+     "7": 31,
+     "8": 7,
+     "9": 49,
+     "10": 554,
+     "11": 45,
+     "12": 56,
+     "13": 8,
+     "14": 2069,
+     "15": 32,
+     "16": 10,
+     "17": 42,
+     "18": 76,
+     "19": 37,
+     "20": 48,
+     "21": 14,
+     "22": 166,
+     "23": 78
+    },
+    "kinds": {
+     "1": [
+      "dma_in",
+      "dma load_w1"
+     ],
+     "2": [
+      "dma_in",
+      "dma load_x"
+     ],
+     "3": [
+      "dma_in",
+      "dma load_b1"
+     ],
+     "4": [
+      "streamer_config",
+      "streamer config layer2"
+     ],
+     "5": [
+      "acc_config",
+      "acc config layer2"
+     ],
+     "6": [
+      "run",
+      "run layer2"
+     ],
+     "7": [
+      "streamer_config",
+      "streamer config requant2"
+     ],
+     "8": [
+      "acc_config",
+      "acc config requant2"
+     ],
+     "9": [
+      "run",
+      "run requant2"
+     ],
+     "10": [
+      "dma_in",
+      "dma load_w2"
+     ],
+     "11": [
+      "dma_in",
+      "dma load_b2"
+     ],
+     "12": [
+      "streamer_config",
+      "streamer config layer2"
+     ],
+     "13": [
+      "acc_config",
+      "acc config layer2"
+     ],
+     "14": [
+      "run",
+      "run layer2"
+     ],
+     "15": [
+      "streamer_config",
+      "streamer config requant2"
+     ],
+     "16": [
+      "acc_config",
+      "acc config requant2"
+     ],
+     "17": [
+      "run",
+      "run requant2"
+     ],
+     "18": [
+      "dma_in",
+      "dma load_w3"
+     ],
+     "19": [
+      "dma_in",
+      "dma load_b3"
+     ],
+     "20": [
+      "streamer_config",
+      "streamer config layer2"
+     ],
+     "21": [
+      "acc_config",
+      "acc config layer2"
+     ],
+     "22": [
+      "run",
+      "run layer2"
+     ],
+     "23": [
+      "dma_out",
+      "dma store_out"
+     ]
+    },
+    "dyn_nj": {
+     "datapath": 95.65409929455198,
+     "control": 4.753459852615,
+     "streamers": 101.47140776134034,
+     "crossbar": 68.89318147900012,
+     "memory": 140.40675077365262,
+     "dma": 109.18399153453905,
+     "core": 42.55559447149009,
+     "rest": 260.35560101581206
+    },
+    "leak_nj": {
+     "datapath": 17.304027576999992,
+     "control": 3.2353470664,
+     "streamers": 104.97860956699913,
+     "crossbar": 90.02157385999993,
+     "memory": 0.39019873792000015,
+     "dma": 117.13850169829996,
+     "core": 73.57499275226205,
+     "rest": 353.99081611111626
+    },
+    "leak_uw": {
+     "datapath": 199.2862786709663,
+     "control": 37.260705590233776,
+     "streamers": 1209.0131241160789,
+     "crossbar": 1036.7565802142115,
+     "memory": 4.493824000000002,
+     "dma": 1349.0556454946443,
+     "core": 847.3453040684329,
+     "rest": 4076.826167351335
+    },
+    "area_um2": {
+     "datapath": 10259.0881,
+     "control": 1804.5440000000003,
+     "streamers": 68438.07529999966,
+     "crossbar": 49863.828799999974,
+     "memory": 432092.81279999996,
+     "dma": 73718.44369999965,
+     "core": 88952.78159999993,
+     "rest": 230862.99999999953
+    },
+    "banks": "PT"
+   },
+   "metrics": {
+    "estimate": {
+     "cycles": 6302,
+     "dynamic": 585.869,
+     "dynamic_leak": 868.6645000000001,
+     "total": 1293.6125548254681,
+     "area": 962776.4026000001
+    },
+    "gvsoc": {
+     "cycles": 8609,
+     "dynamic": 605.648335053448,
+     "dynamic_leak": 991.9679885917305,
+     "total": 1572.4785890348367,
+     "area": null
+    },
+    "netlist": {
+     "cycles": 8683,
+     "dynamic": 520.3628906956991,
+     "dynamic_leak": 853.4311492023181,
+     "total": 1583.9081535529986,
+     "area": 955992.5742999986
+    }
+   },
+   "paper_cycles": 8276,
+   "paper_dynamic_nj": 605.6483
+  },
+  {
+   "id": "mlp_per_layer_w16",
+   "point": "mlp_per_layer_w16_cg",
+   "kernel": "mlp",
+   "estimate": {
+    "cycles": 6280,
+    "dyn_nj": {
+     "datapath": 144.2263,
+     "control": 5.6235,
+     "streamers": 101.1005,
+     "crossbar": 61.9347,
+     "memory": 168.4522,
+     "dma": 109.1469
+    },
+    "leak_uw": 5372.4365,
+    "leak_nj": 337.389,
+    "leak_part_uw": {
+     "datapath": 640.38,
+     "control": 77.2908,
+     "streamers": 1514.0898,
+     "crossbar": 1728.8211,
+     "memory": 4.4938,
+     "dma": 1407.361,
+     "core": 847.4222,
+     "rest": 4017.0333
+    },
+    "fixed_nj": 423.46458018152,
+    "area_um2": {
+     "datapath": 32896.3251,
+     "control": 4893.8533,
+     "streamers": 80724.0826,
+     "crossbar": 66464.6697,
+     "memory": 432092.8,
+     "dma": 73719.2417,
+     "core": 88914.368,
+     "rest": 227921.3061
+    }
+   },
+   "gvsoc": {
+    "cycles": 8472,
+    "windows": {
+     "1": 1074,
+     "2": 38,
+     "3": 48,
+     "4": 63,
+     "5": 3,
+     "6": 4113,
+     "7": 561,
+     "8": 40,
+     "9": 58,
+     "10": 14,
+     "11": 2066,
+     "12": 80,
+     "13": 34,
+     "14": 52,
+     "15": 5,
+     "16": 166,
+     "17": 57
+    },
+    "dyn_nj": {
+     "datapath": 144.22631003296,
+     "control": 5.631949065600001,
+     "streamers": 109.69976819201575,
+     "crossbar": 67.28954569471952,
+     "memory": 168.45219583999997,
+     "dma": 116.50815190643489
+    },
+    "background_nj": {
+     "leak_design": 455.15281800187904,
+     "leak_core": 71.79361003785598,
+     "leak_rest": 340.3230610573914,
+     "idle": 159.15592815600056
+    },
+    "background_rates": {
+     "design_uw": 5372.436473109998,
+     "core_uw": 847.4222147999999,
+     "rest_uw": 4017.033298599993,
+     "idle_pj_cycle": 18.786110500000067,
+     "clock_ns": 10.0
+    }
+   },
+   "netlist": {
+    "cycles": 8533,
+    "windows": {
+     "1": 1074,
+     "2": 43,
+     "3": 54,
+     "4": 58,
+     "5": 3,
+     "6": 4119,
+     "7": 562,
+     "8": 49,
+     "9": 56,
+     "10": 8,
+     "11": 2083,
+     "12": 83,
+     "13": 29,
+     "14": 45,
+     "15": 11,
+     "16": 173,
+     "17": 83
+    },
+    "kinds": {
+     "1": [
+      "dma_in",
+      "dma load_w1"
+     ],
+     "2": [
+      "dma_in",
+      "dma load_x"
+     ],
+     "3": [
+      "dma_in",
+      "dma load_b1"
+     ],
+     "4": [
+      "streamer_config",
+      "streamer config layer1"
+     ],
+     "5": [
+      "acc_config",
+      "acc config layer1"
+     ],
+     "6": [
+      "run",
+      "run layer1"
+     ],
+     "7": [
+      "dma_in",
+      "dma load_w2"
+     ],
+     "8": [
+      "dma_in",
+      "dma load_b2"
+     ],
+     "9": [
+      "streamer_config",
+      "streamer config layer2"
+     ],
+     "10": [
+      "acc_config",
+      "acc config layer2"
+     ],
+     "11": [
+      "run",
+      "run layer2"
+     ],
+     "12": [
+      "dma_in",
+      "dma load_w3"
+     ],
+     "13": [
+      "dma_in",
+      "dma load_b3"
+     ],
+     "14": [
+      "streamer_config",
+      "streamer config layer3"
+     ],
+     "15": [
+      "acc_config",
+      "acc config layer3"
+     ],
+     "16": [
+      "run",
+      "run layer3"
+     ],
+     "17": [
+      "dma_out",
+      "dma store_out"
+     ]
+    },
+    "dyn_nj": {
+     "datapath": 95.96538698686004,
+     "control": 5.676752738302,
+     "streamers": 109.2356639005103,
+     "crossbar": 72.27469160120009,
+     "memory": 139.0029235737791,
+     "dma": 108.49102265517024,
+     "core": 39.80890671121008,
+     "rest": 260.6055815229696
+    },
+    "leak_nj": {
+     "datapath": 46.890245205000014,
+     "control": 8.422628510999997,
+     "streamers": 148.4357146489991,
+     "crossbar": 103.55584880000006,
+     "memory": 0.3834580019200002,
+     "dma": 115.11602232780012,
+     "core": 72.23765346016202,
+     "rest": 351.9405056551165
+    },
+    "leak_uw": {
+     "datapath": 549.5165264854096,
+     "control": 98.70653358724948,
+     "streamers": 1739.548982175075,
+     "crossbar": 1213.5925090823869,
+     "memory": 4.493824000000003,
+     "dma": 1349.068584645495,
+     "core": 846.5680705515298,
+     "rest": 4124.463912517478
+    },
+    "area_um2": {
+     "datapath": 30148.4403,
+     "control": 4913.286099999999,
+     "streamers": 100425.63939999955,
+     "crossbar": 59919.427099999884,
+     "memory": 432092.81279999996,
+     "dma": 73720.30569999966,
+     "core": 88951.18559999994,
+     "rest": 233512.35989999986
+    },
+    "banks": "PT"
+   },
+   "metrics": {
+    "estimate": {
+     "cycles": 6280,
+     "dynamic": 590.4841,
+     "dynamic_leak": 927.8731,
+     "total": 1351.33768018152,
+     "area": 1007626.6465
+    },
+    "gvsoc": {
+     "cycles": 8472,
+     "dynamic": 611.8079207317302,
+     "dynamic_leak": 1066.960738733609,
+     "total": 1638.2333379848571,
+     "area": null
+    },
+    "netlist": {
+     "cycles": 8533,
+     "dynamic": 530.6464414558218,
+     "dynamic_leak": 953.4503589505412,
+     "total": 1678.0430062999994,
+     "area": 1023683.456899999
+    }
+   },
+   "paper_cycles": 7668,
+   "paper_dynamic_nj": 611.8079
+  },
+  {
+   "id": "img_stage_w16",
+   "point": "img_stage_w16_cg",
+   "kernel": "img",
+   "estimate": {
+    "cycles": 4065,
+    "dyn_nj": {
+     "datapath": 17.3048,
+     "control": 0.9375,
+     "streamers": 93.7404,
+     "crossbar": 53.1059,
+     "memory": 153.9654,
+     "dma": 69.8579
+    },
+    "leak_uw": 5935.4732,
+    "leak_nj": 241.277,
+    "leak_part_uw": {
+     "datapath": 172.5299,
+     "control": 28.273,
+     "streamers": 2103.0696,
+     "crossbar": 2219.7459,
+     "memory": 4.4938,
+     "dma": 1407.361,
+     "core": 847.4222,
+     "rest": 4017.0333
+    },
+    "fixed_nj": 274.10565580221,
+    "area_um2": {
+     "datapath": 8887.7605,
+     "control": 1790.1758,
+     "streamers": 112636.1022,
+     "crossbar": 84630.8717,
+     "memory": 432092.8,
+     "dma": 73719.2417,
+     "core": 88914.368,
+     "rest": 227921.3061
+    }
+   },
+   "gvsoc": {
+    "cycles": 5682,
+    "windows": {
+     "1": 315,
+     "2": 288,
+     "3": 287,
+     "4": 84,
+     "5": 11,
+     "6": 1046,
+     "7": 54,
+     "8": 4,
+     "9": 1046,
+     "10": 99,
+     "11": 13,
+     "12": 1028,
+     "13": 53,
+     "14": 5,
+     "15": 1041,
+     "16": 308
+    },
+    "dyn_nj": {
+     "datapath": 14.967462271999999,
+     "control": 0.9399197600000002,
+     "streamers": 101.32942519733285,
+     "crossbar": 57.634374570182885,
+     "memory": 153.96542976,
+     "dma": 75.28820793388334
+    },
+    "background_nj": {
+     "leak_design": 337.2535888621641,
+     "leak_core": 48.150530244935986,
+     "leak_rest": 228.24783202645162,
+     "idle": 106.74267986100038
+    },
+    "background_rates": {
+     "design_uw": 5935.473228830766,
+     "core_uw": 847.4222147999999,
+     "rest_uw": 4017.033298599993,
+     "idle_pj_cycle": 18.786110500000067,
+     "clock_ns": 10.0
+    }
+   },
+   "netlist": {
+    "cycles": 5702,
+    "windows": {
+     "1": 308,
+     "2": 308,
+     "3": 294,
+     "4": 63,
+     "5": 8,
+     "6": 1056,
+     "7": 46,
+     "8": 10,
+     "9": 1059,
+     "10": 75,
+     "11": 10,
+     "12": 1038,
+     "13": 45,
+     "14": 11,
+     "15": 1048,
+     "16": 323
+    },
+    "kinds": {
+     "1": [
+      "dma_in",
+      "dma load_R"
+     ],
+     "2": [
+      "dma_in",
+      "dma load_G"
+     ],
+     "3": [
+      "dma_in",
+      "dma load_B"
+     ],
+     "4": [
+      "streamer_config",
+      "streamer config gray"
+     ],
+     "5": [
+      "acc_config",
+      "acc config gray"
+     ],
+     "6": [
+      "run",
+      "run gray"
+     ],
+     "7": [
+      "streamer_config",
+      "streamer config rowblur"
+     ],
+     "8": [
+      "acc_config",
+      "acc config rowblur"
+     ],
+     "9": [
+      "run",
+      "run rowblur"
+     ],
+     "10": [
+      "streamer_config",
+      "streamer config colblur"
+     ],
+     "11": [
+      "acc_config",
+      "acc config colblur"
+     ],
+     "12": [
+      "run",
+      "run colblur"
+     ],
+     "13": [
+      "streamer_config",
+      "streamer config threshold"
+     ],
+     "14": [
+      "acc_config",
+      "acc config threshold"
+     ],
+     "15": [
+      "run",
+      "run threshold"
+     ],
+     "16": [
+      "dma_out",
+      "dma store_T"
+     ]
+    },
+    "dyn_nj": {
+     "datapath": 14.17085552939,
+     "control": 1.8491037949240003,
+     "streamers": 105.08471458932036,
+     "crossbar": 61.79781547350005,
+     "memory": 119.19565745381598,
+     "dma": 74.58520756075009,
+     "core": 25.689363282270058,
+     "rest": 181.12477825703058
+    },
+    "leak_nj": {
+     "datapath": 9.086172499,
+     "control": 2.4354504381999997,
+     "streamers": 147.5088822649986,
+     "crossbar": 87.6323288000001,
+     "memory": 0.2562378444800001,
+     "dma": 77.64022687820001,
+     "core": 48.21388267962803,
+     "rest": 233.61548669549094
+    },
+    "leak_uw": {
+     "datapath": 159.3506225710277,
+     "control": 42.71221392844616,
+     "streamers": 2586.967419589593,
+     "crossbar": 1536.87002455279,
+     "memory": 4.493824000000003,
+     "dma": 1361.6314780462992,
+     "core": 845.560902834585,
+     "rest": 4097.079738609101
+    },
+    "area_um2": {
+     "datapath": 8944.250100000001,
+     "control": 2040.4860000000003,
+     "streamers": 146754.85940000034,
+     "crossbar": 75703.60140000007,
+     "memory": 432092.81279999996,
+     "dma": 73717.64569999966,
+     "core": 88951.98359999992,
+     "rest": 231493.68589999963
+    },
+    "banks": "PT"
+   },
+   "metrics": {
+    "estimate": {
+     "cycles": 4065,
+     "dynamic": 388.91189999999995,
+     "dynamic_leak": 630.1888999999999,
+     "total": 904.2945558022099,
+     "area": 1030592.6259999999
+    },
+    "gvsoc": {
+     "cycles": 5682,
+     "dynamic": 404.12481949339906,
+     "dynamic_leak": 741.3784083555631,
+     "total": 1124.5194504879512,
+     "area": null
+    },
+    "netlist": {
+     "cycles": 5702,
+     "dynamic": 376.6833544017005,
+     "dynamic_leak": 701.2426531265792,
+     "total": 1189.8861640409987,
+     "area": 1059699.3248999997
+    }
+   },
+   "paper_cycles": 5305,
+   "paper_dynamic_nj": 404.1248
+  },
+  {
+   "id": "img_chain_w16",
+   "point": "img_chain_w16_cg",
+   "kernel": "img",
+   "estimate": {
+    "cycles": 2035,
+    "dyn_nj": {
+     "datapath": 19.6034,
+     "control": 0.9275,
+     "streamers": 56.1451,
+     "crossbar": 33.0644,
+     "memory": 113.9794,
+     "dma": 63.0407
+    },
+    "leak_uw": 4599.5584,
+    "leak_nj": 93.601,
+    "leak_part_uw": {
+     "datapath": 185.074,
+     "control": 27.9384,
+     "streamers": 1402.0464,
+     "crossbar": 1572.6448,
+     "memory": 4.4938,
+     "dma": 1407.361,
+     "core": 847.4222,
+     "rest": 4017.0333
+    },
+    "fixed_nj": 137.22140456519,
+    "area_um2": {
+     "datapath": 9633.7928,
+     "control": 1768.9903,
+     "streamers": 75090.7348,
+     "crossbar": 60225.2217,
+     "memory": 432092.8,
+     "dma": 73719.2417,
+     "core": 88914.368,
+     "rest": 227921.3061
+    }
+   },
+   "gvsoc": {
+    "cycles": 3450,
+    "windows": {
+     "1": 314,
+     "2": 278,
+     "3": 277,
+     "4": 84,
+     "5": 2,
+     "6": 1040,
+     "7": 101,
+     "8": 5,
+     "9": 1041,
+     "10": 308
+    },
+    "dyn_nj": {
+     "datapath": 19.6011505408,
+     "control": 0.9297181088,
+     "streamers": 60.57483317550096,
+     "crossbar": 36.35240654369337,
+     "memory": 113.97940864,
+     "dma": 67.79260428558047
+    },
+    "background_nj": {
+     "leak_design": 158.6847664502499,
+     "leak_core": 29.236066410599992,
+     "leak_rest": 138.58764880169977,
+     "idle": 64.81208122500023
+    },
+    "background_rates": {
+     "design_uw": 4599.55844783333,
+     "core_uw": 847.4222147999999,
+     "rest_uw": 4017.033298599993,
+     "idle_pj_cycle": 18.786110500000067,
+     "clock_ns": 10.0
+    }
+   },
+   "netlist": {
+    "cycles": 3471,
+    "windows": {
+     "1": 313,
+     "2": 284,
+     "3": 284,
+     "4": 71,
+     "5": 2,
+     "6": 1049,
+     "7": 86,
+     "8": 8,
+     "9": 1051,
+     "10": 323
+    },
+    "kinds": {
+     "1": [
+      "dma_in",
+      "dma load_R"
+     ],
+     "2": [
+      "dma_in",
+      "dma load_G"
+     ],
+     "3": [
+      "dma_in",
+      "dma load_B"
+     ],
+     "4": [
+      "streamer_config",
+      "streamer config rows"
+     ],
+     "5": [
+      "acc_config",
+      "acc config rows"
+     ],
+     "6": [
+      "run",
+      "run rows"
+     ],
+     "7": [
+      "streamer_config",
+      "streamer config cols"
+     ],
+     "8": [
+      "acc_config",
+      "acc config cols"
+     ],
+     "9": [
+      "run",
+      "run cols"
+     ],
+     "10": [
+      "dma_out",
+      "dma store_T"
+     ]
+    },
+    "dyn_nj": {
+     "datapath": 15.997619770360005,
+     "control": 1.6986887807919997,
+     "streamers": 55.60866815491011,
+     "crossbar": 35.51936246320004,
+     "memory": 90.157121080564,
+     "dma": 66.66099792579003,
+     "core": 17.05488157908004,
+     "rest": 134.7389110713045
+    },
+    "leak_nj": {
+     "datapath": 6.365520366,
+     "control": 1.2799525821,
+     "streamers": 57.07860586199961,
+     "crossbar": 39.206427459999986,
+     "memory": 0.15598063104000007,
+     "dma": 47.31456157900003,
+     "core": 29.37759049749402,
+     "rest": 141.50111766236532
+    },
+    "leak_uw": {
+     "datapath": 183.3915403630078,
+     "control": 36.87561458081244,
+     "streamers": 1644.4426926534031,
+     "crossbar": 1129.5427098818782,
+     "memory": 4.493824000000003,
+     "dma": 1363.1391984730633,
+     "core": 846.372529458197,
+     "rest": 4076.6671755219063
+    },
+    "area_um2": {
+     "datapath": 10423.742100000005,
+     "control": 1801.3520000000003,
+     "streamers": 93254.81169999961,
+     "crossbar": 54107.859099999994,
+     "memory": 432092.81279999996,
+     "dma": 73717.37969999966,
+     "core": 88949.58959999992,
+     "rest": 230299.87799999974
+    },
+    "banks": "PT"
+   },
+   "metrics": {
+    "estimate": {
+     "cycles": 2035,
+     "dynamic": 286.7605,
+     "dynamic_leak": 380.3615,
+     "total": 517.58290456519,
+     "area": 969366.4554000001
+    },
+    "gvsoc": {
+     "cycles": 3450,
+     "dynamic": 299.23012129437484,
+     "dynamic_leak": 457.9148877446247,
+     "total": 690.5506841819248,
+     "area": null
+    },
+    "netlist": {
+     "cycles": 3471,
+     "dynamic": 265.6424581756162,
+     "dynamic_leak": 417.0435066557558,
+     "total": 739.7160074659996,
+     "area": 984647.4249999989
+    }
+   },
+   "paper_cycles": 3264,
+   "paper_dynamic_nj": 299.2301
   }
  ],
  "kernels": {
@@ -7331,11 +8279,11 @@
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.8666666666666667,
+      "tau": 0.8928571428571429,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.8666666666666667,
+      "tau": 0.8928571428571429,
       "discordant": []
      },
      "gvsoc-netlist": {
@@ -7363,15 +8311,15 @@
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.7333333333333333,
+      "tau": 0.8214285714285714,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.7333333333333333,
+      "tau": 0.75,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.7333333333333333,
+      "tau": 0.7857142857142857,
       "discordant": []
      }
     }
@@ -7393,15 +8341,25 @@
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9333333333333333,
-      "discordant": []
+      "tau": 0.8928571428571429,
+      "discordant": [
+       [
+        "mlp_per_layer_w32",
+        "mlp_shared_w16"
+       ]
+      ]
      },
      "estimate-netlist": {
-      "tau": 0.9333333333333333,
-      "discordant": []
+      "tau": 0.8571428571428571,
+      "discordant": [
+       [
+        "mlp_per_layer_w32",
+        "mlp_shared_w16"
+       ]
+      ]
      },
      "gvsoc-netlist": {
-      "tau": 0.9333333333333333,
+      "tau": 0.9285714285714286,
       "discordant": []
      }
     }
@@ -7423,15 +8381,15 @@
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9333333333333333,
+      "tau": 0.9642857142857143,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9333333333333333,
+      "tau": 0.9642857142857143,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.9333333333333333,
+      "tau": 0.9642857142857143,
       "discordant": []
      }
     }
@@ -7448,8 +8406,13 @@
     "top_agrees": true,
     "tau": {
      "estimate-netlist": {
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.9285714285714286,
+      "discordant": [
+       [
+        "mlp_per_layer_w8",
+        "mlp_shared_w16"
+       ]
+      ]
      }
     }
    }
@@ -7470,11 +8433,11 @@
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 1.0,
+      "tau": 0.9047619047619048,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 1.0,
+      "tau": 0.9047619047619048,
       "discordant": []
      },
      "gvsoc-netlist": {
@@ -7492,7 +8455,8 @@
       "img_chain_w32"
      ],
      "netlist": [
-      "img_chain_w32"
+      "img_chain_w32",
+      "img_chain_w16"
      ]
     },
     "top_agrees": true,
@@ -7502,12 +8466,22 @@
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.8571428571428571,
+      "discordant": [
+       [
+        "img_stage_w32",
+        "img_stage_w16"
+       ]
+      ]
      },
      "gvsoc-netlist": {
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.8571428571428571,
+      "discordant": [
+       [
+        "img_stage_w32",
+        "img_stage_w16"
+       ]
+      ]
      }
     }
    },
@@ -7517,21 +8491,39 @@
       "img_chain_w32"
      ],
      "gvsoc": [
-      "img_chain_w32"
+      "img_chain_w16"
      ],
      "netlist": [
-      "img_chain_w32"
+      "img_chain_w16"
      ]
     },
-    "top_agrees": true,
+    "top_agrees": false,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.8095238095238095,
+      "discordant": [
+       [
+        "img_stage_w32",
+        "img_stage_w16"
+       ],
+       [
+        "img_chain_w32",
+        "img_chain_w16"
+       ]
+      ]
      },
      "estimate-netlist": {
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.8095238095238095,
+      "discordant": [
+       [
+        "img_stage_w32",
+        "img_stage_w16"
+       ],
+       [
+        "img_chain_w32",
+        "img_chain_w16"
+       ]
+      ]
      },
      "gvsoc-netlist": {
       "tau": 1.0,
@@ -7554,11 +8546,11 @@
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9,
+      "tau": 0.9523809523809523,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9,
+      "tau": 0.9523809523809523,
       "discordant": []
      },
      "gvsoc-netlist": {
@@ -7579,7 +8571,7 @@
     "top_agrees": true,
     "tau": {
      "estimate-netlist": {
-      "tau": 0.9,
+      "tau": 0.9047619047619048,
       "discordant": []
      }
     }
@@ -7753,7 +8745,7 @@
    "top_agrees": true,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.8106060606060606,
+     "tau": 0.8348348348348348,
      "discordant": [
       [
        "mvt_column",
@@ -7820,6 +8812,10 @@
        "img_stage_w32"
       ],
       [
+       "gesummv_literal",
+       "img_chain_w16"
+      ],
+      [
        "mvt_contiguous_w8",
        "img_stage_w32"
       ],
@@ -7834,6 +8830,10 @@
       [
        "mvt_contiguous_w8",
        "matmul_outer"
+      ],
+      [
+       "mvt_contiguous_w8",
+       "img_chain_w16"
       ],
       [
        "gesummv_factor_out_pipeline",
@@ -7858,7 +8858,7 @@
      ]
     },
     "estimate-netlist": {
-     "tau": 0.8143939393939394,
+     "tau": 0.8378378378378378,
      "discordant": [
       [
        "mvt_column",
@@ -7921,6 +8921,10 @@
        "img_stage_w32"
       ],
       [
+       "gesummv_literal",
+       "img_chain_w16"
+      ],
+      [
        "mvt_contiguous_w8",
        "img_stage_w32"
       ],
@@ -7935,6 +8939,10 @@
       [
        "mvt_contiguous_w8",
        "matmul_outer"
+      ],
+      [
+       "mvt_contiguous_w8",
+       "img_chain_w16"
       ],
       [
        "gesummv_factor_out_pipeline",
@@ -7963,7 +8971,7 @@
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9867424242424242,
+     "tau": 0.9894894894894894,
      "discordant": [
       [
        "bicg_read_once",
@@ -7989,7 +8997,7 @@
    "top_agrees": true,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.9734848484848485,
+     "tau": 0.9774774774774775,
      "discordant": [
       [
        "mvt_column",
@@ -8002,7 +9010,7 @@
      ]
     },
     "estimate-netlist": {
-     "tau": 0.9640151515151515,
+     "tau": 0.9624624624624625,
      "discordant": [
       [
        "mvt_read_once",
@@ -8019,11 +9027,15 @@
       [
        "mvt_contiguous_w8",
        "matmul_inner_512_tiled"
+      ],
+      [
+       "img_stage_w32",
+       "img_stage_w16"
       ]
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9734848484848485,
+     "tau": 0.9714714714714715,
      "discordant": [
       [
        "mvt_column",
@@ -8036,6 +9048,10 @@
       [
        "mvt_contiguous_w8",
        "matmul_inner_512_tiled"
+      ],
+      [
+       "img_stage_w32",
+       "img_stage_w16"
       ]
      ]
     }
@@ -8056,7 +9072,7 @@
    "top_agrees": true,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.9488636363636364,
+     "tau": 0.9429429429429429,
      "discordant": [
       [
        "bicg_two_pass",
@@ -8087,17 +9103,37 @@
        "matmul_inner_512_tiled"
       ],
       [
+       "mvt_contiguous_w8",
+       "img_chain_w16"
+      ],
+      [
        "mvt_padded_w8",
        "img_chain_w32"
       ],
       [
+       "mlp_per_layer_w32",
+       "mlp_shared_w16"
+      ],
+      [
        "img_stage_w32",
        "matmul_inner_128_tiled"
+      ],
+      [
+       "img_stage_w32",
+       "img_stage_w16"
+      ],
+      [
+       "img_chain_w32",
+       "img_chain_w16"
+      ],
+      [
+       "matmul_inner_128",
+       "img_stage_w16"
       ]
      ]
     },
     "estimate-netlist": {
-     "tau": 0.946969696969697,
+     "tau": 0.9414414414414415,
      "discordant": [
       [
        "bicg_two_pass",
@@ -8128,6 +9164,18 @@
        "matmul_inner_128_tiled"
       ],
       [
+       "mvt_contiguous_w8",
+       "img_chain_w16"
+      ],
+      [
+       "mvt_padded_w8",
+       "img_chain_w16"
+      ],
+      [
+       "mlp_per_layer_w32",
+       "mlp_shared_w16"
+      ],
+      [
        "img_stage_w32",
        "matmul_inner_128"
       ],
@@ -8136,13 +9184,21 @@
        "matmul_inner_128_tiled"
       ],
       [
+       "img_stage_w32",
+       "img_stage_w16"
+      ],
+      [
+       "img_chain_w32",
+       "img_chain_w16"
+      ],
+      [
        "matmul_inner_512",
        "matmul_inner_128_tiled"
       ]
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9659090909090909,
+     "tau": 0.963963963963964,
      "discordant": [
       [
        "bicg_two_pass",
@@ -8173,8 +9229,16 @@
        "img_chain_w32"
       ],
       [
+       "mvt_padded_w8",
+       "img_chain_w16"
+      ],
+      [
        "matmul_inner_512",
        "matmul_inner_128_tiled"
+      ],
+      [
+       "matmul_inner_128",
+       "img_stage_w16"
       ]
      ]
     }
@@ -8196,7 +9260,7 @@
    "top_agrees": false,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.9337121212121212,
+     "tau": 0.933933933933934,
      "discordant": [
       [
        "bicg_read_once",
@@ -8235,6 +9299,10 @@
        "matmul_inner_128_tiled"
       ],
       [
+       "mvt_contiguous_w8",
+       "img_chain_w16"
+      ],
+      [
        "mvt_padded_w8",
        "img_chain_w32"
       ],
@@ -8245,11 +9313,23 @@
       [
        "img_chain_w8",
        "matmul_inner_128_tiled"
+      ],
+      [
+       "matmul_inner_512",
+       "img_chain_w16"
+      ],
+      [
+       "matmul_outer",
+       "mlp_shared_w16"
+      ],
+      [
+       "matmul_outer",
+       "mlp_per_layer_w16"
       ]
      ]
     },
     "estimate-netlist": {
-     "tau": 0.9223484848484849,
+     "tau": 0.9264264264264265,
      "discordant": [
       [
        "bicg_read_once",
@@ -8288,6 +9368,10 @@
        "matmul_inner_128_tiled"
       ],
       [
+       "mvt_contiguous_w8",
+       "img_chain_w16"
+      ],
+      [
        "mvt_padded_w8",
        "img_chain_w32"
       ],
@@ -8310,11 +9394,19 @@
       [
        "img_chain_w32",
        "matmul_inner_512_tiled"
+      ],
+      [
+       "matmul_outer",
+       "mlp_shared_w16"
+      ],
+      [
+       "matmul_outer",
+       "mlp_per_layer_w16"
       ]
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9772727272727273,
+     "tau": 0.978978978978979,
      "discordant": [
       [
        "atax_dma_copy",
@@ -8344,8 +9436,25 @@
    "top_agrees": true,
    "tau": {
     "estimate-netlist": {
-     "tau": 0.8901515151515151,
-     "discordant": []
+     "tau": 0.8768768768768769,
+     "discordant": [
+      [
+       "mlp_shared_w32",
+       "img_stage_w16"
+      ],
+      [
+       "mlp_per_layer_w8",
+       "mlp_shared_w16"
+      ],
+      [
+       "img_stage_w1",
+       "mlp_shared_w16"
+      ],
+      [
+       "img_stage_w8",
+       "mlp_shared_w16"
+      ]
+     ]
     }
    }
   }
@@ -8819,6 +9928,76 @@
    "level": 2049,
    "netlist": 2858,
    "pct": -28.3
+  },
+  {
+   "id": "mlp_shared_w16",
+   "where": "span, estimate",
+   "level": 6302,
+   "netlist": 8683,
+   "pct": -27.4
+  },
+  {
+   "id": "mlp_shared_w16",
+   "where": "window 9 run (run requant2)",
+   "level": 36,
+   "netlist": 49,
+   "pct": -26.5
+  },
+  {
+   "id": "mlp_shared_w16",
+   "where": "window 11 dma_in (dma load_b2)",
+   "level": 31,
+   "netlist": 45,
+   "pct": -31.1
+  },
+  {
+   "id": "mlp_shared_w16",
+   "where": "window 23 dma_out (dma store_out)",
+   "level": 60,
+   "netlist": 78,
+   "pct": -23.1
+  },
+  {
+   "id": "mlp_per_layer_w16",
+   "where": "span, estimate",
+   "level": 6280,
+   "netlist": 8533,
+   "pct": -26.4
+  },
+  {
+   "id": "mlp_per_layer_w16",
+   "where": "window 17 dma_out (dma store_out)",
+   "level": 57,
+   "netlist": 83,
+   "pct": -31.3
+  },
+  {
+   "id": "img_stage_w16",
+   "where": "span, estimate",
+   "level": 4065,
+   "netlist": 5702,
+   "pct": -28.7
+  },
+  {
+   "id": "img_stage_w16",
+   "where": "window 4 streamer_config (streamer config gray)",
+   "level": 84,
+   "netlist": 63,
+   "pct": 33.3
+  },
+  {
+   "id": "img_stage_w16",
+   "where": "window 10 streamer_config (streamer config colblur)",
+   "level": 99,
+   "netlist": 75,
+   "pct": 32.0
+  },
+  {
+   "id": "img_chain_w16",
+   "where": "span, estimate",
+   "level": 2035,
+   "netlist": 3471,
+   "pct": -41.4
   }
  ]
 }

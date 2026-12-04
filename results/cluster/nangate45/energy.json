@@ -41517,5 +41517,5299 @@
   "failed": [],
   "snax_forge_commit": "14336ba2bb258b39dd69db9c9ea290b34ba46603",
   "snax_cluster_commit": "7db0f88de6fe3ab94a6560f17e1cbeebf8b16c08"
+ },
+ "mlp_shared_w16_cg": {
+  "windows": [
+   {
+    "name": "1_dma_in",
+    "mark": 1,
+    "kind": "dma_in",
+    "label": "dma load_w1",
+    "cycles": 1078,
+    "clock_ns": 10.0,
+    "pj_cycle": 158.58693000000002,
+    "nj": 170.95671054000002,
+    "groups": {
+     "tcdm_banks": 31.264169600000024,
+     "icache_macros": 0.09455094377100001,
+     "acc_datapath": 0.009802042,
+     "acc_control": 0.05317974000000001,
+     "acc_csr": 0.32548733,
+     "streamers": 2.8270632599999996,
+     "acc_interface": 0.10566203700000024,
+     "tcdm_interconnect": 2.529308800000003,
+     "tcdm_logic": 15.254505820000006,
+     "dma": 45.85538899999998,
+     "cores": 3.058627482000013,
+     "icache_logic": 1.5555487342289995,
+     "axi": 48.437743657000276,
+     "peripherals": 7.146410859000005,
+     "others": 0.06948069499996791
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 185.17410000000004,
+     "acc_control": 37.198859999999996,
+     "acc_csr": 25.756560000000007,
+     "streamers": 1159.1623999999892,
+     "acc_interface": 51.11682999999981,
+     "tcdm_interconnect": 1004.6339999999973,
+     "tcdm_logic": 1112.8855099999969,
+     "dma": 1351.2002799999982,
+     "cores": 480.23509140000016,
+     "icache_logic": 360.80097660000007,
+     "axi": 2591.8285819999887,
+     "peripherals": 295.41611409999655,
+     "others": 11.190748500002533
+    },
+    "leak_top_uw": 8671.414,
+    "check": {
+     "power_pt_e_dyn_pj": 158.5869,
+     "ok": true
+    }
+   },
+   {
+    "name": "2_dma_in",
+    "mark": 2,
+    "kind": "dma_in",
+    "label": "dma load_x",
+    "cycles": 41,
+    "clock_ns": 10.0,
+    "pj_cycle": 45.104412,
+    "nj": 1.8492808920000001,
+    "groups": {
+     "tcdm_banks": 2.7007609599999998,
+     "icache_macros": 0.8418550821399999,
+     "acc_datapath": 0.009802042,
+     "acc_control": 0.05317974000000001,
+     "acc_csr": 0.32548733,
+     "streamers": 2.8270632599999996,
+     "acc_interface": 0.1337116080000002,
+     "tcdm_interconnect": 2.529308800000003,
+     "tcdm_logic": 3.304292750000003,
+     "dma": 8.85539309999999,
+     "cores": 3.5170311600000077,
+     "icache_logic": 1.1431968178599996,
+     "axi": 11.697786157000072,
+     "peripherals": 7.136395259000005,
+     "others": 0.029147934000010894
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 185.17410000000004,
+     "acc_control": 37.198859999999996,
+     "acc_csr": 25.756560000000007,
+     "streamers": 1155.8753999999892,
+     "acc_interface": 50.996159999999946,
+     "tcdm_interconnect": 1005.9830000000011,
+     "tcdm_logic": 1102.4483499999976,
+     "dma": 1366.1679000000001,
+     "cores": 481.8484914000002,
+     "icache_logic": 362.51827660000026,
+     "axi": 2592.7475819999863,
+     "peripherals": 295.6357140999966,
+     "others": 11.193658500000813
+    },
+    "leak_top_uw": 8678.358,
+    "check": {
+     "power_pt_e_dyn_pj": 45.10441,
+     "ok": true
+    }
+   },
+   {
+    "name": "3_dma_in",
+    "mark": 3,
+    "kind": "dma_in",
+    "label": "dma load_b1",
+    "cycles": 53,
+    "clock_ns": 10.0,
+    "pj_cycle": 75.72402,
+    "nj": 4.01337306,
+    "groups": {
+     "tcdm_banks": 8.735564799999993,
+     "icache_macros": 0.6487420959100001,
+     "acc_datapath": 0.009802042,
+     "acc_control": 0.05317974000000001,
+     "acc_csr": 0.32548733,
+     "streamers": 2.8270632599999996,
+     "acc_interface": 0.130919158,
+     "tcdm_interconnect": 2.529308800000003,
+     "tcdm_logic": 6.043955430000016,
+     "dma": 21.76116669999998,
+     "cores": 3.222086460000009,
+     "icache_logic": 0.9405056040899993,
+     "axi": 21.326227057000075,
+     "peripherals": 7.131000359000004,
+     "others": 0.03901116400001532
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 185.17410000000004,
+     "acc_control": 37.198859999999996,
+     "acc_csr": 25.756560000000007,
+     "streamers": 1155.8753999999892,
+     "acc_interface": 50.98859000000006,
+     "tcdm_interconnect": 1005.9609999999997,
+     "tcdm_logic": 1105.1288199999974,
+     "dma": 1364.039490000001,
+     "cores": 481.43879140000035,
+     "icache_logic": 363.8393766000001,
+     "axi": 2591.9136819999867,
+     "peripherals": 295.5735140999966,
+     "others": 11.1938685000013
+    },
+    "leak_top_uw": 8678.896,
+    "check": {
+     "power_pt_e_dyn_pj": 75.72402,
+     "ok": true
+    }
+   },
+   {
+    "name": "4_streamer_config",
+    "mark": 4,
+    "kind": "streamer_config",
+    "label": "streamer config layer2",
+    "cycles": 49,
+    "clock_ns": 10.0,
+    "pj_cycle": 34.97734199999999,
+    "nj": 1.7138897579999997,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 2.6555053578,
+     "acc_datapath": 0.009802042,
+     "acc_control": 0.05317974000000001,
+     "acc_csr": 0.32548733,
+     "streamers": 3.0985684800000053,
+     "acc_interface": 0.31491178800000014,
+     "tcdm_interconnect": 2.529308800000003,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.3492347399999987,
+     "cores": 4.429652160000012,
+     "icache_logic": 1.6461009421999993,
+     "axi": 7.3596484370000255,
+     "peripherals": 7.107864559000005,
+     "others": 0.02414373599996445
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 185.17410000000004,
+     "acc_control": 37.198859999999996,
+     "acc_csr": 25.756560000000007,
+     "streamers": 1156.4875999999904,
+     "acc_interface": 50.48061999999996,
+     "tcdm_interconnect": 1005.9939999999995,
+     "tcdm_logic": 1101.0086799999976,
+     "dma": 1345.5748500000004,
+     "cores": 481.7996914000002,
+     "icache_logic": 364.8904766000002,
+     "axi": 2589.1392819999846,
+     "peripherals": 295.6596140999966,
+     "others": 11.192718499999751
+    },
+    "leak_top_uw": 8655.171,
+    "check": {
+     "power_pt_e_dyn_pj": 34.97734,
+     "ok": true
+    }
+   },
+   {
+    "name": "5_acc_config",
+    "mark": 5,
+    "kind": "acc_config",
+    "label": "acc config layer2",
+    "cycles": 9,
+    "clock_ns": 10.0,
+    "pj_cycle": 33.284241,
+    "nj": 0.29955816900000004,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 1.3664945590000002,
+     "acc_datapath": 0.009802042,
+     "acc_control": 0.05725995600000001,
+     "acc_csr": 0.36775035000000006,
+     "streamers": 2.89956331,
+     "acc_interface": 0.1882903119999996,
+     "tcdm_interconnect": 2.529308800000003,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.3204844399999995,
+     "cores": 3.6438985600000127,
+     "icache_logic": 1.8349070409999992,
+     "axi": 7.8555999570000274,
+     "peripherals": 7.112811859000005,
+     "others": 0.024135925999969637
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 185.17410000000004,
+     "acc_control": 37.173010000000005,
+     "acc_csr": 25.780830000000012,
+     "streamers": 1157.3113999999894,
+     "acc_interface": 50.339950000000144,
+     "tcdm_interconnect": 1005.9939999999995,
+     "tcdm_logic": 1101.0086799999976,
+     "dma": 1345.7791500000008,
+     "cores": 482.8261914000003,
+     "icache_logic": 367.96067660000006,
+     "axi": 2592.120981999985,
+     "peripherals": 295.7069140999966,
+     "others": 11.192168500000212
+    },
+    "leak_top_uw": 8663.182,
+    "check": {
+     "power_pt_e_dyn_pj": 33.28425,
+     "ok": true
+    }
+   },
+   {
+    "name": "6_run",
+    "mark": 6,
+    "kind": "run",
+    "label": "run layer2",
+    "cycles": 4131,
+    "clock_ns": 10.0,
+    "pj_cycle": 83.34542,
+    "nj": 344.29993002000003,
+    "groups": {
+     "tcdm_banks": 13.795186038000002,
+     "icache_macros": 0.008220643126700001,
+     "acc_datapath": 15.757719999999999,
+     "acc_control": 0.7283677,
+     "acc_csr": 0.5794722,
+     "streamers": 15.093741130000064,
+     "acc_interface": 0.5303630700000024,
+     "tcdm_interconnect": 9.657409000000019,
+     "tcdm_logic": 5.847585210000014,
+     "dma": 3.760342729999999,
+     "cores": 3.9776870870000103,
+     "icache_logic": 0.6889042598732998,
+     "axi": 5.780942874200033,
+     "peripherals": 7.115311559000006,
+     "others": 0.024166498799993667
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 203.9311,
+     "acc_control": 37.33897,
+     "acc_csr": 25.780640000000005,
+     "streamers": 1196.9019999999905,
+     "acc_interface": 51.57517000000005,
+     "tcdm_interconnect": 1024.7580000000003,
+     "tcdm_logic": 1101.1130099999968,
+     "dma": 1346.3352700000003,
+     "cores": 481.04979140000023,
+     "icache_logic": 368.1410766000001,
+     "axi": 2592.033811999986,
+     "peripherals": 295.6473140999966,
+     "others": 11.19989850000055
+    },
+    "leak_top_uw": 8740.619999999999,
+    "check": {
+     "power_pt_e_dyn_pj": 83.34543,
+     "ok": true
+    }
+   },
+   {
+    "name": "7_streamer_config",
+    "mark": 7,
+    "kind": "streamer_config",
+    "label": "streamer config requant2",
+    "cycles": 31,
+    "clock_ns": 10.0,
+    "pj_cycle": 36.238454999999995,
+    "nj": 1.123392105,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 3.0592968637999998,
+     "acc_datapath": 0.009802042,
+     "acc_control": 0.05317974000000001,
+     "acc_csr": 0.32587721000000003,
+     "streamers": 3.062380439999997,
+     "acc_interface": 0.2867443080000001,
+     "tcdm_interconnect": 2.5289258000000028,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.3647330399999995,
+     "cores": 5.021142260000013,
+     "icache_logic": 1.9243169361999979,
+     "axi": 7.395504317000024,
+     "peripherals": 7.108476759000005,
+     "others": 0.024141395999969464
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 202.02300000000002,
+     "acc_control": 37.09763,
+     "acc_csr": 25.928940000000004,
+     "streamers": 1191.41759999999,
+     "acc_interface": 51.32022999999986,
+     "tcdm_interconnect": 1030.473,
+     "tcdm_logic": 1101.3057399999975,
+     "dma": 1346.5089600000006,
+     "cores": 485.42069140000024,
+     "icache_logic": 368.25337660000014,
+     "axi": 2588.3436819999847,
+     "peripherals": 295.7153140999966,
+     "others": 11.192888499999938
+    },
+    "leak_top_uw": 8739.815,
+    "check": {
+     "power_pt_e_dyn_pj": 36.23845,
+     "ok": true
+    }
+   },
+   {
+    "name": "8_acc_config",
+    "mark": 8,
+    "kind": "acc_config",
+    "label": "acc config requant2",
+    "cycles": 7,
+    "clock_ns": 10.0,
+    "pj_cycle": 31.621615000000006,
+    "nj": 0.22135130500000003,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 0.0,
+     "acc_datapath": 0.009802042,
+     "acc_control": 0.05907943100000001,
+     "acc_csr": 0.38836954000000007,
+     "streamers": 2.8963867,
+     "acc_interface": 0.478617987,
+     "tcdm_interconnect": 2.537993800000003,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.3311533399999993,
+     "cores": 5.716157760000013,
+     "icache_logic": 0.7385589999999993,
+     "axi": 6.132244883000033,
+     "peripherals": 7.113819459000005,
+     "others": 0.14549716999998216
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 202.02300000000002,
+     "acc_control": 36.97327000000001,
+     "acc_csr": 26.00577,
+     "streamers": 1191.3152999999893,
+     "acc_interface": 51.681420000000145,
+     "tcdm_interconnect": 1029.6639999999989,
+     "tcdm_logic": 1101.3057399999975,
+     "dma": 1346.368960000001,
+     "cores": 484.2508914000003,
+     "icache_logic": 368.72017660000023,
+     "axi": 2591.432142999986,
+     "peripherals": 295.58011409999665,
+     "others": 11.195267500000407
+    },
+    "leak_top_uw": 8741.33,
+    "check": {
+     "power_pt_e_dyn_pj": 31.62162,
+     "ok": true
+    }
+   },
+   {
+    "name": "9_run",
+    "mark": 9,
+    "kind": "run",
+    "label": "run requant2",
+    "cycles": 49,
+    "clock_ns": 10.0,
+    "pj_cycle": 60.73673,
+    "nj": 2.9760997700000003,
+    "groups": {
+     "tcdm_banks": 11.357761189,
+     "icache_macros": 0.9505524864,
+     "acc_datapath": 0.2157122,
+     "acc_control": 0.16778791000000004,
+     "acc_csr": 0.4383159800000001,
+     "streamers": 10.992506129999988,
+     "acc_interface": 0.308457829999999,
+     "tcdm_interconnect": 8.240165000000008,
+     "tcdm_logic": 5.739049070000017,
+     "dma": 3.615053469999999,
+     "cores": 3.28522774000001,
+     "icache_logic": 1.2498650335999992,
+     "axi": 7.036322331000027,
+     "peripherals": 7.109584659000005,
+     "others": 0.030368971000012193
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 200.47930000000002,
+     "acc_control": 36.82520000000001,
+     "acc_csr": 26.024940000000008,
+     "streamers": 1230.133699999988,
+     "acc_interface": 51.7507300000003,
+     "tcdm_interconnect": 1058.206,
+     "tcdm_logic": 1099.415099999997,
+     "dma": 1345.6652600000004,
+     "cores": 479.7031914000005,
+     "icache_logic": 372.41157660000005,
+     "axi": 2590.2297669999857,
+     "peripherals": 295.6883140999966,
+     "others": 11.217973500000534
+    },
+    "leak_top_uw": 8802.565,
+    "check": {
+     "power_pt_e_dyn_pj": 60.73673,
+     "ok": true
+    }
+   },
+   {
+    "name": "10_dma_in",
+    "mark": 10,
+    "kind": "dma_in",
+    "label": "dma load_w2",
+    "cycles": 554,
+    "clock_ns": 10.0,
+    "pj_cycle": 164.74138,
+    "nj": 91.26672451999998,
+    "groups": {
+     "tcdm_banks": 30.2718112,
+     "icache_macros": 0.12284279592000001,
+     "acc_datapath": 0.009802042,
+     "acc_control": 0.05317974000000001,
+     "acc_csr": 0.32545499000000006,
+     "streamers": 2.8274997799999992,
+     "acc_interface": 0.115297291,
+     "tcdm_interconnect": 2.527966800000003,
+     "tcdm_logic": 15.076315310000014,
+     "dma": 53.67131699999992,
+     "cores": 3.1638411600000147,
+     "icache_logic": 1.775523704079999,
+     "axi": 47.58790265700029,
+     "peripherals": 7.144352059000005,
+     "others": 0.0682734709999944
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 200.90680000000003,
+     "acc_control": 37.000420000000005,
+     "acc_csr": 26.043430000000008,
+     "streamers": 1240.31279999999,
+     "acc_interface": 52.71356000000015,
+     "tcdm_interconnect": 1064.303,
+     "tcdm_logic": 1111.2517299999977,
+     "dma": 1366.4427999999969,
+     "cores": 480.4091914000001,
+     "icache_logic": 368.4190766,
+     "axi": 2592.9980469999873,
+     "peripherals": 295.41861409999655,
+     "others": 11.216583500003829
+    },
+    "leak_top_uw": 8852.25,
+    "check": {
+     "power_pt_e_dyn_pj": 164.7413,
+     "ok": true
+    }
+   },
+   {
+    "name": "11_dma_in",
+    "mark": 11,
+    "kind": "dma_in",
+    "label": "dma load_b2",
+    "cycles": 45,
+    "clock_ns": 10.0,
+    "pj_cycle": 58.064661,
+    "nj": 2.612909745,
+    "groups": {
+     "tcdm_banks": 5.008892799999998,
+     "icache_macros": 0.7660657036000001,
+     "acc_datapath": 0.009802042,
+     "acc_control": 0.05317974000000001,
+     "acc_csr": 0.3254006300000001,
+     "streamers": 2.8270632599999996,
+     "acc_interface": 0.13705007800000032,
+     "tcdm_interconnect": 2.527966800000003,
+     "tcdm_logic": 4.48886852000001,
+     "dma": 15.058804899999982,
+     "cores": 3.2599165000000063,
+     "icache_logic": 1.0227349563999988,
+     "axi": 15.414729357000082,
+     "peripherals": 7.131290759000005,
+     "others": 0.032894954000022576
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 200.90680000000003,
+     "acc_control": 37.000420000000005,
+     "acc_csr": 26.043010000000006,
+     "streamers": 1240.3119999999901,
+     "acc_interface": 52.61680999999995,
+     "tcdm_interconnect": 1064.3850000000014,
+     "tcdm_logic": 1101.6192299999977,
+     "dma": 1360.0527999999977,
+     "cores": 480.9963914000005,
+     "icache_logic": 366.50547660000024,
+     "axi": 2590.777146999986,
+     "peripherals": 295.5988140999966,
+     "others": 11.217153500001737
+    },
+    "leak_top_uw": 8832.845000000001,
+    "check": {
+     "power_pt_e_dyn_pj": 58.06466,
+     "ok": true
+    }
+   },
+   {
+    "name": "12_streamer_config",
+    "mark": 12,
+    "kind": "streamer_config",
+    "label": "streamer config layer2",
+    "cycles": 56,
+    "clock_ns": 10.0,
+    "pj_cycle": 35.289691,
+    "nj": 1.9762226959999998,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 2.5513943768000003,
+     "acc_datapath": 0.009802042,
+     "acc_control": 0.05317974000000001,
+     "acc_csr": 0.3254006300000001,
+     "streamers": 3.1175066600000068,
+     "acc_interface": 0.31409165799999994,
+     "tcdm_interconnect": 2.527966800000003,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.350791139999999,
+     "cores": 4.618333360000014,
+     "icache_logic": 1.766735423199998,
+     "axi": 7.448898017000026,
+     "peripherals": 7.107513959000006,
+     "others": 0.024143305999970506
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 200.90680000000003,
+     "acc_control": 37.000420000000005,
+     "acc_csr": 26.043010000000006,
+     "streamers": 1241.0038999999913,
+     "acc_interface": 51.927509999999835,
+     "tcdm_interconnect": 1064.405,
+     "tcdm_logic": 1099.0855899999974,
+     "dma": 1351.8722500000006,
+     "cores": 483.2052914000004,
+     "icache_logic": 366.9744766,
+     "axi": 2588.5055469999857,
+     "peripherals": 295.6803140999966,
+     "others": 11.217943500000654
+    },
+    "leak_top_uw": 8822.642,
+    "check": {
+     "power_pt_e_dyn_pj": 35.28969,
+     "ok": true
+    }
+   },
+   {
+    "name": "13_acc_config",
+    "mark": 13,
+    "kind": "acc_config",
+    "label": "acc config layer2",
+    "cycles": 8,
+    "clock_ns": 10.0,
+    "pj_cycle": 35.060763,
+    "nj": 0.280486104,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 2.8398046878000005,
+     "acc_datapath": 0.009802042,
+     "acc_control": 0.057658191000000004,
+     "acc_csr": 0.41689987999999994,
+     "streamers": 2.843701379999999,
+     "acc_interface": 0.46131790699999986,
+     "tcdm_interconnect": 2.5359015000000023,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.3388271399999994,
+     "cores": 5.73615646000001,
+     "icache_logic": 1.3598003121999982,
+     "axi": 6.172214606000032,
+     "peripherals": 7.123164459000004,
+     "others": 0.0915805469999709
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 200.90680000000003,
+     "acc_control": 36.936539999999994,
+     "acc_csr": 26.080620000000007,
+     "streamers": 1240.7689999999902,
+     "acc_interface": 51.79861999999977,
+     "tcdm_interconnect": 1064.1439999999996,
+     "tcdm_logic": 1099.0855899999974,
+     "dma": 1351.9463500000004,
+     "cores": 483.69669140000036,
+     "icache_logic": 370.5147766000002,
+     "axi": 2591.156927999987,
+     "peripherals": 295.5844140999966,
+     "others": 11.218722499999927
+    },
+    "leak_top_uw": 8828.653,
+    "check": {
+     "power_pt_e_dyn_pj": 35.06076,
+     "ok": true
+    }
+   },
+   {
+    "name": "14_run",
+    "mark": 14,
+    "kind": "run",
+    "label": "run layer2",
+    "cycles": 2069,
+    "clock_ns": 10.0,
+    "pj_cycle": 82.55749999999999,
+    "nj": 170.81146749999996,
+    "groups": {
+     "tcdm_banks": 13.772032649999998,
+     "icache_macros": 0.005493005039000001,
+     "acc_datapath": 13.870199,
+     "acc_control": 0.7280568000000001,
+     "acc_csr": 0.5828209000000002,
+     "streamers": 14.444266130000043,
+     "acc_interface": 0.527986909999995,
+     "tcdm_interconnect": 10.31702100000001,
+     "tcdm_logic": 6.947882260000016,
+     "dma": 3.7620276399999995,
+     "cores": 3.9822268730000108,
+     "icache_logic": 0.6860384019609997,
+     "axi": 5.791638091230031,
+     "peripherals": 7.115398259000004,
+     "others": 0.024412079769990234
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 197.8954,
+     "acc_control": 37.278369999999995,
+     "acc_csr": 25.89054000000001,
+     "streamers": 1243.73349999999,
+     "acc_interface": 51.57341999999993,
+     "tcdm_interconnect": 1062.5639999999992,
+     "tcdm_logic": 1093.8673399999973,
+     "dma": 1345.89793,
+     "cores": 477.87479140000005,
+     "icache_logic": 366.73927660000015,
+     "axi": 2587.7202899999843,
+     "peripherals": 295.6469140999966,
+     "others": 11.23428050000151
+    },
+    "leak_top_uw": 8802.73,
+    "check": {
+     "power_pt_e_dyn_pj": 82.55751,
+     "ok": true
+    }
+   },
+   {
+    "name": "15_streamer_config",
+    "mark": 15,
+    "kind": "streamer_config",
+    "label": "streamer config requant2",
+    "cycles": 32,
+    "clock_ns": 10.0,
+    "pj_cycle": 34.692929,
+    "nj": 1.110173728,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 2.9594568332000004,
+     "acc_datapath": 0.009802042,
+     "acc_control": 0.05317974000000001,
+     "acc_csr": 0.32582031000000006,
+     "streamers": 2.9952955299999964,
+     "acc_interface": 0.215577388,
+     "tcdm_interconnect": 2.528158800000003,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.3369929399999996,
+     "cores": 3.8522533600000113,
+     "icache_logic": 1.8204624667999996,
+     "axi": 7.389772307000024,
+     "peripherals": 7.108083159000004,
+     "others": 0.024140235999969763
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 199.79199999999997,
+     "acc_control": 37.06915,
+     "acc_csr": 25.967650000000003,
+     "streamers": 1234.2344999999898,
+     "acc_interface": 51.31181,
+     "tcdm_interconnect": 1065.128,
+     "tcdm_logic": 1093.3746599999974,
+     "dma": 1344.4632700000002,
+     "cores": 478.94909140000067,
+     "icache_logic": 369.09177660000006,
+     "axi": 2588.239265999987,
+     "peripherals": 295.7143140999966,
+     "others": 11.227564499999074
+    },
+    "leak_top_uw": 8799.377,
+    "check": {
+     "power_pt_e_dyn_pj": 34.69293,
+     "ok": true
+    }
+   },
+   {
+    "name": "16_acc_config",
+    "mark": 16,
+    "kind": "acc_config",
+    "label": "acc config requant2",
+    "cycles": 10,
+    "clock_ns": 10.0,
+    "pj_cycle": 34.779984,
+    "nj": 0.34779984,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 1.2083112,
+     "acc_datapath": 0.009802042,
+     "acc_control": 0.05723206100000001,
+     "acc_csr": 0.36978220000000006,
+     "streamers": 2.8809610499999994,
+     "acc_interface": 0.3722343270000004,
+     "tcdm_interconnect": 2.530945100000003,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.3248680399999997,
+     "cores": 4.585631360000009,
+     "icache_logic": 1.7448220999999984,
+     "axi": 8.426962974000032,
+     "peripherals": 7.112191059000004,
+     "others": 0.08230659899996605
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 199.79199999999997,
+     "acc_control": 36.990770000000005,
+     "acc_csr": 26.04022000000001,
+     "streamers": 1234.09169999999,
+     "acc_interface": 51.15632999999995,
+     "tcdm_interconnect": 1064.941999999999,
+     "tcdm_logic": 1093.3746599999974,
+     "dma": 1344.5606700000003,
+     "cores": 480.18069140000017,
+     "icache_logic": 370.10647660000024,
+     "axi": 2591.5377439999847,
+     "peripherals": 295.6388140999966,
+     "others": 11.227976499998945
+    },
+    "leak_top_uw": 8804.454,
+    "check": {
+     "power_pt_e_dyn_pj": 34.77998,
+     "ok": true
+    }
+   },
+   {
+    "name": "17_run",
+    "mark": 17,
+    "kind": "run",
+    "label": "run requant2",
+    "cycles": 42,
+    "clock_ns": 10.0,
+    "pj_cycle": 49.216595000000005,
+    "nj": 2.06709699,
+    "groups": {
+     "tcdm_banks": 6.590555430999999,
+     "icache_macros": 1.3723901678000003,
+     "acc_datapath": 0.13743753,
+     "acc_control": 0.12765316,
+     "acc_csr": 0.40555342,
+     "streamers": 8.047534129999974,
+     "acc_interface": 0.3042000700000002,
+     "tcdm_interconnect": 6.039861000000002,
+     "tcdm_logic": 4.287115200000009,
+     "dma": 3.498142729999999,
+     "cores": 3.463275460000008,
+     "icache_logic": 1.2143378321999991,
+     "axi": 6.593732814000032,
+     "peripherals": 7.110668159000005,
+     "others": 0.024137895999987787
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 199.2871,
+     "acc_control": 36.98082,
+     "acc_csr": 25.961810000000003,
+     "streamers": 1248.4637000000034,
+     "acc_interface": 51.22804000000001,
+     "tcdm_interconnect": 1059.4689999999994,
+     "tcdm_logic": 1099.7449399999978,
+     "dma": 1348.93495,
+     "cores": 480.03819140000047,
+     "icache_logic": 369.99357660000004,
+     "axi": 2590.5369649999866,
+     "peripherals": 295.7005140999966,
+     "others": 11.230445500001872
+    },
+    "leak_top_uw": 8822.384,
+    "check": {
+     "power_pt_e_dyn_pj": 49.2166,
+     "ok": true
+    }
+   },
+   {
+    "name": "18_dma_in",
+    "mark": 18,
+    "kind": "dma_in",
+    "label": "dma load_w3",
+    "cycles": 76,
+    "clock_ns": 10.0,
+    "pj_cycle": 93.55945000000001,
+    "nj": 7.110518200000001,
+    "groups": {
+     "tcdm_banks": 12.491692799999994,
+     "icache_macros": 0.60674329402,
+     "acc_datapath": 0.009802042,
+     "acc_control": 0.05317974000000001,
+     "acc_csr": 0.32579624000000007,
+     "streamers": 2.82982547,
+     "acc_interface": 0.1855976079999998,
+     "tcdm_interconnect": 2.528158800000003,
+     "tcdm_logic": 8.037224250000016,
+     "dma": 28.143099800000016,
+     "cores": 3.4550794400000084,
+     "icache_logic": 1.0364730259799992,
+     "axi": 26.698388457000068,
+     "peripherals": 7.114177859000004,
+     "others": 0.044211174000043554
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 199.7351,
+     "acc_control": 37.106770000000004,
+     "acc_csr": 25.94635000000001,
+     "streamers": 1252.607199999989,
+     "acc_interface": 51.798879999999926,
+     "tcdm_interconnect": 1059.8299999999986,
+     "tcdm_logic": 1107.183629999997,
+     "dma": 1355.0840799999996,
+     "cores": 480.5008914000004,
+     "icache_logic": 367.99427660000026,
+     "axi": 2588.640558999988,
+     "peripherals": 295.5428140999966,
+     "others": 11.22950150000179
+    },
+    "leak_top_uw": 8838.014,
+    "check": {
+     "power_pt_e_dyn_pj": 93.55945,
+     "ok": true
+    }
+   },
+   {
+    "name": "19_dma_in",
+    "mark": 19,
+    "kind": "dma_in",
+    "label": "dma load_b3",
+    "cycles": 37,
+    "clock_ns": 10.0,
+    "pj_cycle": 36.080935000000004,
+    "nj": 1.3349945950000002,
+    "groups": {
+     "tcdm_banks": 0.7499328800000001,
+     "icache_macros": 0.93504394406,
+     "acc_datapath": 0.009802042,
+     "acc_control": 0.05317974000000001,
+     "acc_csr": 0.3254006300000001,
+     "streamers": 2.8270632599999996,
+     "acc_interface": 0.14784572800000007,
+     "tcdm_interconnect": 2.528158800000003,
+     "tcdm_logic": 2.460746185999996,
+     "dma": 5.963188284300008,
+     "cores": 3.458632790000008,
+     "icache_logic": 1.1126456259399993,
+     "axi": 8.34408615700003,
+     "peripherals": 7.1393320590000044,
+     "others": 0.025876873699984513
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 199.7351,
+     "acc_control": 37.106770000000004,
+     "acc_csr": 25.945620000000005,
+     "streamers": 1252.550999999989,
+     "acc_interface": 51.86159000000006,
+     "tcdm_interconnect": 1059.8739999999987,
+     "tcdm_logic": 1101.4787599999977,
+     "dma": 1353.9258400000037,
+     "cores": 481.5973914000007,
+     "icache_logic": 368.61757660000035,
+     "axi": 2590.990958999987,
+     "peripherals": 295.6763140999966,
+     "others": 11.230131500002733
+    },
+    "leak_top_uw": 8835.404999999999,
+    "check": {
+     "power_pt_e_dyn_pj": 36.08093,
+     "ok": true
+    }
+   },
+   {
+    "name": "20_streamer_config",
+    "mark": 20,
+    "kind": "streamer_config",
+    "label": "streamer config layer2",
+    "cycles": 48,
+    "clock_ns": 10.0,
+    "pj_cycle": 35.086618,
+    "nj": 1.684157664,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 2.7135238187,
+     "acc_datapath": 0.009802042,
+     "acc_control": 0.05317974000000001,
+     "acc_csr": 0.3254006300000001,
+     "streamers": 3.1480235800000056,
+     "acc_interface": 0.2758786679999998,
+     "tcdm_interconnect": 2.528158800000003,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.351085739999999,
+     "cores": 4.385360960000013,
+     "icache_logic": 1.6775953812999997,
+     "axi": 7.4124358070000245,
+     "peripherals": 7.108098359000004,
+     "others": 0.024140585999968364
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 199.7351,
+     "acc_control": 37.106770000000004,
+     "acc_csr": 25.945620000000005,
+     "streamers": 1253.3019999999913,
+     "acc_interface": 51.2005100000002,
+     "tcdm_interconnect": 1059.8769999999988,
+     "tcdm_logic": 1101.0640199999975,
+     "dma": 1352.84427,
+     "cores": 483.2225914000005,
+     "icache_logic": 368.2831766000001,
+     "axi": 2593.125858999988,
+     "peripherals": 295.6566140999966,
+     "others": 11.23052150000352
+    },
+    "leak_top_uw": 8837.408,
+    "check": {
+     "power_pt_e_dyn_pj": 35.08662,
+     "ok": true
+    }
+   },
+   {
+    "name": "21_acc_config",
+    "mark": 21,
+    "kind": "acc_config",
+    "label": "acc config layer2",
+    "cycles": 14,
+    "clock_ns": 10.0,
+    "pj_cycle": 34.454122999999996,
+    "nj": 0.482357722,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 2.5540523743999994,
+     "acc_datapath": 0.009802042,
+     "acc_control": 0.05862490900000001,
+     "acc_csr": 0.38205976,
+     "streamers": 2.87867823,
+     "acc_interface": 0.3639030090000003,
+     "tcdm_interconnect": 2.5285373000000027,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.3278073399999997,
+     "cores": 4.152028660000013,
+     "icache_logic": 1.6869478255999988,
+     "axi": 7.295103201000026,
+     "peripherals": 7.113545259000005,
+     "others": 0.029099201999975878
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 199.7351,
+     "acc_control": 36.85246,
+     "acc_csr": 25.96743,
+     "streamers": 1253.0232999999891,
+     "acc_interface": 51.31297999999994,
+     "tcdm_interconnect": 1059.8779999999988,
+     "tcdm_logic": 1101.0640199999975,
+     "dma": 1352.98797,
+     "cores": 482.60829140000044,
+     "icache_logic": 369.7839765999999,
+     "axi": 2594.227619999986,
+     "peripherals": 295.67231409999664,
+     "others": 11.229590500002471
+    },
+    "leak_top_uw": 8839.157000000001,
+    "check": {
+     "power_pt_e_dyn_pj": 34.45412,
+     "ok": true
+    }
+   },
+   {
+    "name": "22_run",
+    "mark": 22,
+    "kind": "run",
+    "label": "run layer2",
+    "cycles": 166,
+    "clock_ns": 10.0,
+    "pj_cycle": 71.79523,
+    "nj": 11.918008180000001,
+    "groups": {
+     "tcdm_banks": 10.866500974000001,
+     "icache_macros": 0.27465395077,
+     "acc_datapath": 10.984064,
+     "acc_control": 0.6387447000000002,
+     "acc_csr": 0.5446459100000001,
+     "streamers": 12.070051130000047,
+     "acc_interface": 0.5360354000000028,
+     "tcdm_interconnect": 8.205452000000001,
+     "tcdm_logic": 5.143256540000013,
+     "dma": 3.5066767999999993,
+     "cores": 4.01831548000001,
+     "icache_logic": 1.6862094292299996,
+     "axi": 6.1755706770000325,
+     "peripherals": 7.114380259000004,
+     "others": 0.030672749999996616
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 197.7521,
+     "acc_control": 37.197,
+     "acc_csr": 25.830000000000002,
+     "streamers": 1243.6476999999882,
+     "acc_interface": 51.673860000000055,
+     "tcdm_interconnect": 1074.2110000000011,
+     "tcdm_logic": 1093.8644699999975,
+     "dma": 1351.4429499999997,
+     "cores": 479.69449140000046,
+     "icache_logic": 370.1900766000002,
+     "axi": 2588.197533999988,
+     "peripherals": 295.6513140999966,
+     "others": 11.229556500000438
+    },
+    "leak_top_uw": 8825.395999999999,
+    "check": {
+     "power_pt_e_dyn_pj": 71.79523,
+     "ok": true
+    }
+   },
+   {
+    "name": "23_dma_out",
+    "mark": 23,
+    "kind": "dma_out",
+    "label": "dma store_out",
+    "cycles": 78,
+    "clock_ns": 10.0,
+    "pj_cycle": 36.12286,
+    "nj": 2.8175830800000004,
+    "groups": {
+     "tcdm_banks": 0.48382303919999997,
+     "icache_macros": 2.5771682415,
+     "acc_datapath": 0.009802042,
+     "acc_control": 0.05317974000000001,
+     "acc_csr": 0.3254006300000001,
+     "streamers": 2.8275610599999994,
+     "acc_interface": 0.1402165579999998,
+     "tcdm_interconnect": 2.5769180000000027,
+     "tcdm_logic": 2.355966072999995,
+     "dma": 4.579108059999993,
+     "cores": 2.8333804100000024,
+     "icache_logic": 1.8196772085000004,
+     "axi": 8.364888713700033,
+     "peripherals": 7.1240766590000035,
+     "others": 0.05169356509997972
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 198.84969999999998,
+     "acc_control": 36.999050000000004,
+     "acc_csr": 25.945620000000005,
+     "streamers": 1243.3455999999887,
+     "acc_interface": 52.79982999999987,
+     "tcdm_interconnect": 1087.9789999999996,
+     "tcdm_logic": 1106.6964699999974,
+     "dma": 1388.0897399999997,
+     "cores": 479.4535914000002,
+     "icache_logic": 364.30117659999996,
+     "axi": 2625.678047999987,
+     "peripherals": 295.77201409999657,
+     "others": 11.230212500000544
+    },
+    "leak_top_uw": 8921.954,
+    "check": {
+     "power_pt_e_dyn_pj": 36.12286,
+     "ok": true
+    }
+   }
+  ],
+  "labels": {
+   "tcdm_banks": "TCDM banks (macros)",
+   "icache_macros": "I-cache macros (data and tag)",
+   "acc_datapath": "accelerator datapath",
+   "acc_control": "accelerator control",
+   "acc_csr": "accelerator csr (with its peripherals)",
+   "streamers": "streamers",
+   "acc_interface": "SNAX CSR path (the cores' translators, the accelerator wrapper's demux and glue)",
+   "tcdm_interconnect": "TCDM interconnect (sparse or logarithmic)",
+   "tcdm_logic": "TCDM bank logic (AMO shims, muxes)",
+   "dma": "DMA (iDMA, its AXI-to-memory and interconnect)",
+   "cores": "RISC-V cores (Snitch, with the shared mul/div)",
+   "icache_logic": "I-cache logic (the hive without its macros and mul/div)",
+   "axi": "AXI: the external cuts, both crossbars, the converters",
+   "peripherals": "cluster peripherals (with the barrier)",
+   "others": "others (what no rule names)"
+  },
+  "span": {
+   "cycles": 8683,
+   "nj": 823.274086183,
+   "groups": [
+    {
+     "name": "tcdm_banks",
+     "nj": 140.40675077365262,
+     "share_pct": 17.05467876738714,
+     "leak_nj": 0.39019873792000015
+    },
+    {
+     "name": "icache_macros",
+     "nj": 1.425860476587437,
+     "share_pct": 0.17319389745379307,
+     "leak_nj": 0.027796314821999995
+    },
+    {
+     "name": "acc_datapath",
+     "nj": 95.65409929455198,
+     "share_pct": 11.618742882827686,
+     "leak_nj": 17.304027576999992
+    },
+    {
+     "name": "acc_control",
+     "nj": 4.753459852615,
+     "share_pct": 0.5773848506095679,
+     "leak_nj": 3.2353470664
+    },
+    {
+     "name": "acc_csr",
+     "nj": 4.4559050640099995,
+     "share_pct": 0.5412419920404888,
+     "leak_nj": 2.2431039281
+    },
+    {
+     "name": "streamers",
+     "nj": 101.47140776134034,
+     "share_pct": 12.32534941453082,
+     "leak_nj": 104.97860956699913
+    },
+    {
+     "name": "acc_interface",
+     "nj": 3.706688597407,
+     "share_pct": 0.4502374919381424,
+     "leak_nj": 4.4800107110999985
+    },
+    {
+     "name": "tcdm_interconnect",
+     "nj": 68.89318147900012,
+     "share_pct": 8.368195068353739,
+     "leak_nj": 90.02157385999993
+    },
+    {
+     "name": "tcdm_logic",
+     "nj": 66.7341969585681,
+     "share_pct": 8.105951356731302,
+     "leak_nj": 95.63680912469971
+    },
+    {
+     "name": "dma",
+     "nj": 109.18399153453905,
+     "share_pct": 13.26216789365447,
+     "leak_nj": 117.13850169829996
+    },
+    {
+     "name": "cores",
+     "nj": 32.955506133760096,
+     "share_pct": 4.0029811076106965,
+     "leak_nj": 41.69127397726202
+    },
+    {
+     "name": "icache_logic",
+     "nj": 8.174227861142562,
+     "share_pct": 0.9928926463653525,
+     "leak_nj": 31.855922460178
+    },
+    {
+     "name": "axi",
+     "nj": 123.33294961476939,
+     "share_pct": 14.980788498589344,
+     "leak_nj": 224.99016392625882
+    },
+    {
+     "name": "peripherals",
+     "nj": 61.83369713019703,
+     "share_pct": 7.510706114519004,
+     "leak_nj": 25.667370397302705
+    },
+    {
+     "name": "others",
+     "nj": 0.29216365086054075,
+     "share_pct": 0.03548801738860971,
+     "leak_nj": 0.9733580236551108
+    }
+   ],
+   "leak_nj": 760.6340673699975
+  },
+  "run": [
+   {
+    "window": "6_run",
+    "cycles": 4131,
+    "idle_window": "5_acc_config",
+    "groups": [
+     {
+      "group": "tcdm_banks",
+      "run_pj_cycle": 13.795186038000002,
+      "idle_pj_cycle": 0.0,
+      "run_nj": 56.987913522978005,
+      "above_idle_nj": 56.987913522978005
+     },
+     {
+      "group": "icache_macros",
+      "run_pj_cycle": 0.008220643126700001,
+      "idle_pj_cycle": 1.3664945590000002,
+      "run_nj": 0.033959476756397704,
+      "above_idle_nj": -5.611029546472603
+     },
+     {
+      "group": "acc_datapath",
+      "run_pj_cycle": 15.757719999999999,
+      "idle_pj_cycle": 0.009802042,
+      "run_nj": 65.09514132,
+      "above_idle_nj": 65.054649084498
+     },
+     {
+      "group": "acc_control",
+      "run_pj_cycle": 0.7283677,
+      "idle_pj_cycle": 0.05725995600000001,
+      "run_nj": 3.0088869686999997,
+      "above_idle_nj": 2.7723460904639996
+     },
+     {
+      "group": "acc_csr",
+      "run_pj_cycle": 0.5794722,
+      "idle_pj_cycle": 0.36775035000000006,
+      "run_nj": 2.3937996582,
+      "above_idle_nj": 0.8746229623499997
+     },
+     {
+      "group": "streamers",
+      "run_pj_cycle": 15.093741130000064,
+      "idle_pj_cycle": 2.89956331,
+      "run_nj": 62.35224460803026,
+      "above_idle_nj": 50.37414857442027
+     },
+     {
+      "group": "acc_interface",
+      "run_pj_cycle": 0.5303630700000024,
+      "idle_pj_cycle": 0.1882903119999996,
+      "run_nj": 2.19092984217001,
+      "above_idle_nj": 1.4131025632980116
+     },
+     {
+      "group": "tcdm_interconnect",
+      "run_pj_cycle": 9.657409000000019,
+      "idle_pj_cycle": 2.529308800000003,
+      "run_nj": 39.89475657900008,
+      "above_idle_nj": 29.44618192620007
+     },
+     {
+      "group": "tcdm_logic",
+      "run_pj_cycle": 5.847585210000014,
+      "idle_pj_cycle": 2.0739338879999956,
+      "run_nj": 24.156374502510058,
+      "above_idle_nj": 15.588953611182077
+     },
+     {
+      "group": "dma",
+      "run_pj_cycle": 3.760342729999999,
+      "idle_pj_cycle": 3.3204844399999995,
+      "run_nj": 15.533975817629997,
+      "above_idle_nj": 1.8170545959899984
+     },
+     {
+      "group": "cores",
+      "run_pj_cycle": 3.9776870870000103,
+      "idle_pj_cycle": 3.6438985600000127,
+      "run_nj": 16.43182535639704,
+      "above_idle_nj": 1.3788804050369903
+     },
+     {
+      "group": "icache_logic",
+      "run_pj_cycle": 0.6889042598732998,
+      "idle_pj_cycle": 1.8349070409999992,
+      "run_nj": 2.8458634975366017,
+      "above_idle_nj": -4.734137488834396
+     },
+     {
+      "group": "axi",
+      "run_pj_cycle": 5.780942874200033,
+      "idle_pj_cycle": 7.8555999570000274,
+      "run_nj": 23.881075013320338,
+      "above_idle_nj": -8.57040840904678
+     },
+     {
+      "group": "peripherals",
+      "run_pj_cycle": 7.115311559000006,
+      "idle_pj_cycle": 7.112811859000005,
+      "run_nj": 29.393352050229023,
+      "above_idle_nj": 0.010326260700001807
+     },
+     {
+      "group": "others",
+      "run_pj_cycle": 0.024166498799993667,
+      "idle_pj_cycle": 0.024135925999969637,
+      "run_nj": 0.09983180654277383,
+      "above_idle_nj": 0.00012629623689926463
+     }
+    ]
+   },
+   {
+    "window": "9_run",
+    "cycles": 49,
+    "idle_window": "8_acc_config",
+    "groups": [
+     {
+      "group": "tcdm_banks",
+      "run_pj_cycle": 11.357761189,
+      "idle_pj_cycle": 0.0,
+      "run_nj": 0.556530298261,
+      "above_idle_nj": 0.556530298261
+     },
+     {
+      "group": "icache_macros",
+      "run_pj_cycle": 0.9505524864,
+      "idle_pj_cycle": 0.0,
+      "run_nj": 0.0465770718336,
+      "above_idle_nj": 0.0465770718336
+     },
+     {
+      "group": "acc_datapath",
+      "run_pj_cycle": 0.2157122,
+      "idle_pj_cycle": 0.009802042,
+      "run_nj": 0.0105698978,
+      "above_idle_nj": 0.010089597741999998
+     },
+     {
+      "group": "acc_control",
+      "run_pj_cycle": 0.16778791000000004,
+      "idle_pj_cycle": 0.05907943100000001,
+      "run_nj": 0.00822160759,
+      "above_idle_nj": 0.005326715471000001
+     },
+     {
+      "group": "acc_csr",
+      "run_pj_cycle": 0.4383159800000001,
+      "idle_pj_cycle": 0.38836954000000007,
+      "run_nj": 0.021477483020000004,
+      "above_idle_nj": 0.002447375560000002
+     },
+     {
+      "group": "streamers",
+      "run_pj_cycle": 10.992506129999988,
+      "idle_pj_cycle": 2.8963867,
+      "run_nj": 0.5386328003699995,
+      "above_idle_nj": 0.39670985206999937
+     },
+     {
+      "group": "acc_interface",
+      "run_pj_cycle": 0.308457829999999,
+      "idle_pj_cycle": 0.478617987,
+      "run_nj": 0.015114433669999951,
+      "above_idle_nj": -0.00833784769300005
+     },
+     {
+      "group": "tcdm_interconnect",
+      "run_pj_cycle": 8.240165000000008,
+      "idle_pj_cycle": 2.537993800000003,
+      "run_nj": 0.4037680850000004,
+      "above_idle_nj": 0.2794063888000003
+     },
+     {
+      "group": "tcdm_logic",
+      "run_pj_cycle": 5.739049070000017,
+      "idle_pj_cycle": 2.0739338879999956,
+      "run_nj": 0.2812134044300008,
+      "above_idle_nj": 0.17959064391800103
+     },
+     {
+      "group": "dma",
+      "run_pj_cycle": 3.615053469999999,
+      "idle_pj_cycle": 3.3311533399999993,
+      "run_nj": 0.17713762002999994,
+      "above_idle_nj": 0.013911106369999985
+     },
+     {
+      "group": "cores",
+      "run_pj_cycle": 3.28522774000001,
+      "idle_pj_cycle": 5.716157760000013,
+      "run_nj": 0.16097615926000047,
+      "above_idle_nj": -0.11911557098000014
+     },
+     {
+      "group": "icache_logic",
+      "run_pj_cycle": 1.2498650335999992,
+      "idle_pj_cycle": 0.7385589999999993,
+      "run_nj": 0.061243386646399965,
+      "above_idle_nj": 0.0250539956464
+     },
+     {
+      "group": "axi",
+      "run_pj_cycle": 7.036322331000027,
+      "idle_pj_cycle": 6.132244883000033,
+      "run_nj": 0.3447797942190013,
+      "above_idle_nj": 0.044299794951999684
+     },
+     {
+      "group": "peripherals",
+      "run_pj_cycle": 7.109584659000005,
+      "idle_pj_cycle": 7.113819459000005,
+      "run_nj": 0.3483696482910002,
+      "above_idle_nj": -0.00020750519999999373
+     },
+     {
+      "group": "others",
+      "run_pj_cycle": 0.030368971000012193,
+      "idle_pj_cycle": 0.14549716999998216,
+      "run_nj": 0.0014880795790005975,
+      "above_idle_nj": -0.005641281750998529
+     }
+    ]
+   },
+   {
+    "window": "14_run",
+    "cycles": 2069,
+    "idle_window": "13_acc_config",
+    "groups": [
+     {
+      "group": "tcdm_banks",
+      "run_pj_cycle": 13.772032649999998,
+      "idle_pj_cycle": 0.0,
+      "run_nj": 28.494335552849996,
+      "above_idle_nj": 28.494335552849996
+     },
+     {
+      "group": "icache_macros",
+      "run_pj_cycle": 0.005493005039000001,
+      "idle_pj_cycle": 2.8398046878000005,
+      "run_nj": 0.011365027425691001,
+      "above_idle_nj": -5.864190871632511
+     },
+     {
+      "group": "acc_datapath",
+      "run_pj_cycle": 13.870199,
+      "idle_pj_cycle": 0.009802042,
+      "run_nj": 28.697441730999998,
+      "above_idle_nj": 28.677161306102
+     },
+     {
+      "group": "acc_control",
+      "run_pj_cycle": 0.7280568000000001,
+      "idle_pj_cycle": 0.057658191000000004,
+      "run_nj": 1.5063495192,
+      "above_idle_nj": 1.387054722021
+     },
+     {
+      "group": "acc_csr",
+      "run_pj_cycle": 0.5828209000000002,
+      "idle_pj_cycle": 0.41689987999999994,
+      "run_nj": 1.2058564421000004,
+      "above_idle_nj": 0.34329059038000054
+     },
+     {
+      "group": "streamers",
+      "run_pj_cycle": 14.444266130000043,
+      "idle_pj_cycle": 2.843701379999999,
+      "run_nj": 29.88518662297009,
+      "above_idle_nj": 24.001568467750094
+     },
+     {
+      "group": "acc_interface",
+      "run_pj_cycle": 0.527986909999995,
+      "idle_pj_cycle": 0.46131790699999986,
+      "run_nj": 1.0924049167899896,
+      "above_idle_nj": 0.1379381672069899
+     },
+     {
+      "group": "tcdm_interconnect",
+      "run_pj_cycle": 10.31702100000001,
+      "idle_pj_cycle": 2.5359015000000023,
+      "run_nj": 21.34591644900002,
+      "above_idle_nj": 16.099136245500013
+     },
+     {
+      "group": "tcdm_logic",
+      "run_pj_cycle": 6.947882260000016,
+      "idle_pj_cycle": 2.0739338879999956,
+      "run_nj": 14.375168395940033,
+      "above_idle_nj": 10.084199181668042
+     },
+     {
+      "group": "dma",
+      "run_pj_cycle": 3.7620276399999995,
+      "idle_pj_cycle": 3.3388271399999994,
+      "run_nj": 7.783635187159999,
+      "above_idle_nj": 0.8756018345000002
+     },
+     {
+      "group": "cores",
+      "run_pj_cycle": 3.9822268730000108,
+      "idle_pj_cycle": 5.73615646000001,
+      "run_nj": 8.239227400237024,
+      "above_idle_nj": -3.628880315502998
+     },
+     {
+      "group": "icache_logic",
+      "run_pj_cycle": 0.6860384019609997,
+      "idle_pj_cycle": 1.3598003121999982,
+      "run_nj": 1.4194134536573086,
+      "above_idle_nj": -1.3940133922844877
+     },
+     {
+      "group": "axi",
+      "run_pj_cycle": 5.791638091230031,
+      "idle_pj_cycle": 6.172214606000032,
+      "run_nj": 11.982899210754935,
+      "above_idle_nj": -0.7874128090591308
+     },
+     {
+      "group": "peripherals",
+      "run_pj_cycle": 7.115398259000004,
+      "idle_pj_cycle": 7.123164459000004,
+      "run_nj": 14.72175899787101,
+      "above_idle_nj": -0.016068267799999657
+     },
+     {
+      "group": "others",
+      "run_pj_cycle": 0.024412079769990234,
+      "idle_pj_cycle": 0.0915805469999709,
+      "run_nj": 0.0505085930441098,
+      "above_idle_nj": -0.13897155869882996
+     }
+    ]
+   },
+   {
+    "window": "17_run",
+    "cycles": 42,
+    "idle_window": "16_acc_config",
+    "groups": [
+     {
+      "group": "tcdm_banks",
+      "run_pj_cycle": 6.590555430999999,
+      "idle_pj_cycle": 0.0,
+      "run_nj": 0.276803328102,
+      "above_idle_nj": 0.276803328102
+     },
+     {
+      "group": "icache_macros",
+      "run_pj_cycle": 1.3723901678000003,
+      "idle_pj_cycle": 1.2083112,
+      "run_nj": 0.057640387047600015,
+      "above_idle_nj": 0.0068913166476000124
+     },
+     {
+      "group": "acc_datapath",
+      "run_pj_cycle": 0.13743753,
+      "idle_pj_cycle": 0.009802042,
+      "run_nj": 0.00577237626,
+      "above_idle_nj": 0.005360690495999999
+     },
+     {
+      "group": "acc_control",
+      "run_pj_cycle": 0.12765316,
+      "idle_pj_cycle": 0.05723206100000001,
+      "run_nj": 0.00536143272,
+      "above_idle_nj": 0.0029576861579999995
+     },
+     {
+      "group": "acc_csr",
+      "run_pj_cycle": 0.40555342,
+      "idle_pj_cycle": 0.36978220000000006,
+      "run_nj": 0.017033243639999997,
+      "above_idle_nj": 0.0015023912399999974
+     },
+     {
+      "group": "streamers",
+      "run_pj_cycle": 8.047534129999974,
+      "idle_pj_cycle": 2.8809610499999994,
+      "run_nj": 0.3379964334599989,
+      "above_idle_nj": 0.21699606935999893
+     },
+     {
+      "group": "acc_interface",
+      "run_pj_cycle": 0.3042000700000002,
+      "idle_pj_cycle": 0.3722343270000004,
+      "run_nj": 0.01277640294000001,
+      "above_idle_nj": -0.002857438794000009
+     },
+     {
+      "group": "tcdm_interconnect",
+      "run_pj_cycle": 6.039861000000002,
+      "idle_pj_cycle": 2.530945100000003,
+      "run_nj": 0.2536741620000001,
+      "above_idle_nj": 0.14737446779999996
+     },
+     {
+      "group": "tcdm_logic",
+      "run_pj_cycle": 4.287115200000009,
+      "idle_pj_cycle": 2.0739338879999956,
+      "run_nj": 0.18005883840000036,
+      "above_idle_nj": 0.09295361510400055
+     },
+     {
+      "group": "dma",
+      "run_pj_cycle": 3.498142729999999,
+      "idle_pj_cycle": 3.3248680399999997,
+      "run_nj": 0.14692199465999997,
+      "above_idle_nj": 0.007277536979999979
+     },
+     {
+      "group": "cores",
+      "run_pj_cycle": 3.463275460000008,
+      "idle_pj_cycle": 4.585631360000009,
+      "run_nj": 0.14545756932000034,
+      "above_idle_nj": -0.047138947800000025
+     },
+     {
+      "group": "icache_logic",
+      "run_pj_cycle": 1.2143378321999991,
+      "idle_pj_cycle": 1.7448220999999984,
+      "run_nj": 0.05100218895239996,
+      "above_idle_nj": -0.022280339247599968
+     },
+     {
+      "group": "axi",
+      "run_pj_cycle": 6.593732814000032,
+      "idle_pj_cycle": 8.426962974000032,
+      "run_nj": 0.2769367781880014,
+      "above_idle_nj": -0.07699566672000002
+     },
+     {
+      "group": "peripherals",
+      "run_pj_cycle": 7.110668159000005,
+      "idle_pj_cycle": 7.112191059000004,
+      "run_nj": 0.2986480626780002,
+      "above_idle_nj": -6.396179999997643e-05
+     },
+     {
+      "group": "others",
+      "run_pj_cycle": 0.024137895999987787,
+      "idle_pj_cycle": 0.08230659899996605,
+      "run_nj": 0.001013791631999487,
+      "above_idle_nj": -0.002443085525999087
+     }
+    ]
+   },
+   {
+    "window": "22_run",
+    "cycles": 166,
+    "idle_window": "21_acc_config",
+    "groups": [
+     {
+      "group": "tcdm_banks",
+      "run_pj_cycle": 10.866500974000001,
+      "idle_pj_cycle": 0.0,
+      "run_nj": 1.8038391616840002,
+      "above_idle_nj": 1.8038391616840002
+     },
+     {
+      "group": "icache_macros",
+      "run_pj_cycle": 0.27465395077,
+      "idle_pj_cycle": 2.5540523743999994,
+      "run_nj": 0.04559255582782,
+      "above_idle_nj": -0.3783801383225799
+     },
+     {
+      "group": "acc_datapath",
+      "run_pj_cycle": 10.984064,
+      "idle_pj_cycle": 0.009802042,
+      "run_nj": 1.823354624,
+      "above_idle_nj": 1.821727485028
+     },
+     {
+      "group": "acc_control",
+      "run_pj_cycle": 0.6387447000000002,
+      "idle_pj_cycle": 0.05862490900000001,
+      "run_nj": 0.10603162020000002,
+      "above_idle_nj": 0.09629988530600002
+     },
+     {
+      "group": "acc_csr",
+      "run_pj_cycle": 0.5446459100000001,
+      "idle_pj_cycle": 0.38205976,
+      "run_nj": 0.09041122106000002,
+      "above_idle_nj": 0.026989300900000006
+     },
+     {
+      "group": "streamers",
+      "run_pj_cycle": 12.070051130000047,
+      "idle_pj_cycle": 2.87867823,
+      "run_nj": 2.003628487580008,
+      "above_idle_nj": 1.5257679014000078
+     },
+     {
+      "group": "acc_interface",
+      "run_pj_cycle": 0.5360354000000028,
+      "idle_pj_cycle": 0.3639030090000003,
+      "run_nj": 0.08898187640000048,
+      "above_idle_nj": 0.028573976906000425
+     },
+     {
+      "group": "tcdm_interconnect",
+      "run_pj_cycle": 8.205452000000001,
+      "idle_pj_cycle": 2.5285373000000027,
+      "run_nj": 1.362105032,
+      "above_idle_nj": 0.9423678401999998
+     },
+     {
+      "group": "tcdm_logic",
+      "run_pj_cycle": 5.143256540000013,
+      "idle_pj_cycle": 2.0739338879999956,
+      "run_nj": 0.853780585640002,
+      "above_idle_nj": 0.5095075602320028
+     },
+     {
+      "group": "dma",
+      "run_pj_cycle": 3.5066767999999993,
+      "idle_pj_cycle": 3.3278073399999997,
+      "run_nj": 0.5821083488,
+      "above_idle_nj": 0.029692330359999932
+     },
+     {
+      "group": "cores",
+      "run_pj_cycle": 4.01831548000001,
+      "idle_pj_cycle": 4.152028660000013,
+      "run_nj": 0.6670403696800016,
+      "above_idle_nj": -0.022196387880000584
+     },
+     {
+      "group": "icache_logic",
+      "run_pj_cycle": 1.6862094292299996,
+      "idle_pj_cycle": 1.6869478255999988,
+      "run_nj": 0.27991076525217995,
+      "above_idle_nj": -0.00012257379741986262
+     },
+     {
+      "group": "axi",
+      "run_pj_cycle": 6.1755706770000325,
+      "idle_pj_cycle": 7.295103201000026,
+      "run_nj": 1.0251447323820055,
+      "above_idle_nj": -0.18584239898399887
+     },
+     {
+      "group": "peripherals",
+      "run_pj_cycle": 7.114380259000004,
+      "idle_pj_cycle": 7.113545259000005,
+      "run_nj": 1.1809871229940005,
+      "above_idle_nj": 0.00013860999999991286
+     },
+     {
+      "group": "others",
+      "run_pj_cycle": 0.030672749999996616,
+      "idle_pj_cycle": 0.029099201999975878,
+      "run_nj": 0.0050916764999994375,
+      "above_idle_nj": 0.0002612089680034425
+     }
+    ]
+   }
+  ],
+  "failed": [],
+  "snax_forge_commit": "14336ba2bb258b39dd69db9c9ea290b34ba46603",
+  "snax_cluster_commit": "7db0f88de6fe3ab94a6560f17e1cbeebf8b16c08"
+ },
+ "mlp_per_layer_w16_cg": {
+  "windows": [
+   {
+    "name": "1_dma_in",
+    "mark": 1,
+    "kind": "dma_in",
+    "label": "dma load_w1",
+    "cycles": 1074,
+    "clock_ns": 10.0,
+    "pj_cycle": 159.27292000000003,
+    "nj": 171.05911608000002,
+    "groups": {
+     "tcdm_banks": 31.40130559999999,
+     "icache_macros": 0.063273466007,
+     "acc_datapath": 0.039208169999999994,
+     "acc_control": 0.14746949999999992,
+     "acc_csr": 0.35226013000000017,
+     "streamers": 3.6559593900000253,
+     "acc_interface": 0.22252100929999932,
+     "tcdm_interconnect": 2.6112437999999996,
+     "tcdm_logic": 15.296393610000012,
+     "dma": 46.012004600000004,
+     "cores": 3.042451246000008,
+     "icache_logic": 0.635271747993,
+     "axi": 48.57771565700027,
+     "peripherals": 7.146283459000005,
+     "others": 0.06955861470001319
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 529.6757000000002,
+     "acc_control": 98.61075999999997,
+     "acc_csr": 41.50982000000001,
+     "streamers": 1700.5997999999854,
+     "acc_interface": 81.99819000000008,
+     "tcdm_interconnect": 1193.3870000000027,
+     "tcdm_logic": 1113.689089999997,
+     "dma": 1351.8126000000045,
+     "cores": 478.50499139999994,
+     "icache_logic": 362.51997659999995,
+     "axi": 2593.5228919999895,
+     "peripherals": 295.3884140999965,
+     "others": 11.120818499998554
+    },
+    "leak_top_uw": 9857.154,
+    "check": {
+     "power_pt_e_dyn_pj": 159.273,
+     "ok": true
+    }
+   },
+   {
+    "name": "2_dma_in",
+    "mark": 2,
+    "kind": "dma_in",
+    "label": "dma load_x",
+    "cycles": 43,
+    "clock_ns": 10.0,
+    "pj_cycle": 45.238164999999995,
+    "nj": 1.9452410949999999,
+    "groups": {
+     "tcdm_banks": 2.5725539199999985,
+     "icache_macros": 0.8020330780999999,
+     "acc_datapath": 0.039208169999999994,
+     "acc_control": 0.14746949999999992,
+     "acc_csr": 0.35226013000000017,
+     "streamers": 3.6559593900000253,
+     "acc_interface": 0.24818989999999932,
+     "tcdm_interconnect": 2.6112437999999996,
+     "tcdm_logic": 3.2468585200000035,
+     "dma": 8.604358680000013,
+     "cores": 3.34942457000001,
+     "icache_logic": 1.033408011899999,
+     "axi": 11.41274735700006,
+     "peripherals": 7.133526559000004,
+     "others": 0.0289234139999848
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 529.6757000000002,
+     "acc_control": 98.61075999999997,
+     "acc_csr": 41.50982000000001,
+     "streamers": 1700.5997999999859,
+     "acc_interface": 81.87370999999986,
+     "tcdm_interconnect": 1195.844000000002,
+     "tcdm_logic": 1103.1395299999974,
+     "dma": 1366.0324000000014,
+     "cores": 479.7037914000001,
+     "icache_logic": 362.76947660000025,
+     "axi": 2593.371791999987,
+     "peripherals": 295.6249140999966,
+     "others": 11.12335850000015
+    },
+    "leak_top_uw": 9864.693000000001,
+    "check": {
+     "power_pt_e_dyn_pj": 45.23816,
+     "ok": true
+    }
+   },
+   {
+    "name": "3_dma_in",
+    "mark": 3,
+    "kind": "dma_in",
+    "label": "dma load_b1",
+    "cycles": 54,
+    "clock_ns": 10.0,
+    "pj_cycle": 76.00672,
+    "nj": 4.10436288,
+    "groups": {
+     "tcdm_banks": 8.563632000000005,
+     "icache_macros": 0.6364381560000001,
+     "acc_datapath": 0.039208169999999994,
+     "acc_control": 0.14746949999999992,
+     "acc_csr": 0.35226013000000017,
+     "streamers": 3.6559593900000253,
+     "acc_interface": 0.24660864000000068,
+     "tcdm_interconnect": 2.6112437999999996,
+     "tcdm_logic": 5.9693980800000155,
+     "dma": 21.431412000000055,
+     "cores": 3.104284180000007,
+     "icache_logic": 0.9730221239999988,
+     "axi": 21.108790257000063,
+     "peripherals": 7.128263959000004,
+     "others": 0.03872961399999865
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 529.6757000000002,
+     "acc_control": 98.61075999999997,
+     "acc_csr": 41.50982000000001,
+     "streamers": 1700.5997999999859,
+     "acc_interface": 81.96008000000019,
+     "tcdm_interconnect": 1195.8220000000001,
+     "tcdm_logic": 1105.812709999998,
+     "dma": 1363.9893100000031,
+     "cores": 478.6447914000004,
+     "icache_logic": 363.3441766000003,
+     "axi": 2593.1842919999867,
+     "peripherals": 295.54871409999663,
+     "others": 11.122898499997333
+    },
+    "leak_top_uw": 9864.639,
+    "check": {
+     "power_pt_e_dyn_pj": 76.00672,
+     "ok": true
+    }
+   },
+   {
+    "name": "4_streamer_config",
+    "mark": 4,
+    "kind": "streamer_config",
+    "label": "streamer config layer1",
+    "cycles": 58,
+    "clock_ns": 10.0,
+    "pj_cycle": 36.269269,
+    "nj": 2.1036176020000004,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 2.8709382628000006,
+     "acc_datapath": 0.039208169999999994,
+     "acc_control": 0.14746949999999992,
+     "acc_csr": 0.35226013000000017,
+     "streamers": 3.8869943100000213,
+     "acc_interface": 0.39562571999999985,
+     "tcdm_interconnect": 2.6112437999999996,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.3375876399999997,
+     "cores": 4.155908960000012,
+     "icache_logic": 1.7675585371999996,
+     "axi": 7.497388207000029,
+     "peripherals": 7.109013759000004,
+     "others": 0.024138115999978234
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 529.6757000000002,
+     "acc_control": 98.61075999999997,
+     "acc_csr": 41.50982000000001,
+     "streamers": 1701.1665999999864,
+     "acc_interface": 81.32059999999991,
+     "tcdm_interconnect": 1195.8539999999996,
+     "tcdm_logic": 1101.7660999999978,
+     "dma": 1345.610720000001,
+     "cores": 480.0083914000002,
+     "icache_logic": 365.3670765999999,
+     "axi": 2589.2718919999857,
+     "peripherals": 295.66581409999657,
+     "others": 11.123578499998464
+    },
+    "leak_top_uw": 9841.765000000001,
+    "check": {
+     "power_pt_e_dyn_pj": 36.26927,
+     "ok": true
+    }
+   },
+   {
+    "name": "5_acc_config",
+    "mark": 5,
+    "kind": "acc_config",
+    "label": "acc config layer1",
+    "cycles": 3,
+    "clock_ns": 10.0,
+    "pj_cycle": 36.345349,
+    "nj": 0.109036047,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 0.0,
+     "acc_datapath": 0.039208169999999994,
+     "acc_control": 0.164452351,
+     "acc_csr": 0.49463963000000005,
+     "streamers": 3.8891233900000244,
+     "acc_interface": 0.49201701899999956,
+     "tcdm_interconnect": 2.6112437999999996,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.364823939999999,
+     "cores": 8.191105560000013,
+     "icache_logic": 1.295372599999998,
+     "axi": 6.600948187000029,
+     "peripherals": 7.104339759000005,
+     "others": 0.024140705999967885
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 529.6757000000002,
+     "acc_control": 98.54086999999996,
+     "acc_csr": 41.60266000000001,
+     "streamers": 1702.0414999999857,
+     "acc_interface": 81.22059999999975,
+     "tcdm_interconnect": 1195.8539999999996,
+     "tcdm_logic": 1101.7660999999978,
+     "dma": 1345.8662200000008,
+     "cores": 482.05089140000024,
+     "icache_logic": 366.7588766000002,
+     "axi": 2592.846491999986,
+     "peripherals": 295.5013140999966,
+     "others": 11.122828499999727
+    },
+    "leak_top_uw": 9849.662,
+    "check": {
+     "power_pt_e_dyn_pj": 36.34535,
+     "ok": true
+    }
+   },
+   {
+    "name": "6_run",
+    "mark": 6,
+    "kind": "run",
+    "label": "run layer1",
+    "cycles": 4119,
+    "clock_ns": 10.0,
+    "pj_cycle": 85.54262,
+    "nj": 352.35005178,
+    "groups": {
+     "tcdm_banks": 13.747461196,
+     "icache_macros": 0.006850966232600001,
+     "acc_datapath": 15.843315000000008,
+     "acc_control": 0.8465268,
+     "acc_csr": 0.6101171000000001,
+     "streamers": 16.221380260000018,
+     "acc_interface": 0.5462865099999981,
+     "tcdm_interconnect": 10.10495900000001,
+     "tcdm_logic": 6.258544780000015,
+     "dma": 3.763144509999999,
+     "cores": 3.98455855000001,
+     "icache_logic": 0.6918923937673999,
+     "axi": 5.778043000300036,
+     "peripherals": 7.115369659000004,
+     "others": 0.024170274700012755
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 548.4085000000001,
+     "acc_control": 98.70527,
+     "acc_csr": 41.33419000000001,
+     "streamers": 1737.9793999999931,
+     "acc_interface": 81.84816999999991,
+     "tcdm_interconnect": 1208.8260000000014,
+     "tcdm_logic": 1101.8563299999976,
+     "dma": 1346.4216000000006,
+     "cores": 479.4199914000002,
+     "icache_logic": 369.4445766000002,
+     "axi": 2592.6995219999867,
+     "peripherals": 295.6287140999966,
+     "others": 11.128788500000848
+    },
+    "leak_top_uw": 9918.515,
+    "check": {
+     "power_pt_e_dyn_pj": 85.54262,
+     "ok": true
+    }
+   },
+   {
+    "name": "7_dma_in",
+    "mark": 7,
+    "kind": "dma_in",
+    "label": "dma load_w2",
+    "cycles": 562,
+    "clock_ns": 10.0,
+    "pj_cycle": 162.46587000000002,
+    "nj": 91.30581894000001,
+    "groups": {
+     "tcdm_banks": 29.767356799999988,
+     "icache_macros": 0.09090500759999999,
+     "acc_datapath": 0.039208169999999994,
+     "acc_control": 0.14746949999999992,
+     "acc_csr": 0.35226325000000014,
+     "streamers": 3.6561373800000254,
+     "acc_interface": 0.2319335109999995,
+     "tcdm_interconnect": 2.6108597999999996,
+     "tcdm_logic": 14.884701470000008,
+     "dma": 52.723474000000074,
+     "cores": 3.06974353000001,
+     "icache_logic": 0.6708557223999999,
+     "axi": 47.01131165700027,
+     "peripherals": 7.142021659000004,
+     "others": 0.06762854300001747
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 546.3972000000001,
+     "acc_control": 98.62626999999996,
+     "acc_csr": 41.67837000000001,
+     "streamers": 1733.3866999999855,
+     "acc_interface": 83.06841000000009,
+     "tcdm_interconnect": 1211.2229999999995,
+     "tcdm_logic": 1114.071249999998,
+     "dma": 1367.1199600000004,
+     "cores": 478.6993914000003,
+     "icache_logic": 365.4068766000002,
+     "axi": 2594.608891999986,
+     "peripherals": 295.39571409999655,
+     "others": 11.12001849999978
+    },
+    "leak_top_uw": 9945.616,
+    "check": {
+     "power_pt_e_dyn_pj": 162.4658,
+     "ok": true
+    }
+   },
+   {
+    "name": "8_dma_in",
+    "mark": 8,
+    "kind": "dma_in",
+    "label": "dma load_b2",
+    "cycles": 49,
+    "clock_ns": 10.0,
+    "pj_cycle": 58.419102,
+    "nj": 2.8625359980000002,
+    "groups": {
+     "tcdm_banks": 4.585462399999998,
+     "icache_macros": 1.425535934,
+     "acc_datapath": 0.039208169999999994,
+     "acc_control": 0.14746949999999992,
+     "acc_csr": 0.35221673000000014,
+     "streamers": 3.6559593900000253,
+     "acc_interface": 0.25195333000000036,
+     "tcdm_interconnect": 2.6108597999999996,
+     "tcdm_logic": 4.29112635000001,
+     "dma": 14.130397600000014,
+     "cores": 2.9501992100000014,
+     "icache_logic": 1.7072760159999993,
+     "axi": 15.11212695700008,
+     "peripherals": 7.127123259000005,
+     "others": 0.03218735399998232
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 546.3972000000001,
+     "acc_control": 98.62626999999996,
+     "acc_csr": 41.68029000000001,
+     "streamers": 1733.3865999999855,
+     "acc_interface": 83.05601000000013,
+     "tcdm_interconnect": 1211.3050000000005,
+     "tcdm_logic": 1104.3868599999976,
+     "dma": 1361.495059999999,
+     "cores": 478.7026914000001,
+     "icache_logic": 366.3098766000003,
+     "axi": 2592.4102919999855,
+     "peripherals": 295.6220140999966,
+     "others": 11.123888500000648
+    },
+    "leak_top_uw": 9929.316,
+    "check": {
+     "power_pt_e_dyn_pj": 58.4191,
+     "ok": true
+    }
+   },
+   {
+    "name": "9_streamer_config",
+    "mark": 9,
+    "kind": "streamer_config",
+    "label": "streamer config layer2",
+    "cycles": 56,
+    "clock_ns": 10.0,
+    "pj_cycle": 36.980554999999995,
+    "nj": 2.0709110799999997,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 2.5521947238,
+     "acc_datapath": 0.039208169999999994,
+     "acc_control": 0.14746949999999992,
+     "acc_csr": 0.35221673000000014,
+     "streamers": 3.959774930000031,
+     "acc_interface": 0.45334317000000074,
+     "tcdm_interconnect": 2.6108597999999996,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.3544717399999993,
+     "cores": 4.995867360000013,
+     "icache_logic": 1.8370342761999994,
+     "axi": 7.472444167000025,
+     "peripherals": 7.107599959000005,
+     "others": 0.024136585999967
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 546.3972000000001,
+     "acc_control": 98.62626999999996,
+     "acc_csr": 41.68029000000001,
+     "streamers": 1734.6576999999866,
+     "acc_interface": 82.11561999999994,
+     "tcdm_interconnect": 1211.3230000000015,
+     "tcdm_logic": 1102.0565899999976,
+     "dma": 1352.6964300000009,
+     "cores": 481.9828914000003,
+     "icache_logic": 367.73947660000005,
+     "axi": 2591.411691999986,
+     "peripherals": 295.6641140999966,
+     "others": 11.123778499997883
+    },
+    "leak_top_uw": 9922.289,
+    "check": {
+     "power_pt_e_dyn_pj": 36.98056,
+     "ok": true
+    }
+   },
+   {
+    "name": "10_acc_config",
+    "mark": 10,
+    "kind": "acc_config",
+    "label": "acc config layer2",
+    "cycles": 8,
+    "clock_ns": 10.0,
+    "pj_cycle": 36.73972,
+    "nj": 0.29391776,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 2.8410321078000003,
+     "acc_datapath": 0.039208169999999994,
+     "acc_control": 0.15573665299999995,
+     "acc_csr": 0.4676335800000002,
+     "streamers": 3.674851410000026,
+     "acc_interface": 0.5762222170000002,
+     "tcdm_interconnect": 2.6166873999999996,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.3326070399999996,
+     "cores": 6.200583360000011,
+     "icache_logic": 1.3616269921999984,
+     "axi": 6.162352016000034,
+     "peripherals": 7.123164459000004,
+     "others": 0.11408070699997325
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 546.3972000000001,
+     "acc_control": 98.46846999999994,
+     "acc_csr": 41.90064,
+     "streamers": 1735.1009999999853,
+     "acc_interface": 82.11830000000029,
+     "tcdm_interconnect": 1210.9969999999996,
+     "tcdm_logic": 1102.0565899999976,
+     "dma": 1352.774130000001,
+     "cores": 483.5277914,
+     "icache_logic": 369.0995766000002,
+     "axi": 2594.7854619999866,
+     "peripherals": 295.56611409999664,
+     "others": 11.123778499997231
+    },
+    "leak_top_uw": 9928.73,
+    "check": {
+     "power_pt_e_dyn_pj": 36.73973,
+     "ok": true
+    }
+   },
+   {
+    "name": "11_run",
+    "mark": 11,
+    "kind": "run",
+    "label": "run layer2",
+    "cycles": 2083,
+    "clock_ns": 10.0,
+    "pj_cycle": 84.97828,
+    "nj": 177.00975724,
+    "groups": {
+     "tcdm_banks": 13.592525265999997,
+     "icache_macros": 0.021711458527000002,
+     "acc_datapath": 13.820687000000001,
+     "acc_control": 0.8395833999999996,
+     "acc_csr": 0.6086298000000001,
+     "streamers": 15.49099526000009,
+     "acc_interface": 0.5442052900000038,
+     "tcdm_interconnect": 11.301956000000013,
+     "tcdm_logic": 7.3084013300000175,
+     "dma": 3.7603087699999986,
+     "cores": 4.039864917000012,
+     "icache_logic": 0.7069402744730001,
+     "axi": 5.802986866490029,
+     "peripherals": 7.115225059000004,
+     "others": 0.024259308510016155
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 560.1716999999999,
+     "acc_control": 98.80618999999996,
+     "acc_csr": 41.81197,
+     "streamers": 1759.6126999999863,
+     "acc_interface": 83.03770999999973,
+     "tcdm_interconnect": 1228.5349999999994,
+     "tcdm_logic": 1094.7436799999969,
+     "dma": 1346.155690000001,
+     "cores": 478.8301914000002,
+     "icache_logic": 366.0774766,
+     "axi": 2586.4058609999875,
+     "peripherals": 295.6296140999966,
+     "others": 11.15026950000175
+    },
+    "leak_top_uw": 9955.782,
+    "check": {
+     "power_pt_e_dyn_pj": 84.97827,
+     "ok": true
+    }
+   },
+   {
+    "name": "12_dma_in",
+    "mark": 12,
+    "kind": "dma_in",
+    "label": "dma load_w3",
+    "cycles": 83,
+    "clock_ns": 10.0,
+    "pj_cycle": 88.62028000000001,
+    "nj": 7.355483240000001,
+    "groups": {
+     "tcdm_banks": 11.354169600000006,
+     "icache_macros": 0.8314877689,
+     "acc_datapath": 0.039208169999999994,
+     "acc_control": 0.14746949999999992,
+     "acc_csr": 0.35245931000000014,
+     "streamers": 3.657163100000025,
+     "acc_interface": 0.2979099299999998,
+     "tcdm_interconnect": 2.6105727999999995,
+     "tcdm_logic": 7.532522190000016,
+     "dma": 25.455408800000022,
+     "cores": 3.2450828200000084,
+     "icache_logic": 1.041491671099999,
+     "axi": 24.901545957000067,
+     "peripherals": 7.111278859000005,
+     "others": 0.04250952400003205
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 562.2386000000001,
+     "acc_control": 98.66219999999994,
+     "acc_csr": 41.85817000000001,
+     "streamers": 1746.7512999999853,
+     "acc_interface": 83.73876000000001,
+     "tcdm_interconnect": 1227.6250000000034,
+     "tcdm_logic": 1099.7607599999972,
+     "dma": 1349.8168699999978,
+     "cores": 479.4823914,
+     "icache_logic": 366.6631766,
+     "axi": 2589.6766369999864,
+     "peripherals": 295.5453140999966,
+     "others": 11.146873500001401
+    },
+    "leak_top_uw": 9957.779999999999,
+    "check": {
+     "power_pt_e_dyn_pj": 88.62027,
+     "ok": true
+    }
+   },
+   {
+    "name": "13_dma_in",
+    "mark": 13,
+    "kind": "dma_in",
+    "label": "dma load_b3",
+    "cycles": 29,
+    "clock_ns": 10.0,
+    "pj_cycle": 39.802247,
+    "nj": 1.154265163,
+    "groups": {
+     "tcdm_banks": 0.9631216,
+     "icache_macros": 1.2018968194000001,
+     "acc_datapath": 0.039208169999999994,
+     "acc_control": 0.14746949999999992,
+     "acc_csr": 0.3521734300000001,
+     "streamers": 3.6559593900000253,
+     "acc_interface": 0.3004459399999997,
+     "tcdm_interconnect": 2.6105727999999995,
+     "tcdm_logic": 2.5664493059999964,
+     "dma": 6.6575080838000185,
+     "cores": 3.837540260000012,
+     "icache_logic": 1.318071880599999,
+     "axi": 8.973103227000033,
+     "peripherals": 7.152374659000004,
+     "others": 0.026351934199983825
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 562.2386000000001,
+     "acc_control": 98.66219999999994,
+     "acc_csr": 41.85642000000001,
+     "streamers": 1746.743299999985,
+     "acc_interface": 83.73532000000012,
+     "tcdm_interconnect": 1227.6629999999993,
+     "tcdm_logic": 1094.6631299999976,
+     "dma": 1349.753559999996,
+     "cores": 481.2657914000003,
+     "icache_logic": 365.85187659999985,
+     "axi": 2588.7869369999876,
+     "peripherals": 295.6596140999966,
+     "others": 11.148303500001944
+    },
+    "leak_top_uw": 9952.842,
+    "check": {
+     "power_pt_e_dyn_pj": 39.80225,
+     "ok": true
+    }
+   },
+   {
+    "name": "14_streamer_config",
+    "mark": 14,
+    "kind": "streamer_config",
+    "label": "streamer config layer3",
+    "cycles": 45,
+    "clock_ns": 10.0,
+    "pj_cycle": 36.617159,
+    "nj": 1.6477721550000002,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 2.9001741205999996,
+     "acc_datapath": 0.039208169999999994,
+     "acc_control": 0.14746949999999992,
+     "acc_csr": 0.3521734300000001,
+     "streamers": 4.004422660000027,
+     "acc_interface": 0.4246430800000003,
+     "tcdm_interconnect": 2.6105727999999995,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.3596925399999997,
+     "cores": 4.493599160000012,
+     "icache_logic": 1.6795174793999983,
+     "axi": 7.399034557000029,
+     "peripherals": 7.108574759000004,
+     "others": 0.024142855999967967
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 562.2386000000001,
+     "acc_control": 98.66219999999994,
+     "acc_csr": 41.85642000000001,
+     "streamers": 1748.1080999999883,
+     "acc_interface": 83.27253000000007,
+     "tcdm_interconnect": 1227.667,
+     "tcdm_logic": 1094.1342699999973,
+     "dma": 1341.78674,
+     "cores": 481.2334914000002,
+     "icache_logic": 366.4611766000001,
+     "axi": 2590.2424369999862,
+     "peripherals": 295.6287140999966,
+     "others": 11.14637349999932
+    },
+    "leak_top_uw": 9947.252,
+    "check": {
+     "power_pt_e_dyn_pj": 36.61715,
+     "ok": true
+    }
+   },
+   {
+    "name": "15_acc_config",
+    "mark": 15,
+    "kind": "acc_config",
+    "label": "acc config layer3",
+    "cycles": 11,
+    "clock_ns": 10.0,
+    "pj_cycle": 37.309834,
+    "nj": 0.410408174,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 1.0915005,
+     "acc_datapath": 0.039208169999999994,
+     "acc_control": 0.15217567499999993,
+     "acc_csr": 0.43442734000000005,
+     "streamers": 3.6974901700000267,
+     "acc_interface": 0.5058835950000001,
+     "tcdm_interconnect": 2.613784199999999,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.33787274,
+     "cores": 4.977897260000011,
+     "icache_logic": 2.0373166999999994,
+     "axi": 9.129347336000034,
+     "peripherals": 7.111314459000004,
+     "others": 0.10768196699996718
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 562.2386000000001,
+     "acc_control": 98.35743999999994,
+     "acc_csr": 42.06390000000001,
+     "streamers": 1748.4914999999855,
+     "acc_interface": 83.57879999999982,
+     "tcdm_interconnect": 1228.2820000000002,
+     "tcdm_logic": 1094.1342699999973,
+     "dma": 1341.8701399999998,
+     "cores": 481.73409140000024,
+     "icache_logic": 363.3970766000002,
+     "axi": 2589.8893109999863,
+     "peripherals": 295.60961409999663,
+     "others": 11.144309499998894
+    },
+    "leak_top_uw": 9945.605,
+    "check": {
+     "power_pt_e_dyn_pj": 37.30983,
+     "ok": true
+    }
+   },
+   {
+    "name": "16_run",
+    "mark": 16,
+    "kind": "run",
+    "label": "run layer3",
+    "cycles": 173,
+    "clock_ns": 10.0,
+    "pj_cycle": 70.83755,
+    "nj": 12.254896149999999,
+    "groups": {
+     "tcdm_banks": 10.426864065,
+     "icache_macros": 0.32873369841,
+     "acc_datapath": 10.599250000000001,
+     "acc_control": 0.7089513999999995,
+     "acc_csr": 0.5646486100000001,
+     "streamers": 12.802627260000058,
+     "acc_interface": 0.6407420400000012,
+     "tcdm_interconnect": 8.508291999999999,
+     "tcdm_logic": 5.174297440000015,
+     "dma": 3.4978855799999993,
+     "cores": 3.7183060700000077,
+     "icache_logic": 0.7931186615899996,
+     "axi": 5.931771082400032,
+     "peripherals": 7.113802459000006,
+     "others": 0.028259633599996142
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 575.4876,
+     "acc_control": 98.67549999999994,
+     "acc_csr": 42.06534000000001,
+     "streamers": 1798.6958999999924,
+     "acc_interface": 84.8403399999999,
+     "tcdm_interconnect": 1251.7450000000013,
+     "tcdm_logic": 1094.2658599999972,
+     "dma": 1345.11318,
+     "cores": 477.95019139999994,
+     "icache_logic": 364.8860766000002,
+     "axi": 2590.734979999988,
+     "peripherals": 295.6403140999966,
+     "others": 11.135770500000488
+    },
+    "leak_top_uw": 10036.05,
+    "check": {
+     "power_pt_e_dyn_pj": 70.83756,
+     "ok": true
+    }
+   },
+   {
+    "name": "17_dma_out",
+    "mark": 17,
+    "kind": "dma_out",
+    "label": "dma store_out",
+    "cycles": 83,
+    "clock_ns": 10.0,
+    "pj_cycle": 36.430581999999994,
+    "nj": 3.0237383059999994,
+    "groups": {
+     "tcdm_banks": 0.4545343587000001,
+     "icache_macros": 2.1299887628,
+     "acc_datapath": 0.039208169999999994,
+     "acc_control": 0.14746949999999992,
+     "acc_csr": 0.35213003000000015,
+     "streamers": 3.6564251200000246,
+     "acc_interface": 0.2516833999999996,
+     "tcdm_interconnect": 2.6556109999999995,
+     "tcdm_logic": 2.359662016999995,
+     "dma": 4.501919339999998,
+     "cores": 2.8247358400000033,
+     "icache_logic": 1.6423695572,
+     "axi": 8.240216631700033,
+     "peripherals": 7.121938659000004,
+     "others": 0.05268961359998154
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 577.0872999999999,
+     "acc_control": 98.55511999999995,
+     "acc_csr": 42.00244000000001,
+     "streamers": 1801.8725999999845,
+     "acc_interface": 85.59272000000003,
+     "tcdm_interconnect": 1281.5100000000025,
+     "tcdm_logic": 1107.0442099999975,
+     "dma": 1381.8519799999985,
+     "cores": 478.8438914000003,
+     "icache_logic": 362.55907659999997,
+     "axi": 2624.1571999999883,
+     "peripherals": 295.7404140999966,
+     "others": 11.139100499999719
+    },
+    "leak_top_uw": 10152.77,
+    "check": {
+     "power_pt_e_dyn_pj": 36.43059,
+     "ok": true
+    }
+   }
+  ],
+  "labels": {
+   "tcdm_banks": "TCDM banks (macros)",
+   "icache_macros": "I-cache macros (data and tag)",
+   "acc_datapath": "accelerator datapath",
+   "acc_control": "accelerator control",
+   "acc_csr": "accelerator csr (with its peripherals)",
+   "streamers": "streamers",
+   "acc_interface": "SNAX CSR path (the cores' translators, the accelerator wrapper's demux and glue)",
+   "tcdm_interconnect": "TCDM interconnect (sparse or logarithmic)",
+   "tcdm_logic": "TCDM bank logic (AMO shims, muxes)",
+   "dma": "DMA (iDMA, its AXI-to-memory and interconnect)",
+   "cores": "RISC-V cores (Snitch, with the shared mul/div)",
+   "icache_logic": "I-cache logic (the hive without its macros and mul/div)",
+   "axi": "AXI: the external cuts, both crossbars, the converters",
+   "peripherals": "cluster peripherals (with the barrier)",
+   "others": "others (what no rule names)"
+  },
+  "span": {
+   "cycles": 8533,
+   "nj": 831.0609296900001,
+   "groups": [
+    {
+     "name": "tcdm_banks",
+     "nj": 139.0029235737791,
+     "share_pct": 16.725960589391388,
+     "leak_nj": 0.3834580019200002
+    },
+    {
+     "name": "icache_macros",
+     "nj": 1.1434031696180684,
+     "share_pct": 0.13758355479959541,
+     "leak_nj": 0.027316129722000003
+    },
+    {
+     "name": "acc_datapath",
+     "nj": 95.96538698686004,
+     "share_pct": 11.547334684913748,
+     "leak_nj": 46.890245205000014
+    },
+    {
+     "name": "acc_control",
+     "nj": 5.676752738302,
+     "share_pct": 0.6830729896566701,
+     "leak_nj": 8.422628510999997
+    },
+    {
+     "name": "acc_csr",
+     "nj": 4.640960258060002,
+     "share_pct": 0.558438026895472,
+     "leak_nj": 3.5442293082
+    },
+    {
+     "name": "streamers",
+     "nj": 109.2356639005103,
+     "share_pct": 13.144122169388599,
+     "leak_nj": 148.4357146489991
+    },
+    {
+     "name": "acc_interface",
+     "nj": 4.0336732441482,
+     "share_pct": 0.48536432168130306,
+     "leak_nj": 7.0290934728999925
+    },
+    {
+     "name": "tcdm_interconnect",
+     "nj": 72.27469160120009,
+     "share_pct": 8.696677826998773,
+     "leak_nj": 103.55584880000006
+    },
+    {
+     "name": "tcdm_logic",
+     "nj": 68.63411629622314,
+     "share_pct": 8.258614241656726,
+     "leak_nj": 94.05600186179976
+    },
+    {
+     "name": "dma",
+     "nj": 108.49102265517024,
+     "share_pct": 13.054520887612806,
+     "leak_nj": 115.11602232780012
+    },
+    {
+     "name": "cores",
+     "nj": 32.386748829035085,
+     "share_pct": 3.8970366277615645,
+     "leak_nj": 40.882918239162024
+    },
+    {
+     "name": "icache_logic",
+     "nj": 6.27875471255693,
+     "share_pct": 0.7555107559801918,
+     "leak_nj": 31.327419091278003
+    },
+    {
+     "name": "axi",
+     "nj": 122.24429067061733,
+     "share_pct": 14.709425783764921,
+     "leak_nj": 221.13905086954887
+    },
+    {
+     "name": "peripherals",
+     "nj": 60.765263764547036,
+     "share_pct": 7.311770003098752,
+     "leak_nj": 25.222161451152708
+    },
+    {
+     "name": "others",
+     "nj": 0.2872772893739333,
+     "share_pct": 0.03456753639965877,
+     "leak_nj": 0.949968691515053
+    }
+   ],
+   "leak_nj": 846.9820766099976
+  },
+  "run": [
+   {
+    "window": "6_run",
+    "cycles": 4119,
+    "idle_window": "5_acc_config",
+    "groups": [
+     {
+      "group": "tcdm_banks",
+      "run_pj_cycle": 13.747461196,
+      "idle_pj_cycle": 0.0,
+      "run_nj": 56.625792666324,
+      "above_idle_nj": 56.625792666324
+     },
+     {
+      "group": "icache_macros",
+      "run_pj_cycle": 0.006850966232600001,
+      "idle_pj_cycle": 0.0,
+      "run_nj": 0.028219129912079404,
+      "above_idle_nj": 0.028219129912079404
+     },
+     {
+      "group": "acc_datapath",
+      "run_pj_cycle": 15.843315000000008,
+      "idle_pj_cycle": 0.039208169999999994,
+      "run_nj": 65.25861448500004,
+      "above_idle_nj": 65.09711603277003
+     },
+     {
+      "group": "acc_control",
+      "run_pj_cycle": 0.8465268,
+      "idle_pj_cycle": 0.164452351,
+      "run_nj": 3.4868438891999998,
+      "above_idle_nj": 2.8094646554310003
+     },
+     {
+      "group": "acc_csr",
+      "run_pj_cycle": 0.6101171000000001,
+      "idle_pj_cycle": 0.49463963000000005,
+      "run_nj": 2.5130723349000004,
+      "above_idle_nj": 0.47565169893000014
+     },
+     {
+      "group": "streamers",
+      "run_pj_cycle": 16.221380260000018,
+      "idle_pj_cycle": 3.8891233900000244,
+      "run_nj": 66.81586529094007,
+      "above_idle_nj": 50.79656604752997
+     },
+     {
+      "group": "acc_interface",
+      "run_pj_cycle": 0.5462865099999981,
+      "idle_pj_cycle": 0.49201701899999956,
+      "run_nj": 2.2501541346899923,
+      "above_idle_nj": 0.22353603342899384
+     },
+     {
+      "group": "tcdm_interconnect",
+      "run_pj_cycle": 10.10495900000001,
+      "idle_pj_cycle": 2.6112437999999996,
+      "run_nj": 41.62232612100004,
+      "above_idle_nj": 30.866612908800043
+     },
+     {
+      "group": "tcdm_logic",
+      "run_pj_cycle": 6.258544780000015,
+      "idle_pj_cycle": 2.0739338879999956,
+      "run_nj": 25.778945948820063,
+      "above_idle_nj": 17.236412264148083
+     },
+     {
+      "group": "dma",
+      "run_pj_cycle": 3.763144509999999,
+      "idle_pj_cycle": 3.364823939999999,
+      "run_nj": 15.500392236689997,
+      "above_idle_nj": 1.6406824278300005
+     },
+     {
+      "group": "cores",
+      "run_pj_cycle": 3.98455855000001,
+      "idle_pj_cycle": 8.191105560000013,
+      "run_nj": 16.41239666745004,
+      "above_idle_nj": -17.326767134190014
+     },
+     {
+      "group": "icache_logic",
+      "run_pj_cycle": 0.6918923937673999,
+      "idle_pj_cycle": 1.295372599999998,
+      "run_nj": 2.84990476992792,
+      "above_idle_nj": -2.485734969472072
+     },
+     {
+      "group": "axi",
+      "run_pj_cycle": 5.778043000300036,
+      "idle_pj_cycle": 6.600948187000029,
+      "run_nj": 23.799759118235848,
+      "above_idle_nj": -3.3895464640172706
+     },
+     {
+      "group": "peripherals",
+      "run_pj_cycle": 7.115369659000004,
+      "idle_pj_cycle": 7.104339759000005,
+      "run_nj": 29.30820762542102,
+      "above_idle_nj": 0.04543215809999832
+     },
+     {
+      "group": "others",
+      "run_pj_cycle": 0.024170274700012755,
+      "idle_pj_cycle": 0.024140705999967885,
+      "run_nj": 0.09955736148935253,
+      "above_idle_nj": 0.00012179347548481931
+     }
+    ]
+   },
+   {
+    "window": "11_run",
+    "cycles": 2083,
+    "idle_window": "10_acc_config",
+    "groups": [
+     {
+      "group": "tcdm_banks",
+      "run_pj_cycle": 13.592525265999997,
+      "idle_pj_cycle": 0.0,
+      "run_nj": 28.313230129077994,
+      "above_idle_nj": 28.313230129077994
+     },
+     {
+      "group": "icache_macros",
+      "run_pj_cycle": 0.021711458527000002,
+      "idle_pj_cycle": 2.8410321078000003,
+      "run_nj": 0.04522496811174101,
+      "above_idle_nj": -5.87264491243566
+     },
+     {
+      "group": "acc_datapath",
+      "run_pj_cycle": 13.820687000000001,
+      "idle_pj_cycle": 0.039208169999999994,
+      "run_nj": 28.788491021000002,
+      "above_idle_nj": 28.706820402890003
+     },
+     {
+      "group": "acc_control",
+      "run_pj_cycle": 0.8395833999999996,
+      "idle_pj_cycle": 0.15573665299999995,
+      "run_nj": 1.7488522221999991,
+      "above_idle_nj": 1.4244527740009993
+     },
+     {
+      "group": "acc_csr",
+      "run_pj_cycle": 0.6086298000000001,
+      "idle_pj_cycle": 0.4676335800000002,
+      "run_nj": 1.2677758734000002,
+      "above_idle_nj": 0.2936951262599998
+     },
+     {
+      "group": "streamers",
+      "run_pj_cycle": 15.49099526000009,
+      "idle_pj_cycle": 3.674851410000026,
+      "run_nj": 32.26774312658019,
+      "above_idle_nj": 24.613027639550136
+     },
+     {
+      "group": "acc_interface",
+      "run_pj_cycle": 0.5442052900000038,
+      "idle_pj_cycle": 0.5762222170000002,
+      "run_nj": 1.133579619070008,
+      "above_idle_nj": -0.06669125894099243
+     },
+     {
+      "group": "tcdm_interconnect",
+      "run_pj_cycle": 11.301956000000013,
+      "idle_pj_cycle": 2.6166873999999996,
+      "run_nj": 23.54197434800003,
+      "above_idle_nj": 18.091414493800027
+     },
+     {
+      "group": "tcdm_logic",
+      "run_pj_cycle": 7.3084013300000175,
+      "idle_pj_cycle": 2.0739338879999956,
+      "run_nj": 15.223399970390037,
+      "above_idle_nj": 10.903395681686046
+     },
+     {
+      "group": "dma",
+      "run_pj_cycle": 3.7603087699999986,
+      "idle_pj_cycle": 3.3326070399999996,
+      "run_nj": 7.832723167909997,
+      "above_idle_nj": 0.8909027035899979
+     },
+     {
+      "group": "cores",
+      "run_pj_cycle": 4.039864917000012,
+      "idle_pj_cycle": 6.200583360000011,
+      "run_nj": 8.415038622111023,
+      "above_idle_nj": -4.500776516768998
+     },
+     {
+      "group": "icache_logic",
+      "run_pj_cycle": 0.7069402744730001,
+      "idle_pj_cycle": 1.3616269921999984,
+      "run_nj": 1.4725565917272592,
+      "above_idle_nj": -1.3637124330253374
+     },
+     {
+      "group": "axi",
+      "run_pj_cycle": 5.802986866490029,
+      "idle_pj_cycle": 6.162352016000034,
+      "run_nj": 12.08762164289873,
+      "above_idle_nj": -0.7485576064293399
+     },
+     {
+      "group": "peripherals",
+      "run_pj_cycle": 7.115225059000004,
+      "idle_pj_cycle": 7.123164459000004,
+      "run_nj": 14.821013797897008,
+      "above_idle_nj": -0.01653777020000124
+     },
+     {
+      "group": "others",
+      "run_pj_cycle": 0.024259308510016155,
+      "idle_pj_cycle": 0.11408070699997325,
+      "run_nj": 0.05053213962636365,
+      "above_idle_nj": -0.18709797305458065
+     }
+    ]
+   },
+   {
+    "window": "16_run",
+    "cycles": 173,
+    "idle_window": "15_acc_config",
+    "groups": [
+     {
+      "group": "tcdm_banks",
+      "run_pj_cycle": 10.426864065,
+      "idle_pj_cycle": 0.0,
+      "run_nj": 1.803847483245,
+      "above_idle_nj": 1.803847483245
+     },
+     {
+      "group": "icache_macros",
+      "run_pj_cycle": 0.32873369841,
+      "idle_pj_cycle": 1.0915005,
+      "run_nj": 0.05687092982493,
+      "above_idle_nj": -0.13195865667506998
+     },
+     {
+      "group": "acc_datapath",
+      "run_pj_cycle": 10.599250000000001,
+      "idle_pj_cycle": 0.039208169999999994,
+      "run_nj": 1.8336702500000004,
+      "above_idle_nj": 1.8268872365900002
+     },
+     {
+      "group": "acc_control",
+      "run_pj_cycle": 0.7089513999999995,
+      "idle_pj_cycle": 0.15217567499999993,
+      "run_nj": 0.1226485921999999,
+      "above_idle_nj": 0.09632220042499992
+     },
+     {
+      "group": "acc_csr",
+      "run_pj_cycle": 0.5646486100000001,
+      "idle_pj_cycle": 0.43442734000000005,
+      "run_nj": 0.09768420953000002,
+      "above_idle_nj": 0.022528279710000012
+     },
+     {
+      "group": "streamers",
+      "run_pj_cycle": 12.802627260000058,
+      "idle_pj_cycle": 3.6974901700000267,
+      "run_nj": 2.21485451598001,
+      "above_idle_nj": 1.5751887165700054
+     },
+     {
+      "group": "acc_interface",
+      "run_pj_cycle": 0.6407420400000012,
+      "idle_pj_cycle": 0.5058835950000001,
+      "run_nj": 0.11084837292000022,
+      "above_idle_nj": 0.02333051098500019
+     },
+     {
+      "group": "tcdm_interconnect",
+      "run_pj_cycle": 8.508291999999999,
+      "idle_pj_cycle": 2.613784199999999,
+      "run_nj": 1.4719345159999997,
+      "above_idle_nj": 1.0197498494
+     },
+     {
+      "group": "tcdm_logic",
+      "run_pj_cycle": 5.174297440000015,
+      "idle_pj_cycle": 2.0739338879999956,
+      "run_nj": 0.8951534571200026,
+      "above_idle_nj": 0.5363628944960034
+     },
+     {
+      "group": "dma",
+      "run_pj_cycle": 3.4978855799999993,
+      "idle_pj_cycle": 3.33787274,
+      "run_nj": 0.6051342053399998,
+      "above_idle_nj": 0.027682221319999895
+     },
+     {
+      "group": "cores",
+      "run_pj_cycle": 3.7183060700000077,
+      "idle_pj_cycle": 4.977897260000011,
+      "run_nj": 0.6432669501100012,
+      "above_idle_nj": -0.21790927587000064
+     },
+     {
+      "group": "icache_logic",
+      "run_pj_cycle": 0.7931186615899996,
+      "idle_pj_cycle": 2.0373166999999994,
+      "run_nj": 0.13720952845506992,
+      "above_idle_nj": -0.21524626064493
+     },
+     {
+      "group": "axi",
+      "run_pj_cycle": 5.931771082400032,
+      "idle_pj_cycle": 9.129347336000034,
+      "run_nj": 1.0261963972552055,
+      "above_idle_nj": -0.5531806918728004
+     },
+     {
+      "group": "peripherals",
+      "run_pj_cycle": 7.113802459000006,
+      "idle_pj_cycle": 7.111314459000004,
+      "run_nj": 1.2306878254070008,
+      "above_idle_nj": 0.0004304240000002384
+     },
+     {
+      "group": "others",
+      "run_pj_cycle": 0.028259633599996142,
+      "idle_pj_cycle": 0.10768196699996718,
+      "run_nj": 0.004888916612799332,
+      "above_idle_nj": -0.01374006367819499
+     }
+    ]
+   }
+  ],
+  "failed": [],
+  "snax_forge_commit": "14336ba2bb258b39dd69db9c9ea290b34ba46603",
+  "snax_cluster_commit": "7db0f88de6fe3ab94a6560f17e1cbeebf8b16c08"
+ },
+ "img_stage_w16_cg": {
+  "windows": [
+   {
+    "name": "1_dma_in",
+    "mark": 1,
+    "kind": "dma_in",
+    "label": "dma load_R",
+    "cycles": 308,
+    "clock_ns": 10.0,
+    "pj_cycle": 150.97489,
+    "nj": 46.50026611999999,
+    "groups": {
+     "tcdm_banks": 26.750566400000015,
+     "icache_macros": 0.22147805990000005,
+     "acc_datapath": 0.004901021,
+     "acc_control": 0.0603484,
+     "acc_csr": 0.3594287300000001,
+     "streamers": 4.953199920000064,
+     "acc_interface": 0.07733603099999978,
+     "tcdm_interconnect": 2.6529778,
+     "tcdm_logic": 13.332273820000013,
+     "dma": 48.25560700000008,
+     "cores": 3.1145715600000075,
+     "icache_logic": 0.7262401401,
+     "axi": 43.26929755700025,
+     "peripherals": 7.132875959000004,
+     "others": 0.06378760199997865
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 145.55640000000002,
+     "acc_control": 43.05801,
+     "acc_csr": 42.69107,
+     "streamers": 2483.0686999999766,
+     "acc_interface": 47.86837999999979,
+     "tcdm_interconnect": 1399.352000000002,
+     "tcdm_logic": 1113.8077699999972,
+     "dma": 1350.0007999999964,
+     "cores": 480.1212913999998,
+     "icache_logic": 361.9897766000001,
+     "axi": 2588.399847999987,
+     "peripherals": 295.43541409999665,
+     "others": 11.136592500000658
+    },
+    "leak_top_uw": 10367.3,
+    "check": {
+     "power_pt_e_dyn_pj": 150.9749,
+     "ok": true
+    }
+   },
+   {
+    "name": "2_dma_in",
+    "mark": 2,
+    "kind": "dma_in",
+    "label": "dma load_G",
+    "cycles": 308,
+    "clock_ns": 10.0,
+    "pj_cycle": 151.63156999999998,
+    "nj": 46.702523559999996,
+    "groups": {
+     "tcdm_banks": 26.750566400000015,
+     "icache_macros": 0.220892142534,
+     "acc_datapath": 0.004901021,
+     "acc_control": 0.0603484,
+     "acc_csr": 0.3594287300000001,
+     "streamers": 4.953199920000064,
+     "acc_interface": 0.0776903319999993,
+     "tcdm_interconnect": 2.6529778,
+     "tcdm_logic": 13.577997600000009,
+     "dma": 48.654475000000055,
+     "cores": 2.9734334100000113,
+     "icache_logic": 0.7290356074659999,
+     "axi": 43.420981157000256,
+     "peripherals": 7.131892959000005,
+     "others": 0.063749520999976
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 145.55640000000002,
+     "acc_control": 43.05801,
+     "acc_csr": 42.69107,
+     "streamers": 2483.0686999999766,
+     "acc_interface": 47.881769999999925,
+     "tcdm_interconnect": 1399.352000000002,
+     "tcdm_logic": 1113.7212999999974,
+     "dma": 1366.0102299999965,
+     "cores": 479.5295914000001,
+     "icache_logic": 362.12497659999997,
+     "axi": 2594.162047999987,
+     "peripherals": 295.43371409999656,
+     "others": 11.136242500001188
+    },
+    "leak_top_uw": 10388.539999999999,
+    "check": {
+     "power_pt_e_dyn_pj": 151.6316,
+     "ok": true
+    }
+   },
+   {
+    "name": "3_dma_in",
+    "mark": 3,
+    "kind": "dma_in",
+    "label": "dma load_B",
+    "cycles": 294,
+    "clock_ns": 10.0,
+    "pj_cycle": 157.65893,
+    "nj": 46.35172542,
+    "groups": {
+     "tcdm_banks": 28.2358752,
+     "icache_macros": 0.1156299137,
+     "acc_datapath": 0.004901021,
+     "acc_control": 0.0603484,
+     "acc_csr": 0.3594287300000001,
+     "streamers": 4.953199920000064,
+     "acc_interface": 0.07814657800000108,
+     "tcdm_interconnect": 2.6529778,
+     "tcdm_logic": 14.174179520000013,
+     "dma": 50.8615370000001,
+     "cores": 3.028141480000007,
+     "icache_logic": 0.6474674663000003,
+     "axi": 45.285042057000275,
+     "peripherals": 7.1364284590000056,
+     "others": 0.06562645499997348
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 145.55640000000002,
+     "acc_control": 43.05801,
+     "acc_csr": 42.69107,
+     "streamers": 2483.0686999999766,
+     "acc_interface": 47.88351999999995,
+     "tcdm_interconnect": 1399.3469999999977,
+     "tcdm_logic": 1114.4512899999972,
+     "dma": 1366.6907599999986,
+     "cores": 479.1944914000002,
+     "icache_logic": 362.9800766000002,
+     "axi": 2594.7411479999873,
+     "peripherals": 295.4230140999966,
+     "others": 11.140572499998326
+    },
+    "leak_top_uw": 10391.04,
+    "check": {
+     "power_pt_e_dyn_pj": 157.6589,
+     "ok": true
+    }
+   },
+   {
+    "name": "4_streamer_config",
+    "mark": 4,
+    "kind": "streamer_config",
+    "label": "streamer config gray",
+    "cycles": 63,
+    "clock_ns": 10.0,
+    "pj_cycle": 37.926109,
+    "nj": 2.3893448669999997,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 2.6351469346,
+     "acc_datapath": 0.004901021,
+     "acc_control": 0.0603484,
+     "acc_csr": 0.3594287300000001,
+     "streamers": 5.432111690000064,
+     "acc_interface": 0.33539168900000027,
+     "tcdm_interconnect": 2.6529778,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.3579912399999987,
+     "cores": 4.886624460000012,
+     "icache_logic": 1.7304979653999994,
+     "axi": 7.263403167000021,
+     "peripherals": 7.109216659000004,
+     "others": 0.024135355999967578
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 145.55640000000002,
+     "acc_control": 43.05801,
+     "acc_csr": 42.69107,
+     "streamers": 2484.800299999976,
+     "acc_interface": 47.12841999999976,
+     "tcdm_interconnect": 1399.4429999999998,
+     "tcdm_logic": 1102.886729999997,
+     "dma": 1359.725080000001,
+     "cores": 482.07729140000004,
+     "icache_logic": 367.1254765999999,
+     "axi": 2595.4818479999863,
+     "peripherals": 295.64081409999665,
+     "others": 11.141612499999914
+    },
+    "leak_top_uw": 10381.57,
+    "check": {
+     "power_pt_e_dyn_pj": 37.92611,
+     "ok": true
+    }
+   },
+   {
+    "name": "5_acc_config",
+    "mark": 5,
+    "kind": "acc_config",
+    "label": "acc config gray",
+    "cycles": 8,
+    "clock_ns": 10.0,
+    "pj_cycle": 37.32583699999999,
+    "nj": 0.29860669599999995,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 1.5521669264,
+     "acc_datapath": 0.004901021,
+     "acc_control": 0.0603484,
+     "acc_csr": 0.36555632000000016,
+     "streamers": 5.083784300000068,
+     "acc_interface": 0.16579242900000016,
+     "tcdm_interconnect": 2.6529778,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.317309439999999,
+     "cores": 3.1611963600000124,
+     "icache_logic": 2.615239673599999,
+     "axi": 9.132762757000036,
+     "peripherals": 7.1157270590000055,
+     "others": 0.02414062599995953
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 145.55640000000002,
+     "acc_control": 43.05801,
+     "acc_csr": 42.70134,
+     "streamers": 2485.6564999999764,
+     "acc_interface": 47.12281999999969,
+     "tcdm_interconnect": 1399.4429999999998,
+     "tcdm_logic": 1102.886729999997,
+     "dma": 1359.633580000001,
+     "cores": 481.6542914000003,
+     "icache_logic": 367.7337766000002,
+     "axi": 2595.7130479999864,
+     "peripherals": 295.7306140999966,
+     "others": 11.145942500000826
+    },
+    "leak_top_uw": 10382.85,
+    "check": {
+     "power_pt_e_dyn_pj": 37.32584,
+     "ok": true
+    }
+   },
+   {
+    "name": "6_run",
+    "mark": 6,
+    "kind": "run",
+    "label": "run gray",
+    "cycles": 1056,
+    "clock_ns": 10.0,
+    "pj_cycle": 115.15527,
+    "nj": 121.60396512000001,
+    "groups": {
+     "tcdm_banks": 27.917456899999998,
+     "icache_macros": 0.032167592498,
+     "acc_datapath": 7.692658,
+     "acc_control": 0.3495338500000001,
+     "acc_csr": 0.6138584,
+     "streamers": 29.643918390000053,
+     "acc_interface": 0.3526456200000073,
+     "tcdm_interconnect": 16.711032000000024,
+     "tcdm_logic": 10.583215850000018,
+     "dma": 3.9730905799999987,
+     "cores": 3.644489147000012,
+     "icache_logic": 0.6913361005019999,
+     "axi": 5.810619750400034,
+     "peripherals": 7.115051059000004,
+     "others": 0.024196760600013738
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 155.51800000000003,
+     "acc_control": 42.64281,
+     "acc_csr": 42.508359999999996,
+     "streamers": 2540.769999999988,
+     "acc_interface": 47.12659000000043,
+     "tcdm_interconnect": 1451.5729999999996,
+     "tcdm_logic": 1102.8283899999979,
+     "dma": 1359.2906700000005,
+     "cores": 479.96979140000036,
+     "icache_logic": 367.15957660000015,
+     "axi": 2594.171627999986,
+     "peripherals": 295.64811409999663,
+     "others": 11.149122499997443
+    },
+    "leak_top_uw": 10495.17,
+    "check": {
+     "power_pt_e_dyn_pj": 115.1553,
+     "ok": true
+    }
+   },
+   {
+    "name": "7_streamer_config",
+    "mark": 7,
+    "kind": "streamer_config",
+    "label": "streamer config rowblur",
+    "cycles": 46,
+    "clock_ns": 10.0,
+    "pj_cycle": 37.943163,
+    "nj": 1.7453854979999999,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 2.8367277863999996,
+     "acc_datapath": 0.004901021,
+     "acc_control": 0.0603484,
+     "acc_csr": 0.3596839200000001,
+     "streamers": 5.224411290000057,
+     "acc_interface": 0.22968209899999917,
+     "tcdm_interconnect": 2.6525457999999995,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.3440397399999995,
+     "cores": 4.670103460000013,
+     "icache_logic": 1.8626695135999998,
+     "axi": 7.491518937000027,
+     "peripherals": 7.108459259000004,
+     "others": 0.024137885999979153
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 156.93490000000003,
+     "acc_control": 43.01488,
+     "acc_csr": 42.77348,
+     "streamers": 2540.777099999978,
+     "acc_interface": 46.97467000000034,
+     "tcdm_interconnect": 1466.4989999999987,
+     "tcdm_logic": 1103.7646899999972,
+     "dma": 1360.1991800000008,
+     "cores": 481.6520914000001,
+     "icache_logic": 370.5425766000001,
+     "axi": 2595.6878079999856,
+     "peripherals": 295.6956140999966,
+     "others": 11.140062499999168
+    },
+    "leak_top_uw": 10520.470000000001,
+    "check": {
+     "power_pt_e_dyn_pj": 37.94317,
+     "ok": true
+    }
+   },
+   {
+    "name": "8_acc_config",
+    "mark": 8,
+    "kind": "acc_config",
+    "label": "acc config rowblur",
+    "cycles": 10,
+    "clock_ns": 10.0,
+    "pj_cycle": 37.583147000000004,
+    "nj": 0.37583147,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 1.2083112,
+     "acc_datapath": 0.004901021,
+     "acc_control": 0.065623822,
+     "acc_csr": 0.41233691,
+     "streamers": 4.972765750000064,
+     "acc_interface": 0.41903699699999897,
+     "tcdm_interconnect": 2.670994799999999,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.3514914399999993,
+     "cores": 4.94936836000001,
+     "icache_logic": 1.7538292999999985,
+     "axi": 8.476028534000033,
+     "peripherals": 7.112191059000004,
+     "others": 0.11233391899997579
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 156.93490000000003,
+     "acc_control": 42.80420000000001,
+     "acc_csr": 42.94207,
+     "streamers": 2540.985499999977,
+     "acc_interface": 47.26356999999996,
+     "tcdm_interconnect": 1464.8189999999997,
+     "tcdm_logic": 1103.7646899999972,
+     "dma": 1359.8906800000009,
+     "cores": 481.48029140000017,
+     "icache_logic": 369.6596766000002,
+     "axi": 2594.1349059999834,
+     "peripherals": 295.6473140999966,
+     "others": 11.149254499999085
+    },
+    "leak_top_uw": 10516.289999999999,
+    "check": {
+     "power_pt_e_dyn_pj": 37.58314,
+     "ok": true
+    }
+   },
+   {
+    "name": "9_run",
+    "mark": 9,
+    "kind": "run",
+    "label": "run rowblur",
+    "cycles": 1059,
+    "clock_ns": 10.0,
+    "pj_cycle": 74.6122,
+    "nj": 79.0143198,
+    "groups": {
+     "tcdm_banks": 13.882440838999994,
+     "icache_macros": 0.032083924471999994,
+     "acc_datapath": 3.271816,
+     "acc_control": 0.6253048000000001,
+     "acc_csr": 0.6108079999999999,
+     "streamers": 17.379643390000048,
+     "acc_interface": 0.3504470899999975,
+     "tcdm_interconnect": 10.29938300000001,
+     "tcdm_logic": 7.423506320000015,
+     "dma": 3.525020849999999,
+     "cores": 3.5947958240000095,
+     "icache_logic": 0.692115081528,
+     "axi": 5.785644348450037,
+     "peripherals": 7.115058959000004,
+     "others": 0.024131573550011033
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 162.8268,
+     "acc_control": 42.96713999999999,
+     "acc_csr": 42.742509999999996,
+     "streamers": 2572.8986999999697,
+     "acc_interface": 47.10226999999989,
+     "tcdm_interconnect": 1512.166000000003,
+     "tcdm_logic": 1102.588219999997,
+     "dma": 1358.9349300000006,
+     "cores": 476.69019140000034,
+     "icache_logic": 371.9480766000002,
+     "axi": 2592.6807219999864,
+     "peripherals": 295.6484140999966,
+     "others": 11.162078500000318
+    },
+    "leak_top_uw": 10595.17,
+    "check": {
+     "power_pt_e_dyn_pj": 74.61221,
+     "ok": true
+    }
+   },
+   {
+    "name": "10_streamer_config",
+    "mark": 10,
+    "kind": "streamer_config",
+    "label": "streamer config colblur",
+    "cycles": 75,
+    "clock_ns": 10.0,
+    "pj_cycle": 37.826982,
+    "nj": 2.83702365,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 2.69089059,
+     "acc_datapath": 0.004901021,
+     "acc_control": 0.060305060000000014,
+     "acc_csr": 0.35981325000000014,
+     "streamers": 5.433779480000059,
+     "acc_interface": 0.2774519390000004,
+     "tcdm_interconnect": 2.6524027999999995,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.3572376399999992,
+     "cores": 4.757133160000015,
+     "icache_logic": 1.7879020100000003,
+     "axi": 7.237714127000024,
+     "peripherals": 7.109381659000006,
+     "others": 0.0241353759999675
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 157.6691,
+     "acc_control": 42.96044,
+     "acc_csr": 42.890260000000005,
+     "streamers": 2580.292299999981,
+     "acc_interface": 47.09470999999964,
+     "tcdm_interconnect": 1522.1099999999997,
+     "tcdm_logic": 1101.9978899999976,
+     "dma": 1359.1428300000007,
+     "cores": 480.65859140000055,
+     "icache_logic": 366.99207660000025,
+     "axi": 2589.004516999986,
+     "peripherals": 295.6716140999966,
+     "others": 11.161723499997834
+    },
+    "leak_top_uw": 10602.46,
+    "check": {
+     "power_pt_e_dyn_pj": 37.82698,
+     "ok": true
+    }
+   },
+   {
+    "name": "11_acc_config",
+    "mark": 11,
+    "kind": "acc_config",
+    "label": "acc config colblur",
+    "cycles": 10,
+    "clock_ns": 10.0,
+    "pj_cycle": 38.443046,
+    "nj": 0.38443046000000003,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 1.2190318570999998,
+     "acc_datapath": 0.004901021,
+     "acc_control": 0.06971505400000003,
+     "acc_csr": 0.4479437400000001,
+     "streamers": 5.067480280000063,
+     "acc_interface": 0.46612870500000003,
+     "tcdm_interconnect": 2.6577964999999995,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.362462039999999,
+     "cores": 5.237653160000011,
+     "icache_logic": 2.1866970428999983,
+     "axi": 8.460156023000033,
+     "peripherals": 7.114150059000005,
+     "others": 0.07499662999997964
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 157.6691,
+     "acc_control": 42.65187,
+     "acc_csr": 43.285059999999994,
+     "streamers": 2581.292299999977,
+     "acc_interface": 47.204260000000126,
+     "tcdm_interconnect": 1522.0530000000022,
+     "tcdm_logic": 1101.9978899999976,
+     "dma": 1359.4252300000007,
+     "cores": 483.43839140000046,
+     "icache_logic": 365.44317660000024,
+     "axi": 2590.385936999986,
+     "peripherals": 295.6693140999966,
+     "others": 11.160523499998074
+    },
+    "leak_top_uw": 10606.49,
+    "check": {
+     "power_pt_e_dyn_pj": 38.44305,
+     "ok": true
+    }
+   },
+   {
+    "name": "12_run",
+    "mark": 12,
+    "kind": "run",
+    "label": "run colblur",
+    "cycles": 1038,
+    "clock_ns": 10.0,
+    "pj_cycle": 104.76205,
+    "nj": 108.7430079,
+    "groups": {
+     "tcdm_banks": 27.820454893999997,
+     "icache_macros": 0.032711001820999994,
+     "acc_datapath": 1.4683947000000002,
+     "acc_control": 0.3500686700000001,
+     "acc_csr": 0.6140795,
+     "streamers": 27.67352438999999,
+     "acc_interface": 0.35195173000000196,
+     "tcdm_interconnect": 16.997786000000012,
+     "tcdm_logic": 8.730520630000017,
+     "dma": 3.52874981,
+     "cores": 3.585495635000012,
+     "icache_logic": 0.686397853179,
+     "axi": 5.782235659840028,
+     "peripherals": 7.115045259000005,
+     "others": 0.02463426716000891
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 163.76809999999998,
+     "acc_control": 42.43488,
+     "acc_csr": 42.95264000000001,
+     "streamers": 2640.551199999968,
+     "acc_interface": 47.491850000000554,
+     "tcdm_interconnect": 1590.9260000000008,
+     "tcdm_logic": 1102.7020799999973,
+     "dma": 1359.1471400000007,
+     "cores": 477.0972914000005,
+     "icache_logic": 365.85087660000016,
+     "axi": 2590.552595999988,
+     "peripherals": 295.64811409999663,
+     "others": 11.173284500000861
+    },
+    "leak_top_uw": 10735.11,
+    "check": {
+     "power_pt_e_dyn_pj": 104.762,
+     "ok": true
+    }
+   },
+   {
+    "name": "13_streamer_config",
+    "mark": 13,
+    "kind": "streamer_config",
+    "label": "streamer config threshold",
+    "cycles": 45,
+    "clock_ns": 10.0,
+    "pj_cycle": 37.875129,
+    "nj": 1.704380805,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 2.9013461446,
+     "acc_datapath": 0.004901021,
+     "acc_control": 0.060305060000000014,
+     "acc_csr": 0.36001754000000014,
+     "streamers": 5.238546620000072,
+     "acc_interface": 0.24322701900000018,
+     "tcdm_interconnect": 2.6522107999999998,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.3478797399999993,
+     "cores": 4.522108360000013,
+     "icache_logic": 1.8650353553999999,
+     "axi": 7.4728152570000255,
+     "peripherals": 7.108661759000005,
+     "others": 0.024140435999964627
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 163.9144,
+     "acc_control": 42.89622000000001,
+     "acc_csr": 43.27035,
+     "streamers": 2638.825599999977,
+     "acc_interface": 47.04653999999997,
+     "tcdm_interconnect": 1611.2960000000016,
+     "tcdm_logic": 1102.3041599999974,
+     "dma": 1359.5978600000005,
+     "cores": 479.5530914000004,
+     "icache_logic": 366.4880766000001,
+     "axi": 2590.5842089999865,
+     "peripherals": 295.6938140999966,
+     "others": 11.165731499999598
+    },
+    "leak_top_uw": 10757.45,
+    "check": {
+     "power_pt_e_dyn_pj": 37.87513,
+     "ok": true
+    }
+   },
+   {
+    "name": "14_acc_config",
+    "mark": 14,
+    "kind": "acc_config",
+    "label": "acc config threshold",
+    "cycles": 11,
+    "clock_ns": 10.0,
+    "pj_cycle": 38.416485,
+    "nj": 0.422581335,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 1.0915005,
+     "acc_datapath": 0.1516357,
+     "acc_control": 0.06844292400000002,
+     "acc_csr": 0.4754243900000001,
+     "streamers": 5.3782643400000705,
+     "acc_interface": 0.5092403460000002,
+     "tcdm_interconnect": 2.6547519,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.371284839999999,
+     "cores": 5.443086560000011,
+     "icache_logic": 1.683780899999999,
+     "axi": 8.29137400300003,
+     "peripherals": 7.111314459000004,
+     "others": 0.11245024999996502
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 163.8966,
+     "acc_control": 42.66038,
+     "acc_csr": 43.57412,
+     "streamers": 2631.5894999999764,
+     "acc_interface": 46.74991000000007,
+     "tcdm_interconnect": 1611.8419999999992,
+     "tcdm_logic": 1102.3041599999974,
+     "dma": 1359.8418600000005,
+     "cores": 482.4533914,
+     "icache_logic": 366.8244766000001,
+     "axi": 2592.601469999987,
+     "peripherals": 295.62791409999664,
+     "others": 11.160270499998434
+    },
+    "leak_top_uw": 10755.94,
+    "check": {
+     "power_pt_e_dyn_pj": 38.41648,
+     "ok": true
+    }
+   },
+   {
+    "name": "15_run",
+    "mark": 15,
+    "kind": "run",
+    "label": "run threshold",
+    "cycles": 1048,
+    "clock_ns": 10.0,
+    "pj_cycle": 72.81815,
+    "nj": 76.3134212,
+    "groups": {
+     "tcdm_banks": 13.803663829999998,
+     "icache_macros": 0.054039826575,
+     "acc_datapath": 1.0013276,
+     "acc_control": 0.3469730700000001,
+     "acc_csr": 0.6098532400000002,
+     "streamers": 17.456341990000134,
+     "acc_interface": 0.3517925699999991,
+     "tcdm_interconnect": 10.576817000000005,
+     "tcdm_logic": 7.821950090000016,
+     "dma": 3.5158040899999983,
+     "cores": 3.654634235000008,
+     "icache_logic": 0.693103948425,
+     "axi": 5.791592267500033,
+     "peripherals": 7.115123359000005,
+     "others": 0.02513288350001597
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 166.14010000000005,
+     "acc_control": 42.36534,
+     "acc_csr": 43.53322000000001,
+     "streamers": 2666.8375999999757,
+     "acc_interface": 47.2177599999997,
+     "tcdm_interconnect": 1674.329000000004,
+     "tcdm_logic": 1102.958439999997,
+     "dma": 1359.3447800000006,
+     "cores": 476.3345914000004,
+     "icache_logic": 368.7632766000002,
+     "axi": 2593.0018969999874,
+     "peripherals": 295.6487140999966,
+     "others": 11.161333500002426
+    },
+    "leak_top_uw": 10852.449999999999,
+    "check": {
+     "power_pt_e_dyn_pj": 72.81814,
+     "ok": true
+    }
+   },
+   {
+    "name": "16_dma_out",
+    "mark": 16,
+    "kind": "dma_out",
+    "label": "dma store_T",
+    "cycles": 323,
+    "clock_ns": 10.0,
+    "pj_cycle": 148.94948,
+    "nj": 48.11068204,
+    "groups": {
+     "tcdm_banks": 21.330495460999998,
+     "icache_macros": 0.49351625257000004,
+     "acc_datapath": 0.004901021,
+     "acc_control": 0.060305060000000014,
+     "acc_csr": 0.3594512400000001,
+     "streamers": 7.501145860000091,
+     "acc_interface": 0.09239437899999979,
+     "tcdm_interconnect": 4.304503999999992,
+     "tcdm_logic": 17.820414200000005,
+     "dma": 42.133238000000055,
+     "cores": 3.036088620000011,
+     "icache_logic": 0.83062278743,
+     "axi": 43.30965523120019,
+     "peripherals": 7.126996559000005,
+     "others": 0.545751328799978
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 166.2244,
+     "acc_control": 42.94419,
+     "acc_csr": 43.741749999999996,
+     "streamers": 2668.9230999999763,
+     "acc_interface": 47.59973000000014,
+     "tcdm_interconnect": 1697.8830000000019,
+     "tcdm_logic": 1120.4064699999967,
+     "dma": 1397.5082400000026,
+     "cores": 476.93099140000015,
+     "icache_logic": 365.05267660000027,
+     "axi": 2626.22052599999,
+     "peripherals": 295.4518140999966,
+     "others": 11.159164500001596
+    },
+    "leak_top_uw": 10964.86,
+    "check": {
+     "power_pt_e_dyn_pj": 148.9495,
+     "ok": true
+    }
+   }
+  ],
+  "labels": {
+   "tcdm_banks": "TCDM banks (macros)",
+   "icache_macros": "I-cache macros (data and tag)",
+   "acc_datapath": "accelerator datapath",
+   "acc_control": "accelerator control",
+   "acc_csr": "accelerator csr (with its peripherals)",
+   "streamers": "streamers",
+   "acc_interface": "SNAX CSR path (the cores' translators, the accelerator wrapper's demux and glue)",
+   "tcdm_interconnect": "TCDM interconnect (sparse or logarithmic)",
+   "tcdm_logic": "TCDM bank logic (AMO shims, muxes)",
+   "dma": "DMA (iDMA, its AXI-to-memory and interconnect)",
+   "cores": "RISC-V cores (Snitch, with the shared mul/div)",
+   "icache_logic": "I-cache logic (the hive without its macros and mul/div)",
+   "axi": "AXI: the external cuts, both crossbars, the converters",
+   "peripherals": "cluster peripherals (with the barrier)",
+   "others": "others (what no rule names)"
+  },
+  "span": {
+   "cycles": 5702,
+   "nj": 583.4974959410001,
+   "groups": [
+    {
+     "name": "tcdm_banks",
+     "nj": 119.19565745381598,
+     "share_pct": 20.42779245549125,
+     "leak_nj": 0.2562378444800001
+    },
+    {
+     "name": "icache_macros",
+     "nj": 1.165762955685516,
+     "share_pct": 0.19978885321615694,
+     "leak_nj": 0.018253436267999995
+    },
+    {
+     "name": "acc_datapath",
+     "nj": 14.17085552939,
+     "share_pct": 2.4286060570897248,
+     "leak_nj": 9.086172499
+    },
+    {
+     "name": "acc_control",
+     "nj": 1.8491037949240003,
+     "share_pct": 0.3169000394666597,
+     "leak_nj": 2.4354504381999997
+    },
+    {
+     "name": "acc_csr",
+     "nj": 3.1139369324500006,
+     "share_pct": 0.5336675742589414,
+     "leak_nj": 2.4484251016
+    },
+    {
+     "name": "streamers",
+     "nj": 105.08471458932036,
+     "share_pct": 18.009454251359102,
+     "leak_nj": 147.5088822649986
+    },
+    {
+     "name": "acc_interface",
+     "nj": 1.6573171547820063,
+     "share_pct": 0.28403157962302283,
+     "leak_nj": 2.699862823200005
+    },
+    {
+     "name": "tcdm_interconnect",
+     "nj": 61.79781547350005,
+     "share_pct": 10.590930707224267,
+     "leak_nj": 87.6323288000001
+    },
+    {
+     "name": "tcdm_logic",
+     "nj": 55.06443368356407,
+     "share_pct": 9.43696143798565,
+     "leak_nj": 63.03866465689984
+    },
+    {
+     "name": "dma",
+     "nj": 74.58520756075009,
+     "share_pct": 12.782438327428867,
+     "leak_nj": 77.64022687820001
+    },
+    {
+     "name": "cores",
+     "nj": 20.22330191597806,
+     "share_pct": 3.4658763845017293,
+     "leak_nj": 27.255585727628016
+    },
+    {
+     "name": "icache_logic",
+     "nj": 4.3002984106064845,
+     "share_pct": 0.7369866092863757,
+     "leak_nj": 20.94004351573201
+    },
+    {
+     "name": "axi",
+     "nj": 80.35292655940492,
+     "share_pct": 13.770911977920424,
+     "leak_nj": 147.93704050603924
+    },
+    {
+     "name": "peripherals",
+     "nj": 40.58946316291802,
+     "share_pct": 6.956236049901094,
+     "leak_nj": 16.855315478981804
+    },
+    {
+     "name": "others",
+     "nj": 0.34670076391154514,
+     "share_pct": 0.059417695246904975,
+     "leak_nj": 0.6361781287700139
+    }
+   ],
+   "leak_nj": 606.3886680999975
+  },
+  "run": [
+   {
+    "window": "6_run",
+    "cycles": 1056,
+    "idle_window": "5_acc_config",
+    "groups": [
+     {
+      "group": "tcdm_banks",
+      "run_pj_cycle": 27.917456899999998,
+      "idle_pj_cycle": 0.0,
+      "run_nj": 29.4808344864,
+      "above_idle_nj": 29.4808344864
+     },
+     {
+      "group": "icache_macros",
+      "run_pj_cycle": 0.032167592498,
+      "idle_pj_cycle": 1.5521669264,
+      "run_nj": 0.033968977677888,
+      "above_idle_nj": -1.605119296600512
+     },
+     {
+      "group": "acc_datapath",
+      "run_pj_cycle": 7.692658,
+      "idle_pj_cycle": 0.004901021,
+      "run_nj": 8.123446848,
+      "above_idle_nj": 8.118271369823999
+     },
+     {
+      "group": "acc_control",
+      "run_pj_cycle": 0.3495338500000001,
+      "idle_pj_cycle": 0.0603484,
+      "run_nj": 0.3691077456000001,
+      "above_idle_nj": 0.30537983520000006
+     },
+     {
+      "group": "acc_csr",
+      "run_pj_cycle": 0.6138584,
+      "idle_pj_cycle": 0.36555632000000016,
+      "run_nj": 0.6482344704,
+      "above_idle_nj": 0.2622069964799999
+     },
+     {
+      "group": "streamers",
+      "run_pj_cycle": 29.643918390000053,
+      "idle_pj_cycle": 5.083784300000068,
+      "run_nj": 31.303977819840057,
+      "above_idle_nj": 25.935501599039984
+     },
+     {
+      "group": "acc_interface",
+      "run_pj_cycle": 0.3526456200000073,
+      "idle_pj_cycle": 0.16579242900000016,
+      "run_nj": 0.37239377472000773,
+      "above_idle_nj": 0.19731696969600757
+     },
+     {
+      "group": "tcdm_interconnect",
+      "run_pj_cycle": 16.711032000000024,
+      "idle_pj_cycle": 2.6529778,
+      "run_nj": 17.646849792000026,
+      "above_idle_nj": 14.845305235200025
+     },
+     {
+      "group": "tcdm_logic",
+      "run_pj_cycle": 10.583215850000018,
+      "idle_pj_cycle": 2.0739338879999956,
+      "run_nj": 11.17587593760002,
+      "above_idle_nj": 8.985801751872025
+     },
+     {
+      "group": "dma",
+      "run_pj_cycle": 3.9730905799999987,
+      "idle_pj_cycle": 3.317309439999999,
+      "run_nj": 4.195583652479999,
+      "above_idle_nj": 0.6925048838399998
+     },
+     {
+      "group": "cores",
+      "run_pj_cycle": 3.644489147000012,
+      "idle_pj_cycle": 3.1611963600000124,
+      "run_nj": 3.8485805392320125,
+      "above_idle_nj": 0.5103571830719994
+     },
+     {
+      "group": "icache_logic",
+      "run_pj_cycle": 0.6913361005019999,
+      "idle_pj_cycle": 2.615239673599999,
+      "run_nj": 0.7300509221301119,
+      "above_idle_nj": -2.0316421731914875
+     },
+     {
+      "group": "axi",
+      "run_pj_cycle": 5.810619750400034,
+      "idle_pj_cycle": 9.132762757000036,
+      "run_nj": 6.136014456422435,
+      "above_idle_nj": -3.508183014969602
+     },
+     {
+      "group": "peripherals",
+      "run_pj_cycle": 7.115051059000004,
+      "idle_pj_cycle": 7.1157270590000055,
+      "run_nj": 7.513493918304004,
+      "above_idle_nj": -0.0007138560000013001
+     },
+     {
+      "group": "others",
+      "run_pj_cycle": 0.024196760600013738,
+      "idle_pj_cycle": 0.02414062599995953,
+      "run_nj": 0.025551779193614507,
+      "above_idle_nj": 5.927813765724266e-05
+     }
+    ]
+   },
+   {
+    "window": "9_run",
+    "cycles": 1059,
+    "idle_window": "8_acc_config",
+    "groups": [
+     {
+      "group": "tcdm_banks",
+      "run_pj_cycle": 13.882440838999994,
+      "idle_pj_cycle": 0.0,
+      "run_nj": 14.701504848500994,
+      "above_idle_nj": 14.701504848500994
+     },
+     {
+      "group": "icache_macros",
+      "run_pj_cycle": 0.032083924471999994,
+      "idle_pj_cycle": 1.2083112,
+      "run_nj": 0.03397687601584799,
+      "above_idle_nj": -1.2456246847841521
+     },
+     {
+      "group": "acc_datapath",
+      "run_pj_cycle": 3.271816,
+      "idle_pj_cycle": 0.004901021,
+      "run_nj": 3.4648531439999997,
+      "above_idle_nj": 3.459662962761
+     },
+     {
+      "group": "acc_control",
+      "run_pj_cycle": 0.6253048000000001,
+      "idle_pj_cycle": 0.065623822,
+      "run_nj": 0.6621977832000001,
+      "above_idle_nj": 0.592702155702
+     },
+     {
+      "group": "acc_csr",
+      "run_pj_cycle": 0.6108079999999999,
+      "idle_pj_cycle": 0.41233691,
+      "run_nj": 0.6468456719999999,
+      "above_idle_nj": 0.2101808843099999
+     },
+     {
+      "group": "streamers",
+      "run_pj_cycle": 17.379643390000048,
+      "idle_pj_cycle": 4.972765750000064,
+      "run_nj": 18.405042350010053,
+      "above_idle_nj": 13.138883420759983
+     },
+     {
+      "group": "acc_interface",
+      "run_pj_cycle": 0.3504470899999975,
+      "idle_pj_cycle": 0.41903699699999897,
+      "run_nj": 0.3711234683099974,
+      "above_idle_nj": -0.07263671151300152
+     },
+     {
+      "group": "tcdm_interconnect",
+      "run_pj_cycle": 10.29938300000001,
+      "idle_pj_cycle": 2.670994799999999,
+      "run_nj": 10.90704659700001,
+      "above_idle_nj": 8.078463103800011
+     },
+     {
+      "group": "tcdm_logic",
+      "run_pj_cycle": 7.423506320000015,
+      "idle_pj_cycle": 2.0739338879999956,
+      "run_nj": 7.861493192880015,
+      "above_idle_nj": 5.6651972054880195
+     },
+     {
+      "group": "dma",
+      "run_pj_cycle": 3.525020849999999,
+      "idle_pj_cycle": 3.3514914399999993,
+      "run_nj": 3.7329970801499988,
+      "above_idle_nj": 0.18376764518999952
+     },
+     {
+      "group": "cores",
+      "run_pj_cycle": 3.5947958240000095,
+      "idle_pj_cycle": 4.94936836000001,
+      "run_nj": 3.80688877761601,
+      "above_idle_nj": -1.4344923156240004
+     },
+     {
+      "group": "icache_logic",
+      "run_pj_cycle": 0.692115081528,
+      "idle_pj_cycle": 1.7538292999999985,
+      "run_nj": 0.7329498713381521,
+      "above_idle_nj": -1.1243553573618466
+     },
+     {
+      "group": "axi",
+      "run_pj_cycle": 5.785644348450037,
+      "idle_pj_cycle": 8.476028534000033,
+      "run_nj": 6.12699736500859,
+      "above_idle_nj": -2.8491168524974455
+     },
+     {
+      "group": "peripherals",
+      "run_pj_cycle": 7.115058959000004,
+      "idle_pj_cycle": 7.112191059000004,
+      "run_nj": 7.534847437581004,
+      "above_idle_nj": 0.0030371061000000364
+     },
+     {
+      "group": "others",
+      "run_pj_cycle": 0.024131573550011033,
+      "idle_pj_cycle": 0.11233391899997579,
+      "run_nj": 0.025555336389461683,
+      "above_idle_nj": -0.09340628383151267
+     }
+    ]
+   },
+   {
+    "window": "12_run",
+    "cycles": 1038,
+    "idle_window": "11_acc_config",
+    "groups": [
+     {
+      "group": "tcdm_banks",
+      "run_pj_cycle": 27.820454893999997,
+      "idle_pj_cycle": 0.0,
+      "run_nj": 28.877632179972,
+      "above_idle_nj": 28.877632179972
+     },
+     {
+      "group": "icache_macros",
+      "run_pj_cycle": 0.032711001820999994,
+      "idle_pj_cycle": 1.2190318570999998,
+      "run_nj": 0.033954019890197994,
+      "above_idle_nj": -1.2314010477796018
+     },
+     {
+      "group": "acc_datapath",
+      "run_pj_cycle": 1.4683947000000002,
+      "idle_pj_cycle": 0.004901021,
+      "run_nj": 1.5241936986,
+      "above_idle_nj": 1.5191064388020001
+     },
+     {
+      "group": "acc_control",
+      "run_pj_cycle": 0.3500686700000001,
+      "idle_pj_cycle": 0.06971505400000003,
+      "run_nj": 0.3633712794600001,
+      "above_idle_nj": 0.2910070534080001
+     },
+     {
+      "group": "acc_csr",
+      "run_pj_cycle": 0.6140795,
+      "idle_pj_cycle": 0.4479437400000001,
+      "run_nj": 0.6374145210000001,
+      "above_idle_nj": 0.17244891887999989
+     },
+     {
+      "group": "streamers",
+      "run_pj_cycle": 27.67352438999999,
+      "idle_pj_cycle": 5.067480280000063,
+      "run_nj": 28.72511831681999,
+      "above_idle_nj": 23.465073786179925
+     },
+     {
+      "group": "acc_interface",
+      "run_pj_cycle": 0.35195173000000196,
+      "idle_pj_cycle": 0.46612870500000003,
+      "run_nj": 0.365325895740002,
+      "above_idle_nj": -0.11851570004999801
+     },
+     {
+      "group": "tcdm_interconnect",
+      "run_pj_cycle": 16.997786000000012,
+      "idle_pj_cycle": 2.6577964999999995,
+      "run_nj": 17.64370186800001,
+      "above_idle_nj": 14.884909101000012
+     },
+     {
+      "group": "tcdm_logic",
+      "run_pj_cycle": 8.730520630000017,
+      "idle_pj_cycle": 2.0739338879999956,
+      "run_nj": 9.062280413940018,
+      "above_idle_nj": 6.909537038196022
+     },
+     {
+      "group": "dma",
+      "run_pj_cycle": 3.52874981,
+      "idle_pj_cycle": 3.362462039999999,
+      "run_nj": 3.66284230278,
+      "above_idle_nj": 0.17260670526000074
+     },
+     {
+      "group": "cores",
+      "run_pj_cycle": 3.585495635000012,
+      "idle_pj_cycle": 5.237653160000011,
+      "run_nj": 3.7217444691300123,
+      "above_idle_nj": -1.7149395109499994
+     },
+     {
+      "group": "icache_logic",
+      "run_pj_cycle": 0.686397853179,
+      "idle_pj_cycle": 2.1866970428999983,
+      "run_nj": 0.7124809715998021,
+      "above_idle_nj": -1.5573105589303962
+     },
+     {
+      "group": "axi",
+      "run_pj_cycle": 5.782235659840028,
+      "idle_pj_cycle": 8.460156023000033,
+      "run_nj": 6.001960614913949,
+      "above_idle_nj": -2.7796813369600857
+     },
+     {
+      "group": "peripherals",
+      "run_pj_cycle": 7.115045259000005,
+      "idle_pj_cycle": 7.114150059000005,
+      "run_nj": 7.385416978842005,
+      "above_idle_nj": 0.0009292175999995233
+     },
+     {
+      "group": "others",
+      "run_pj_cycle": 0.02463426716000891,
+      "idle_pj_cycle": 0.07499662999997964,
+      "run_nj": 0.02557036931208925,
+      "above_idle_nj": -0.05227613262788962
+     }
+    ]
+   },
+   {
+    "window": "15_run",
+    "cycles": 1048,
+    "idle_window": "14_acc_config",
+    "groups": [
+     {
+      "group": "tcdm_banks",
+      "run_pj_cycle": 13.803663829999998,
+      "idle_pj_cycle": 0.0,
+      "run_nj": 14.466239693839999,
+      "above_idle_nj": 14.466239693839999
+     },
+     {
+      "group": "icache_macros",
+      "run_pj_cycle": 0.054039826575,
+      "idle_pj_cycle": 1.0915005,
+      "run_nj": 0.056633738250599995,
+      "above_idle_nj": -1.0872587857494
+     },
+     {
+      "group": "acc_datapath",
+      "run_pj_cycle": 1.0013276,
+      "idle_pj_cycle": 0.1516357,
+      "run_nj": 1.0493913248,
+      "above_idle_nj": 0.8904771112
+     },
+     {
+      "group": "acc_control",
+      "run_pj_cycle": 0.3469730700000001,
+      "idle_pj_cycle": 0.06844292400000002,
+      "run_nj": 0.36362777736000007,
+      "above_idle_nj": 0.29189959300800006
+     },
+     {
+      "group": "acc_csr",
+      "run_pj_cycle": 0.6098532400000002,
+      "idle_pj_cycle": 0.4754243900000001,
+      "run_nj": 0.6391261955200003,
+      "above_idle_nj": 0.1408814348000001
+     },
+     {
+      "group": "streamers",
+      "run_pj_cycle": 17.456341990000134,
+      "idle_pj_cycle": 5.3782643400000705,
+      "run_nj": 18.29424640552014,
+      "above_idle_nj": 12.657825377200066
+     },
+     {
+      "group": "acc_interface",
+      "run_pj_cycle": 0.3517925699999991,
+      "idle_pj_cycle": 0.5092403460000002,
+      "run_nj": 0.368678613359999,
+      "above_idle_nj": -0.1650052692480012
+     },
+     {
+      "group": "tcdm_interconnect",
+      "run_pj_cycle": 10.576817000000005,
+      "idle_pj_cycle": 2.6547519,
+      "run_nj": 11.084504216000004,
+      "above_idle_nj": 8.302324224800007
+     },
+     {
+      "group": "tcdm_logic",
+      "run_pj_cycle": 7.821950090000016,
+      "idle_pj_cycle": 2.0739338879999956,
+      "run_nj": 8.197403694320018,
+      "above_idle_nj": 6.023920979696022
+     },
+     {
+      "group": "dma",
+      "run_pj_cycle": 3.5158040899999983,
+      "idle_pj_cycle": 3.371284839999999,
+      "run_nj": 3.6845626863199983,
+      "above_idle_nj": 0.15145617399999917
+     },
+     {
+      "group": "cores",
+      "run_pj_cycle": 3.654634235000008,
+      "idle_pj_cycle": 5.443086560000011,
+      "run_nj": 3.8300566782800085,
+      "above_idle_nj": -1.8742980366000028
+     },
+     {
+      "group": "icache_logic",
+      "run_pj_cycle": 0.693103948425,
+      "idle_pj_cycle": 1.683780899999999,
+      "run_nj": 0.7263729379494,
+      "above_idle_nj": -1.038229445250599
+     },
+     {
+      "group": "axi",
+      "run_pj_cycle": 5.791592267500033,
+      "idle_pj_cycle": 8.29137400300003,
+      "run_nj": 6.069588696340035,
+      "above_idle_nj": -2.619771258803996
+     },
+     {
+      "group": "peripherals",
+      "run_pj_cycle": 7.115123359000005,
+      "idle_pj_cycle": 7.111314459000004,
+      "run_nj": 7.456649280232005,
+      "above_idle_nj": 0.003991727200001051
+     },
+     {
+      "group": "others",
+      "run_pj_cycle": 0.02513288350001597,
+      "idle_pj_cycle": 0.11245024999996502,
+      "run_nj": 0.026339261908016737,
+      "above_idle_nj": -0.0915086000919466
+     }
+    ]
+   }
+  ],
+  "failed": [],
+  "snax_forge_commit": "14336ba2bb258b39dd69db9c9ea290b34ba46603",
+  "snax_cluster_commit": "7db0f88de6fe3ab94a6560f17e1cbeebf8b16c08"
+ },
+ "img_chain_w16_cg": {
+  "windows": [
+   {
+    "name": "1_dma_in",
+    "mark": 1,
+    "kind": "dma_in",
+    "label": "dma load_R",
+    "cycles": 313,
+    "clock_ns": 10.0,
+    "pj_cycle": 148.14978000000002,
+    "nj": 46.37088114,
+    "groups": {
+     "tcdm_banks": 26.25660799999999,
+     "icache_macros": 0.32745774665,
+     "acc_datapath": 0.01470306,
+     "acc_control": 0.0603484,
+     "acc_csr": 0.32548733,
+     "streamers": 3.1015622600000015,
+     "acc_interface": 0.07621359599999969,
+     "tcdm_interconnect": 2.487574800000003,
+     "tcdm_logic": 13.140233100000014,
+     "dma": 47.54014699999993,
+     "cores": 3.104903700000013,
+     "icache_logic": 1.7566127133499998,
+     "axi": 42.76622285700027,
+     "peripherals": 7.1286019590000045,
+     "others": 0.06310347799999995
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 169.40750000000003,
+     "acc_control": 36.93494,
+     "acc_csr": 24.03308,
+     "streamers": 1581.5530999999864,
+     "acc_interface": 41.86205999999988,
+     "tcdm_interconnect": 1050.04,
+     "tcdm_logic": 1112.7252599999977,
+     "dma": 1349.380659999996,
+     "cores": 479.7435914000004,
+     "icache_logic": 363.7297766,
+     "axi": 2588.098474999986,
+     "peripherals": 295.4180140999965,
+     "others": 12.82659550000158
+    },
+    "leak_top_uw": 9110.567,
+    "check": {
+     "power_pt_e_dyn_pj": 148.1498,
+     "ok": true
+    }
+   },
+   {
+    "name": "2_dma_in",
+    "mark": 2,
+    "kind": "dma_in",
+    "label": "dma load_G",
+    "cycles": 284,
+    "clock_ns": 10.0,
+    "pj_cycle": 159.72078000000002,
+    "nj": 45.36070152,
+    "groups": {
+     "tcdm_banks": 29.3996832,
+     "icache_macros": 0.11970271837,
+     "acc_datapath": 0.01470306,
+     "acc_control": 0.0603484,
+     "acc_csr": 0.32548733,
+     "streamers": 3.1015622600000015,
+     "acc_interface": 0.07721251499999954,
+     "tcdm_interconnect": 2.487574800000003,
+     "tcdm_logic": 14.535391880000013,
+     "dma": 52.299598000000046,
+     "cores": 3.0703486400000197,
+     "icache_logic": 0.6877197016300001,
+     "axi": 46.33745665700026,
+     "peripherals": 7.136838059000005,
+     "others": 0.06715277900000398
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 169.40750000000003,
+     "acc_control": 36.93494,
+     "acc_csr": 24.03308,
+     "streamers": 1581.5530999999864,
+     "acc_interface": 41.86540999999998,
+     "tcdm_interconnect": 1050.0299999999988,
+     "tcdm_logic": 1113.5915599999976,
+     "dma": 1366.841890000004,
+     "cores": 479.5064914000004,
+     "icache_logic": 362.0619766000002,
+     "axi": 2594.5952749999874,
+     "peripherals": 295.39591409999656,
+     "others": 12.826915499999787
+    },
+    "leak_top_uw": 9133.458,
+    "check": {
+     "power_pt_e_dyn_pj": 159.7207,
+     "ok": true
+    }
+   },
+   {
+    "name": "3_dma_in",
+    "mark": 3,
+    "kind": "dma_in",
+    "label": "dma load_B",
+    "cycles": 284,
+    "clock_ns": 10.0,
+    "pj_cycle": 160.1226,
+    "nj": 45.474818400000004,
+    "groups": {
+     "tcdm_banks": 29.3996832,
+     "icache_macros": 0.11972000586999999,
+     "acc_datapath": 0.01470306,
+     "acc_control": 0.0603484,
+     "acc_csr": 0.32548733,
+     "streamers": 3.1015622600000015,
+     "acc_interface": 0.07768740399999954,
+     "tcdm_interconnect": 2.487574800000003,
+     "tcdm_logic": 14.585963520000014,
+     "dma": 52.42470100000006,
+     "cores": 3.044443830000014,
+     "icache_logic": 0.6688044241300001,
+     "axi": 46.60810565700026,
+     "peripherals": 7.136742059000004,
+     "others": 0.06707305000000467
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 169.40750000000003,
+     "acc_control": 36.93494,
+     "acc_csr": 24.03308,
+     "streamers": 1581.5530999999864,
+     "acc_interface": 41.8658999999997,
+     "tcdm_interconnect": 1050.0299999999988,
+     "tcdm_logic": 1113.8774499999972,
+     "dma": 1366.9868900000033,
+     "cores": 479.20469140000006,
+     "icache_logic": 367.99147660000017,
+     "axi": 2595.3314749999877,
+     "peripherals": 295.39571409999655,
+     "others": 12.82783549999958
+    },
+    "leak_top_uw": 9140.254,
+    "check": {
+     "power_pt_e_dyn_pj": 160.1226,
+     "ok": true
+    }
+   },
+   {
+    "name": "4_streamer_config",
+    "mark": 4,
+    "kind": "streamer_config",
+    "label": "streamer config rows",
+    "cycles": 71,
+    "clock_ns": 10.0,
+    "pj_cycle": 35.646466000000004,
+    "nj": 2.5308990860000002,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 2.7666585643,
+     "acc_datapath": 0.01470306,
+     "acc_control": 0.0603484,
+     "acc_csr": 0.32548733,
+     "streamers": 3.4999457299999897,
+     "acc_interface": 0.2686937199999996,
+     "tcdm_interconnect": 2.487574800000003,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.347035439999999,
+     "cores": 4.490567960000012,
+     "icache_logic": 1.749130535699998,
+     "axi": 7.429529807000026,
+     "peripherals": 7.108718859000005,
+     "others": 0.024137905999974736
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 169.40750000000003,
+     "acc_control": 36.93494,
+     "acc_csr": 24.03308,
+     "streamers": 1583.1115999999877,
+     "acc_interface": 41.11911000000003,
+     "tcdm_interconnect": 1050.1299999999978,
+     "tcdm_logic": 1101.9574599999971,
+     "dma": 1359.5588800000007,
+     "cores": 481.7407914000004,
+     "icache_logic": 367.01417659999976,
+     "axi": 2595.9509749999866,
+     "peripherals": 295.6399140999966,
+     "others": 12.829625499998466
+    },
+    "leak_top_uw": 9124.242,
+    "check": {
+     "power_pt_e_dyn_pj": 35.64646,
+     "ok": true
+    }
+   },
+   {
+    "name": "5_acc_config",
+    "mark": 5,
+    "kind": "acc_config",
+    "label": "acc config rows",
+    "cycles": 2,
+    "clock_ns": 10.0,
+    "pj_cycle": 39.181661000000005,
+    "nj": 0.07836332200000001,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 2.8713845560000006,
+     "acc_datapath": 0.01470306,
+     "acc_control": 0.0603484,
+     "acc_csr": 0.34467432000000003,
+     "streamers": 3.624996030000002,
+     "acc_interface": 0.3961564299999998,
+     "tcdm_interconnect": 2.487574800000003,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.373522939999999,
+     "cores": 8.283693360000013,
+     "icache_logic": 2.3531032439999975,
+     "axi": 6.161348157000033,
+     "peripherals": 7.112081559000004,
+     "others": 0.024140255999969683
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 169.40750000000003,
+     "acc_control": 36.93494,
+     "acc_csr": 24.05096,
+     "streamers": 1584.0746999999863,
+     "acc_interface": 41.07830999999991,
+     "tcdm_interconnect": 1050.1299999999978,
+     "tcdm_logic": 1101.9574599999971,
+     "dma": 1359.5559800000005,
+     "cores": 481.04079140000084,
+     "icache_logic": 366.8300766000001,
+     "axi": 2597.266274999986,
+     "peripherals": 295.5044140999966,
+     "others": 12.829645499998387
+    },
+    "leak_top_uw": 9125.474999999999,
+    "check": {
+     "power_pt_e_dyn_pj": 39.18166,
+     "ok": true
+    }
+   },
+   {
+    "name": "6_run",
+    "mark": 6,
+    "kind": "run",
+    "label": "run rows",
+    "cycles": 1049,
+    "clock_ns": 10.0,
+    "pj_cycle": 116.64669,
+    "nj": 122.36237781000001,
+    "groups": {
+     "tcdm_banks": 28.113435096,
+     "icache_macros": 0.010825978491,
+     "acc_datapath": 12.028451000000004,
+     "acc_control": 0.9196403999999999,
+     "acc_csr": 0.5832258000000001,
+     "streamers": 27.278332130000052,
+     "acc_interface": 0.34841440999999146,
+     "tcdm_interconnect": 14.881657000000006,
+     "tcdm_logic": 10.008166110000024,
+     "dma": 3.9726280799999985,
+     "cores": 3.74624044800001,
+     "icache_logic": 1.7809141135089985,
+     "axi": 5.835095523000034,
+     "peripherals": 7.1153963590000044,
+     "others": 0.024267552000014844
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 185.86010000000002,
+     "acc_control": 36.89843999999999,
+     "acc_csr": 24.09787,
+     "streamers": 1640.5534999999925,
+     "acc_interface": 40.96818000000011,
+     "tcdm_interconnect": 1107.655999999999,
+     "tcdm_logic": 1101.8829899999976,
+     "dma": 1359.2271000000005,
+     "cores": 479.68119140000067,
+     "icache_logic": 371.09357660000006,
+     "axi": 2595.8002649999867,
+     "peripherals": 295.6285140999966,
+     "others": 12.83532550000041
+    },
+    "leak_top_uw": 9256.997,
+    "check": {
+     "power_pt_e_dyn_pj": 116.6467,
+     "ok": true
+    }
+   },
+   {
+    "name": "7_streamer_config",
+    "mark": 7,
+    "kind": "streamer_config",
+    "label": "streamer config cols",
+    "cycles": 86,
+    "clock_ns": 10.0,
+    "pj_cycle": 35.876658,
+    "nj": 3.0853925879999995,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 2.767581904,
+     "acc_datapath": 0.01470306,
+     "acc_control": 0.06030506,
+     "acc_csr": 0.32551437000000005,
+     "streamers": 3.558805570000026,
+     "acc_interface": 0.25419933000000033,
+     "tcdm_interconnect": 2.4871438000000032,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.353021339999999,
+     "cores": 4.627843460000012,
+     "icache_logic": 1.8711651959999982,
+     "axi": 7.349544557000024,
+     "peripherals": 7.108761859000005,
+     "others": 0.024134605999970575
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 182.38019999999997,
+     "acc_control": 36.89835000000001,
+     "acc_csr": 24.21022,
+     "streamers": 1642.4380999999894,
+     "acc_interface": 40.76188000000004,
+     "tcdm_interconnect": 1129.7179999999985,
+     "tcdm_logic": 1102.8178899999975,
+     "dma": 1360.1443800000006,
+     "cores": 482.3040914000006,
+     "icache_logic": 370.2083766000001,
+     "axi": 2593.683134999987,
+     "peripherals": 295.67071409999664,
+     "others": 12.828715499997767
+    },
+    "leak_top_uw": 9278.878,
+    "check": {
+     "power_pt_e_dyn_pj": 35.87667,
+     "ok": true
+    }
+   },
+   {
+    "name": "8_acc_config",
+    "mark": 8,
+    "kind": "acc_config",
+    "label": "acc config cols",
+    "cycles": 8,
+    "clock_ns": 10.0,
+    "pj_cycle": 33.784805,
+    "nj": 0.27027844,
+    "groups": {
+     "tcdm_banks": 0.0,
+     "icache_macros": 0.0,
+     "acc_datapath": 0.12888801,
+     "acc_control": 0.074582269,
+     "acc_csr": 0.43819881000000005,
+     "streamers": 3.30334714000001,
+     "acc_interface": 0.5914805709999995,
+     "tcdm_interconnect": 2.4929704000000035,
+     "tcdm_logic": 2.0739338879999956,
+     "dma": 3.410251139999998,
+     "cores": 6.99607846000001,
+     "icache_logic": 0.8943543999999983,
+     "axi": 6.155652924000034,
+     "peripherals": 7.112634459000004,
+     "others": 0.11243252899996774
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 182.3043,
+     "acc_control": 36.46779,
+     "acc_csr": 24.36168,
+     "streamers": 1642.9562999999873,
+     "acc_interface": 40.936859999999854,
+     "tcdm_interconnect": 1129.4500000000014,
+     "tcdm_logic": 1102.8178899999975,
+     "dma": 1360.1674800000008,
+     "cores": 484.91639139999995,
+     "icache_logic": 368.7115766000001,
+     "axi": 2592.565604999988,
+     "peripherals": 295.5541140999966,
+     "others": 12.831065499998134
+    },
+    "leak_top_uw": 9278.855000000001,
+    "check": {
+     "power_pt_e_dyn_pj": 33.7848,
+     "ok": true
+    }
+   },
+   {
+    "name": "9_run",
+    "mark": 9,
+    "kind": "run",
+    "label": "run cols",
+    "cycles": 1051,
+    "clock_ns": 10.0,
+    "pj_cycle": 99.87986000000001,
+    "nj": 104.97373286,
+    "groups": {
+     "tcdm_banks": 27.458655122999996,
+     "icache_macros": 0.06462988203400001,
+     "acc_datapath": 3.1957215,
+     "acc_control": 0.6195548999999998,
+     "acc_csr": 0.5789205000000001,
+     "streamers": 20.98632513000004,
+     "acc_interface": 0.34419379999999283,
+     "tcdm_interconnect": 15.306898000000023,
+     "tcdm_logic": 8.63831129000002,
+     "dma": 3.524239889999999,
+     "cores": 3.5115200880000104,
+     "icache_logic": 0.6957084899660002,
+     "axi": 5.816453323500029,
+     "peripherals": 7.115081359000005,
+     "others": 2.023646724500021
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 191.18720000000002,
+     "acc_control": 36.73509000000001,
+     "acc_csr": 24.32439,
+     "streamers": 1690.993199999989,
+     "acc_interface": 41.083659999999895,
+     "tcdm_interconnect": 1195.9970000000005,
+     "tcdm_logic": 1101.9807499999974,
+     "dma": 1359.0861700000005,
+     "cores": 476.77939140000035,
+     "icache_logic": 366.9144766000002,
+     "axi": 2591.341302999986,
+     "peripherals": 295.63051409999656,
+     "others": 12.613907499999577
+    },
+    "leak_top_uw": 9389.481,
+    "check": {
+     "power_pt_e_dyn_pj": 99.87986,
+     "ok": true
+    }
+   },
+   {
+    "name": "10_dma_out",
+    "mark": 10,
+    "kind": "dma_out",
+    "label": "dma store_T",
+    "cycles": 323,
+    "clock_ns": 10.0,
+    "pj_cycle": 145.29042,
+    "nj": 46.92880566000001,
+    "groups": {
+     "tcdm_banks": 21.330472969,
+     "icache_macros": 0.49349650214,
+     "acc_datapath": 0.01470306,
+     "acc_control": 0.06030506,
+     "acc_csr": 0.32550136,
+     "streamers": 5.004221340000041,
+     "acc_interface": 0.09097934299999996,
+     "tcdm_interconnect": 3.758420999999995,
+     "tcdm_logic": 17.214994,
+     "dma": 42.129844000000055,
+     "cores": 3.0528556000000058,
+     "icache_logic": 0.8353813578599998,
+     "axi": 43.30635732820026,
+     "peripherals": 7.127149259000005,
+     "others": 0.5457378208000078
+    },
+    "leak_uw": {
+     "tcdm_banks": 4.493824000000002,
+     "icache_macros": 0.3201234,
+     "acc_datapath": 191.60729999999998,
+     "acc_control": 37.08756,
+     "acc_csr": 24.46774,
+     "streamers": 1691.5647999999871,
+     "acc_interface": 41.88323999999992,
+     "tcdm_interconnect": 1219.1590000000017,
+     "tcdm_logic": 1119.4723099999974,
+     "dma": 1397.4064900000028,
+     "cores": 477.20589140000027,
+     "icache_logic": 364.10727660000015,
+     "axi": 2626.0596919999907,
+     "peripherals": 295.4274140999966,
+     "others": 12.564338499998195
+    },
+    "leak_top_uw": 9502.827,
+    "check": {
+     "power_pt_e_dyn_pj": 145.2904,
+     "ok": true
+    }
+   }
+  ],
+  "labels": {
+   "tcdm_banks": "TCDM banks (macros)",
+   "icache_macros": "I-cache macros (data and tag)",
+   "acc_datapath": "accelerator datapath",
+   "acc_control": "accelerator control",
+   "acc_csr": "accelerator csr (with its peripherals)",
+   "streamers": "streamers",
+   "acc_interface": "SNAX CSR path (the cores' translators, the accelerator wrapper's demux and glue)",
+   "tcdm_interconnect": "TCDM interconnect (sparse or logarithmic)",
+   "tcdm_logic": "TCDM bank logic (AMO shims, muxes)",
+   "dma": "DMA (iDMA, its AXI-to-memory and interconnect)",
+   "cores": "RISC-V cores (Snitch, with the shared mul/div)",
+   "icache_logic": "I-cache logic (the hive without its macros and mul/div)",
+   "axi": "AXI: the external cuts, both crossbars, the converters",
+   "peripherals": "cluster peripherals (with the barrier)",
+   "others": "others (what no rule names)"
+  },
+  "span": {
+   "cycles": 3471,
+   "nj": 417.43625082600005,
+   "groups": [
+    {
+     "name": "tcdm_banks",
+     "nj": 90.157121080564,
+     "share_pct": 21.597817846956513,
+     "leak_nj": 0.15598063104000007
+    },
+    {
+     "name": "icache_macros",
+     "nj": 0.8493597269529229,
+     "share_pct": 0.20347052400749965,
+     "leak_nj": 0.011111483213999998
+    },
+    {
+     "name": "acc_datapath",
+     "nj": 15.997619770360005,
+     "share_pct": 3.832350386125975,
+     "leak_nj": 6.365520366
+    },
+    {
+     "name": "acc_control",
+     "nj": 1.6986887807919997,
+     "share_pct": 0.4069337000394017,
+     "leak_nj": 1.2799525821
+    },
+    {
+     "name": "acc_csr",
+     "nj": 1.66743936208,
+     "share_pct": 0.3994476662677384,
+     "leak_nj": 0.8395124597999999
+    },
+    {
+     "name": "streamers",
+     "nj": 55.60866815491011,
+     "share_pct": 13.321475565400636,
+     "leak_nj": 57.07860586199961
+    },
+    {
+     "name": "acc_interface",
+     "nj": 0.8709297141509832,
+     "share_pct": 0.20863777700849773,
+     "leak_nj": 1.4339998080999985
+    },
+    {
+     "name": "tcdm_interconnect",
+     "nj": 35.51936246320004,
+     "share_pct": 8.508930978782093,
+     "leak_nj": 39.206427459999986
+    },
+    {
+     "name": "tcdm_logic",
+     "nj": 37.86757933037605,
+     "share_pct": 9.071464027248654,
+     "leak_nj": 38.406385623499915
+    },
+    {
+     "name": "dma",
+     "nj": 66.66099792579003,
+     "share_pct": 15.969144460713434,
+     "leak_nj": 47.31456157900003
+    },
+    {
+     "name": "cores",
+     "nj": 12.104282997940038,
+     "share_pct": 2.8996722191684943,
+     "leak_nj": 16.613750938494015
+    },
+    {
+     "name": "icache_logic",
+     "nj": 4.101238854187075,
+     "share_pct": 0.9824826775517861,
+     "leak_nj": 12.752728075786004
+    },
+    {
+     "name": "axi",
+     "nj": 67.22555388295649,
+     "share_pct": 16.104388095172435,
+     "leak_nj": 90.12029813853954
+    },
+    {
+     "name": "peripherals",
+     "nj": 24.716217463889016,
+     "share_pct": 5.920956173543125,
+     "leak_nj": 10.25869254241088
+    },
+    {
+     "name": "others",
+     "nj": 2.3911913178519386,
+     "share_pct": 0.5728279020138716,
+     "leak_nj": 0.442229090014994
+    }
+   ],
+   "leak_nj": 322.27975663999894
+  },
+  "run": [
+   {
+    "window": "6_run",
+    "cycles": 1049,
+    "idle_window": "5_acc_config",
+    "groups": [
+     {
+      "group": "tcdm_banks",
+      "run_pj_cycle": 28.113435096,
+      "idle_pj_cycle": 0.0,
+      "run_nj": 29.490993415704,
+      "above_idle_nj": 29.490993415704
+     },
+     {
+      "group": "icache_macros",
+      "run_pj_cycle": 0.010825978491,
+      "idle_pj_cycle": 2.8713845560000006,
+      "run_nj": 0.011356451437058998,
+      "above_idle_nj": -3.000725947806942
+     },
+     {
+      "group": "acc_datapath",
+      "run_pj_cycle": 12.028451000000004,
+      "idle_pj_cycle": 0.01470306,
+      "run_nj": 12.617845099000004,
+      "above_idle_nj": 12.602421589060004
+     },
+     {
+      "group": "acc_control",
+      "run_pj_cycle": 0.9196403999999999,
+      "idle_pj_cycle": 0.0603484,
+      "run_nj": 0.9647027795999998,
+      "above_idle_nj": 0.901397308
+     },
+     {
+      "group": "acc_csr",
+      "run_pj_cycle": 0.5832258000000001,
+      "idle_pj_cycle": 0.34467432000000003,
+      "run_nj": 0.6118038642000001,
+      "above_idle_nj": 0.2502405025200001
+     },
+     {
+      "group": "streamers",
+      "run_pj_cycle": 27.278332130000052,
+      "idle_pj_cycle": 3.624996030000002,
+      "run_nj": 28.614970404370055,
+      "above_idle_nj": 24.812349568900053
+     },
+     {
+      "group": "acc_interface",
+      "run_pj_cycle": 0.34841440999999146,
+      "idle_pj_cycle": 0.3961564299999998,
+      "run_nj": 0.36548671608999106,
+      "above_idle_nj": -0.05008137898000873
+     },
+     {
+      "group": "tcdm_interconnect",
+      "run_pj_cycle": 14.881657000000006,
+      "idle_pj_cycle": 2.487574800000003,
+      "run_nj": 15.610858193000006,
+      "above_idle_nj": 13.001392227800002
+     },
+     {
+      "group": "tcdm_logic",
+      "run_pj_cycle": 10.008166110000024,
+      "idle_pj_cycle": 2.0739338879999956,
+      "run_nj": 10.498566249390025,
+      "above_idle_nj": 8.32300960087803
+     },
+     {
+      "group": "dma",
+      "run_pj_cycle": 3.9726280799999985,
+      "idle_pj_cycle": 3.373522939999999,
+      "run_nj": 4.167286855919999,
+      "above_idle_nj": 0.6284612918599994
+     },
+     {
+      "group": "cores",
+      "run_pj_cycle": 3.74624044800001,
+      "idle_pj_cycle": 8.283693360000013,
+      "run_nj": 3.9298062299520105,
+      "above_idle_nj": -4.759788104688003
+     },
+     {
+      "group": "icache_logic",
+      "run_pj_cycle": 1.7809141135089985,
+      "idle_pj_cycle": 2.3531032439999975,
+      "run_nj": 1.8681789050709394,
+      "above_idle_nj": -0.6002263978850578
+     },
+     {
+      "group": "axi",
+      "run_pj_cycle": 5.835095523000034,
+      "idle_pj_cycle": 6.161348157000033,
+      "run_nj": 6.121015203627036,
+      "above_idle_nj": -0.3422390130659984
+     },
+     {
+      "group": "peripherals",
+      "run_pj_cycle": 7.1153963590000044,
+      "idle_pj_cycle": 7.112081559000004,
+      "run_nj": 7.464050780591005,
+      "above_idle_nj": 0.003477225200000065
+     },
+     {
+      "group": "others",
+      "run_pj_cycle": 0.024267552000014844,
+      "idle_pj_cycle": 0.024140255999969683,
+      "run_nj": 0.02545666204801557,
+      "above_idle_nj": 0.00013353350404737363
+     }
+    ]
+   },
+   {
+    "window": "9_run",
+    "cycles": 1051,
+    "idle_window": "8_acc_config",
+    "groups": [
+     {
+      "group": "tcdm_banks",
+      "run_pj_cycle": 27.458655122999996,
+      "idle_pj_cycle": 0.0,
+      "run_nj": 28.859046534272995,
+      "above_idle_nj": 28.859046534272995
+     },
+     {
+      "group": "icache_macros",
+      "run_pj_cycle": 0.06462988203400001,
+      "idle_pj_cycle": 0.0,
+      "run_nj": 0.067926006017734,
+      "above_idle_nj": 0.067926006017734
+     },
+     {
+      "group": "acc_datapath",
+      "run_pj_cycle": 3.1957215,
+      "idle_pj_cycle": 0.12888801,
+      "run_nj": 3.3587032965,
+      "above_idle_nj": 3.22324199799
+     },
+     {
+      "group": "acc_control",
+      "run_pj_cycle": 0.6195548999999998,
+      "idle_pj_cycle": 0.074582269,
+      "run_nj": 0.6511521998999998,
+      "above_idle_nj": 0.5727662351809999
+     },
+     {
+      "group": "acc_csr",
+      "run_pj_cycle": 0.5789205000000001,
+      "idle_pj_cycle": 0.43819881000000005,
+      "run_nj": 0.6084454455000001,
+      "above_idle_nj": 0.14789849619
+     },
+     {
+      "group": "streamers",
+      "run_pj_cycle": 20.98632513000004,
+      "idle_pj_cycle": 3.30334714000001,
+      "run_nj": 22.05662771163004,
+      "above_idle_nj": 18.584809867490033
+     },
+     {
+      "group": "acc_interface",
+      "run_pj_cycle": 0.34419379999999283,
+      "idle_pj_cycle": 0.5914805709999995,
+      "run_nj": 0.36174768379999245,
+      "above_idle_nj": -0.259898396321007
+     },
+     {
+      "group": "tcdm_interconnect",
+      "run_pj_cycle": 15.306898000000023,
+      "idle_pj_cycle": 2.4929704000000035,
+      "run_nj": 16.087549798000026,
+      "above_idle_nj": 13.467437907600022
+     },
+     {
+      "group": "tcdm_logic",
+      "run_pj_cycle": 8.63831129000002,
+      "idle_pj_cycle": 2.0739338879999956,
+      "run_nj": 9.07886516579002,
+      "above_idle_nj": 6.899160649502026
+     },
+     {
+      "group": "dma",
+      "run_pj_cycle": 3.524239889999999,
+      "idle_pj_cycle": 3.410251139999998,
+      "run_nj": 3.703976124389999,
+      "above_idle_nj": 0.11980217625000125
+     },
+     {
+      "group": "cores",
+      "run_pj_cycle": 3.5115200880000104,
+      "idle_pj_cycle": 6.99607846000001,
+      "run_nj": 3.690607612488011,
+      "above_idle_nj": -3.6622708489719997
+     },
+     {
+      "group": "icache_logic",
+      "run_pj_cycle": 0.6957084899660002,
+      "idle_pj_cycle": 0.8943543999999983,
+      "run_nj": 0.7311896229542663,
+      "above_idle_nj": -0.20877685144573205
+     },
+     {
+      "group": "axi",
+      "run_pj_cycle": 5.816453323500029,
+      "idle_pj_cycle": 6.155652924000034,
+      "run_nj": 6.113092442998529,
+      "above_idle_nj": -0.35649878012550534
+     },
+     {
+      "group": "peripherals",
+      "run_pj_cycle": 7.115081359000005,
+      "idle_pj_cycle": 7.112634459000004,
+      "run_nj": 7.477950508309005,
+      "above_idle_nj": 0.002571691900000731
+     },
+     {
+      "group": "others",
+      "run_pj_cycle": 2.023646724500021,
+      "idle_pj_cycle": 0.11243252899996774,
+      "run_nj": 2.1268527074495225,
+      "above_idle_nj": 2.008686119470556
+     }
+    ]
+   }
+  ],
+  "failed": [],
+  "snax_forge_commit": "14336ba2bb258b39dd69db9c9ea290b34ba46603",
+  "snax_cluster_commit": "7db0f88de6fe3ab94a6560f17e1cbeebf8b16c08"
  }
 }
