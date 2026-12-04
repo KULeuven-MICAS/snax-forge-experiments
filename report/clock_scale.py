@@ -7,15 +7,16 @@ A netlist's dynamic energy per cycle does not depend on its clock (zero-delay ac
 either, so over C cycles at a period of T ns the leakage energy is P_leak C T: the 10 ns numbers times T / 10. This
 is the lower bound for leakage at T, the same cells at a faster clock. A netlist synthesized for T has bigger cells:
 CORRECTION, the 512 array synthesized for 4 and 2 ns, gives per clock the ratio of its leakage power and of its dynamic
-energy per cycle to the 10 ns netlist's, for the design's six parts and for the core and the rest (X128); the
-corrected views multiply by them. Two sources, each over the program window:
+energy per cycle to the 10 ns netlist's, for the design's six parts and for the core and the rest (X128); 2.5 ns,
+the paper's clock, takes the 2 ns netlist's (X130, report/paper_clock.py); the corrected views multiply by them. Two sources, each over the program window:
   - the netlist: every design of results/cluster/<tech>/tier_check.json, its six parts' dynamic energy and leakage,
     and the core and the rest's (dynamic and leakage), grouped by kernel;
   - the model: every passed row of snax-forge's paper/data/{forms,limits,gemm,e2e}.csv (SNAX-GVSoC's dynamic energy,
     the design's, core's and rest's leakage at the estimate's rates, the idle floor), grouped by set and kernel.
 Per group and clock: the leakage over the dynamic energy, the top-1 and Kendall's tau-a of each view (dynamic plus
 the design's leakage; plus the fixed cluster), scaled and corrected, against the dynamic order. Writes
-results/cluster/<tech>/clock_scale.json; --md prints the tables. Standard library and report/tier_check.py.
+results/cluster/<tech>/clock_scale.json; --md prints the tables. Standard library, report/paper_clock.py and
+report/tier_check.py.
 """
 
 from __future__ import annotations
@@ -28,43 +29,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "report")]
+import paper_clock as pc  # noqa: E402  the clocks, the correction (X128, X130)
 import tier_check as tc  # noqa: E402  kendall, best, DYN, FORGE
 
-BASE_NS = 10.0
-CLOCKS = (10.0, 4.0, 2.0)
 SETS = ("forms", "limits", "gemm", "e2e")
 VIEWS = ("design", "total")      # dynamic + the design's leakage; + the core and the rest, dynamic and leakage
-CORRECTION = "matmul_inner_512"  # its <..>_cg at 10 ns and <..>_c<ns>_cg at the faster clocks (X126)
-ONE = {"leak_design": 1.0, "leak_fixed": 1.0, "dyn_design": 1.0, "dyn_fixed": 1.0}
-
-
-def correction(tech: str) -> dict[str, dict[str, float]]:
-    """Per clock other than BASE_NS with a CORRECTION netlist: its leakage power and dynamic energy per cycle over the
-    program window, the design's six parts and the core and the rest apart, over the 10 ns netlist's (cluster/groups.json's
-    parts). The 10 ns clock and a clock without a netlist get 1."""
-    en = json.loads((ROOT / "results" / "cluster" / tech / "energy.json").read_text())
-    parts = json.loads((ROOT / "cluster" / "groups.json").read_text())["parts"]
-    sides = {"design": [g for k in tc.DYN for g in parts[k]], "fixed": [g for k in ("core", "rest") for g in parts[k]]}
-
-    def sums(pt: str) -> dict[str, float]:
-        ws = en[pt]["windows"]
-        out = {}
-        for side, gs in sides.items():
-            out[f"leak_{side}"] = sum(sum(w["leak_uw"].get(g, 0.0) for g in gs) * w["cycles"] for w in ws)
-            out[f"dyn_{side}"] = sum(sum(w["groups"].get(g, 0.0) for g in gs) * w["cycles"] for w in ws)
-        return out
-
-    out = {f"{t:g}": dict(ONE) for t in CLOCKS}
-    base = f"{CORRECTION}_cg"
-    if base not in en:
-        return out
-    b = sums(base)
-    for t in CLOCKS:
-        pt = f"{CORRECTION}_c{t:g}_cg".replace(".", "p")
-        if t != BASE_NS and pt in en:
-            m = sums(pt)
-            out[f"{t:g}"] = {k: m[k] / b[k] for k in ONE}
-    return out
+BASE_NS, CLOCKS, ONE = pc.BASE_NS, pc.CLOCKS, pc.ONE
 
 
 def netlist_rows(tc_json: dict) -> list[dict]:
@@ -129,14 +99,14 @@ def group(rows: list[dict], corr: dict[str, dict[str, float]] | None = None) -> 
 def scale(tech: str) -> dict:
     res = ROOT / "results" / "cluster" / tech
     tcj = json.loads((res / "tier_check.json").read_text())
-    corr = correction(tech)
-    out = {"tech": tech, "base_ns": BASE_NS, "clocks": list(CLOCKS), "snax_forge": tcj.get("snax_forge"),
-           "correction": {"point": CORRECTION, "k": corr}, "netlist": {}, "model": {}}
+    corr = pc.correction(tech)
+    out = {"tech": tech, "base_ns": BASE_NS, "paper_ns": pc.PAPER_NS, "clocks": list(CLOCKS),
+           "snax_forge": tcj.get("snax_forge"), "correction": corr, "netlist": {}, "model": {}}
     for level, rows in (("netlist", netlist_rows(tcj)), ("model", model_rows(tc.FORGE))):
         by: dict[str, list[dict]] = {}
         for r in rows:
             by.setdefault(r["group"], []).append(r)
-        out[level] = {g: group(rs, corr) for g, rs in sorted(by.items()) if len(rs) > 1}
+        out[level] = {g: group(rs, corr["k"]) for g, rs in sorted(by.items()) if len(rs) > 1}
     return out
 
 
@@ -145,7 +115,9 @@ def _ids(xs: list[str]) -> str:
 
 
 def markdown(rep: dict) -> str:
-    out = ["### correction", "", f"`{rep['correction']['point']}` synthesized at each clock, over its 10 ns netlist",
+    adopted = rep["correction"].get("adopted", {})
+    out = ["### correction", "", f"`{rep['correction']['point']}` synthesized at each clock, over its 10 ns netlist"
+           + "".join(f"; {t} ns takes the {s} ns netlist's" for t, s in adopted.items()),
            "", "| clock ns | leakage, design | leakage, core and rest | dynamic, design | dynamic, core and rest |",
            "|---:|---:|---:|---:|---:|"]
     for t, k in rep["correction"]["k"].items():

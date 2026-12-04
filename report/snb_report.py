@@ -8,7 +8,8 @@ cluster/groups.json's groups, after the config's own groups (gemmx_cg's GeMMX an
 (COARSE). Per run of results/snb/<tech>/runs.csv with
 a PASS RTL run, n_op from its kernel's maths, C_run (the plain RTL run's `cycles run`) and eta_A; where
 power_pt.csv has the run window, E_run (its dynamic energy), eta_E and, as a side number, E_leak: the window's
-power.rpt less its macros, plus the config's macros at the lstp table's leakage (X92, X125). Writes results/snb/<tech>/e11.json; --md prints the tables. The measures are in cluster/README.md,
+power.rpt less its macros, plus the config's macros at the lstp table's leakage (X92, X125); and E_paper, the whole
+cluster's energy at the paper's clock, E_run and E_leak corrected by the core and the rest's factors (X131). Writes results/snb/<tech>/e11.json; --md prints the tables. The measures are in cluster/README.md,
 "snb". Standard library, arc/arc.py and report/cluster_breakdown.py.
 """
 
@@ -26,6 +27,7 @@ sys.path[:0] = [str(ROOT / "arc"), str(ROOT / "cluster"), str(ROOT / "report")]
 import arc  # noqa: E402
 import cluster_breakdown as cb  # noqa: E402  groups(), the area's groups
 import cluster_fixed as cf  # noqa: E402  the lstp table's leakage
+import paper_clock as pc  # noqa: E402  the paper's clock and its correction (X130)
 import tree  # noqa: E402
 
 POINTS = ROOT / "cluster" / "snb_points.json"
@@ -105,9 +107,10 @@ def lstp_leakage(pt: dict, srams: dict[str, int], table: dict[tuple[int, int], f
             "p_leak_pt_uw": pt["p_leak_uw"], "p_leak_macro_pt_uw": pt["p_leak_macro_uw"]}
 
 
-def run_row(r: dict, k: dict, area_um2: float | None, win: dict | None, leak: dict | None) -> dict:
+def run_row(r: dict, k: dict, area_um2: float | None, win: dict | None, leak: dict | None,
+            corr: dict[str, float] = pc.ONE) -> dict:
     """One run's E11 numbers from its runs.csv row, its kernel, its config's area, its run window's power_pt.csv
-    row and its leakage."""
+    row and its leakage; E_paper at the paper's clock with the core and the rest's factors in corr."""
     sizes = {kv.split("=")[0]: int(kv.split("=")[1]) for kv in r["sizes"].split()}
     n = int(r["n_op"])
     c_run = int(r["rtl_run"])
@@ -124,6 +127,7 @@ def run_row(r: dict, k: dict, area_um2: float | None, win: dict | None, leak: di
         if leak is not None:
             out.update({**leak, "e_leak_pj": leak["p_leak_uw"] * cyc * T_CLK_NS / 1000.0,
                         "e_leak_macro_pj": leak["p_leak_macro_uw"] * cyc * T_CLK_NS / 1000.0})
+            out["e_paper_pj"] = pc.energy(0.0, e_run, 0.0, out["e_leak_pj"], pc.PAPER_NS, corr)
     return out
 
 
@@ -139,7 +143,8 @@ def report(tech: str) -> dict:
     pts = json.loads(POINTS.read_text())
     cfg = json.loads(GROUPS.read_text())
     res = results(tech)
-    out: dict = {"tech": tech, "t_clk_ns": T_CLK_NS, "configs": {}, "runs": {}}
+    corr = pc.correction(tech)["k"][pc.key(pc.PAPER_NS)]
+    out: dict = {"tech": tech, "t_clk_ns": T_CLK_NS, "paper_ns": pc.PAPER_NS, "paper_k": corr, "configs": {}, "runs": {}}
     syn = {r["point"]: r for r in read_csv(res / "synth_dc.csv")}
     for c in pts["configs"]:
         z = res / "reports" / f"{c['config']}.zip"
@@ -165,7 +170,7 @@ def report(tech: str) -> dict:
             n = f"{win['mark']}_{win['kind']}"
             pt = leakage(arc.read_text(rz, f"{n}/power.rpt"), arc.read_text(rz, f"{n}/units.rpt"))
             leak = lstp_leakage(pt, srams[r["config"]], table)
-        out["runs"][r["run"]] = run_row(r, pts["kernels"][r["kernel"]], area, win, leak)
+        out["runs"][r["run"]] = run_row(r, pts["kernels"][r["kernel"]], area, win, leak, corr)
     return out
 
 

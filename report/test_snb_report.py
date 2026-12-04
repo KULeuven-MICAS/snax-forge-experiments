@@ -106,6 +106,17 @@ def test_committed_gemmx():
     assert sr.config_groups(CFG, {})["groups"] == CFG["groups"]           # the Snitch-only configs: groups.json's
 
 
+def test_energy_at_the_paper_clock():
+    # E_paper: the run's dynamic energy and its leakage at 2.5 ns, both on the core and the rest's factors
+    r = {"config": "c", "kernel": "dot", "type": "int64", "sizes": "N=8", "workers": "1", "n_op": "16", "rtl_run": "100",
+         "rtl_dma_in": "1", "rtl_dma_out": "1", "gls_run": ""}
+    win = {"cycles": "100", "e_win_pj": "1000", "p_dyn_uw": "1000", "e_macro_pj": "0", "ann_pct": "100"}
+    leak = {"p_leak_uw": 2000.0, "p_leak_macro_uw": 0.0}
+    k = {"leak_design": 9.0, "leak_fixed": 1.1, "dyn_design": 9.0, "dyn_fixed": 1.05}
+    row = sr.run_row(r, {"n_op": "2*N"}, None, win, leak, k)
+    assert close(row["e_leak_pj"], 2000.0) and close(row["e_paper_pj"], 1.05 * 1000.0 + 0.25 * 1.1 * 2000.0)
+
+
 def test_leakage():
     lk = sr.leakage(POWER, UNITS)
     assert close(lk["p_leak_uw"], 93042.96) and close(lk["p_leak_macro_uw"], 79775.07)

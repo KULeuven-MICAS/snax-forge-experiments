@@ -26,6 +26,21 @@ def test_best_keeps_ties():
     assert tc.best([12, 10]) == [1]
 
 
+def test_total_at_the_paper_clock():
+    # the whole cluster at 2.5 ns: dynamic as is, leakage times 0.25, each side by its factor
+    e = {"cycles": 10, "dyn_nj": {k: 1.0 for k in tc.DYN}, "leak_nj": 8.0, "fixed_leak_nj": 4.0, "idle_nj": 2.0,
+         "fixed_nj": 6.0, "area_um2": {"datapath": 1.0}}
+    g = {"cycles": 10, "dyn_nj": {k: 1.0 for k in tc.DYN},
+         "background_nj": {"leak_design": 8.0, "leak_core": 1.0, "leak_rest": 3.0, "idle": 2.0}}
+    n = {"cycles": 10, "dyn_nj": {**{k: 1.0 for k in tc.DYN}, "core": 0.5, "rest": 1.5},
+         "leak_nj": {**{k: 8.0 / 6 for k in tc.DYN}, "core": 1.0, "rest": 3.0}, "area_um2": {"datapath": 1.0}}
+    m = tc.metrics(e, g, n)
+    for lv in tc.LEVELS:
+        assert abs(m[lv]["total_paper"] - (6.0 + 2.0 + 0.25 * (8.0 + 4.0))) < 1e-9, lv
+    k = {"leak_design": 2.0, "leak_fixed": 1.0, "dyn_design": 1.0, "dyn_fixed": 1.5}
+    assert abs(tc.metrics(e, g, n, k)["netlist"]["total_paper"] - (6.0 + 3.0 + 0.25 * (16.0 + 4.0))) < 1e-9
+
+
 def test_committed_points():
     if not (tc.FORGE / "paper" / "data" / "forms.csv").is_file():
         print("  (no snax-forge beside this repo: skipped)")

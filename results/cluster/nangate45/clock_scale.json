@@ -1,9 +1,11 @@
 {
  "tech": "nangate45",
  "base_ns": 10.0,
+ "paper_ns": 2.5,
  "clocks": [
   10.0,
   4.0,
+  2.5,
   2.0
  ],
  "snax_forge": "/home/claude/snax-forge",
@@ -22,12 +24,21 @@
     "dyn_design": 1.0012916232193925,
     "dyn_fixed": 1.0051695037976958
    },
+   "2.5": {
+    "leak_design": 1.149849056629667,
+    "leak_fixed": 1.0624914182552332,
+    "dyn_design": 1.0027220560400008,
+    "dyn_fixed": 1.0376251979500657
+   },
    "2": {
     "leak_design": 1.149849056629667,
     "leak_fixed": 1.0624914182552332,
     "dyn_design": 1.0027220560400008,
     "dyn_fixed": 1.0376251979500657
    }
+  },
+  "adopted": {
+   "2.5": "2"
   }
  },
  "netlist": {
@@ -87,6 +98,44 @@
      "leak_over_dyn_k": [
       0.21224492140510196,
       0.3155749394109824
+     ],
+     "design": {
+      "top": [
+       "atax_read_once"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "atax_read_once"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "atax_read_once"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "atax_read_once"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     }
+    },
+    "2.5": {
+     "leak_over_dyn": [
+      0.12885136072328204,
+      0.19158178242419385
+     ],
+     "leak_over_dyn_k": [
+      0.14775741161836414,
+      0.21969211753241974
      ],
      "design": {
       "top": [
@@ -214,6 +263,44 @@
      "leak_over_dyn_k": [
       0.2937086392317178,
       0.46604887676114487
+     ],
+     "design": {
+      "top": [
+       "bicg_two_pass_pipeline"
+      ],
+      "tau": 0.6666666666666666,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "bicg_two_pass_pipeline"
+      ],
+      "tau": 0.6666666666666666,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "bicg_two_pass_pipeline"
+      ],
+      "tau": 0.6666666666666666,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "bicg_two_pass_pipeline"
+      ],
+      "tau": 0.6666666666666666,
+      "discordant": []
+     }
+    },
+    "2.5": {
+     "leak_over_dyn": [
+      0.17830701234522292,
+      0.28293271535865916
+     ],
+     "leak_over_dyn_k": [
+      0.20446957230132976,
+      0.3244467535995301
      ],
      "design": {
       "top": [
@@ -383,6 +470,44 @@
       "discordant": []
      }
     },
+    "2.5": {
+     "leak_over_dyn": [
+      0.21656761653243997,
+      0.3313312497792898
+     ],
+     "leak_over_dyn_k": [
+      0.24834406310937637,
+      0.37994668881148735
+     ],
+     "design": {
+      "top": [
+       "gesummv_x_read_once"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "gesummv_x_read_once"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "gesummv_x_read_once"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "gesummv_x_read_once"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     }
+    },
     "2": {
      "leak_over_dyn": [
       0.17325409322595198,
@@ -429,124 +554,205 @@
     "img_stage_w8",
     "img_stage_w32",
     "img_chain_w8",
-    "img_chain_w32"
+    "img_chain_w32",
+    "img_stage_w16",
+    "img_chain_w16"
    ],
    "top_dynamic": [
-    "img_chain_w32"
+    "img_chain_w32",
+    "img_chain_w16"
    ],
    "clocks": {
     "10": {
      "leak_over_dyn": [
-      0.5877853677554337,
+      0.5699429583656707,
       2.7370865679121748
      ],
      "leak_over_dyn_k": [
-      0.5877853677554337,
+      0.5699429583656707,
       2.7370865679121748
      ],
      "design": {
       "top": [
-       "img_chain_w32"
+       "img_chain_w16"
       ],
-      "tau": 1.0,
+      "tau": 0.9523809523809523,
       "discordant": []
      },
      "design_k": {
       "top": [
-       "img_chain_w32"
+       "img_chain_w16"
       ],
-      "tau": 1.0,
+      "tau": 0.9523809523809523,
       "discordant": []
      },
      "total": {
       "top": [
        "img_chain_w32"
       ],
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.8571428571428571,
+      "discordant": [
+       [
+        "img_stage_w32",
+        "img_stage_w16"
+       ]
+      ]
      },
      "total_k": {
       "top": [
        "img_chain_w32"
       ],
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.8571428571428571,
+      "discordant": [
+       [
+        "img_stage_w32",
+        "img_stage_w16"
+       ]
+      ]
      }
     },
     "4": {
      "leak_over_dyn": [
-      0.23511414710217346,
+      0.22797718334626826,
       1.09483462716487
      ],
      "leak_over_dyn_k": [
-      0.24205110928211407,
+      0.23470357186118476,
       1.1271373469098949
      ],
      "design": {
       "top": [
-       "img_chain_w32"
+       "img_chain_w16"
       ],
-      "tau": 1.0,
+      "tau": 0.9523809523809523,
       "discordant": []
      },
      "design_k": {
       "top": [
-       "img_chain_w32"
+       "img_chain_w16"
       ],
-      "tau": 1.0,
+      "tau": 0.9523809523809523,
       "discordant": []
      },
      "total": {
       "top": [
        "img_chain_w32"
       ],
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.8571428571428571,
+      "discordant": [
+       [
+        "img_stage_w32",
+        "img_stage_w16"
+       ]
+      ]
      },
      "total_k": {
       "top": [
        "img_chain_w32"
       ],
-      "tau": 1.0,
+      "tau": 0.8571428571428571,
+      "discordant": [
+       [
+        "img_stage_w32",
+        "img_stage_w16"
+       ]
+      ]
+     }
+    },
+    "2.5": {
+     "leak_over_dyn": [
+      0.14248573959141766,
+      0.6842716419780437
+     ],
+     "leak_over_dyn_k": [
+      0.16339233017313443,
+      0.7846731776442537
+     ],
+     "design": {
+      "top": [
+       "img_chain_w16"
+      ],
+      "tau": 0.9523809523809523,
       "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "img_chain_w16"
+      ],
+      "tau": 0.9523809523809523,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "img_chain_w32"
+      ],
+      "tau": 0.8571428571428571,
+      "discordant": [
+       [
+        "img_stage_w32",
+        "img_stage_w16"
+       ]
+      ]
+     },
+     "total_k": {
+      "top": [
+       "img_chain_w32"
+      ],
+      "tau": 0.8571428571428571,
+      "discordant": [
+       [
+        "img_stage_w32",
+        "img_stage_w16"
+       ]
+      ]
      }
     },
     "2": {
      "leak_over_dyn": [
-      0.11755707355108673,
+      0.11398859167313413,
       0.547417313582435
      ],
      "leak_over_dyn_k": [
-      0.13480594079748567,
+      0.13071386413850755,
       0.6277385421154029
      ],
      "design": {
       "top": [
-       "img_chain_w32"
+       "img_chain_w16"
       ],
-      "tau": 1.0,
+      "tau": 0.9523809523809523,
       "discordant": []
      },
      "design_k": {
       "top": [
-       "img_chain_w32"
+       "img_chain_w16"
       ],
-      "tau": 1.0,
+      "tau": 0.9523809523809523,
       "discordant": []
      },
      "total": {
       "top": [
        "img_chain_w32"
       ],
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.8571428571428571,
+      "discordant": [
+       [
+        "img_stage_w32",
+        "img_stage_w16"
+       ]
+      ]
      },
      "total_k": {
       "top": [
        "img_chain_w32"
       ],
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.8571428571428571,
+      "discordant": [
+       [
+        "img_stage_w32",
+        "img_stage_w16"
+       ]
+      ]
      }
     }
    }
@@ -650,6 +856,44 @@
       "discordant": []
      }
     },
+    "2.5": {
+     "leak_over_dyn": [
+      0.09029512086189916,
+      0.23133184195054324
+     ],
+     "leak_over_dyn_k": [
+      0.10354390722325417,
+      0.26527460788657886
+     ],
+     "design": {
+      "top": [
+       "matmul_inner_512_tiled"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "matmul_inner_512_tiled"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "matmul_inner_512_tiled"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "matmul_inner_512_tiled"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     }
+    },
     "2": {
      "leak_over_dyn": [
       0.07223609668951932,
@@ -697,7 +941,9 @@
     "mlp_per_layer_w8",
     "mlp_per_layer_w32",
     "mlp_chain_w8",
-    "mlp_chain_w32"
+    "mlp_chain_w32",
+    "mlp_shared_w16",
+    "mlp_per_layer_w16"
    ],
    "top_dynamic": [
     "mlp_chain_w32"
@@ -716,7 +962,7 @@
       "top": [
        "mlp_shared_w32"
       ],
-      "tau": 0.8666666666666667,
+      "tau": 0.8214285714285714,
       "discordant": [
        [
         "mlp_shared_w32",
@@ -728,7 +974,7 @@
       "top": [
        "mlp_shared_w32"
       ],
-      "tau": 0.8666666666666667,
+      "tau": 0.8214285714285714,
       "discordant": [
        [
         "mlp_shared_w32",
@@ -741,7 +987,7 @@
        "mlp_shared_w32",
        "mlp_chain_w32"
       ],
-      "tau": 0.9333333333333333,
+      "tau": 0.8928571428571429,
       "discordant": []
      },
      "total_k": {
@@ -749,7 +995,7 @@
        "mlp_shared_w32",
        "mlp_chain_w32"
       ],
-      "tau": 0.9333333333333333,
+      "tau": 0.8928571428571429,
       "discordant": []
      }
     },
@@ -766,7 +1012,7 @@
       "top": [
        "mlp_shared_w32"
       ],
-      "tau": 0.8666666666666667,
+      "tau": 0.8571428571428571,
       "discordant": [
        [
         "mlp_shared_w32",
@@ -778,7 +1024,7 @@
       "top": [
        "mlp_shared_w32"
       ],
-      "tau": 0.8666666666666667,
+      "tau": 0.8571428571428571,
       "discordant": [
        [
         "mlp_shared_w32",
@@ -791,7 +1037,7 @@
        "mlp_shared_w32",
        "mlp_chain_w32"
       ],
-      "tau": 0.9333333333333333,
+      "tau": 0.8928571428571429,
       "discordant": []
      },
      "total_k": {
@@ -799,7 +1045,49 @@
        "mlp_shared_w32",
        "mlp_chain_w32"
       ],
-      "tau": 0.9333333333333333,
+      "tau": 0.8928571428571429,
+      "discordant": []
+     }
+    },
+    "2.5": {
+     "leak_over_dyn": [
+      0.14631251869414913,
+      0.27467362031279596
+     ],
+     "leak_over_dyn_k": [
+      0.16778060338872866,
+      0.3149758213607346
+     ],
+     "design": {
+      "top": [
+       "mlp_shared_w32",
+       "mlp_chain_w32"
+      ],
+      "tau": 0.8928571428571429,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "mlp_shared_w32",
+       "mlp_chain_w32"
+      ],
+      "tau": 0.8928571428571429,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "mlp_shared_w32",
+       "mlp_chain_w32"
+      ],
+      "tau": 0.8571428571428571,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "mlp_shared_w32",
+       "mlp_chain_w32"
+      ],
+      "tau": 0.8571428571428571,
       "discordant": []
      }
     },
@@ -817,7 +1105,7 @@
        "mlp_shared_w32",
        "mlp_chain_w32"
       ],
-      "tau": 0.9333333333333333,
+      "tau": 0.8928571428571429,
       "discordant": []
      },
      "design_k": {
@@ -825,7 +1113,7 @@
        "mlp_shared_w32",
        "mlp_chain_w32"
       ],
-      "tau": 0.9333333333333333,
+      "tau": 0.8928571428571429,
       "discordant": []
      },
      "total": {
@@ -833,7 +1121,7 @@
        "mlp_shared_w32",
        "mlp_chain_w32"
       ],
-      "tau": 0.8666666666666667,
+      "tau": 0.8571428571428571,
       "discordant": []
      },
      "total_k": {
@@ -841,7 +1129,7 @@
        "mlp_shared_w32",
        "mlp_chain_w32"
       ],
-      "tau": 0.8666666666666667,
+      "tau": 0.8571428571428571,
       "discordant": []
      }
     }
@@ -906,6 +1194,44 @@
      "leak_over_dyn_k": [
       0.1416009169316366,
       0.551031100051261
+     ],
+     "design": {
+      "top": [
+       "mvt_column_pipeline"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "mvt_column_pipeline"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "mvt_column_pipeline"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "mvt_column_pipeline"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     }
+    },
+    "2.5": {
+     "leak_over_dyn": [
+      0.08596422805086358,
+      0.33452440968863256
+     ],
+     "leak_over_dyn_k": [
+      0.0985775529048898,
+      0.38360837341023424
      ],
      "design": {
       "top": [
@@ -1129,6 +1455,64 @@
       ]
      }
     },
+    "2.5": {
+     "leak_over_dyn": [
+      0.12542989492033055,
+      0.6551029741799524
+     ],
+     "leak_over_dyn_k": [
+      0.14383392235020998,
+      0.7512246612296098
+     ],
+     "design": {
+      "top": [
+       "img_chain_w16",
+       "img_chain_w32"
+      ],
+      "tau": 0.9696969696969697,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "img_chain_w16",
+       "img_chain_w32"
+      ],
+      "tau": 0.9696969696969697,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "img_chain_w32"
+      ],
+      "tau": 0.9393939393939394,
+      "discordant": [
+       [
+        "img_stage_w16",
+        "img_chain_w4"
+       ],
+       [
+        "img_stage_w32",
+        "img_chain_w4"
+       ]
+      ]
+     },
+     "total_k": {
+      "top": [
+       "img_chain_w32"
+      ],
+      "tau": 0.9393939393939394,
+      "discordant": [
+       [
+        "img_stage_w16",
+        "img_chain_w4"
+       ],
+       [
+        "img_stage_w32",
+        "img_chain_w4"
+       ]
+      ]
+     }
+    },
     "2": {
      "leak_over_dyn": [
       0.10034391593626445,
@@ -1291,6 +1675,44 @@
       "discordant": []
      }
     },
+    "2.5": {
+     "leak_over_dyn": [
+      0.13893975289653512,
+      0.6135990677599799
+     ],
+     "leak_over_dyn_k": [
+      0.1593260493614462,
+      0.7036309862366389
+     ],
+     "design": {
+      "top": [
+       "mlp_chain_w32"
+      ],
+      "tau": 0.9485294117647058,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "mlp_chain_w32"
+      ],
+      "tau": 0.9485294117647058,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "mlp_chain_w32"
+      ],
+      "tau": 0.9411764705882353,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "mlp_chain_w32"
+      ],
+      "tau": 0.9411764705882353,
+      "discordant": []
+     }
+    },
     "2": {
      "leak_over_dyn": [
       0.1111518023172281,
@@ -1420,6 +1842,44 @@
       "discordant": []
      }
     },
+    "2.5": {
+     "leak_over_dyn": [
+      0.11870363801867963,
+      0.23528620105025636
+     ],
+     "leak_over_dyn_k": [
+      0.13612073791747065,
+      0.26980918060589953
+     ],
+     "design": {
+      "top": [
+       "atax_read_once"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "atax_read_once"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "atax_read_once"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "atax_read_once"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     }
+    },
     "2": {
      "leak_over_dyn": [
       0.09496291041494369,
@@ -1519,6 +1979,46 @@
      "leak_over_dyn_k": [
       0.19629221166976424,
       0.4712596995728485
+     ],
+     "design": {
+      "top": [
+       "bicg_two_pass_pipeline"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "bicg_two_pass_pipeline"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "bicg_two_pass_pipeline",
+       "bicg_read_once"
+      ],
+      "tau": 0.8333333333333334,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "bicg_two_pass_pipeline",
+       "bicg_read_once"
+      ],
+      "tau": 0.8333333333333334,
+      "discordant": []
+     }
+    },
+    "2.5": {
+     "leak_over_dyn": [
+      0.11916666088210884,
+      0.28609614374757414
+     ],
+     "leak_over_dyn_k": [
+      0.136651699014322,
+      0.3280743442432172
      ],
      "design": {
       "top": [
@@ -1683,6 +2183,44 @@
       "discordant": []
      }
     },
+    "2.5": {
+     "leak_over_dyn": [
+      0.16601189337454314,
+      0.3079376212701243
+     ],
+     "leak_over_dyn_k": [
+      0.19037042003433136,
+      0.3531205693396167
+     ],
+     "design": {
+      "top": [
+       "gesummv_x_read_once"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "gesummv_x_read_once"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "gesummv_x_read_once"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "gesummv_x_read_once"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     }
+    },
     "2": {
      "leak_over_dyn": [
       0.13280951469963453,
@@ -1814,6 +2352,44 @@
       "discordant": []
      }
     },
+    "2.5": {
+     "leak_over_dyn": [
+      0.10231272176795377,
+      0.3521816910290913
+     ],
+     "leak_over_dyn_k": [
+      0.11732482186609264,
+      0.4038564652614831
+     ],
+     "design": {
+      "top": [
+       "mvt_column_pipeline"
+      ],
+      "tau": 0.9,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "mvt_column_pipeline"
+      ],
+      "tau": 0.9,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "mvt_column_pipeline"
+      ],
+      "tau": 0.9,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "mvt_column_pipeline"
+      ],
+      "tau": 0.9,
+      "discordant": []
+     }
+    },
     "2": {
      "leak_over_dyn": [
       0.08185017741436301,
@@ -1912,6 +2488,44 @@
      "leak_over_dyn_k": [
       0.26813813162817135,
       0.59307674786244
+     ],
+     "design": {
+      "top": [
+       "gemm_inner_tiled"
+      ],
+      "tau": 0.9,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "gemm_inner_tiled"
+      ],
+      "tau": 0.9,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "gemm_inner_tiled"
+      ],
+      "tau": 0.9,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "gemm_inner_tiled"
+      ],
+      "tau": 0.9,
+      "discordant": []
+     }
+    },
+    "2.5": {
+     "leak_over_dyn": [
+      0.1627834621123607,
+      0.36004982107231376
+     ],
+     "leak_over_dyn_k": [
+      0.18666828880179953,
+      0.4128790671411789
      ],
      "design": {
       "top": [
@@ -2134,6 +2748,49 @@
         "matmul_inner_512"
        ]
       ]
+     }
+    },
+    "2.5": {
+     "leak_over_dyn": [
+      0.08264233207126179,
+      0.21162691681041473
+     ],
+     "leak_over_dyn_k": [
+      0.09476824310128194,
+      0.24267842637560683
+     ],
+     "design": {
+      "top": [
+       "matmul_inner_512_tiled"
+      ],
+      "tau": 0.9272727272727272,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "matmul_inner_512_tiled"
+      ],
+      "tau": 0.9090909090909091,
+      "discordant": [
+       [
+        "matmul_inner_256_tiled",
+        "matmul_inner_512"
+       ]
+      ]
+     },
+     "total": {
+      "top": [
+       "matmul_inner_512_tiled"
+      ],
+      "tau": 0.9272727272727272,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "matmul_inner_512_tiled"
+      ],
+      "tau": 0.9272727272727272,
+      "discordant": []
      }
     },
     "2": {
@@ -7584,6 +8241,1688 @@
        [
         "mvt_pipeline_contiguous_w4",
         "mvt_pipeline_padded_w16"
+       ],
+       [
+        "mvt_pipeline_contiguous_w32",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_pipeline_contiguous_w32",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_pipeline_contiguous_banks16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_pipeline_padded_w32",
+        "mvt_pipeline_padded_banks16"
+       ]
+      ]
+     }
+    },
+    "2.5": {
+     "leak_over_dyn": [
+      0.06402712876673511,
+      0.43934217900331873
+     ],
+     "leak_over_dyn_k": [
+      0.07342167569534311,
+      0.5038058024370771
+     ],
+     "design": {
+      "top": [
+       "mvt_pipeline_padded_w4"
+      ],
+      "tau": 0.5190476190476191,
+      "discordant": [
+       [
+        "mvt_contiguous_w4",
+        "mvt_contiguous_w16"
+       ],
+       [
+        "mvt_contiguous_w4",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_contiguous_w4",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_contiguous_w4",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_contiguous_w4",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_contiguous_w4",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_contiguous_w8",
+        "mvt_contiguous_w16"
+       ],
+       [
+        "mvt_contiguous_w8",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_contiguous_w8",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_contiguous_w8",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_contiguous_w8",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_contiguous_w8",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_contiguous_w16",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_contiguous_w16",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_contiguous_w16",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_contiguous_w32",
+        "mvt_contiguous_banks16"
+       ],
+       [
+        "mvt_contiguous_w32",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_contiguous_banks64",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_contiguous_banks64",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_contiguous_banks64",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_contiguous_w4"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_contiguous_w16"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_padded_w16"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_padded_banks64"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_pipeline_contiguous_w16"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_pipeline_padded_w16"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_contiguous_w4"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_contiguous_w8"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_contiguous_w16"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_padded_w8"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_padded_w16"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_padded_banks64"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_pipeline_contiguous_w16"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_pipeline_contiguous_banks64"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_pipeline_padded_w16"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_contiguous_w4"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_contiguous_w8"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_contiguous_w16"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_padded_w8"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_padded_w16"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_padded_banks64"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_pipeline_contiguous_w16"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_pipeline_padded_w16"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_contiguous_banks16"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_padded_banks16"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_contiguous_w16"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_padded_w16"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_padded_banks64"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_sequential_contiguous_w4",
+        "mvt_sequential_contiguous_w16"
+       ],
+       [
+        "mvt_sequential_contiguous_w4",
+        "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_sequential_contiguous_w4",
+        "mvt_sequential_padded_w16"
+       ],
+       [
+        "mvt_sequential_contiguous_w4",
+        "mvt_sequential_padded_banks64"
+       ],
+       [
+        "mvt_sequential_contiguous_w16",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_sequential_contiguous_w32",
+        "mvt_sequential_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w32",
+        "mvt_sequential_padded_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w32",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w32",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_banks16",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_sequential_contiguous_banks16",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_sequential_contiguous_banks16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_sequential_contiguous_banks64",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_sequential_contiguous_banks64",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w4",
+        "mvt_sequential_padded_w16"
+       ],
+       [
+        "mvt_sequential_padded_w4",
+        "mvt_sequential_padded_banks64"
+       ],
+       [
+        "mvt_sequential_padded_w8",
+        "mvt_pipeline_padded_w16"
+       ],
+       [
+        "mvt_sequential_padded_w32",
+        "mvt_sequential_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w32",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w32",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_banks16",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_sequential_padded_banks16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_pipeline_contiguous_w4",
+        "mvt_pipeline_contiguous_w8"
+       ],
+       [
+        "mvt_pipeline_contiguous_w4",
+        "mvt_pipeline_contiguous_w16"
+       ],
+       [
+        "mvt_pipeline_contiguous_w4",
+        "mvt_pipeline_contiguous_banks64"
+       ],
+       [
+        "mvt_pipeline_contiguous_w4",
+        "mvt_pipeline_padded_w16"
+       ],
+       [
+        "mvt_pipeline_contiguous_w4",
+        "mvt_pipeline_padded_banks64"
+       ],
+       [
+        "mvt_pipeline_contiguous_w32",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_pipeline_contiguous_w32",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_pipeline_contiguous_banks16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_pipeline_padded_w4",
+        "mvt_pipeline_padded_w8"
+       ],
+       [
+        "mvt_pipeline_padded_w32",
+        "mvt_pipeline_padded_banks16"
+       ]
+      ]
+     },
+     "design_k": {
+      "top": [
+       "mvt_pipeline_padded_w4"
+      ],
+      "tau": 0.4634920634920635,
+      "discordant": [
+       [
+        "mvt_contiguous_w4",
+        "mvt_contiguous_w16"
+       ],
+       [
+        "mvt_contiguous_w4",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_contiguous_w4",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_contiguous_w4",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_contiguous_w4",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_contiguous_w4",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_contiguous_w8",
+        "mvt_contiguous_w16"
+       ],
+       [
+        "mvt_contiguous_w8",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_contiguous_w8",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_contiguous_w8",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_contiguous_w8",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_contiguous_w8",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_contiguous_w16",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_contiguous_w16",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_contiguous_w16",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_contiguous_w16",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_contiguous_w16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_contiguous_w32",
+        "mvt_contiguous_banks16"
+       ],
+       [
+        "mvt_contiguous_w32",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_contiguous_banks16",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_contiguous_banks16",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_contiguous_banks64",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_contiguous_banks64",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_contiguous_banks64",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_contiguous_w4"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_contiguous_w8"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_contiguous_w16"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_padded_w8"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_padded_w16"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_padded_banks64"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_pipeline_contiguous_w16"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_pipeline_padded_w16"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_contiguous_w4"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_contiguous_w8"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_contiguous_w16"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_padded_w8"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_padded_w16"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_padded_banks64"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_pipeline_contiguous_w16"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_pipeline_contiguous_banks64"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_pipeline_padded_w16"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_pipeline_padded_banks64"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_contiguous_w4"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_contiguous_w8"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_contiguous_w16"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_padded_w8"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_padded_w16"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_padded_banks64"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_pipeline_contiguous_w16"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_pipeline_padded_w16"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_contiguous_banks16"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_padded_banks16"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_contiguous_w16"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_padded_w16"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_padded_banks64"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_sequential_contiguous_w4",
+        "mvt_sequential_contiguous_w16"
+       ],
+       [
+        "mvt_sequential_contiguous_w4",
+        "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_sequential_contiguous_w4",
+        "mvt_sequential_padded_w16"
+       ],
+       [
+        "mvt_sequential_contiguous_w4",
+        "mvt_sequential_padded_banks64"
+       ],
+       [
+        "mvt_sequential_contiguous_w4",
+        "mvt_pipeline_padded_w16"
+       ],
+       [
+        "mvt_sequential_contiguous_w16",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_sequential_contiguous_w16",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w16",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w32",
+        "mvt_sequential_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w32",
+        "mvt_sequential_padded_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w32",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w32",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_banks16",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_sequential_contiguous_banks16",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_sequential_contiguous_banks16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_sequential_contiguous_banks64",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_sequential_contiguous_banks64",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_banks64",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w4",
+        "mvt_sequential_padded_w16"
+       ],
+       [
+        "mvt_sequential_padded_w4",
+        "mvt_sequential_padded_banks64"
+       ],
+       [
+        "mvt_sequential_padded_w4",
+        "mvt_pipeline_contiguous_w16"
+       ],
+       [
+        "mvt_sequential_padded_w4",
+        "mvt_pipeline_padded_w16"
+       ],
+       [
+        "mvt_sequential_padded_w8",
+        "mvt_pipeline_contiguous_w16"
+       ],
+       [
+        "mvt_sequential_padded_w8",
+        "mvt_pipeline_padded_w16"
+       ],
+       [
+        "mvt_sequential_padded_w16",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w16",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w32",
+        "mvt_sequential_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w32",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w32",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_banks16",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_sequential_padded_banks16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_sequential_padded_banks64",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_padded_banks64",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_pipeline_contiguous_w4",
+        "mvt_pipeline_contiguous_w8"
+       ],
+       [
+        "mvt_pipeline_contiguous_w4",
+        "mvt_pipeline_contiguous_w16"
+       ],
+       [
+        "mvt_pipeline_contiguous_w4",
+        "mvt_pipeline_contiguous_banks64"
+       ],
+       [
+        "mvt_pipeline_contiguous_w4",
+        "mvt_pipeline_padded_w16"
+       ],
+       [
+        "mvt_pipeline_contiguous_w4",
+        "mvt_pipeline_padded_banks64"
+       ],
+       [
+        "mvt_pipeline_contiguous_w32",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_pipeline_contiguous_w32",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_pipeline_contiguous_banks16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_pipeline_padded_w4",
+        "mvt_pipeline_padded_w8"
+       ],
+       [
+        "mvt_pipeline_padded_w32",
+        "mvt_pipeline_padded_banks16"
+       ]
+      ]
+     },
+     "total": {
+      "top": [
+       "mvt_pipeline_padded_w8"
+      ],
+      "tau": 0.6126984126984127,
+      "discordant": [
+       [
+        "mvt_contiguous_w4",
+        "mvt_contiguous_w32"
+       ],
+       [
+        "mvt_contiguous_w4",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_contiguous_w8",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_contiguous_w16",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_contiguous_w32",
+        "mvt_contiguous_banks64"
+       ],
+       [
+        "mvt_contiguous_w32",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_contiguous_banks64",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_padded_w32"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_contiguous_w4"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_contiguous_w4"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_contiguous_w8"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_contiguous_w16"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_padded_w8"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_padded_w16"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_padded_banks64"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_contiguous_w4"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_contiguous_w8"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_contiguous_w16"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_padded_w8"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_padded_w16"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_padded_banks64"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_pipeline_contiguous_w4"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_contiguous_w4"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_padded_banks64"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_contiguous_w4"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_contiguous_w16"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_padded_w16"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_padded_banks64"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_sequential_contiguous_w4",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w4",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w32",
+        "mvt_sequential_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w32",
+        "mvt_sequential_padded_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w32",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w32",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_banks16",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_sequential_contiguous_banks16",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_sequential_contiguous_banks16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_sequential_contiguous_banks64",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_banks64",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w4",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w4",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w32",
+        "mvt_sequential_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w32",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w32",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_banks16",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_sequential_padded_banks16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_sequential_padded_banks64",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_padded_banks64",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_pipeline_contiguous_w32",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_pipeline_contiguous_w32",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_pipeline_contiguous_banks16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_pipeline_padded_w32",
+        "mvt_pipeline_padded_banks16"
+       ]
+      ]
+     },
+     "total_k": {
+      "top": [
+       "mvt_pipeline_padded_w8"
+      ],
+      "tau": 0.5873015873015873,
+      "discordant": [
+       [
+        "mvt_contiguous_w4",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_contiguous_w8",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_contiguous_w16",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_contiguous_w32",
+        "mvt_contiguous_banks64"
+       ],
+       [
+        "mvt_contiguous_w32",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_contiguous_banks64",
+        "mvt_padded_banks16"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_padded_w32"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_contiguous_w4"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_w4",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_contiguous_w4"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_contiguous_w8"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_contiguous_w16"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_padded_w8"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_padded_w16"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_sequential_padded_banks64"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w8",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_contiguous_w4"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_contiguous_w8"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_contiguous_w16"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_padded_w8"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_padded_w16"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_sequential_padded_banks64"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_pipeline_contiguous_w4"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_pipeline_contiguous_w16"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_pipeline_padded_w16"
+       ],
+       [
+        "mvt_padded_w16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_contiguous_w4"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_padded_banks64"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_sequential_contiguous_w4"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_contiguous_w4"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_contiguous_w16"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_padded_w16"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_sequential_padded_banks64"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_sequential_contiguous_w4",
+        "mvt_sequential_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w4",
+        "mvt_sequential_padded_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w4",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w4",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w16",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w32",
+        "mvt_sequential_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w32",
+        "mvt_sequential_padded_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w32",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_w32",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_banks16",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_sequential_contiguous_banks16",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_sequential_contiguous_banks16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_sequential_contiguous_banks64",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_banks64",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w4",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w4",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w32",
+        "mvt_sequential_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w32",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w32",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_banks16",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_sequential_padded_banks16",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_sequential_padded_banks64",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_sequential_padded_banks64",
+        "mvt_pipeline_padded_banks16"
        ],
        [
         "mvt_pipeline_contiguous_w32",
