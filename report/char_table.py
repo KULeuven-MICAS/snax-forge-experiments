@@ -40,7 +40,14 @@ W0 = {"SimdLanes": 1, "Mac": 8, "TreeAccumulate": 8, "SerialAccumulate": 8,
 PAIRS = [(i, o) for i in (8, 16, 32, 64) for o in (8, 16, 32, 64) if o >= i]
 SCALARS = ("k", "k1", "k2")     # SimdLanes' scalar slots, each baked (k, k1, k2) or from its CSR (kCsr, ...; X99)
 E2E1_OPS = ("requant", "axpbypcz", "threshold")      # SimdLanes' ops keyed at their own types and slots (X116)
-SLOTS = ("k", "k1", "k2", "k3", "d", "lo", "hi")     # every slot an op column names, X99's and X116's
+E2E3_OPS = ("iexp", "recip", "qmul", "rqadd")         # and E2E3's (X132)
+SLOTS = ("k", "k1", "k2", "k3", "d", "lo", "hi")     # every slot an op column names, X99's, X116's and X132's
+# The params blocks.json gained with a default after the first table (X132): a point writes them out, char.json keys an
+# entry without them where they are at the default (snax-forge's lookup leaves them out there); char_export checks
+# them against blocks.json at the points' commit
+LATER_DEFAULTS = {"SimdLanes": {"narrowMul": False, "stages": 0, "dCsr": False, "loCsr": False, "hiCsr": False},
+                  "Mac": {"narrowMul": False}, "SerialAccumulate": {"op": "add"}}
+RECIP_STAGES = 8     # recip's depth exported (X132): the smallest that closes the paper's clock; its other depths check
 STREAM_WINDOW = ("LinkBuffer", "HaloLink")           # the blocks measured in one stream window
 WIRES = ("HaloLink",)       # no char.json entry: its taps are wires, priced by its flops alone (X116)
 
@@ -101,8 +108,20 @@ def scalar(params: dict) -> bool:
 
 
 def e2e1(params: dict) -> bool:
-    """A SimdLanes form of X116: requant, axpbypcz or threshold, keyed at its own types and slots."""
-    return params.get("op") in E2E1_OPS
+    """A SimdLanes form of X116 or X132 (requant, axpbypcz, threshold; iexp, recip, qmul, rqadd), keyed at its own
+    types and slots."""
+    return params.get("op") in E2E1_OPS + E2E3_OPS
+
+
+def other_depth(params: dict) -> bool:
+    """recip at another depth than RECIP_STAGES: a check of the depth, with no entry to price it by a rule (X132)."""
+    return params.get("op") == "recip" and params.get("stages", 0) != RECIP_STAGES
+
+
+def at_default(datapath: str, params: dict) -> dict:
+    """params without those at a LATER_DEFAULTS value (stages 0, narrowMul false, ...): the block as an entry keys it."""
+    later = LATER_DEFAULTS.get(datapath, {})
+    return {k: v for k, v in params.items() if not (k in later and v == later[k])}
 
 
 def scalar_label(params: dict) -> str:
@@ -113,11 +132,12 @@ def scalar_label(params: dict) -> str:
 
 
 def op_label(params: dict) -> str:
-    """The op column: the op, and a scalar form's scalars in brackets (mul (k csr), axpby (k1 = 3)); an X116 form's
-    op type too (axpbypcz at u16 (k2 = 2, d = 4))."""
+    """The op column: the op, and a scalar form's scalars in brackets (mul (k csr), axpby (k1 = 3)); an X116 or X132
+    form's op type too (axpbypcz at u16 (k2 = 2, d = 4)), and its stages (recip at i32 (k = 8388608, S = 4))."""
     op = str(params.get("op", "-"))
     if e2e1(params):
-        return f"{op} at {type_tag(params['opType'])} ({scalar_label(params)})"
+        st = f", S = {params['stages']}" if params.get("stages") else ""
+        return f"{op} at {type_tag(params['opType'])} ({scalar_label(params)}{st})"
     return f"{op} ({scalar_label(params)})" if scalar(params) else op
 
 
@@ -138,7 +158,7 @@ def pair_key(params: dict) -> tuple[tuple[int, ...], int]:
 
 
 def pair_label(params: dict) -> str:
-    """The in column: i8, or i8xi32 for a mixed pair; an X116 form's own input type (u8)."""
+    """The in column: i8, or i8xi32 for a mixed pair; an X116 or X132 form's own input types (u8, i32xi8)."""
     if e2e1(params):
         return "x".join(dict.fromkeys(type_tag(t) for t in params["inTypes"]))
     return "x".join(f"i{w}" for w in in_widths(params))
@@ -162,8 +182,14 @@ def table_points() -> list[dict]:
 
 def check_only(datapath: str, params: dict) -> bool:
     """A narrow point measured to check a rule, not a char.json point: a narrow LinkBuffer (its comb scales with
-    its dtype's width), or a narrow point of a block at other lanes than the pair's measured W0."""
+    its dtype's width), or a narrow point of a block at other lanes than the pair's measured W0; recip at another
+    depth than RECIP_STAGES (X132). A fold at max is exported at every lanes it has (W = 8 and 32: no int64 max to take
+    a slope from, X132)."""
     if is64(params) or datapath in STREAM_BLOCKS:
+        return False
+    if datapath == "SimdLanes" and other_depth(params):
+        return True
+    if datapath in FOLDS and params.get("op") == "max":
         return False
     return datapath == "LinkBuffer" or params.get("lanes") != W0[datapath]
 
@@ -222,7 +248,8 @@ def load(tech: str, points: list[dict], gate: str = "1") -> dict:
         bad = [r for r in rows if not r["status"].startswith("ok")]
         if bad:
             fail(f"{tech}: {name}: status {bad[0]['status']}")
-        out[name] = {"datapath": p["datapath"], "params": p["params"], "synth": synth[name], "windows": power[name]}
+        out[name] = {"datapath": p["datapath"], "params": p["params"], "synth": synth[name], "windows": power[name],
+                     "group": p.get("group")}
     for g in {group(v) for v in out.values()}:
         commits = {r["snax_forge_commit"] for v in out.values() if group(v) == g
                    for r in [v["synth"], *v["windows"].values()]}
@@ -234,11 +261,15 @@ def load(tech: str, points: list[dict], gate: str = "1") -> dict:
 MIXED = "the mixed pairs"   # X98's points, measured at their own snax-forge commit beside their blocks'
 SCALAR = "the scalar forms"     # X99's SimdLanes points, the same
 E2E1 = "the E2E1 forms"         # X116's SimdLanes forms and the halo link, the same
+E2E3 = "the E2E3 forms"         # X132's points (char/points.json's group e2e3), the same
 
 
 def group(v: dict) -> str:
     """The points one snax-forge commit covers: a block, the mixed pairs (X98) of every block, SimdLanes' scalar
-    forms (X99), or SimdLanes' E2E1 forms with the halo link (X116)."""
+    forms (X99), SimdLanes' E2E1 forms with the halo link (X116), or the points char/points.json puts in group e2e3
+    (X132: SimdLanes' encoder forms, the folds at max, a fold and a Mac at the encoder's types)."""
+    if v.get("group") == "e2e3":
+        return E2E3
     if e2e1(v["params"]) or v["datapath"] == "HaloLink":
         return E2E1
     return MIXED if mixed(v["params"]) else SCALAR if scalar(v["params"]) else v["datapath"]
@@ -247,7 +278,7 @@ def group(v: dict) -> str:
 def source_key(v: dict) -> str:
     """char.json's source.snax_forge_<key> for a point at another commit than the first row's: mixed, scalar, e2e1
     or the block."""
-    return {MIXED: "mixed", SCALAR: "scalar", E2E1: "e2e1"}.get(group(v), v["datapath"])
+    return {MIXED: "mixed", SCALAR: "scalar", E2E1: "e2e1", E2E3: "e2e3"}.get(group(v), v["datapath"])
 
 
 def block_commits(d: dict) -> dict:
@@ -510,7 +541,7 @@ def types_section(D: dict, J: dict) -> list[str]:
             slopes.append(f"{dp} {(a32 - a8) / (hi - lo):.2f} µm² and {(e32 - e8) / (hi - lo):.4f} pJ a lane")
         rows = []
         for p in sorted(x for x, v in d.items() if check_only(v["datapath"], v["params"])
-                        and v["datapath"] not in WIRES):
+                        and v["datapath"] not in WIRES and not other_depth(v["params"])):
             v = d[p]
             a, en = comb(p, window_of(v["datapath"]))
             ma, me = (ce.comb_at(j, v["datapath"], v["params"], c) for c in ("comb_um2", "e_comb_pj"))
@@ -518,7 +549,8 @@ def types_section(D: dict, J: dict) -> list[str]:
                          f"{en / me:.3f}"])
         checks = table(["point", "rule", "comb µm²", "rule µm²", "ratio", "e_comb pJ", "rule pJ", "ratio"], rows)
         bits = {p: 1000 * e(d, p, "busy", "e_bit_pj") for p, v in d.items()
-                if v["datapath"] in REGISTERED and not is64(v["params"]) and not check_only(v["datapath"], v["params"])}
+                if v["datapath"] in REGISTERED and not is64(v["params"]) and not check_only(v["datapath"], v["params"])
+                and v["params"].get("op") != "max"}     # a running max's register barely changes (X132's section)
         same = [x for p, x in bits.items() if pair(d[p]["params"])[0] == pair(d[p]["params"])[1]]
         wider = [x for p, x in bits.items() if pair(d[p]["params"])[0] < pair(d[p]["params"])[1]]
         out += [f"**{t}: what SimdLanes computes at each pair** (W = 1). DC removes the logic on an input's copied sign "
@@ -544,11 +576,12 @@ def mixed_rows(d: dict) -> list[tuple[str, str, str]]:
     mixed one's with inTypes [a, a] and [b, b]."""
     out = []
     for p, v in d.items():
-        if not mixed(v["params"]):
+        if not mixed(v["params"]) or e2e1(v["params"]):     # an X132 form's mixed inputs (rqadd's) are its own
             continue
         a, b = v["params"]["inTypes"][:2]
+        mine = at_default(v["datapath"], v["params"])
         twin = lambda t: next((q for q, u in d.items() if u["datapath"] == v["datapath"]  # noqa: E731
-                               and u["params"] == {**v["params"], "inTypes": [t, t]}), None)
+                               and at_default(u["datapath"], u["params"]) == {**mine, "inTypes": [t, t]}), None)
         lo, hi = twin(a), twin(b)
         if lo is None or hi is None:
             fail(f"{p}: no point at {a} x {a} or {b} x {b} beside it")
@@ -647,7 +680,7 @@ def e2e1_section(D: dict) -> list[str]:
         val = lambda q: (float(d[q]["synth"]["comb_area_um2"]), e(d, q, "busy"),  # noqa: E731
                          float(d[q]["synth"]["leak_comb_uw"]))
         rows, copies_ = [], []
-        for p in [q for q, v in d.items() if e2e1(v["params"]) and v["params"]["lanes"] == 1]:
+        for p in [q for q, v in d.items() if group(v) == E2E1 and e2e1(v["params"]) and v["params"]["lanes"] == 1]:
             v = d[p]["params"]
             w = pair(v)[0]
             add, mul = point_name("lanes", "add", 1, w, w), point_name("lanes", "mul", 1, w, w)
@@ -670,6 +703,68 @@ def e2e1_section(D: dict) -> list[str]:
                 f"**{t}: each W = 8 point against 8 x its W = 1 point** (the copy rule, `copy` over lanes):", "",
                 table(["point", "comb µm²", "8 x W1", "ratio", "e/fire pJ", "8 x W1", "ratio", "leak µW", "8 x W1",
                        "ratio"], copies_), ""]
+    return out
+
+
+# ---------------------------------------------------------------- E2E3's forms (X132)
+def e2e3_section(D: dict) -> list[str]:
+    """X132's SimdLanes forms at W = 1 beside the plain add and mul at i32, their W = 8 points against 8 x W = 1 (the
+    copy rule), recip at each depth, and the folds at max beside add at their types."""
+    out = []
+    for t in TECHS:
+        d = D[t]
+        syn = lambda q, c: float(d[q]["synth"][c])  # noqa: E731
+        mine = [q for q, v in d.items() if group(v) == E2E3]
+        forms = sorted((q for q in mine if d[q]["datapath"] == "SimdLanes" and d[q]["params"]["lanes"] == 1),
+                       key=lambda q: (d[q]["params"]["op"], d[q]["params"].get("stages", 0)))
+        add, mul = point_name("lanes", "add", 1, 32, 32), point_name("lanes", "mul", 1, 32, 32)
+        rows, copies_ = [], []
+        for p in forms:
+            v = d[p]["params"]
+            c, ec, en, lk = syn(p, "comb_area_um2"), e(d, p, "busy", "e_comb_pj"), e(d, p, "busy"), syn(p, "leak_comb_uw")
+            rows.append([f"`{p}`", op_label(v), pair_label(v), out_label(v), f(c, 1), d[p]["synth"]["seq_cells"],
+                         f(ec), f(en), f(lk, 4), f(e(d, p, "idle")), f"{c / syn(add, 'comb_area_um2'):.2f}",
+                         f"{c / syn(mul, 'comb_area_um2'):.2f}", f"{ec / e(d, add, 'busy', 'e_comb_pj'):.2f}",
+                         f"{ec / e(d, mul, 'busy', 'e_comb_pj'):.2f}"])
+            q = at_lanes(d, p, 8)
+            if q is None:
+                continue
+            c8, ec8, en8, l8 = syn(q, "comb_area_um2"), e(d, q, "busy", "e_comb_pj"), e(d, q, "busy"), syn(q, "leak_comb_uw")
+            copies_.append([f"`{q}`", f(c8, 1), f"{c8 / (8 * c):.3f}", f(ec8), f"{ec8 / (8 * ec):.3f}", f(en8),
+                            f"{en8 / (8 * en):.3f}", f(l8, 4), f"{l8 / (8 * lk):.3f}"])
+        recips = [q for q in forms if d[q]["params"]["op"] == "recip"]
+        depth = [[d[q]["params"]["stages"], f"`{q}`", f(syn(q, "area_um2"), 1), f(syn(q, "comb_area_um2"), 1),
+                  f(syn(q, "seq_area_um2"), 1), d[q]["synth"]["seq_cells"], d[q]["synth"]["slack_ns"],
+                  f(e(d, q, "busy", "e_comb_pj")), f(e(d, q, "busy", "e_flop_pj")), f(e(d, q, "busy")),
+                  f(e(d, q, "idle")), "exported" if d[q]["params"]["stages"] == RECIP_STAGES else "check"]
+                 for q in recips]
+        folds = []
+        for q in sorted((q for q in mine if d[q]["datapath"] in FOLDS and d[q]["params"]["op"] == "max"),
+                        key=lambda q: (d[q]["datapath"], d[q]["params"]["lanes"])):
+            v = d[q]
+            twin = f"{'tree/add' if v['datapath'] == 'TreeAccumulate' else 'serial/sum'}_w8_i8_i8"
+            folds.append([f"`{q}`", v["params"]["lanes"], f(syn(q, "comb_area_um2"), 1), v["synth"]["seq_cells"],
+                          f(e(d, q, "busy", "e_comb_pj")), f(e(d, q, "busy")), f(e(d, q, "idle")),
+                          f(syn(q, "leak_comb_uw"), 4), f"`{twin}`", f(syn(twin, "comb_area_um2"), 1),
+                          f(e(d, twin, "busy", "e_comb_pj"))])
+        out += [f"**{t}: each E2E3 form at W = 1, then over the plain SimdLanes add and mul at i32** (e_comb the busy "
+                "window's comb energy a fire; e/fire its e_dyn, with recip's stage registers; leak the comb leakage; "
+                "in adds and in muls: comb and e_comb over the plain i32 add's and mul's):", "",
+                table(["point", "op", "in", "out", "comb µm²", "seq cells", "e_comb pJ", "e/fire pJ", "leak µW",
+                       "idle/cycle", "comb in adds", "comb in muls", "e_comb in adds", "e_comb in muls"], rows), "",
+                f"**{t}: each W = 8 point against 8 x its W = 1 point** (the copy rule, `copy` over lanes; ratio = "
+                "W = 8 / (8 x W = 1)):", "",
+                table(["point", "comb µm²", "ratio", "e_comb pJ", "ratio", "e/fire pJ", "ratio", "leak µW", "ratio"],
+                      copies_), "",
+                f"**{t}: recip at each depth S, at 10 ns** (seq cells count its clock gates; slack at the 10 ns clock; "
+                f"the depth exported is S = {RECIP_STAGES}, the others check, X132):", "",
+                table(["S", "point", "area µm²", "comb µm²", "seq µm²", "seq cells", "slack ns", "e_comb pJ",
+                       "e_flop pJ", "e_dyn pJ", "idle/cycle"
+                       , "char.json"], depth), "",
+                f"**{t}: the folds at max beside add at the same types** (W = 8; e_comb and e_dyn busy, pJ a fire; "
+                "char.json's slope from the max fold's own W = 8 and 32 points):", "",
+                table(["point", "W", "comb µm²", "seq cells", "e_comb pJ", "e_dyn pJ", "idle/cycle", "leak µW",
+                       "add at W = 8", "add comb µm²", "add e_comb pJ"], folds), ""]
     return out
 
 
@@ -793,11 +888,13 @@ def fires(t: str, point: str, w: int, config: str, units: list[dict], cat: dict)
 
 
 def narrow_designs() -> list[tuple[str, str, int]]:
-    """(label, forge point, W) of forge/points.json's narrow tier-done points (a types= set): T7's check."""
+    """(label, forge point, W) of forge/points.json's narrow tier-done points (a types= set) with a gated power row at
+    the reference task n<N>: T7's check (E7's narrow points run at n4096 only, X118)."""
+    at_n = {r["point"] for t in TECHS for r in read_csv(RES / "forge" / t / "power_pt.csv") if r["size"] == f"n{N}"}
     out = []
     for p in json.loads((ROOT / "forge" / "points.json").read_text()):
         types = [x.removeprefix("types=") for x in p.get("sets", []) if x.startswith("types=")]
-        if types and p["point"].startswith("done/"):
+        if types and p["point"].startswith("done/") and p["point"] in at_n:
             out.append((f"{p['recipe']} {types[0]}", p["point"], p["W"]))
     return out
 
@@ -942,6 +1039,16 @@ def main() -> int:
           "show the types as measured (u8, u16). The W = 8 points check the copy rule and are not exported. DC builds "
           "the threshold at W = 8 from full adders that leak less per µm² than W = 1's gates, so the rule prices it "
           "high (X116).", "", *e2e1_section(D)]
+    L += ["## E2E3 forms", "",
+          "The encoder's blocks (X132): SimdLanes' iexp (I-BERT's exp of a - b, k1 11, k2 21, k3 245 baked, its scores "
+          "drawn below their row max), recip (`2^23 // a`, a restoring divider over S stage registers that move on the pin "
+          "adv), qmul (`min(max(a b // 2^23, -128), 127)`), rqadd (`min(max(a // d + b, -128), 127)`, d from a CSR) and "
+          "requant with d and lo from CSRs (`min(max(a // d, lo), 127)`); the folds at max (a row's max m), the "
+          "TreeAccumulate sum of int16 into int32 at W = 32 (a check of the slope rule) and the Mac of int16 E and int8 "
+          "V. A d, lo or hi from a CSR is held a window from a generator of its own, d a power of two, lo inside the "
+          "output's range. Each SimdLanes form is its own char.json entry at W = 1 at its exact params, `copy` over "
+          "lanes; recip at the depth that closes the paper's clock (S = "
+          f"{RECIP_STAGES}). The W = 8 points check the copy rule and are not exported.", "", *e2e3_section(D)]
     designs, units, _ = model_syn2(D, J)
     n_designs, n_units, n_packers = model_syn2(D, J, narrow_designs())
     L += ["## Model", "",

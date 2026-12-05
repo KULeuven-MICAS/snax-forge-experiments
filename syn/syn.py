@@ -418,6 +418,8 @@ def char_extra(point: str) -> dict:
         form = "_".join(f"{n}csr" if params.get(f"{n}Csr") else f"{n}={params[n]}"   # and X116's k3, d, lo, hi
                         for n in ("k", "k1", "k2", "k3", "d", "lo", "hi")
                         if params.get(f"{n}Csr") or params.get(n) is not None)
+        if params.get("stages"):              # its stage registers (X132): s<S>
+            form = "_".join(x for x in (form, f"s{params['stages']}") if x)
     if pj.get("datapath") == "HaloLink":      # its taps (X116)
         form = f"t{params['taps']}"
     if pj.get("datapath") == "Mac":

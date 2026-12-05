@@ -1,10 +1,10 @@
-// sim/tb/char_lanes_seq.sv - CHAR1 sequencer of kind lanes (SimdLanes): no pins, data only, and its scalars.
+// sim/tb/char_lanes_seq.sv - CHAR1 sequencer of kind lanes (SimdLanes): data, its scalars and adv.
 // The windows (sim/sources/char.py schedule(), CYCLES = 128 each) after 4 settle slots, each after one lead-in
 // slot of its own kind (outside every window, char_seq_core.svh):
-//   busy    new a, b every cycle (lead-in: new data)
-//   idle    inputs held (lead-in: held)
-// A cycle with new data is a fire. The shared part (clock, reset, sampling, windows, dumping) is
-// char_seq_core.svh.
+//   busy    new a, b every cycle, adv high (lead-in: new data, adv high)
+//   idle    inputs held, adv low (lead-in: held, adv low)
+// A cycle with new data is a fire. adv moves a SimdLanes' stage registers (stages >= 1); left open by a block
+// without them. The shared part (clock, reset, sampling, windows, dumping) is char_seq_core.svh.
 //
 // Scalars (NK > 0: a SimdLanes reading k, or k1 and k2, from its CSRs, tb.json's scalars): `scal` holds a 64-bit
 // slot per scalar pin, a pin on its slot's low bits (not `k`: the core's sample count, PITFALLS Q17). +K_HEX=<file>
@@ -24,6 +24,7 @@ module char_lanes_seq #(
     output logic             rst  = 1'b1,
     output logic [64*NI-1:0] data = '0,
     output logic [64*(NK > 0 ? NK : 1)-1:0] scal = '0,
+    output logic             adv  = 1'b0,
     input  logic [64*NO-1:0] out
 );
 `include "char_seq_core.svh"
@@ -44,6 +45,7 @@ module char_lanes_seq #(
     task automatic slot(input string win, input bit nw, input int kw = -1);
         enter(win, nw);
         if (NK > 0 && kw >= 0) scal <= scal_lines[kw];
+        adv <= nw;
         if (nw) next_beat();
         sample();
     endtask

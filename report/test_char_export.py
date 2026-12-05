@@ -217,7 +217,7 @@ class TestCharExport(unittest.TestCase):
     def test_e2e1_forms_own_entries(self):
         """X116: requant, axpbypcz and threshold each one entry at W = 1 at its exact params and own types, copy over
         lanes, its W = 8 point not written; listed after X99's forms; source.snax_forge_e2e1; no HaloLink entry."""
-        forms = [q for q in self.points if ct.e2e1(q["params"])]
+        forms = [q for q in self.points if ct.e2e1(q["params"]) and q.get("group") != "e2e3"]
         self.assertEqual(len(forms), 10)
         ones = [q for q in forms if q["params"]["lanes"] == 1]
         self.assertEqual(len(ones), 5)
@@ -233,9 +233,52 @@ class TestCharExport(unittest.TestCase):
         self.assertEqual(ct.pair_label(gray), "u8")
         _, rows = ct.block_rows({TECH: self.d}, "lanes")
         names = [r[0].strip("`") for r in rows]
-        self.assertEqual(set(names[-len(forms):]), {q["point"] for q in forms})   # after X99's forms
+        exact = {q["point"] for q in self.points if q["datapath"] == "SimdLanes" and ct.e2e1(q["params"])}
+        self.assertEqual(set(names[-len(exact):]), exact)       # with X132's, after X99's forms
         self.assertNotIn("HaloLink", self.j["blocks"])
         self.assertEqual(self.j["source"]["snax_forge_e2e1"], self.d[ones[0]["point"]]["synth"]["snax_forge_commit"])
+
+    def test_e2e3_forms_own_entries(self):
+        """X132: each SimdLanes form one entry at W = 1 at its exact params less those at their default (stages 0,
+        narrowMul and the off pins), copy over lanes, recip at RECIP_STAGES alone; the folds at max each one entry at W
+        = 8 and 32 with the slope between them; the Mac of int16 x int8 at its own inTypes; source.snax_forge_e2e3."""
+        mine = [q for q in self.points if q.get("group") == "e2e3"]
+        self.assertEqual(len(mine), 20)
+        ones = [q for q in mine if q["datapath"] == "SimdLanes" and q["params"]["lanes"] == 1
+                and (q["params"]["op"] != "recip" or q["params"]["stages"] == ct.RECIP_STAGES)]
+        self.assertEqual(len(ones), 5)
+        for q in ones:
+            name = q["point"]
+            want = {k: v for k, v in ct.at_default("SimdLanes", q["params"]).items() if k != "lanes"}
+            self.assertNotIn("narrowMul", want)
+            x = [e for e in self.j["blocks"]["SimdLanes"] if e["params"] == want]
+            self.assertEqual(len(x), 1, name)
+            self.assertEqual((x[0]["lanes_rule"], [p["lanes"] for p in x[0]["points"]]), ("copy", [1]))
+            self.assertEqual(x[0]["points"][0]["e_comb_pj"], ct.e(self.d, name, "busy", "e_comb_pj"))
+            self.assertEqual(ct.group(self.d[name]), ct.E2E3)
+        recips = [e for e in self.j["blocks"]["SimdLanes"] if e["params"].get("op") == "recip"]
+        self.assertEqual([e["params"]["stages"] for e in recips], [ct.RECIP_STAGES])
+        for dp in ct.FOLDS:
+            x = [e for e in self.j["blocks"][dp] if e["params"].get("op") == "max"]
+            self.assertEqual(len(x), 1)
+            at = {p["lanes"]: p for p in x[0]["points"]}
+            self.assertEqual((x[0]["lanes_rule"], sorted(at)), ("slope", [8, 32]))
+            for c in ce.COMB:
+                self.assertAlmostEqual(x[0]["slope"][c], (at[32][c] - at[8][c]) / 24, places=5)
+            p8 = next(q["params"] for q in mine if q["datapath"] == dp and q["params"]["lanes"] == 8)
+            self.assertAlmostEqual(ce.comb_at(self.j, dp, {**p8, "lanes": 16}, "comb_um2"),
+                                   at[8]["comb_um2"] + 8 * x[0]["slope"]["comb_um2"], places=4)
+        mac = next(q for q in mine if q["datapath"] == "Mac")
+        x, _ = ce.entry_of(self.j, "Mac", mac["params"])
+        self.assertEqual(x["params"]["inTypes"], ["int16", "int8"])
+        self.assertNotIn("narrowMul", x["params"])
+        self.assertEqual(self.j["source"]["snax_forge_e2e3"], self.d[ones[0]["point"]]["synth"]["snax_forge_commit"])
+
+    def test_simd_stage_bits(self):
+        """A SimdLanes' flops (blocks.json's): S lanes outputs, recip's per-lane boundaries inside its divider."""
+        rc = {"inTypes": ["int32"], "opType": "int32", "outType": "int32", "lanes": 1, "op": "recip"}
+        self.assertEqual([ce.n_bits("SimdLanes", {**rc, "stages": s}) for s in (0, 1, 2, 4, 8)], [0, 32, 113, 275, 599])
+        self.assertEqual(ce.n_bits("SimdLanes", {**rc, "op": "requant", "outType": "int8", "lanes": 8, "stages": 2}), 128)
 
     def test_slicer_bits(self):
         """64 + ceil(log2 d_in) + 1 flops (word, counter, full), 64 / d_in + ceil(log2 d_in) loading a pop (X94), one

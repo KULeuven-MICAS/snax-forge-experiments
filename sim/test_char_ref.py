@@ -1,4 +1,4 @@
-"""sim/test_char_ref.py - SimdLanes' scalar forms (X99) in sim/ref.py, sim/sources/char.py and sim/pwr.py's char
+"""sim/test_char_ref.py - SimdLanes' scalar forms (X99), E2E1's (X116) and E2E3's (X132) and the folds at max in sim/ref.py, sim/sources/char.py and sim/pwr.py's char
 stimulus, without Questa or snax-forge.
 
     pixi run python sim/test_char_ref.py
@@ -178,6 +178,100 @@ def test_halo_schedule() -> None:
     assert [s["window"] for s in slots[cs.SETTLE:cs.SETTLE + 3]] == [None, None, "stream"]
     assert sum(1 for s in slots if s["window"] == "stream" and s["fire"] and s["pins"]["load"]) == cs.CYCLES
     assert len(slots) == cs.SETTLE + 2 + cs.CYCLES
+
+
+def e2e3(ins: list[str], t: str, out: str, op: str, **slots) -> dict:
+    """An X132 form's params: every slot and pin written out, as char/points.json has them."""
+    return {**e2e1(ins, t, out, op), "narrowMul": False, "stages": 0, "dCsr": False, "loCsr": False, "hiCsr": False,
+            **slots}
+
+
+IEXP = dict(k1=11, k2=21, k3=245)
+RECIP = dict(k=2**23)
+
+
+def test_e2e3_forms_by_hand() -> None:
+    """The run note's spot checks (X132): iexp at (16, 16) and (37, 48), recip of 686, 1027, 21952, 0 and -3, qmul,
+    rqadd at a pin's d."""
+    ie = e2e3(["int8", "int8"], "int32", "int16", "iexp", **IEXP)
+    assert [one(ie, [a, b], {}) for a, b in ((16, 16), (37, 48))] == [686, 343]
+    assert one(ie, [bits(-128, 8), 127], {}) == 0                     # z = 255 // 11 = 23: 686 >> 23
+    rc = e2e3(["int32"], "int32", "int32", "recip", **RECIP)
+    got = [one(rc, [bits(a, 32)], {}) for a in (686, 1027, 21952, 0, -3)]
+    assert got == [12228, 8168, 382, 0, bits(-2796203, 32)]
+    qm = e2e3(["int32", "int32"], "int32", "int8", "qmul", d=2**23, lo=-128, hi=127)
+    assert one(qm, [16490, 8168], {}) == 16
+    ra = e2e3(["int32", "int8"], "int32", "int8", "rqadd", dCsr=True, lo=-128, hi=127)
+    assert one(ra, [bits(-300000, 32), 5], {"d": 1024}) == bits(-128, 8)
+    assert one(ra, [bits(-300000, 32), 5], {"d": 2**20}) == bits(4, 8)          # -1 + 5
+    rq = e2e3(["int32"], "int32", "int8", "requant", dCsr=True, loCsr=True, hi=127)
+    assert one(rq, [bits(-5000, 32)], {"d": 16, "lo": bits(-100, 32)}) == bits(-100, 8)
+    assert one(rq, [bits(-5000, 32)], {"d": 64, "lo": bits(-100, 32)}) == bits(-79, 8)   # -78.1 floors to -79
+
+
+def test_stages_delay_by_adv() -> None:
+    """At stages S the output is the result of the inputs S advances back, 0 before; adv low holds it (recip's
+    registers inside its divider give the same)."""
+    rc = e2e3(["int32"], "int32", "int32", "recip", stages=2, **RECIP)
+    sl = lambda adv, new=True: {"window": "busy", "new": new, "fire": new, "pins": {"adv": adv}}  # noqa: E731
+    got = char_ref("SimdLanes", rc, [sl(1), sl(1), sl(1), sl(0, False), sl(1, False), sl(1, False)], [[686], [1027], [21952]])
+    assert [x[0] for x in got] == [0, 0, 12228, 8168, 8168, 382]
+    assert cs.pin_bits("SimdLanes", rc) == {"adv": 1} and cs.pin_bits("SimdLanes", {**rc, "stages": 0}) == {"adv": 0}
+    tb = {"kind": "lanes", "W": 1, "depth": ""}
+    slots = cs.schedule(tb)
+    assert all(s["pins"]["adv"] == int(s["fire"]) for s in slots[cs.SETTLE:])
+    assert all(s["pins"]["adv"] == 0 for s in slots[:cs.SETTLE])
+
+
+def _lanes_tb(p: dict) -> dict:
+    w, pb = p["lanes"], cs.port_bits("SimdLanes", p)
+    return {"kind": "lanes", "W": w, "depth": "", "datapath": "SimdLanes", "params": p,
+            "data_in": [{"port": f"io_{b}_{i}", "bits": pb[b]} for b in ("a", "b") if b in pb for i in range(w)],
+            "outs": [{"port": f"io_out_{i}", "bits": pb["out"]} for i in range(w)],
+            **({"scalars": {n: {"port": f"io_{n}", "bits": b} for n, b in cs.scalar_bits("SimdLanes", p).items()}}
+               if cs.scalar_bits("SimdLanes", p) else {}),
+            "windows": [{"name": "busy"}, {"name": "idle"}]}
+
+
+def test_iexp_in_its_domain() -> None:
+    """iexp's beats: b >= a in every lane (b a row's max), the same values as drawn, the reference on them."""
+    tb = _lanes_tb(e2e3(["int8", "int8"], "int32", "int16", "iexp", lanes=8, **IEXP))
+    st = pwr.char_stimulus(tb, cs.schedule(tb), 0)
+    v = lambda x: x - 256 if x >> 7 else x  # noqa: E731
+    assert all(v(b[i]) <= v(b[8 + i]) for b in st["beats"] for i in range(8))
+    plain = _lanes_tb(e2e3(["int8", "int8"], "int32", "int16", "add", lanes=8))
+    raw = pwr.char_stimulus(plain, cs.schedule(plain), 0)["beats"]
+    assert all(sorted(x[i::8]) == sorted(y[i::8]) for x, y in zip(st["beats"], raw) for i in range(8))
+
+
+def test_clamp_slots_held_same_at_every_w() -> None:
+    """d, lo from their pins (X132): one value a window, d a power of two below the sign bit, lo in out's range at
+    most hi, the same at W = 1 and W = 8; the pins in the scalars and the reference sees them."""
+    got = {}
+    for w in (1, 8):
+        p = e2e3(["int32"], "int32", "int8", "requant", dCsr=True, loCsr=True, hi=127, lanes=w)
+        assert cs.scalar_bits("SimdLanes", p) == {"d": 32, "lo": 32}
+        st = pwr.char_stimulus(_lanes_tb(p), cs.schedule(_lanes_tb(p)), 0)
+        got[w] = st["ks"]
+        for v in st["ks"].values():
+            assert v["d"] & (v["d"] - 1) == 0 and 1 <= v["d"] <= 2**30
+            assert -128 <= (v["lo"] - 2**32 if v["lo"] >> 31 else v["lo"]) <= 127
+    assert got[1] == got[8] and got[1]["busy"] != got[1]["idle"]
+
+
+def test_folds_at_max() -> None:
+    """A fold at max keeps the larger by out's signedness: the tree's beat and register, the serial's lane by lane from
+    out's least value on a restart."""
+    fire = lambda first: {"window": "busy", "new": True, "fire": True, "pins": {"fire": 1, "first": first}}  # noqa: E731
+    tm = {"inType": "int8", "outType": "int8", "lanes": 2, "op": "max", "seed": False}
+    got = char_ref("TreeAccumulate", tm, [fire(1), fire(0), fire(1), fire(0)],
+                   [[bits(-5, 8), bits(-9, 8)], [bits(-7, 8), bits(-6, 8)], [bits(-100, 8), bits(-128, 8)], [3, 1]])
+    assert got == [[0], [bits(-5, 8)], [bits(-5, 8)], [bits(-100, 8)]]
+    rd = lambda lane, first: {"window": "busy", "new": lane == 0, "fire": True, "pins": {"read": 1, "lane": lane, "first": first}}  # noqa: E731
+    sm = {"inType": "int8", "outType": "int8", "lanes": 2, "seed": False, "op": "max"}
+    got = char_ref("SerialAccumulate", sm, [rd(0, 1), rd(1, 0), rd(0, 1), rd(1, 0), rd(0, 0)],
+                   [[bits(-128, 8), bits(-128, 8)], [bits(-3, 8), 7], [1, 2]])
+    assert got == [[0], [bits(-128, 8)], [bits(-128, 8)], [bits(-3, 8)], [7]]
 
 
 if __name__ == "__main__":
