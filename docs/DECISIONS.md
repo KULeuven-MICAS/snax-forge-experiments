@@ -6,7 +6,7 @@ Rules:
 
 - An entry is a choice someone may want to reverse: what was decided, why, and where the detail lives. A change is written into the entry, not chained after it.
 - Entries merged into one keep all their numbers in its heading, so a cite of any of them still finds it. A number is never changed or reused; a removed entry's text is in git history.
-- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X129**.
+- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X133**.
 
 Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26, X27, X35 and X43 under "Retired" at the end.
 
@@ -55,7 +55,7 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Decided:** 10 ns on every point; `fmax_mhz` = 1000 / (`clock_ns` − `slack_ns`) is a lower bound.
 - **Why:** one clock makes area and energy per cycle comparable; DC never upsizes for speed at 10 ns.
 - **Where:** `syn/scripts/constraints.sdc`; `results/hls/runs/2026-10-27_done.md`.
-- Amended by X126: a cluster point may name another clock, for CLK1's test of how far a faster clock moves the costs.
+- Amended by X126: a cluster point may name another clock, for CLK1's test of how far a faster clock moves the costs. Amended by X132: recip's pipeline depth is chosen from a timing-only run at 2.5 ns, its char entry still at 10 ns.
 
 ### X3 — No wire load; drive and load
 
@@ -209,7 +209,7 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 
 ### X29 — The block grid
 
-- **Decided:** 27 int64 points: SimdLanes add, mul and the accumulating Mac at W = 1, 8, 32; TreeAccumulate W = 1–32; SerialAccumulate W = 2–32; LinkBuffer D = 1–16 (W = 1), D = 1 at W = 8, 32; beside them X89, X94, X97, X98, X99, X116.
+- **Decided:** 27 int64 points: SimdLanes add, mul and the accumulating Mac at W = 1, 8, 32; TreeAccumulate W = 1–32; SerialAccumulate W = 2–32; LinkBuffer D = 1–16 (W = 1), D = 1 at W = 8, 32; beside them X89, X94, X97, X98, X99, X116, X132.
 - **Why:** the forms forge uses, enough for a first-order model.
 - **Where:** `char/points.json`.
 
@@ -290,6 +290,12 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Decided:** a SimdLanes threshold reading k from its CSR holds one value a window uniform over a's range above its least value (1 to 255 for uint8), from a generator of its own (`default_rng([seed, 1])`, `sim/pwr.py`'s `threshold_k`), not X99's full-width value drawn after the data; every other scalar as X99.
 - **Why:** a full-width int16 k lies outside 1 to 256 in 99.6 % of draws, and then every lane's output is constant (k `0xb804` at W = 1 and `0xb1c6` at W = 8 gave 255 through busy); drawn after the data, W = 1 and W = 8 also held different values, and the W = 8 point came out at 0.62 of its copy rule. Inside the range both hold k = 134 in busy and 227 in idle, the output takes 0 and 255, and W = 8 lands at 0.917.
 - **Where:** `sim/pwr.py` (`threshold_k`); `power.md`, "Char"; `results/char/runs/2026-11-27_e2e1_a5.md`.
+
+### X132 — The encoder's block forms and recip's depth
+
+- **Decided:** the blocks E2E3's encoder adds, measured alone at snax-forge `a55c0e4` (`source.snax_forge_e2e3`; `char/points.json`'s `group` `e2e3`, one commit group in `char_table`), gated, at X2's 10 ns. SimdLanes forms, each its own `char.json` entry at W = 1 at its exact params, `copy` over lanes: iexp int8 → int16 at int32 (k1 11, k2 21, k3 245 baked), recip int32 (k 2²³) at S = 8, qmul int32 × int32 → int8 (d 2²³, lo −128, hi 127), rqadd int32 × int8 → int8 (d from a CSR, lo −128, hi 127) and requant int32 → int8 (d and lo from CSRs, hi 127); their W = 8 points check the copy rule and are not exported, nor are recip's other depths (S = 1, 2, 4). A param blocks.json gained with a default (`stages` 0, `narrowMul`, `dCsr`, `loCsr`, `hiCsr` false; `char_table.LATER_DEFAULTS`, checked against blocks.json) is written out in a point and left out of an entry's key at its default, as snax-forge's lookup leaves it out; a Mac's false seed is left out while no Mac entry keys one. The folds at max, int8 → int8: TreeAccumulate and SerialAccumulate each one entry with its W = 8 and 32 points and the `slope` between them (no int64 max to take a cost per lane from, X89). The Mac of int16 E and int8 V into int32 at W = 8, its own entry at its exact `inTypes` (X98); the TreeAccumulate sum of int16 into int32 at W = 32 checks X89's slope (not exported). The testbench: a SimdLanes of `stages` S has the pin `adv`, high with every fire, low in idle, its output S advances back; a d, lo or hi from its CSR holds one value a window from a generator of its own (`clamp_slots`, `default_rng([seed, 2])`), d = 2^s with s uniform over 0 to opType's width − 2, lo uniform over the output type's range up to hi, so W = 1 and W = 8 hold the same (as X117); iexp's a and b swap per lane where a > b, its scores below their row max. recip's depth is the smallest S (S divides 32) whose slack at the paper's clock (2.5 ns, X130) is ≥ 0, from DC on the W = 1 point at 2.5 ns, clock-gated, for its timing only (not exported, not committed, the scratch deleted as X51): an exception to X2 for this one choice. At 2.5 ns S = 1, 2, 4 and 8 have −2.917, −2.170, −0.053 and +0.001 ns, so S = 8 (snax-forge D227, `chisel_pipelined`'s latency and `stages`).
+- **Why:** E2E3's two sets (T1, every tail through L1; T2, the requant and the softmax linked) run on these blocks, and `char.json` had none of them, so the estimate priced them at 0 (`char.missing`). snax-forge's lookup keys these ops at their own types and slots (X116). Measured at W = 1: iexp 263.1 µm², 0.443 pJ a fire; recip at S = 8 6085 µm² of comb and 557 sequential cells, 2.22 pJ of comb a fire (8.96 pJ with its registers loading); qmul 1786 µm², 2.71 pJ; rqadd 493 µm², 0.585 pJ; requant 463 µm², 0.497 pJ. At W = 8 each is within 1.2 % of 8 × its W = 1 point in area but requant and rqadd with d from a CSR, 0.80 and 0.85: the pin's trailing-zero encoder is built once for every lane, so the rule prices them high by about 100 µm² a lane beyond the first (energy within 5 %: the pin holds). With k baked, DC removes recip's constant stage registers and merges equal ones (S = 8: 35 and 8), so the catalogue's `flops` (599 at S = 8) is above the 556 kept. Full-range a puts recip's quotient at 0 or −1 (c in the encoder is 686 to about 22 000), and the folds' running max settles within a few beats of the 128-beat job, so both are priced on data that exercises them less than the encoder does. At the paper's clock recip is 14 206 µm² at S = 8 (8 × 113 650 µm² at W = 8) against 9047 µm² at 10 ns.
+- **Where:** `results/char/runs/2026-12-05_e2e3_r4.md`; `results/char/char_table.md`, "E2E3 forms"; `power.md`, "Char"; `sim/pwr.py` (`clamp_slots`, `iexp_domain`), `report/char_table.py` (`LATER_DEFAULTS`, `RECIP_STAGES`), `report/char_export.py`.
 
 ### X52 · X82 — Reader and interconnect characterized
 
