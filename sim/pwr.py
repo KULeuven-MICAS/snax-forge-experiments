@@ -1675,6 +1675,30 @@ def clamp_slots(tb: dict, seed: int) -> dict:
     return out
 
 
+# A requant with d, lo and hi all from CSRs (T2's linked requant, snax-forge D229 · D230): its busy window as T2's
+# tasks run it (X133), (beats, d, lo, hi) in turn, None for the op type's limits (identity); 18,432 clamping outputs
+# against 6,144 at identity at T2's full size, 3 : 1
+REQUANT_TASKS = ((32, 1024, -128, 127), (32, 256, -128, 127), (32, 1024, 0, 127), (32, 1, None, None))
+
+
+def requant_tasks(tb: dict) -> list[dict] | None:
+    """The pins of each busy beat of a SimdLanes requant whose d, lo and hi are all pins (X133): REQUANT_TASKS's
+    settings in turn, each over its beats, at opType's bits; None for any other point."""
+    par = tb["params"]
+    if par.get("op") != "requant" or not all(par.get(f) for f in ("dCsr", "loCsr", "hiCsr")):
+        return None
+    w_op = int(par["opType"].removeprefix("u").removeprefix("int"))
+    lim = (0, (1 << w_op) - 1) if par["opType"].startswith("u") else (-(1 << (w_op - 1)), (1 << (w_op - 1)) - 1)
+    mask, out = (1 << w_op) - 1, []
+    for n, d, lo, hi in REQUANT_TASKS:
+        pins = {"d": d, "lo": lim[0] if lo is None else lo, "hi": lim[1] if hi is None else hi}
+        out += [{k: pins[k] & mask for k in tb["scalars"]}] * n
+    busy = next(w["cycles"] for w in tb["windows"] if w["name"] == "busy")
+    if len(out) != busy:
+        raise Fail(f"requant tasks: {len(out)} beats, the busy window has {busy}")
+    return out
+
+
 def iexp_domain(tb: dict, beats: list[list[int]]) -> list[list[int]]:
     """iexp's beats in its domain (b a row's max, so b >= a): lane l's a and b, drawn as every point's, swapped where a
     is the larger by its type's signedness; the same values, each bit toggling as before."""
@@ -1724,12 +1748,17 @@ def char_stimulus(tb: dict, slots: list[dict], seed: int) -> dict:
     if any(n in CLAMP_SLOTS for n in scalars):
         cs = clamp_slots(tb, seed)
         ks = {w: {**v, **cs[w]} for w, v in ks.items()}
+    tasks = requant_tasks(tb) if scalars else None
+    if tasks is not None:     # busy's pins beat by beat, its lead-in at the first task's (X133)
+        ks["busy"] = dict(tasks[0])
     if scalars:     # each slot's pins with the scalars it sees: a window's from its lead-in slot on
-        held, ref_slots = {n: 0 for n in scalars}, []
+        held, ref_slots, b = {n: 0 for n in scalars}, [], 0
         for i, s in enumerate(slots):
             nxt = slots[i + 1]["window"] if i + 1 < len(slots) else None
             if s["window"] is None and nxt is not None:
                 held = ks[nxt]
+            if tasks is not None and s["window"] == "busy":
+                held, b = tasks[b], b + 1
             ref_slots.append({**s, "pins": {**s["pins"], **held}})
     else:
         ref_slots = slots
@@ -1758,7 +1787,8 @@ def char_stimulus(tb: dict, slots: list[dict], seed: int) -> dict:
                and exps[k] != beats[loaded.index(k) - tb["depth"]]]
         if bad:
             raise Fail(f"reference: stream slots {bad[:5]} do not give the beat loaded D = {tb['depth']} before")
-    return {"beats": beats, "exps": exps, "n_new": n_new, "busy_beats": len(busy), "ks": ks}
+    return {"beats": beats, "exps": exps, "n_new": n_new, "busy_beats": len(busy), "ks": ks,
+            **({"ks_busy": tasks} if tasks is not None else {})}
 
 
 def vcd_windows(vcd: Path, wins: list[tuple[str, int, int]], out: dict, timescale_10ps: bool = False,
@@ -1894,6 +1924,9 @@ def _do_point_char(stack: contextlib.ExitStack, point: str, tech: str, seed: int
         if st["ks"]:            # one line a window, in the windows' order (sim/tb/char_lanes_seq.sv)
             (rdir / "stim" / "k.hex").write_text("".join(_pack(list(v.values())) for v in st["ks"].values()))
             k_args = [f"+K_HEX={rdir / 'stim' / 'k.hex'}", f"+K_N={len(st['ks'])}"]
+            if "ks_busy" in st:     # one line a busy beat (X133), in the scalars' order
+                (rdir / "stim" / "kb.hex").write_text("".join(_pack(list(v.values())) for v in st["ks_busy"]))
+                k_args += [f"+KB_HEX={rdir / 'stim' / 'kb.hex'}", f"+KB_N={len(st['ks_busy'])}"]
             sim["scalars"] = st["ks"]
             tb["scalar_values"] = {"seed": seed, "windows": st["ks"]}      # kept: tb.json goes to power_reports
             (pdir / "tb.json").write_text(json.dumps(tb, indent=1) + "\n")

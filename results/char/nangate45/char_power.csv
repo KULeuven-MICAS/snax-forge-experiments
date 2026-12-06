@@ -58,6 +58,8 @@ lanes/mul_w1_i16_i32,SimdLanes,1,,mul,,int16,int32,nangate45,10,1,busy,128,128,0
 lanes/mul_w1_i16_i32,SimdLanes,1,,mul,,int16,int32,nangate45,10,1,idle,128,0,0,0,0,0,0,0,0,,ok,04165576384c4f3031e3b2d27d0ee9c058498b51
 lanes/mul_w1_i16_i64,SimdLanes,1,,mul,,int16,int64,nangate45,10,1,busy,128,128,0,0,0,0,2.26935,0,2.26935,,ok,04165576384c4f3031e3b2d27d0ee9c058498b51
 lanes/mul_w1_i16_i64,SimdLanes,1,,mul,,int16,int64,nangate45,10,1,idle,128,0,0,0,0,0,0,0,0,,ok,04165576384c4f3031e3b2d27d0ee9c058498b51
+lanes/mul_w1_i16xi8_i32,SimdLanes,1,,mul,,int16xint8,int32,nangate45,10,1,busy,128,128,0,0,0,0,1.305048,0,1.305048,,ok,3346cabf2aeb1afbd2c6b83fe40557428cd43d8b
+lanes/mul_w1_i16xi8_i32,SimdLanes,1,,mul,,int16xint8,int32,nangate45,10,1,idle,128,0,0,0,0,0,0,0,0,,ok,3346cabf2aeb1afbd2c6b83fe40557428cd43d8b
 lanes/mul_w1_i32_i32,SimdLanes,1,,mul,,int32,int32,nangate45,10,1,busy,128,128,0,0,0,0,3.011511,0,3.011511,,ok,04165576384c4f3031e3b2d27d0ee9c058498b51
 lanes/mul_w1_i32_i32,SimdLanes,1,,mul,,int32,int32,nangate45,10,1,idle,128,0,0,0,0,0,0,0,0,,ok,04165576384c4f3031e3b2d27d0ee9c058498b51
 lanes/mul_w1_i32_i64,SimdLanes,1,,mul,,int32,int64,nangate45,10,1,busy,128,128,0,0,0,0,7.189913,0,7.189913,,ok,04165576384c4f3031e3b2d27d0ee9c058498b51
@@ -80,6 +82,8 @@ lanes/mul_w32,SimdLanes,32,,mul,,int64,int64,nangate45,10,1,busy,128,128,0,0,0,0
 lanes/mul_w32,SimdLanes,32,,mul,,int64,int64,nangate45,10,1,idle,128,0,0,0,0,0,0,0,0,,ok,04165576384c4f3031e3b2d27d0ee9c058498b51
 lanes/mul_w8,SimdLanes,8,,mul,,int64,int64,nangate45,10,1,busy,128,128,0,0,0,0,90.37756,0,90.37756,,ok,04165576384c4f3031e3b2d27d0ee9c058498b51
 lanes/mul_w8,SimdLanes,8,,mul,,int64,int64,nangate45,10,1,idle,128,0,0,0,0,0,0,0,0,,ok,04165576384c4f3031e3b2d27d0ee9c058498b51
+lanes/mul_w8_i16xi8_i32,SimdLanes,8,,mul,,int16xint8,int32,nangate45,10,1,busy,128,128,0,0,0,0,10.55243,0,10.55243,,ok,3346cabf2aeb1afbd2c6b83fe40557428cd43d8b
+lanes/mul_w8_i16xi8_i32,SimdLanes,8,,mul,,int16xint8,int32,nangate45,10,1,idle,128,0,0,0,0,0,0,0,0,,ok,3346cabf2aeb1afbd2c6b83fe40557428cd43d8b
 lanes/mul_w8_i8_i32,SimdLanes,8,,mul,,int8,int32,nangate45,10,1,busy,128,128,0,0,0,0,5.492973,0,5.492973,,ok,04165576384c4f3031e3b2d27d0ee9c058498b51
 lanes/mul_w8_i8_i32,SimdLanes,8,,mul,,int8,int32,nangate45,10,1,idle,128,0,0,0,0,0,0,0,0,,ok,04165576384c4f3031e3b2d27d0ee9c058498b51
 lanes/qmul_w1_i32_i8_d2p23,SimdLanes,1,,qmul,d=8388608_lo=-128_hi=127,int32,int8,nangate45,10,1,busy,128,128,0,0,0,0,2.706433,0,2.706433,,ok,a55c0e4348c6fa23d4ffee236942dd0fec145c7e
@@ -98,12 +102,16 @@ lanes/recip_w8_i32_k2p23_s4,SimdLanes,8,,recip,k=8388608_s4,int32,int32,nangate4
 lanes/recip_w8_i32_k2p23_s4,SimdLanes,8,,recip,k=8388608_s4,int32,int32,nangate45,10,1,idle,128,0,0,0.004901021,0,0,0,0.004901021,0.004901021,2.733419e-06,ok,a55c0e4348c6fa23d4ffee236942dd0fec145c7e
 lanes/recip_w8_i32_k2p23_s8,SimdLanes,8,,recip,k=8388608_s8,int32,int32,nangate45,10,1,busy,128,128,0,29.40373,24.85665,0,18.8541,54.26038,73.11448,0.0122761,ok,a55c0e4348c6fa23d4ffee236942dd0fec145c7e
 lanes/recip_w8_i32_k2p23_s8,SimdLanes,8,,recip,k=8388608_s8,int32,int32,nangate45,10,1,idle,128,0,0,0.004901021,0,0,0,0.004901021,0.004901021,1.108828e-06,ok,a55c0e4348c6fa23d4ffee236942dd0fec145c7e
+lanes/requant_w1_i32_i32_dcsr_locsr_hicsr,SimdLanes,1,,requant,dcsr_locsr_hicsr,int32,int32,nangate45,10,1,busy,128,128,0,0,0,0,0.751268,0,0.751268,,ok,3346cabf2aeb1afbd2c6b83fe40557428cd43d8b
+lanes/requant_w1_i32_i32_dcsr_locsr_hicsr,SimdLanes,1,,requant,dcsr_locsr_hicsr,int32,int32,nangate45,10,1,idle,128,0,0,0,0,0,0,0,0,,ok,3346cabf2aeb1afbd2c6b83fe40557428cd43d8b
 lanes/requant_w1_i32_i8_d1024,SimdLanes,1,,requant,d=1024_lo=0_hi=127,int32,int8,nangate45,10,1,busy,128,128,0,0,0,0,0.07195594,0,0.07195594,,ok,aac5c2115f841032c869f09ea4694ad3b3de2769
 lanes/requant_w1_i32_i8_d1024,SimdLanes,1,,requant,d=1024_lo=0_hi=127,int32,int8,nangate45,10,1,idle,128,0,0,0,0,0,0,0,0,,ok,aac5c2115f841032c869f09ea4694ad3b3de2769
 lanes/requant_w1_i32_i8_d512,SimdLanes,1,,requant,d=512_lo=0_hi=127,int32,int8,nangate45,10,1,busy,128,128,0,0,0,0,0.05996752,0,0.05996752,,ok,aac5c2115f841032c869f09ea4694ad3b3de2769
 lanes/requant_w1_i32_i8_d512,SimdLanes,1,,requant,d=512_lo=0_hi=127,int32,int8,nangate45,10,1,idle,128,0,0,0,0,0,0,0,0,,ok,aac5c2115f841032c869f09ea4694ad3b3de2769
 lanes/requant_w1_i32_i8_dcsr_locsr,SimdLanes,1,,requant,dcsr_locsr_hi=127,int32,int8,nangate45,10,1,busy,128,128,0,0,0,0,0.4968399,0,0.4968399,,ok,a55c0e4348c6fa23d4ffee236942dd0fec145c7e
 lanes/requant_w1_i32_i8_dcsr_locsr,SimdLanes,1,,requant,dcsr_locsr_hi=127,int32,int8,nangate45,10,1,idle,128,0,0,0,0,0,0,0,0,,ok,a55c0e4348c6fa23d4ffee236942dd0fec145c7e
+lanes/requant_w8_i32_i32_dcsr_locsr_hicsr,SimdLanes,8,,requant,dcsr_locsr_hicsr,int32,int32,nangate45,10,1,busy,128,128,0,0,0,0,6.096766,0,6.096766,,ok,3346cabf2aeb1afbd2c6b83fe40557428cd43d8b
+lanes/requant_w8_i32_i32_dcsr_locsr_hicsr,SimdLanes,8,,requant,dcsr_locsr_hicsr,int32,int32,nangate45,10,1,idle,128,0,0,0,0,0,0,0,0,,ok,3346cabf2aeb1afbd2c6b83fe40557428cd43d8b
 lanes/requant_w8_i32_i8_d1024,SimdLanes,8,,requant,d=1024_lo=0_hi=127,int32,int8,nangate45,10,1,busy,128,128,0,0,0,0,0.5965233,0,0.5965233,,ok,aac5c2115f841032c869f09ea4694ad3b3de2769
 lanes/requant_w8_i32_i8_d1024,SimdLanes,8,,requant,d=1024_lo=0_hi=127,int32,int8,nangate45,10,1,idle,128,0,0,0,0,0,0,0,0,,ok,aac5c2115f841032c869f09ea4694ad3b3de2769
 lanes/requant_w8_i32_i8_d512,SimdLanes,8,,requant,d=512_lo=0_hi=127,int32,int8,nangate45,10,1,busy,128,128,0,0,0,0,0.4946895,0,0.4946895,,ok,aac5c2115f841032c869f09ea4694ad3b3de2769

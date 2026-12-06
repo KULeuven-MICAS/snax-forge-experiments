@@ -262,6 +262,7 @@ MIXED = "the mixed pairs"   # X98's points, measured at their own snax-forge com
 SCALAR = "the scalar forms"     # X99's SimdLanes points, the same
 E2E1 = "the E2E1 forms"         # X116's SimdLanes forms and the halo link, the same
 E2E3 = "the E2E3 forms"         # X132's points (char/points.json's group e2e3), the same
+E2E3B = "the E2E3 mixed and identity forms"     # X133's points (group e2e3b), the same
 
 
 def group(v: dict) -> str:
@@ -270,6 +271,8 @@ def group(v: dict) -> str:
     (X132: SimdLanes' encoder forms, the folds at max, a fold and a Mac at the encoder's types)."""
     if v.get("group") == "e2e3":
         return E2E3
+    if v.get("group") == "e2e3b":
+        return E2E3B
     if e2e1(v["params"]) or v["datapath"] == "HaloLink":
         return E2E1
     return MIXED if mixed(v["params"]) else SCALAR if scalar(v["params"]) else v["datapath"]
@@ -278,7 +281,8 @@ def group(v: dict) -> str:
 def source_key(v: dict) -> str:
     """char.json's source.snax_forge_<key> for a point at another commit than the first row's: mixed, scalar, e2e1
     or the block."""
-    return {MIXED: "mixed", SCALAR: "scalar", E2E1: "e2e1", E2E3: "e2e3"}.get(group(v), v["datapath"])
+    return {MIXED: "mixed", SCALAR: "scalar", E2E1: "e2e1", E2E3: "e2e3", E2E3B: "e2e3b"}.get(group(v),
+                                                                                       v["datapath"])
 
 
 def block_commits(d: dict) -> dict:
@@ -768,6 +772,55 @@ def e2e3_section(D: dict) -> list[str]:
     return out
 
 
+# ---------------------------------------------------------------- E2E3's mixed and identity forms (X133)
+def e2e3b_section(D: dict) -> list[str]:
+    """X133's SimdLanes forms at W = 1, their W = 8 points against 8 x W = 1 (the copy rule), the int16 x int8 mul
+    beside the plain mul at int8 x int8 and int16 x int16 into int32 (where it lies between them), the requant with
+    all three slots from CSRs beside X132's with d and lo from CSRs into int8."""
+    out = []
+    for t in TECHS:
+        d = D[t]
+        syn = lambda q, c: float(d[q]["synth"][c])  # noqa: E731
+        mine = sorted(q for q, v in d.items() if group(v) == E2E3B and v["params"]["lanes"] == 1)
+        rows, copies_, beside = [], [], []
+        twins = {"mul": ("lanes/mul_w1_i8_i32", "lanes/mul_w1_i16_i32"),
+                 "requant": ("lanes/requant_w1_i32_i8_dcsr_locsr",)}
+        for p in mine:
+            v = d[p]["params"]
+            c, ec, en, lk = syn(p, "comb_area_um2"), e(d, p, "busy", "e_comb_pj"), e(d, p, "busy"), syn(p, "leak_comb_uw")
+            rows.append([f"`{p}`", op_label(v), pair_label(v), out_label(v), f(c, 1), d[p]["synth"]["seq_cells"],
+                         f(ec), f(en), f(lk, 4), f(e(d, p, "idle"))])
+            q = at_lanes(d, p, 8)
+            if q is not None:
+                c8, ec8, en8, l8 = syn(q, "comb_area_um2"), e(d, q, "busy", "e_comb_pj"), e(d, q, "busy"), syn(q, "leak_comb_uw")
+                copies_.append([f"`{q}`", f(c8, 1), f"{c8 / (8 * c):.3f}", f(ec8), f"{ec8 / (8 * ec):.3f}", f(en8),
+                                f"{en8 / (8 * en):.3f}", f(l8, 4), f"{l8 / (8 * lk):.3f}"])
+            for w in twins.get(v["op"], ()):
+                tc, tec, tlk = syn(w, "comb_area_um2"), e(d, w, "busy", "e_comb_pj"), syn(w, "leak_comb_uw")
+                beside.append([f"`{p}`", f"`{w}`", f(tc, 1), f(tec), f(tlk, 4), f"{c / tc:.3f}", f"{ec / tec:.3f}",
+                               f"{lk / tlk:.3f}"])
+            if v["op"] == "mul":
+                (lo_, hi_) = twins["mul"]
+                way = lambda col: (syn(p, col) - syn(lo_, col)) / (syn(hi_, col) - syn(lo_, col))  # noqa: E731
+                way_e = (ec - e(d, lo_, "busy", "e_comb_pj")) / (e(d, hi_, "busy", "e_comb_pj") - e(d, lo_, "busy", "e_comb_pj"))
+                beside.append([f"`{p}`", "of the way from i8 x i8 to i16 x i16", "", "", "",
+                               f"{way('comb_area_um2'):.2f}", f"{way_e:.2f}", f"{way('leak_comb_uw'):.2f}"])
+        out += [f"**{t}: each X133 form at W = 1** (e_comb the busy window's comb energy a fire, the requant's busy "
+                "window at T2's tasks: 96 beats at the encoder's three settings, 32 at identity; e/fire its e_dyn; leak "
+                "the comb leakage):", "",
+                table(["point", "op", "in", "out", "comb µm²", "seq cells", "e_comb pJ", "e/fire pJ", "leak µW",
+                       "idle/cycle"], rows), "",
+                f"**{t}: each W = 8 point against 8 x its W = 1 point** (the copy rule, `copy` over lanes; ratio = "
+                "W = 8 / (8 x W = 1)):", "",
+                table(["point", "comb µm²", "ratio", "e_comb pJ", "ratio", "e/fire pJ", "ratio", "leak µW", "ratio"],
+                      copies_), "",
+                f"**{t}: each form beside its neighbours at W = 1** (ratio = the form over the neighbour; the mul's "
+                "last row, where it lies from i8 x i8 to i16 x i16, 0 the first and 1 the second):", "",
+                table(["form", "neighbour", "comb µm²", "e_comb pJ", "leak µW", "comb ratio", "e_comb ratio",
+                       "leak ratio"], beside), ""]
+    return out
+
+
 # ---------------------------------------------------------------- the model (char.json against the forge points)
 MODEL_DESIGNS = [("vecmul", "done/vecmul/forge_w{}"), ("vsum", "done/vsum/forge_w{}"), ("dot 4", "done/dot/forge4_w{}"),
                  ("dot 5", "done/dot/forge5_w{}")]
@@ -1049,6 +1102,14 @@ def main() -> int:
           "output's range. Each SimdLanes form is its own char.json entry at W = 1 at its exact params, `copy` over "
           "lanes; recip at the depth that closes the paper's clock (S = "
           f"{RECIP_STAGES}). The W = 8 points check the copy rule and are not exported.", "", *e2e3_section(D)]
+    L += ["## E2E3 mixed and identity forms", "",
+          "The encoder's typed ports (D229) and its identity requant (D230; X133): SimdLanes' mul of int16 a and int8 b "
+          "into int32, and requant of int32 into int32 with d, lo and hi from CSRs (`min(max(a // d, lo), hi)`). The "
+          "requant's pins move in the busy window as T2 writes them between tasks: beats 0 to 95 at the encoder's "
+          "settings, 32 each of (d, lo, hi) = (1024, -128, 127), (256, -128, 127) and (1024, 0, 127), beats 96 to 127 at "
+          "identity (1, -2^31, 2^31 - 1); the idle window holds one random set. Each is its own char.json entry at "
+          "W = 1 at its exact params, `copy` over lanes; the W = 8 points check the copy rule and are not exported.",
+          "", *e2e3b_section(D)]
     designs, units, _ = model_syn2(D, J)
     n_designs, n_units, n_packers = model_syn2(D, J, narrow_designs())
     L += ["## Model", "",

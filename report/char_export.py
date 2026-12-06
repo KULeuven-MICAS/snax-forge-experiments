@@ -230,7 +230,7 @@ def check_defaults(cat: dict, where: str) -> None:
 def params_of(d: dict, point: dict, cat: dict) -> tuple[dict, dict]:
     """(a point's params as measured, the catalogue they are checked against): `cat`, the first row's commit's, or an
     X116 point's own commit's (the first has no k3, d, lo, hi or HaloLink)."""
-    mine = ct.group(d[point["point"]]) in (ct.E2E1, ct.E2E3)
+    mine = ct.group(d[point["point"]]) in (ct.E2E1, ct.E2E3, ct.E2E3B)
     own = catalogue_at(d[point["point"]]["synth"]["snax_forge_commit"]) if mine else cat
     return as_measured(point["datapath"], point["params"], own), own
 
@@ -275,7 +275,7 @@ def blocks(d: dict, points: list[dict], cat: dict) -> dict:
     for p in points:
         name, dp = p["point"], p["datapath"]
         params, own = params_of(d, p, cat)
-        if ct.group(d[name]) == ct.E2E3:
+        if ct.group(d[name]) in (ct.E2E3, ct.E2E3B):
             check_defaults(own, name)
         check_params(dp, params, own, name)
         if ct.check_only(dp, params) or dp in ct.WIRES:     # the halo link: no entry, its flops alone (X116)

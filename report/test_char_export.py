@@ -217,7 +217,7 @@ class TestCharExport(unittest.TestCase):
     def test_e2e1_forms_own_entries(self):
         """X116: requant, axpbypcz and threshold each one entry at W = 1 at its exact params and own types, copy over
         lanes, its W = 8 point not written; listed after X99's forms; source.snax_forge_e2e1; no HaloLink entry."""
-        forms = [q for q in self.points if ct.e2e1(q["params"]) and q.get("group") != "e2e3"]
+        forms = [q for q in self.points if ct.e2e1(q["params"]) and q.get("group") not in ("e2e3", "e2e3b")]
         self.assertEqual(len(forms), 10)
         ones = [q for q in forms if q["params"]["lanes"] == 1]
         self.assertEqual(len(ones), 5)
@@ -273,6 +273,28 @@ class TestCharExport(unittest.TestCase):
         self.assertEqual(x["params"]["inTypes"], ["int16", "int8"])
         self.assertNotIn("narrowMul", x["params"])
         self.assertEqual(self.j["source"]["snax_forge_e2e3"], self.d[ones[0]["point"]]["synth"]["snax_forge_commit"])
+
+    def test_e2e3b_forms_own_entries(self):
+        """X133: the int16 x int8 mul and the requant with d, lo and hi from CSRs into int32 each one entry at W = 1
+        at its exact params less those at their default, copy over lanes, its W = 8 point not written;
+        source.snax_forge_e2e3b."""
+        mine = [q for q in self.points if q.get("group") == "e2e3b"]
+        self.assertEqual(len(mine), 4)
+        ones = [q for q in mine if q["params"]["lanes"] == 1]
+        for q in ones:
+            name = q["point"]
+            want = {k: v for k, v in ct.at_default("SimdLanes", q["params"]).items() if k != "lanes"}
+            x = [e for e in self.j["blocks"]["SimdLanes"] if e["params"] == want]
+            self.assertEqual(len(x), 1, name)
+            self.assertEqual((x[0]["lanes_rule"], [p["lanes"] for p in x[0]["points"]]), ("copy", [1]))
+            self.assertEqual(x[0]["points"][0]["e_comb_pj"], ct.e(self.d, name, "busy", "e_comb_pj"))
+            self.assertEqual(ct.group(self.d[name]), ct.E2E3B)
+        mul = next(e for e in self.j["blocks"]["SimdLanes"] if e["params"].get("inTypes") == ["int16", "int8"])
+        self.assertEqual((mul["params"]["op"], mul["params"]["outType"]), ("mul", "int32"))
+        rq = next(e for e in self.j["blocks"]["SimdLanes"] if e["params"].get("hiCsr"))
+        self.assertEqual((rq["params"]["op"], rq["params"]["outType"], rq["params"]["dCsr"], rq["params"]["loCsr"]),
+                         ("requant", "int32", True, True))
+        self.assertEqual(self.j["source"]["snax_forge_e2e3b"], self.d[ones[0]["point"]]["synth"]["snax_forge_commit"])
 
     def test_simd_stage_bits(self):
         """A SimdLanes' flops (blocks.json's): S lanes outputs, recip's per-lane boundaries inside its divider."""

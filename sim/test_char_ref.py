@@ -1,4 +1,4 @@
-"""sim/test_char_ref.py - SimdLanes' scalar forms (X99), E2E1's (X116) and E2E3's (X132) and the folds at max in sim/ref.py, sim/sources/char.py and sim/pwr.py's char
+"""sim/test_char_ref.py - SimdLanes' scalar forms (X99), E2E1's (X116) and E2E3's (X132, X133) and the folds at max in sim/ref.py, sim/sources/char.py and sim/pwr.py's char
 stimulus, without Questa or snax-forge.
 
     pixi run python sim/test_char_ref.py
@@ -272,6 +272,47 @@ def test_folds_at_max() -> None:
     got = char_ref("SerialAccumulate", sm, [rd(0, 1), rd(1, 0), rd(0, 1), rd(1, 0), rd(0, 0)],
                    [[bits(-128, 8), bits(-128, 8)], [bits(-3, 8), 7], [1, 2]])
     assert got == [[0], [bits(-128, 8)], [bits(-128, 8)], [bits(-3, 8)], [7]]
+
+
+def test_e2e3b_forms_by_hand() -> None:
+    """The run note's spot checks (X133): the int16 x int8 mul at (-686, 127), the requant with d, lo and hi from its
+    pins at identity and at the encoder's (d 1024, lo -128, hi 127) on -300000."""
+    mul = e2e3(["int16", "int8"], "int32", "int32", "mul")
+    assert one(mul, [bits(-686, 16), 127], {}) == bits(-87122, 32)
+    assert one(mul, [bits(-32768, 16), bits(-128, 8)], {}) == 4194304
+    rq = e2e3(["int32"], "int32", "int32", "requant", dCsr=True, loCsr=True, hiCsr=True)
+    ident = {"d": 1, "lo": bits(-M31, 32), "hi": M31 - 1}
+    assert one(rq, [bits(-300000, 32)], ident) == bits(-300000, 32)
+    assert one(rq, [bits(-300000, 32)], {"d": 1024, "lo": bits(-128, 32), "hi": 127}) == bits(-128, 32)
+
+
+def test_requant_tasks_per_beat() -> None:
+    """A requant with d, lo and hi from its pins (X133): busy's beats at the encoder's three settings, 32 each, then 32
+    at identity, the busy lead-in at the first; idle one random set (clamp_slots'); the same at W = 1 and 8; the
+    reference sees each beat's pins; any other point has no per-beat pins."""
+    got = {}
+    for w in (1, 8):
+        p = e2e3(["int32"], "int32", "int32", "requant", dCsr=True, loCsr=True, hiCsr=True, lanes=w)
+        tb = _lanes_tb(p)
+        tb["windows"] = [{"name": "busy", "cycles": 128}, {"name": "idle", "cycles": 128}]
+        slots = cs.schedule(tb)
+        st = pwr.char_stimulus(tb, slots, 0)
+        kb = st["ks_busy"]
+        assert [(x["d"], x["lo"], x["hi"]) for x in kb[::32]] == [
+            (1024, bits(-128, 32), 127), (256, bits(-128, 32), 127), (1024, 0, 127), (1, bits(-M31, 32), M31 - 1)]
+        assert all(kb[i] == kb[i - i % 32] for i in range(128)) and st["ks"]["busy"] == kb[0]
+        busy = [i for i, s in enumerate(slots) if s["window"] == "busy"]
+        beat = lambda i: st["beats"][sum(1 for s in slots[:i + 1] if s["new"]) - 1]  # noqa: E731
+        for j in (0, 40, 70, 100):              # the reference at each task's pins
+            x = beat(busy[j])[0]
+            v = x - 2**32 if x >> 31 else x
+            k = kb[j]
+            lo, hi = (k["lo"] - 2**32 if k["lo"] >> 31 else k["lo"]), k["hi"]
+            assert st["exps"][busy[j]][0] == bits(min(max(v // k["d"], lo), hi), 32)
+        got[w] = (kb, st["ks"]["idle"])
+    assert got[1] == got[8]
+    old = e2e3(["int32"], "int32", "int8", "requant", dCsr=True, loCsr=True, hi=127)
+    assert "ks_busy" not in pwr.char_stimulus(_lanes_tb(old), cs.schedule(_lanes_tb(old)), 0)
 
 
 if __name__ == "__main__":

@@ -96,6 +96,8 @@ lanes/mul_w1_i16_i32,nangate45,10,1,SimdLanes_i16xi16_i32_i32_n1_mul,SimdLanes_i
 lanes/mul_w1_i16_i32,nangate45,10,1,alus_0,ElementwiseAlu_w32_mul,1124.1160,1124.1160,0.0000,0.0000,124.915,23.6
 lanes/mul_w1_i16_i64,nangate45,10,1,SimdLanes_i16xi16_i64_i64_n1_mul,SimdLanes_i16xi16_i64_i64_n1_mul,1152.3120,0.0000,0.0000,0.0000,138.883,25.1
 lanes/mul_w1_i16_i64,nangate45,10,1,alus_0,ElementwiseAlu_w64_mul,1152.3120,1152.3120,0.0000,0.0000,138.883,25.1
+lanes/mul_w1_i16xi8_i32,nangate45,10,1,SimdLanes_i16xi8_i32_i32_n1_mul,SimdLanes_i16xi8_i32_i32_n1_mul,693.9940,0.0000,0.0000,0.0000,74.431,15.1
+lanes/mul_w1_i16xi8_i32,nangate45,10,1,alus_0,ElementwiseAlu_w32_mul,693.9940,693.9940,0.0000,0.0000,74.431,15.1
 lanes/mul_w1_i32_i32,nangate45,10,1,SimdLanes_i32xi32_i32_i32_n1_mul,SimdLanes_i32xi32_i32_i32_n1_mul,1829.8140,0.0000,0.0000,0.0000,226.759,38.2
 lanes/mul_w1_i32_i32,nangate45,10,1,alus_0,ElementwiseAlu_w32_mul,1829.8140,1829.8140,0.0000,0.0000,226.759,38.2
 lanes/mul_w1_i32_i64,nangate45,10,1,SimdLanes_i32xi32_i64_i64_n1_mul,SimdLanes_i32xi32_i64_i64_n1_mul,4200.9380,0.0000,0.0000,0.0000,536.515,84.5
@@ -156,6 +158,15 @@ lanes/mul_w8,nangate45,10,1,alus_4,ElementwiseAlu_w64_mul_3,6912.5420,6912.5420,
 lanes/mul_w8,nangate45,10,1,alus_5,ElementwiseAlu_w64_mul_2,6912.5420,6912.5420,0.0000,0.0000,935.506,144
 lanes/mul_w8,nangate45,10,1,alus_6,ElementwiseAlu_w64_mul_1,6912.5420,6912.5420,0.0000,0.0000,934.417,144
 lanes/mul_w8,nangate45,10,1,alus_7,ElementwiseAlu_w64_mul_0,6912.5420,6912.5420,0.0000,0.0000,936.363,144
+lanes/mul_w8_i16xi8_i32,nangate45,10,1,SimdLanes_i16xi8_i32_i32_n8_mul,SimdLanes_i16xi8_i32_i32_n8_mul,5551.9520,0.0000,0.0000,0.0000,594.127,121
+lanes/mul_w8_i16xi8_i32,nangate45,10,1,alus_0,ElementwiseAlu_w32_mul_7,693.9940,693.9940,0.0000,0.0000,74.715,15.1
+lanes/mul_w8_i16xi8_i32,nangate45,10,1,alus_1,ElementwiseAlu_w32_mul_6,693.9940,693.9940,0.0000,0.0000,74.03,15.1
+lanes/mul_w8_i16xi8_i32,nangate45,10,1,alus_2,ElementwiseAlu_w32_mul_5,693.9940,693.9940,0.0000,0.0000,74.444,15.1
+lanes/mul_w8_i16xi8_i32,nangate45,10,1,alus_3,ElementwiseAlu_w32_mul_4,693.9940,693.9940,0.0000,0.0000,73.985,15.1
+lanes/mul_w8_i16xi8_i32,nangate45,10,1,alus_4,ElementwiseAlu_w32_mul_3,693.9940,693.9940,0.0000,0.0000,74.09,15.1
+lanes/mul_w8_i16xi8_i32,nangate45,10,1,alus_5,ElementwiseAlu_w32_mul_2,693.9940,693.9940,0.0000,0.0000,74.42,15.1
+lanes/mul_w8_i16xi8_i32,nangate45,10,1,alus_6,ElementwiseAlu_w32_mul_1,693.9940,693.9940,0.0000,0.0000,74.385,15.1
+lanes/mul_w8_i16xi8_i32,nangate45,10,1,alus_7,ElementwiseAlu_w32_mul_0,693.9940,693.9940,0.0000,0.0000,74.056,15.1
 lanes/mul_w8_i8_i32,nangate45,10,1,SimdLanes_i8xi8_i32_i32_n8_mul,SimdLanes_i8xi8_i32_i32_n8_mul,2351.4400,0.0000,0.0000,0.0000,275.458,52.6
 lanes/mul_w8_i8_i32,nangate45,10,1,alus_0,ElementwiseAlu_w32_mul_7,293.9300,293.9300,0.0000,0.0000,34.48,6.57
 lanes/mul_w8_i8_i32,nangate45,10,1,alus_1,ElementwiseAlu_w32_mul_6,293.9300,293.9300,0.0000,0.0000,34.523,6.58
@@ -179,9 +190,11 @@ lanes/recip_w8_i32_k2p23_s4,nangate45,10,1,SimdLanes_i32_i32_i32_n8_recip_k83886
 lanes/recip_w8_i32_k2p23_s4,nangate45,10,1,clk_gate_r_103_reg_0,SNPS_CLOCK_GATE_HIGH_SimdLanes_i32_i32_i32_n8_recip_k8388608_s4,3.4580,0.0000,3.4580,0.0000,,
 lanes/recip_w8_i32_k2p23_s8,nangate45,10,1,SimdLanes_i32_i32_i32_n8_recip_k8388608_s8,SimdLanes_i32_i32_i32_n8_recip_k8388608_s8,72754.7245,49242.1857,23509.0808,0.0000,63010,1610
 lanes/recip_w8_i32_k2p23_s8,nangate45,10,1,clk_gate_r_231_reg_0,SNPS_CLOCK_GATE_HIGH_SimdLanes_i32_i32_i32_n8_recip_k8388608_s8,3.4580,0.0000,3.4580,0.0000,,
+lanes/requant_w1_i32_i32_dcsr_locsr_hicsr,nangate45,10,1,SimdLanes_i32_i32_i32_n1_requant_dr_lor_hir,SimdLanes_i32_i32_i32_n1_requant_dr_lor_hir,645.0500,645.0500,0.0000,0.0000,45.172,15.9
 lanes/requant_w1_i32_i8_d1024,nangate45,10,1,SimdLanes_i32_i32_i8_n1_requant_d1024_lo0_hi127,SimdLanes_i32_i32_i8_n1_requant_d1024_lo0_hi127,19.4180,19.4180,0.0000,0.0000,1.588,0.471923
 lanes/requant_w1_i32_i8_d512,nangate45,10,1,SimdLanes_i32_i32_i8_n1_requant_d512_lo0_hi127,SimdLanes_i32_i32_i8_n1_requant_d512_lo0_hi127,18.8860,18.8860,0.0000,0.0000,1.336,0.465356
 lanes/requant_w1_i32_i8_dcsr_locsr,nangate45,10,1,SimdLanes_i32_i32_i8_n1_requant_dr_lor_hi127,SimdLanes_i32_i32_i8_n1_requant_dr_lor_hi127,462.5740,462.5740,0.0000,0.0000,21.488,11.4
+lanes/requant_w8_i32_i32_dcsr_locsr_hicsr,nangate45,10,1,SimdLanes_i32_i32_i32_n8_requant_dr_lor_hir,SimdLanes_i32_i32_i32_n8_requant_dr_lor_hir,4381.0201,4381.0201,0.0000,0.0000,345.733,108
 lanes/requant_w8_i32_i8_d1024,nangate45,10,1,SimdLanes_i32_i32_i8_n8_requant_d1024_lo0_hi127,SimdLanes_i32_i32_i8_n8_requant_d1024_lo0_hi127,155.3440,155.3440,0.0000,0.0000,12.701,3.78
 lanes/requant_w8_i32_i8_d512,nangate45,10,1,SimdLanes_i32_i32_i8_n8_requant_d512_lo0_hi127,SimdLanes_i32_i32_i8_n8_requant_d512_lo0_hi127,151.0880,151.0880,0.0000,0.0000,10.098,3.72
 lanes/requant_w8_i32_i8_dcsr_locsr,nangate45,10,1,SimdLanes_i32_i32_i8_n8_requant_dr_lor_hi127,SimdLanes_i32_i32_i8_n8_requant_dr_lor_hi127,2954.7280,2954.7280,0.0000,0.0000,159.225,73
