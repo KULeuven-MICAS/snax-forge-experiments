@@ -32,7 +32,7 @@ sys.path[:0] = [str(ROOT / "report")]
 import paper_clock as pc  # noqa: E402  the clocks, the correction (X128, X130)
 import tier_check as tc  # noqa: E402  kendall, best, DYN, FORGE
 
-SETS = ("forms", "limits", "gemm", "e2e")
+SETS = ("forms", "limits", "gemm", "e2e", "kws")
 VIEWS = ("design", "total")      # dynamic + the design's leakage; + the core and the rest, dynamic and leakage
 BASE_NS, CLOCKS, ONE = pc.BASE_NS, pc.CLOCKS, pc.ONE
 
