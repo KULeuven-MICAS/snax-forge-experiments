@@ -15,7 +15,8 @@
   "snax_forge_scalar": "8d9128c4452542956aeb715c24a3b0f9742040bf",
   "snax_forge_e2e1": "aac5c2115f841032c869f09ea4694ad3b3de2769",
   "snax_forge_e2e3": "a55c0e4348c6fa23d4ffee236942dd0fec145c7e",
-  "snax_forge_experiments": "d437b105d9f999643e5c61f56a804642a6e07dbb",
+  "snax_forge_e2e3b": "3346cabf2aeb1afbd2c6b83fe40557428cd43d8b",
+  "snax_forge_experiments": "8637d54f039c963460cebf8664e8a828bcc91634",
   "stimulus": "rand64 seed 0",
   "clk_gate": "1"
  },
@@ -191,6 +192,14 @@
    {"params": {"inTypes": ["int32"], "opType": "int32", "outType": "int8", "op": "requant", "streams": 1, "k": null, "k1": null, "k2": null, "kCsr": false, "k1Csr": false, "k2Csr": false, "k3": null, "d": null, "lo": null, "hi": 127, "k3Csr": false, "dCsr": true, "loCsr": true}, "lanes_rule": "copy",
     "points": [
      {"lanes": 1, "comb_um2": 462.574006, "e_comb_pj": 0.4968399, "leak_comb_uw": 11.38993}
+    ]},
+   {"params": {"inTypes": ["int16", "int8"], "opType": "int32", "outType": "int32", "op": "mul", "streams": 2, "k": null, "k1": null, "k2": null, "kCsr": false, "k1Csr": false, "k2Csr": false, "k3": null, "d": null, "lo": null, "hi": null, "k3Csr": false}, "lanes_rule": "copy",
+    "points": [
+     {"lanes": 1, "comb_um2": 693.994001, "e_comb_pj": 1.305048, "leak_comb_uw": 15.1027}
+    ]},
+   {"params": {"inTypes": ["int32"], "opType": "int32", "outType": "int32", "op": "requant", "streams": 1, "k": null, "k1": null, "k2": null, "kCsr": false, "k1Csr": false, "k2Csr": false, "k3": null, "d": null, "lo": null, "hi": null, "k3Csr": false, "dCsr": true, "loCsr": true, "hiCsr": true}, "lanes_rule": "copy",
+    "points": [
+     {"lanes": 1, "comb_um2": 645.050006, "e_comb_pj": 0.751268, "leak_comb_uw": 15.88572}
     ]}
   ],
   "Mac": [

@@ -580,8 +580,8 @@ def mixed_rows(d: dict) -> list[tuple[str, str, str]]:
     mixed one's with inTypes [a, a] and [b, b]."""
     out = []
     for p, v in d.items():
-        if not mixed(v["params"]) or e2e1(v["params"]):     # an X132 form's mixed inputs (rqadd's) are its own
-            continue
+        if not mixed(v["params"]) or e2e1(v["params"]) or group(v) == E2E3B:
+            continue    # an X132 form's mixed inputs (rqadd's) are its own; X133's mul has its own neighbours (e2e3b_section)
         a, b = v["params"]["inTypes"][:2]
         mine = at_default(v["datapath"], v["params"])
         twin = lambda t: next((q for q, u in d.items() if u["datapath"] == v["datapath"]  # noqa: E731
