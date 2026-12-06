@@ -194,6 +194,39 @@
   }
  },
  "runs": {
+  "gemmx_cg_ds_cnn_i8": {
+   "config": "gemmx_cg",
+   "kernel": "ds_cnn",
+   "type": "i8",
+   "sizes": {
+    "H": 25,
+    "W": 5,
+    "C": 64,
+    "N": 12
+   },
+   "workers": 1,
+   "n_op": 5313536,
+   "n_op_rule": "2*(H*W*C*40+4*(H*W*C*9+H*W*C*C)+N*C)",
+   "c_run": 18691,
+   "c_run_gls": 18691,
+   "dma_in": 1377,
+   "dma_out": 51,
+   "area_um2": 1673190.0,
+   "eta_a_gops_mm2": 16.9905,
+   "window_cycles": 18616,
+   "p_dyn_uw": 31301.9,
+   "e_run_pj": 5827160.0,
+   "e_run_macro_pj": 765185.0,
+   "eta_e_op_pj": 0.911856,
+   "ann_pct": 100.0,
+   "p_leak_uw": 21649.5,
+   "p_leak_macro_uw": 4.81395,
+   "p_leak_pt_uw": 21649.5,
+   "p_leak_macro_pt_uw": 4.81395,
+   "e_leak_pj": 4030280.0,
+   "e_leak_macro_pj": 896.164,
+   "e_paper_pj": 7116950.0
+  },
   "gemmx_cg_mlp_int_i8": {
    "config": "gemmx_cg",
    "kernel": "mlp_int",
