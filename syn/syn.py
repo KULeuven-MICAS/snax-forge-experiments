@@ -922,17 +922,18 @@ def copy_reports(tech: str, point: str, clock: str) -> list[str]:
 
 
 def _merge(path: Path, columns: list[str], key, rows: list[dict], drop: set) -> None:
-    table = []
-    if path.is_file():
-        with path.open(newline="") as fh:
-            table = [r for r in csv.DictReader(fh) if key(r) not in drop]
-    table += rows
-    table.sort(key=lambda r: (r["point"], float(r["clock_ns"] or 0), gate_flag(r), r.get("path", "")))
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=columns, extrasaction="ignore")
-        w.writeheader()
-        w.writerows(table)
+    with arc.results_lock():
+        table = []
+        if path.is_file():
+            with path.open(newline="") as fh:
+                table = [r for r in csv.DictReader(fh) if key(r) not in drop]
+        table += rows
+        table.sort(key=lambda r: (r["point"], float(r["clock_ns"] or 0), gate_flag(r), r.get("path", "")))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=columns, extrasaction="ignore")
+            w.writeheader()
+            w.writerows(table)
 
 
 def summary_key(r: dict) -> tuple:

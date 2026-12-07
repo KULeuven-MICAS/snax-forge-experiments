@@ -822,17 +822,18 @@ def merge_csv(path: Path, rows: list[dict]) -> None:
     """power_pt.csv merged on (point, mark): the point's rows for these marks replaced, sorted by point and mark."""
     import csv  # noqa: PLC0415
     keys = {(r["point"], str(r["mark"])) for r in rows}
-    table = []
-    if path.is_file():
-        with path.open(newline="") as fh:
-            table = [r for r in csv.DictReader(fh) if (r["point"], r["mark"]) not in keys]
-    table += [{c: pwr._num(r.get(c, "")) for c in CSV_COLUMNS} for r in rows]
-    table.sort(key=lambda r: (r["point"], int(r["mark"])))
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="") as fh:
-        wr = csv.DictWriter(fh, fieldnames=CSV_COLUMNS, extrasaction="ignore")
-        wr.writeheader()
-        wr.writerows(table)
+    with cl.arc.results_lock():
+        table = []
+        if path.is_file():
+            with path.open(newline="") as fh:
+                table = [r for r in csv.DictReader(fh) if (r["point"], r["mark"]) not in keys]
+        table += [{c: pwr._num(r.get(c, "")) for c in CSV_COLUMNS} for r in rows]
+        table.sort(key=lambda r: (r["point"], int(r["mark"])))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", newline="") as fh:
+            wr = csv.DictWriter(fh, fieldnames=CSV_COLUMNS, extrasaction="ignore")
+            wr.writeheader()
+            wr.writerows(table)
 
 
 def pt_threads(cores: int, lic: dict) -> tuple[int, str]:

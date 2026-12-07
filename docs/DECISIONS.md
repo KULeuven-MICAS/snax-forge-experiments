@@ -6,7 +6,7 @@ Rules:
 
 - An entry is a choice someone may want to reverse: what was decided, why, and where the detail lives. A change is written into the entry, not chained after it.
 - Entries merged into one keep all their numbers in its heading, so a cite of any of them still finds it. A number is never changed or reused; a removed entry's text is in git history.
-- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X134** (kept for snax-forge GRID1's run side in the reports), then **X136**.
+- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X134** (kept for snax-forge GRID1's run side in the reports), then **X137**.
 
 Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26, X27, X35 and X43 under "Retired" at the end.
 
@@ -583,6 +583,12 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Decided:** `cluster/batch.sh` takes `CORES` (PT's threads, 24 where the licences allow, else 16; DC's cores, capped at 16, as DC refuses more and then runs on one core), `--steps`, and `KEEP_GOING=1` (a failed step skips the rest of its point, the batch goes on); still one DC, Questa or PT run at a time.
 - **Why:** parallel cluster runs would share snax_cluster's generated folders and the Scala caches; more cores per run is safe.
 - **Where:** `cluster/batch.sh`.
+
+### X136 — Two batches at once, each with its own snax_cluster
+
+- **Decided:** two `cluster/batch.sh` runs may go at once (two lanes), each on its own points and with its own snax_cluster checkout (`SNAX_CLUSTER`, a second clone or worktree on `origin/main` with its own `pixi install`) and its own `BATCH_OUT`, when the licences leave each lane one Design-Compiler with DC-Expert, one `msimhdlsim` and one PrimeTime with PrimePower (L2) and the host its cores (`CORES` per lane, the two at most `nproc`). The merged CSVs (the run summary, `synth_dc.csv`, `power_pt.csv` and their module CSVs) are read, merged and written under `arc.results_lock()` (`tmp/results.lock`). The lanes start some minutes apart, so their first `rtl-gen` runs do not share the Scala caches at the same moment. One lane stays the default. Amends X109.
+- **Why:** a night holds about 12 hours, and GRID1's eight stars at one run at a time take more; what X109 feared shared (snax_cluster's generated, `work-vsim` and `work-syn` folders) is per checkout, and every other output is already per point (`tmp/cluster/<point>/`, the run folders and zips), but for the merged CSVs, which a lock keeps whole.
+- **Where:** `arc/arc.py` (`results_lock`), `syn/syn.py` and `sim/pwr.py` (`_merge`), `cluster/power.py` (`merge_csv`); `docs/TOOL.md`, section 7.
 
 ### X110 — Untracked files do not make a checkout dirty
 

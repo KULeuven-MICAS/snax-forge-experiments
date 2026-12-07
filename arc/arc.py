@@ -13,11 +13,13 @@ The helpers every script imports (none of them calls zipfile itself):
   names(), read(), read_text(), read_all(), has()       reading in place
   unpacked(zip_path, members=None)   the members in a new folder under tmp/, deleted on exit, also on an exception
   workdir(prefix)                    an empty folder under tmp/, deleted on exit
+  results_lock()                     one writer at a time for a merged results CSV (X136's two lanes)
 """
 from __future__ import annotations
 
 import argparse
 import contextlib
+import fcntl
 import fnmatch
 import os
 import shutil
@@ -167,6 +169,20 @@ def workdir(prefix: str = "work"):
         yield d
     finally:
         shutil.rmtree(d, ignore_errors=True)
+
+
+@contextlib.contextmanager
+def results_lock(root: Path | None = None):
+    """Holds tmp/results.lock while a results CSV is read, merged and written, so two batches running at once
+    (X136) never write the same CSV together and lose a row. A POSIX lock, which NFS honours; released on exit."""
+    lock = (root or ROOT) / "tmp" / "results.lock"
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    with lock.open("a") as fh:
+        fcntl.lockf(fh, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.lockf(fh, fcntl.LOCK_UN)
 
 
 @contextlib.contextmanager
