@@ -29,12 +29,13 @@ INS = {"SimdLanes": ["a", "b", "c"], "Mac": ["a", "b"], "TreeAccumulate": ["in"]
        "LinkBuffer": ["in"], "FifoPacker": ["in_bits"], "FifoSlicer": ["in_bits"], "HaloLink": ["in"]}
 OUTS = {"FifoPacker": ["out_bits", "out_valid", "in_ready"],
         "FifoSlicer": ["out_bits", "out_valid", "in_ready"], "HaloLink": ["taps"]}    # the others: out
-PINS = {"lanes": [], "fold": ["fire", "first"], "bank": ["fire", "first", "row", "drain"], "serial": ["read", "lane", "first"], "link": ["load", "wslot", "rslot"],
+PINS = {"lanes": ["adv"], "fold": ["fire", "first"], "bank": ["fire", "first", "row", "drain"], "serial": ["read", "lane", "first"], "link": ["load", "wslot", "rslot"],
         "halo": ["load"], "pack": ["in_valid", "out_ready", "clear", "last"], "slice": ["in_valid", "out_ready", "enable", "clear"]}
 WINDOWS = {"lanes": ["busy", "idle"], "fold": ["busy", "idle"], "bank": ["busy", "idle"], "serial": ["busy", "idle"], "link": ["stream"],
            "halo": ["stream"], "pack": ["busy", "idle"], "slice": ["busy", "idle"]}
 SEQ_FILES = {k: [f"char_{k}_seq.sv"] for k in PINS}
-SCALARS = ("k", "k1", "k2", "k3")     # SimdLanes' scalar slots; one read from its CSR is an input pin io_<k> of opType's width
+# SimdLanes' scalar slots; one read from its CSR (<k>Csr, dCsr, loCsr, hiCsr) is an input pin io_<k> of opType's width
+SCALARS = ("k", "k1", "k2", "k3", "d", "lo", "hi")
 CORE = "char_seq_core.svh"
 
 
@@ -62,8 +63,11 @@ def kind_of(datapath: str, params: dict) -> str:
 
 
 def pin_bits(datapath: str, params: dict) -> dict:
-    """The kind's pins and their widths from the Chisel source; 0 bits = absent from the netlist."""
+    """The kind's pins and their widths from the Chisel source; 0 bits = absent from the netlist (a SimdLanes' adv
+    where it has no stages)."""
     w = params.get("lanes", 1)
+    if datapath == "SimdLanes":
+        return {"adv": 1 if params.get("stages", 0) else 0}
     if kind_of(datapath, params) == "bank":
         rw = math.ceil(math.log2(rows(params)))
         return {"fire": 1, "first": 1, "row": rw, "drain": rw}
@@ -77,8 +81,9 @@ def pin_bits(datapath: str, params: dict) -> dict:
 
 
 def scalar_bits(datapath: str, params: dict) -> dict:
-    """{scalar: bits} of a SimdLanes' scalars read from their CSRs (params <k>Csr), each an input pin io_<k> of
-    opType's width (snax-forge's SimdLanes.scala); {} for a baked or absent scalar and every other block."""
+    """{scalar: bits} of a SimdLanes' scalars read from their CSRs (params <k>Csr: k, k1, k2, k3, d, lo, hi), each an
+    input pin io_<k> of opType's width (snax-forge's SimdLanes.scala); {} for a baked or absent scalar and every
+    other block."""
     if datapath != "SimdLanes":
         return {}
     return {n: width(params["opType"]) for n in SCALARS if params.get(f"{n}Csr")}
@@ -139,9 +144,11 @@ def build(point: str, netlist: Path, bundle: Path) -> dict:
                              out_bits_0 .., out_valid, in_ready), its width from the netlist; a FifoSlicer's out_bits
                              compared through out_valid (0 when it holds no word: its data register has no reset)
       pins     {name: {port, bits}}  the kind's pins present in the netlist: a pin of no bits is absent (LinkBuffer's
-                             wslot and rslot at depth 1, SerialAccumulate's lane at lanes 1)
+                             wslot and rslot at depth 1, SerialAccumulate's lane at lanes 1, SimdLanes' adv at stages
+                             0)
       scalars  {name: {port, bits}}  only where a SimdLanes reads a scalar from its CSR (scalar_bits): io_k, io_k1,
-                             io_k2, io_k3 at opType's width; sim/pwr.py holds one random value on each a window
+                             io_k2, io_k3, io_d, io_lo, io_hi at opType's width; sim/pwr.py holds one value on each a
+                             window
       taps, held             a HaloLink's T and H (its fill is H loads)
       windows  [{name, cycles, fires}]  in the order the sequencer runs them (schedule())
       tb_files [sim/tb/ files]  the kind's sequencer and the shared core it includes
@@ -229,7 +236,8 @@ def schedule(tb: dict) -> list[dict]:
     """schedule(tb) is the sequence of slots the kind's sequencer drives after reset, slot by slot: 4 settle slots with
     every pin and data input low, then per window a lead-in of the window's own kind (outside every window) and the
     window's slots. The windows: lanes, fold, bank and serial have busy (a fire every cycle; serial a read every
-    cycle, 128 beats of W) and idle (the enable at 0, every other input held), each after one lead-in slot (bank's
+    cycle, 128 beats of W) and idle (the enable at 0, every other input held; lanes' enable is adv, high with each
+    fire, which only a SimdLanes of stages has), each after one lead-in slot (bank's
     busy: R lead-in slots, the restart of each row in turn, then row t mod R and drain the row before it, (t - 1) mod
     R, as the control unit drives them, first 0; idle: row and drain held at busy's last); pack has
     the start (clear, no push, outside every window), then busy (a push every cycle, out_ready high, clear and last
@@ -261,13 +269,13 @@ def schedule(tb: dict) -> list[dict]:
 
     for _ in range(SETTLE):
         slot(None, 0, 0, **{p: 0 for p in PINS[kind]})
-    if kind == "lanes":
-        slot(None, 1, 1)                                  # lead-in: new data
+    if kind == "lanes":                                   # adv: the stage registers move with each fire
+        slot(None, 1, 1, adv=1)                           # lead-in: new data
         for i in range(CYCLES):
-            slot("busy", 1, 1)
-        slot(None, 0, 0)
+            slot("busy", 1, 1, adv=1)
+        slot(None, 0, 0, adv=0)
         for i in range(CYCLES):
-            slot("idle", 0, 0)
+            slot("idle", 0, 0, adv=0)
     elif kind == "fold":
         slot(None, 1, 1, fire=1, first=1)                 # the restart
         for i in range(CYCLES):

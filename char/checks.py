@@ -127,8 +127,15 @@ def width(t: str) -> int:
 def n_bits(datapath: str, params: dict) -> int:
     """A block's register bits from its params (its Chisel source's registers)."""
     w = params.get("lanes", 1)
-    if datapath == "SimdLanes":
-        return 0
+    if datapath == "SimdLanes":                    # its stage registers (X132), recip's inside its divider
+        s = params.get("stages", 0)
+        if not s:
+            return 0
+        wo, wout = width(params["opType"]), width(params["outType"])
+        if params.get("op") == "recip":
+            sign = 0 if params["opType"].startswith("u") else 1
+            return w * ((s - 1) * (2 * wo + sign) + (s - 1) * wo // 2 + wout)
+        return s * w * wout
     if datapath == "Mac":                          # a bank (D191): its R rows of sums
         reg = params["accumulate"] or params["regOut"]
         return w * width(params["outType"]) * params.get("rows", 1) if reg else 0
