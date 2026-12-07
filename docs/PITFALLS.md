@@ -123,6 +123,7 @@ Tool behaviour that gives wrong numbers, or none, without an error: one line eac
 - **SC10.** The synthesis list lacked iDMA: `-t rtl` in `SYN_BENDER`; LINK-5 fails unresolved references.
 - **SC11.** The KUL cluster's sparse interconnect lets channel r of GeMMX's B, C and D8 reach only the banks r mod 8 (A any): a base or temporal stride off a 64-byte line stops the run on `Illegal bank access detected`; keep them on 64-byte lines (`ds_cnn_gemmx`'s datagen refuses otherwise; `results/snb/runs/2026-12-04_conv1_r7.md`).
 - **SC12.** A SNAX CSR write, a start too, does not wait for the accelerator (the CSR manager holds a start until the unit is free): cycles from one start write to the next on the core are not a job's length; read the unit's performance counter after a wait (`results/snb/runs/2026-12-04_conv1_r7b.md`).
+- **SC13.** GeMMX's pipelined rescale takes 8 cycles an 8 × 8 output block (`laneLen` 8 of 64), so a D8 job with K under 8 blocks runs max(K, 8) · N · M, not K · N · M: the encoder's scores (K 2) run 139 cycles against 32; count a job's ideal at that bound (`results/snb/runs/2026-12-07_e2e3_r7b.md`).
 
 ## Zips
 
