@@ -28,6 +28,7 @@ Tool behaviour that gives wrong numbers, or none, without an error: one line eac
 - **DC22.** XLS's Verilog of tier A's mvt, bicg and atax has a loop-header genvar (`for (genvar __i0 = 0; ...)`), which DC's verilog reader refuses (VER-720); the run fails as "no area report", the cause only in `logs/dc_shell.log`: syn.py reads such an XLS point with the sverilog reader (`hdl_format`), the others as before (HCMP1 R8a).
 - **DC23.** DC uniquifies a module instantiated twice (atax_v1_2's and gesummv's two `FifoPacker_n1_i32_w1`: `FifoPacker_n1_i32_w1_0` and `_1`), so syn.py's split found none of bundle.json's adapter names and left `adapt_um2` and `glue_um2` empty with no message: the split takes the `_<n>` copies since HCMP1 R8b; check a new form's split row is full.
 - **DC24.** DC's Tcl differs from PrimeTime's: `filter_collection` takes no `-quiet` (CMD-010), and `get_timing_paths -to` / `-from` take one object, not a collection of cells (CMD-036). A report written for PT fails in DC; test a DC Tcl change in `dc_shell` before a long run, and keep each query inside its own `catch` so one error does not empty the report (CLK1 lost its per-part timing report at both clocks this way; `path_classes.rpt` and the area per part were enough).
+- **DC25.** A constant baked into a char block lets DC drop register bits that hold a constant (OPT-1206) and merge bits that hold the same value (OPT-1215), so `seq_cells` falls below blocks.json's `flops` with no warning in the row: recip at k = 2²³ keeps 78, 223 and 556 flops at S = 2, 4, 8 against 113, 275 and 599 (24 + 11, 20 + 32, 35 + 8 removed and merged). Count unique OPT-1206 and OPT-1215 lines in `logs/dc_shell.log` before calling a flops formula wrong (E2E3 R4, X132).
 
 ## Libraries
 
@@ -122,6 +123,7 @@ Tool behaviour that gives wrong numbers, or none, without an error: one line eac
 - **SC10.** The synthesis list lacked iDMA: `-t rtl` in `SYN_BENDER`; LINK-5 fails unresolved references.
 - **SC11.** The KUL cluster's sparse interconnect lets channel r of GeMMX's B, C and D8 reach only the banks r mod 8 (A any): a base or temporal stride off a 64-byte line stops the run on `Illegal bank access detected`; keep them on 64-byte lines (`ds_cnn_gemmx`'s datagen refuses otherwise; `results/snb/runs/2026-12-04_conv1_r7.md`).
 - **SC12.** A SNAX CSR write, a start too, does not wait for the accelerator (the CSR manager holds a start until the unit is free): cycles from one start write to the next on the core are not a job's length; read the unit's performance counter after a wait (`results/snb/runs/2026-12-04_conv1_r7b.md`).
+- **SC13.** GeMMX's pipelined rescale takes 8 cycles an 8 × 8 output block (`laneLen` 8 of 64), so a D8 job with K under 8 blocks runs max(K, 8) · N · M, not K · N · M: the encoder's scores (K 2) run 139 cycles against 32; count a job's ideal at that bound (`results/snb/runs/2026-12-07_e2e3_r7b.md`).
 
 ## Zips
 

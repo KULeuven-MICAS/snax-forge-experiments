@@ -1562,12 +1562,15 @@ def tb_top_char(tb: dict, netlist: Path) -> str:
     port of fewer bits takes its slot's low bits, and an output's slot is zero above them. A FifoSlicer's out_bits
     reach their slots through out_valid (0 when it holds no word: its data register has no reset, X until the
     first take). A SimdLanes' scalar pins (tb.json's scalars) take the low bits of their 64-bit slots of the
-    sequencer's scal (NK slots; NK and scal only where there are scalars)."""
+    sequencer's scal (NK slots; NK and scal only where there are scalars); its adv (a SimdLanes of stages) the
+    sequencer's adv, left open where the block has none."""
     kind, ni, no = tb["kind"], len(tb["data_in"]), len(tb["outs"])
     pins, scalars = tb["pins"], tb.get("scalars", {})
     params = {"T_NS": CLOCK_NS, "NI": ni, "NO": no, **({"NK": len(scalars)} if scalars else {})}
     wires = []
-    if kind == "fold":
+    if kind == "lanes" and "adv" in pins:
+        wires = [("adv", 1)]
+    elif kind == "fold":
         wires = [("fire", 1), ("first", 1)]
     elif kind == "bank":
         rw = pins["row"]["bits"]
@@ -1630,6 +1633,8 @@ def char_seq_cells(tech: str, point: str) -> int | None:
 
 
 THRESHOLD_K_STREAM = 1     # threshold_k's generator: default_rng([seed, THRESHOLD_K_STREAM])
+CLAMP_STREAM = 2           # clamp_slots' generator: default_rng([seed, CLAMP_STREAM])
+CLAMP_SLOTS = ("d", "lo", "hi")
 
 
 def threshold_k(tb: dict, seed: int) -> dict:
@@ -1645,6 +1650,74 @@ def threshold_k(tb: dict, seed: int) -> dict:
             for win in tb["windows"]}
 
 
+def clamp_slots(tb: dict, seed: int) -> dict:
+    """A SimdLanes' d, lo and hi read from their pins (requant, qmul, rqadd; dCsr, loCsr, hiCsr), {window: {pin: bits at
+    opType}}, each held a window as a CSR written per task (X132): d = 2^s, s uniform over 0 to opType's width - 2 (a
+    positive power of two), lo uniform over outType's range up to hi (hi's baked value or the range's top), hi from lo
+    (lo's baked value or the range's bottom) up; from their own generator (seeded [seed, CLAMP_STREAM]), so the
+    point's W = 1 and W = 8 hold the same values, as threshold_k's."""
+    par = tb["params"]
+    w_op, t_out = int(par["opType"].removeprefix("u").removeprefix("int")), par["outType"]
+    w_out = int(t_out.removeprefix("u").removeprefix("int"))
+    least, most = (0, (1 << w_out) - 1) if t_out.startswith("u") else (-(1 << (w_out - 1)), (1 << (w_out - 1)) - 1)
+    rng = np.random.default_rng([seed, CLAMP_STREAM])
+    out = {}
+    for win in tb["windows"]:
+        v = {}
+        if par.get("dCsr"):
+            v["d"] = 1 << int(rng.integers(0, w_op - 2, endpoint=True))
+        if par.get("loCsr"):
+            v["lo"] = int(rng.integers(least, most if par.get("hi") is None else par["hi"], endpoint=True))
+        if par.get("hiCsr"):
+            low = v.get("lo", least if par.get("lo") is None else par["lo"])
+            v["hi"] = int(rng.integers(low, most, endpoint=True))
+        out[win["name"]] = {n: x & ((1 << w_op) - 1) for n, x in v.items()}
+    return out
+
+
+# A requant with d, lo and hi all from CSRs (T2's linked requant, snax-forge D231 · D232): its busy window as T2's
+# tasks run it (X133), (beats, d, lo, hi) in turn, None for the op type's limits (identity); 18,432 clamping outputs
+# against 6,144 at identity at T2's full size, 3 : 1
+REQUANT_TASKS = ((32, 1024, -128, 127), (32, 256, -128, 127), (32, 1024, 0, 127), (32, 1, None, None))
+
+
+def requant_tasks(tb: dict) -> list[dict] | None:
+    """The pins of each busy beat of a SimdLanes requant whose d, lo and hi are all pins (X133): REQUANT_TASKS's
+    settings in turn, each over its beats, at opType's bits; None for any other point."""
+    par = tb["params"]
+    if par.get("op") != "requant" or not all(par.get(f) for f in ("dCsr", "loCsr", "hiCsr")):
+        return None
+    w_op = int(par["opType"].removeprefix("u").removeprefix("int"))
+    lim = (0, (1 << w_op) - 1) if par["opType"].startswith("u") else (-(1 << (w_op - 1)), (1 << (w_op - 1)) - 1)
+    mask, out = (1 << w_op) - 1, []
+    for n, d, lo, hi in REQUANT_TASKS:
+        pins = {"d": d, "lo": lim[0] if lo is None else lo, "hi": lim[1] if hi is None else hi}
+        out += [{k: pins[k] & mask for k in tb["scalars"]}] * n
+    busy = next(w["cycles"] for w in tb["windows"] if w["name"] == "busy")
+    if len(out) != busy:
+        raise Fail(f"requant tasks: {len(out)} beats, the busy window has {busy}")
+    return out
+
+
+def iexp_domain(tb: dict, beats: list[list[int]]) -> list[list[int]]:
+    """iexp's beats in its domain (b a row's max, so b >= a): lane l's a and b, drawn as every point's, swapped where a
+    is the larger by its type's signedness; the same values, each bit toggling as before."""
+    def val(x: int, t: str) -> int:         # t's bits as the number they are
+        bits = int(t.removeprefix("u").removeprefix("int"))
+        return x - (1 << bits) if not t.startswith("u") and x >> (bits - 1) else x
+
+    w, (ta, tb_) = tb["W"], tb["params"]["inTypes"]
+    out = []
+    for beat in beats:
+        beat = list(beat)
+        for lane in range(w):
+            a, b = beat[lane], beat[w + lane]
+            if val(a, ta) > val(b, tb_):
+                beat[lane], beat[w + lane] = b, a
+        out.append(beat)
+    return out
+
+
 def char_stimulus(tb: dict, slots: list[dict], seed: int) -> dict:
     """rand64: per data input port in tb.json order, one stream of full-range int64, as many values as the
     slots take new beats, each value the port's low bits; the expected outputs from sim/ref.py's char_ref. Every
@@ -1656,24 +1729,36 @@ def char_stimulus(tb: dict, slots: list[dict], seed: int) -> dict:
     streams from the same generator (the data as without them), per window in tb.json's order one full-range int64
     per pin, its low bits, applied at the window's lead-in slot and held through the window (0 while settling). They
     hold, so they are not in the toggle check; `ks` gives {window: {pin: value}}. A threshold's k from its CSR is
-    threshold_k's instead (X117): inside a's range, from a generator of its own, so every lanes count holds the same."""
+    threshold_k's instead (X117): inside a's range, from a generator of its own, so every lanes count holds the same;
+    a d, lo or hi from its CSR clamp_slots' (X132). iexp's a and b are swapped per lane where a > b (iexp_domain),
+    its scores below their row max (X132)."""
     n_new = sum(1 for s in slots if s["new"])
     rng = np.random.default_rng(seed)
     info = np.iinfo(np.int64)
     streams = [rng.integers(info.min, info.max, size=n_new, dtype=np.int64, endpoint=True) for _ in tb["data_in"]]
     masks = [(1 << d["bits"]) - 1 for d in tb["data_in"]]
     beats = [[int(x[b]) & m for x, m in zip(streams, masks)] for b in range(n_new)]
+    if tb["params"].get("op") == "iexp":
+        beats = iexp_domain(tb, beats)
     scalars = tb.get("scalars", {})
     ks = {w["name"]: {n: int(rng.integers(info.min, info.max, dtype=np.int64, endpoint=True)) & ((1 << p["bits"]) - 1)
                       for n, p in scalars.items()} for w in tb["windows"]} if scalars else {}
     if scalars and tb["params"].get("op") == "threshold":
         ks = threshold_k(tb, seed)
+    if any(n in CLAMP_SLOTS for n in scalars):
+        cs = clamp_slots(tb, seed)
+        ks = {w: {**v, **cs[w]} for w, v in ks.items()}
+    tasks = requant_tasks(tb) if scalars else None
+    if tasks is not None:     # busy's pins beat by beat, its lead-in at the first task's (X133)
+        ks["busy"] = dict(tasks[0])
     if scalars:     # each slot's pins with the scalars it sees: a window's from its lead-in slot on
-        held, ref_slots = {n: 0 for n in scalars}, []
+        held, ref_slots, b = {n: 0 for n in scalars}, [], 0
         for i, s in enumerate(slots):
             nxt = slots[i + 1]["window"] if i + 1 < len(slots) else None
             if s["window"] is None and nxt is not None:
                 held = ks[nxt]
+            if tasks is not None and s["window"] == "busy":
+                held, b = tasks[b], b + 1
             ref_slots.append({**s, "pins": {**s["pins"], **held}})
     else:
         ref_slots = slots
@@ -1702,7 +1787,8 @@ def char_stimulus(tb: dict, slots: list[dict], seed: int) -> dict:
                and exps[k] != beats[loaded.index(k) - tb["depth"]]]
         if bad:
             raise Fail(f"reference: stream slots {bad[:5]} do not give the beat loaded D = {tb['depth']} before")
-    return {"beats": beats, "exps": exps, "n_new": n_new, "busy_beats": len(busy), "ks": ks}
+    return {"beats": beats, "exps": exps, "n_new": n_new, "busy_beats": len(busy), "ks": ks,
+            **({"ks_busy": tasks} if tasks is not None else {})}
 
 
 def vcd_windows(vcd: Path, wins: list[tuple[str, int, int]], out: dict, timescale_10ps: bool = False,
@@ -1838,6 +1924,9 @@ def _do_point_char(stack: contextlib.ExitStack, point: str, tech: str, seed: int
         if st["ks"]:            # one line a window, in the windows' order (sim/tb/char_lanes_seq.sv)
             (rdir / "stim" / "k.hex").write_text("".join(_pack(list(v.values())) for v in st["ks"].values()))
             k_args = [f"+K_HEX={rdir / 'stim' / 'k.hex'}", f"+K_N={len(st['ks'])}"]
+            if "ks_busy" in st:     # one line a busy beat (X133), in the scalars' order
+                (rdir / "stim" / "kb.hex").write_text("".join(_pack(list(v.values())) for v in st["ks_busy"]))
+                k_args += [f"+KB_HEX={rdir / 'stim' / 'kb.hex'}", f"+KB_N={len(st['ks_busy'])}"]
             sim["scalars"] = st["ks"]
             tb["scalar_values"] = {"seed": seed, "windows": st["ks"]}      # kept: tb.json goes to power_reports
             (pdir / "tb.json").write_text(json.dumps(tb, indent=1) + "\n")
