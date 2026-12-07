@@ -1103,7 +1103,7 @@ def main() -> int:
           "lanes; recip at the depth that closes the paper's clock (S = "
           f"{RECIP_STAGES}). The W = 8 points check the copy rule and are not exported.", "", *e2e3_section(D)]
     L += ["## E2E3 mixed and identity forms", "",
-          "The encoder's typed ports (D229) and its identity requant (D230; X133): SimdLanes' mul of int16 a and int8 b "
+          "The encoder's typed ports (D231) and its identity requant (D232; X133): SimdLanes' mul of int16 a and int8 b "
           "into int32, and requant of int32 into int32 with d, lo and hi from CSRs (`min(max(a // d, lo), hi)`). The "
           "requant's pins move in the busy window as T2 writes them between tasks: beats 0 to 95 at the encoder's "
           "settings, 32 each of (d, lo, hi) = (1024, -128, 127), (256, -128, 127) and (1024, 0, 127), beats 96 to 127 at "

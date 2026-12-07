@@ -399,7 +399,7 @@ The encoder's blocks (X132): SimdLanes' iexp (I-BERT's exp of a - b, k1 11, k2 2
 
 ## E2E3 mixed and identity forms
 
-The encoder's typed ports (D229) and its identity requant (D230; X133): SimdLanes' mul of int16 a and int8 b into int32, and requant of int32 into int32 with d, lo and hi from CSRs (`min(max(a // d, lo), hi)`). The requant's pins move in the busy window as T2 writes them between tasks: beats 0 to 95 at the encoder's settings, 32 each of (d, lo, hi) = (1024, -128, 127), (256, -128, 127) and (1024, 0, 127), beats 96 to 127 at identity (1, -2^31, 2^31 - 1); the idle window holds one random set. Each is its own char.json entry at W = 1 at its exact params, `copy` over lanes; the W = 8 points check the copy rule and are not exported.
+The encoder's typed ports (D231) and its identity requant (D232; X133): SimdLanes' mul of int16 a and int8 b into int32, and requant of int32 into int32 with d, lo and hi from CSRs (`min(max(a // d, lo), hi)`). The requant's pins move in the busy window as T2 writes them between tasks: beats 0 to 95 at the encoder's settings, 32 each of (d, lo, hi) = (1024, -128, 127), (256, -128, 127) and (1024, 0, 127), beats 96 to 127 at identity (1, -2^31, 2^31 - 1); the idle window holds one random set. Each is its own char.json entry at W = 1 at its exact params, `copy` over lanes; the W = 8 points check the copy rule and are not exported.
 
 **nangate45: each X133 form at W = 1** (e_comb the busy window's comb energy a fire, the requant's busy window at T2's tasks: 96 beats at the encoder's three settings, 32 at identity; e/fire its e_dyn; leak the comb leakage):
 

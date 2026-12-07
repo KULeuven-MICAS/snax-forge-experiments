@@ -1675,7 +1675,7 @@ def clamp_slots(tb: dict, seed: int) -> dict:
     return out
 
 
-# A requant with d, lo and hi all from CSRs (T2's linked requant, snax-forge D229 · D230): its busy window as T2's
+# A requant with d, lo and hi all from CSRs (T2's linked requant, snax-forge D231 · D232): its busy window as T2's
 # tasks run it (X133), (beats, d, lo, hi) in turn, None for the op type's limits (identity); 18,432 clamping outputs
 # against 6,144 at identity at T2's full size, 3 : 1
 REQUANT_TASKS = ((32, 1024, -128, 127), (32, 256, -128, 127), (32, 1024, 0, 127), (32, 1, None, None))
