@@ -145,11 +145,22 @@ def check_repos(allow_branch: bool) -> dict:
     return out
 
 
+def git_common_dir(repo: Path) -> Path | None:
+    """The repo's git data (`git rev-parse --git-common-dir`): for a git worktree the main checkout's .git, which
+    holds its submodules' git data too; None when the folder is no git checkout."""
+    done = git(repo, "rev-parse", "--path-format=absolute", "--git-common-dir")
+    return Path(done.stdout.strip()).resolve() if done.returncode == 0 and done.stdout.strip() else None
+
+
 def mount() -> Path:
-    """The folder holding this repo, snax_cluster and snax-forge, mounted at its own path."""
-    m = Path(os.path.commonpath([ROOT, SC, FORGE]))
+    """The folder holding this repo, snax_cluster and snax-forge, and their git data, mounted at its own path: a
+    worktree's git data lies in its main checkout, which git in the image (forge's submodule check and dirty flag)
+    must see (X137)."""
+    paths = [ROOT, SC, FORGE]
+    paths += [d for d in map(git_common_dir, paths) if d is not None]
+    m = Path(os.path.commonpath(paths))
     if m == Path("/"):
-        sys.exit(f"{ROOT}, {SC} and {FORGE} share no folder but /")
+        sys.exit(f"{', '.join(map(str, paths))} share no folder but /")
     return m
 
 

@@ -6,7 +6,7 @@ Rules:
 
 - An entry is a choice someone may want to reverse: what was decided, why, and where the detail lives. A change is written into the entry, not chained after it.
 - Entries merged into one keep all their numbers in its heading, so a cite of any of them still finds it. A number is never changed or reused; a removed entry's text is in git history.
-- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X134** (kept for snax-forge GRID1's run side in the reports), then **X137**.
+- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X134** (kept for snax-forge GRID1's run side in the reports), then **X138**.
 
 Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26, X27, X35 and X43 under "Retired" at the end.
 
@@ -589,6 +589,12 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Decided:** two `cluster/batch.sh` runs may go at once (two lanes), each on its own points and with its own snax_cluster checkout (`SNAX_CLUSTER`, a second clone or worktree on `origin/main` with its own `pixi install`) and its own `BATCH_OUT`, when the licences leave each lane one Design-Compiler with DC-Expert, one `msimhdlsim` and one PrimeTime with PrimePower (L2) and the host its cores (`CORES` per lane, the two at most `nproc`). The merged CSVs (the run summary, `synth_dc.csv`, `power_pt.csv` and their module CSVs, snb's `runs.csv`) are read, merged and written under `arc.results_lock()` (`tmp/results.lock`). The lanes start some minutes apart, so their first `rtl-gen` runs do not share the Scala caches at the same moment. One lane stays the default. Amends X109.
 - **Why:** a night holds about 12 hours, and GRID1's eight stars at one run at a time take more; what X109 feared shared (snax_cluster's generated, `work-vsim` and `work-syn` folders) is per checkout, and every other output is already per point (`tmp/cluster/<point>/`, the run folders and zips), but for the merged CSVs, which a lock keeps whole.
 - **Where:** `arc/arc.py` (`results_lock`), `syn/syn.py` and `sim/pwr.py` (`_merge`), `cluster/power.py` (`merge_csv`), `cluster/snb.py` (`merge_runs`); `docs/TOOL.md`, section 7.
+
+### X137 — The image mount holds the repos' git data
+
+- **Decided:** the folder the cluster steps mount in every `podman run` is the common folder of this repo, snax_cluster and snax-forge and of each one's git data (`git rev-parse --git-common-dir`), not of the three checkouts alone. Amends X136's worktree lanes.
+- **Why:** GRID1 R6 (`results/cluster/runs/2026-12-08_grid1_r6.md`): with the three repos as git worktrees in `kul_main/grid1/`, the mount was `grid1/` while their git data lay in the main checkouts' `.git`; forge in the image found its `gvsoc/snax-gvsoc` submodule not checked out and every `rtl` step failed at forge. With the git data the mount is `kul_main/`, as in every round before.
+- **Where:** `cluster/cluster.py` (`git_common_dir`, `mount`), `cluster/test_cluster.py`.
 
 ### X110 — Untracked files do not make a checkout dirty
 

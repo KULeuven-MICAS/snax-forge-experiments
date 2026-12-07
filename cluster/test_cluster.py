@@ -193,6 +193,36 @@ def test_rtl_gates():
     assert cl.gates_failed({**c, "data": {"status": "FAIL"}}) == ["data"]
 
 
+def test_mount_holds_worktrees_git_data():
+    """X137: three clones in one folder mount that folder; a worktree there whose main checkout lies outside it
+    widens the mount to hold the main checkout's .git."""
+    import subprocess
+
+    def sh(*a, cwd):
+        subprocess.run(a, cwd=cwd, check=True, capture_output=True)
+
+    old = cl.ROOT, cl.SC, cl.FORGE
+    with tempfile.TemporaryDirectory() as t:
+        t = Path(t).resolve()
+        lane = t / "lane"
+        for name in ("exp", "sc", "forge", "main_forge"):
+            d = (t if name == "main_forge" else lane) / name
+            d.mkdir(parents=True)
+            sh("git", "init", "-q", cwd=d)
+            sh("git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "x", cwd=d)
+        try:
+            cl.ROOT, cl.SC, cl.FORGE = lane / "exp", lane / "sc", lane / "forge"
+            assert cl.mount() == lane, cl.mount()
+            assert cl.git_common_dir(lane / "sc") == lane / "sc" / ".git"
+            sh("git", "worktree", "add", "-q", "--detach", str(lane / "wt"), cwd=t / "main_forge")
+            cl.FORGE = lane / "wt"
+            assert cl.git_common_dir(cl.FORGE) == t / "main_forge" / ".git"
+            assert cl.mount() == t, cl.mount()
+            assert cl.git_common_dir(t) is None
+        finally:
+            cl.ROOT, cl.SC, cl.FORGE = old
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):
