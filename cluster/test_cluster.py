@@ -39,7 +39,8 @@ def test_points_adopt_only_known_twins():
                      "matmul_inner_512_tiled_cg": "matmul_inner_512_cg",
                      "matmul_inner_128_tiled_cg": "matmul_inner_128_cg",
                      "matmul_inner_512_tiled_c2_cg": "matmul_inner_512_c2_cg",
-                     "matmul_inner_512_tiled_c4_cg": "matmul_inner_512_c4_cg"}, twins
+                     "matmul_inner_512_tiled_c4_cg": "matmul_inner_512_c4_cg",
+                     "i2_32_32_cg": "img_chain_w32_cg"}, twins
     assert all(t in names for t in twins.values())
     order = [p["point"] for p in POINTS]
     assert all(order.index(t) < order.index(a) for a, t in twins.items())      # the twin runs first
