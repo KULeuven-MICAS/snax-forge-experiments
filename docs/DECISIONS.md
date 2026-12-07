@@ -6,7 +6,7 @@ Rules:
 
 - An entry is a choice someone may want to reverse: what was decided, why, and where the detail lives. A change is written into the entry, not chained after it.
 - Entries merged into one keep all their numbers in its heading, so a cite of any of them still finds it. A number is never changed or reused; a removed entry's text is in git history.
-- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X134**.
+- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X134** (kept for snax-forge GRID1's run side in the reports), then **X136**.
 
 Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26, X27, X35 and X43 under "Retired" at the end.
 
@@ -517,6 +517,12 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Decided:** `gemmx_cg` is snax_cluster's `cfg/snax_KUL_cluster.hjson` as it is (GeMMX with its streamer, the XDMA, two cores), one gated netlist through `snb`'s four steps; a config's DC top, netlist member and testbench instance follow its cfg's cluster name. Its area groups (the GeMMX array with its CSR manager, its streamer, the XDMA) are its own in `snb_points.json`, ahead of `groups.json`'s, and E11 sums them into two more coarse parts, accelerator and xdma, so a report gives the cluster without the XDMA's cells (idle in the MLP). Its netlist linked the lstp macros, the Snitch-only ones the hp (598 µm² apart, not synthesized again); PT prices the lstp ones for all. Amends X91, whose configs were Snitch-only.
 - **Why:** GMX1's question is a compute cluster built by hand around a GeMM, as it exists; one DC run (55 min), and the XDMA subtracted in the report rather than a second netlist.
 - **Where:** `cluster/snb.py` (`names`), `cluster/snb_points.json`, `report/snb_report.py` (`config_groups`, `COARSE`); `cluster/README.md`, "snb"; `results/snb/runs/2026-12-01_gmx1_r3a.md`.
+
+### X135 — Every requant counts as an operation
+
+- **Decided:** a kernel's $n_\text{op}$ (`snb_points.json`) counts a product two, and every other arithmetic step one: an add, compare, shift, exp, divide and each requant output (its shift and clamp as one). A residual add with its requant (`rqadd`) and a normalise with its requant (`qmul`) count two. So `mlp_int` adds its two requantized layers' outputs (D1 + D2; layer 3 gives int32 logits), `ds_cnn` its conv's, four depthwise's and four pointwise's requants and its average pool's sums and requant (10 H W C), and `encoder_int_mm`, GeMMX's ten jobs, their rescales (5 L D + 4 L² + L F). `gray_blur_threshold`, the vector kernels and gesummv counted every step already.
+- **Why:** the workload figures compare Atelier's designs and OpenGeMM on one count per workload, and a count of products alone left out work both do (the requants) and work only Atelier does on the transformer (its softmax, E V and residual adds, counted on snax-forge's side). The change is small: `mlp_int` 200 704 → 201 088 (+0.19 %), `mlp_int_small` 20 480 → 20 608, `mlp_int_b8` 1 605 632 → 1 608 704, `ds_cnn` 5 313 536 → 5 393 536 (+1.5 %), `encoder_int_mm` 3 276 800 → 3 299 328 (+0.69 %); a run's η_A and η_E move by the same factor, its cycles and energy not at all.
+- **Where:** `cluster/snb_points.json` (`n_op`), `results/snb/nangate45/runs.csv` (its `n_op` column rewritten from the rules) and `e11.json` (`pixi run snb-report`); `cluster/README.md`, "snb"; `results/snb/runs/2026-12-07_grid1_nop.md`.
 
 ### X95 — A copy's energy against D184
 

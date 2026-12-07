@@ -84,20 +84,26 @@ def test_cluster_names():
 
 
 def test_n_op_table():
-    # the kernels' maths at their default sizes; a multiply-accumulate counts two
+    # the kernels' maths at their default sizes; a multiply-accumulate counts two, every other step and
+    # requant output one (X135)
     want = {"vecadd": 2048, "vecmul": 2048, "relu": 2048, "axpy": 4096, "vsum": 2047, "dot": 4096,
             "rowsum": 16 * 127, "matvec": 2 * 16 * 512, "matadd": 32 * 64, "mvt": 4 * 64 * 64,
             "atax": 4 * 64 * 64, "bicg": 4 * 64 * 64, "gesummv": 4 * 64 * 64 + 3 * 64,
-            "mlp_int": 2 * (256 * 256 + 256 * 128 + 128 * 16),
-            "mlp_int_small": 2 * (64 * 64 + 64 * 64 + 64 * 32),
-            "mlp_int_b8": 8 * 2 * (256 * 256 + 256 * 128 + 128 * 16),       # batch 8, the RTL only
-            # the conv's 40 taps, four depthwise (9 taps) and pointwise (64 in) pairs, the classifier
-            "ds_cnn": 2 * (125 * 64 * 40 + 4 * (125 * 64 * 9 + 125 * 64 * 64) + 12 * 64),
+            # the products, then the requants of layers 1 and 2 (layer 3 gives int32 logits)
+            "mlp_int": 2 * (256 * 256 + 256 * 128 + 128 * 16) + 256 + 128,
+            "mlp_int_small": 2 * (64 * 64 + 64 * 64 + 64 * 32) + 64 + 64,
+            "mlp_int_b8": 8 * (2 * (256 * 256 + 256 * 128 + 128 * 16) + 256 + 128),  # batch 8, the RTL only
+            # the conv's 40 taps, four depthwise (9 taps) and pointwise (64 in) pairs, the classifier;
+            # then nine requants of 125 x 64, the pool's 124 x 64 sums and its 64 requants
+            "ds_cnn": 2 * (125 * 64 * 40 + 4 * (125 * 64 * 9 + 125 * 64 * 64) + 12 * 64)
+            + 9 * 125 * 64 + 124 * 64 + 64,
             # gray 5 a pixel, each blur 4 a pixel of its output, the threshold 1
             "gray_blur_threshold": 5 * 128 * 128 + 4 * 128 * 126 + 5 * 126 * 126,
             "dma_transpose": 64 * 64,  # the elements the copy moves (X95), not E11's
-            # Q, K, V and Wo (L D D each), the 4 heads' scores (L L D in all), W1 and W2 (L D F)
-            "encoder_int_mm": 2 * (4 * 32 * 64 * 64 + 32 * 32 * 64 + 2 * 32 * 64 * 256)}
+            # Q, K, V and Wo (L D D each), the 4 heads' scores (L L D in all), W1 and W2 (L D F); then
+            # the rescales of Q, K, V, Wo, W2 (L D each), the scores (4 L L) and W1 (L F)
+            "encoder_int_mm": 2 * (4 * 32 * 64 * 64 + 32 * 32 * 64 + 2 * 32 * 64 * 256)
+            + 5 * 32 * 64 + 4 * 32 * 32 + 32 * 256}
     got = {k: snb.n_op(v["n_op"], v["sizes"]) for k, v in PTS["kernels"].items()}
     assert got == want, got
 
