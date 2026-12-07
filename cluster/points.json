@@ -123,7 +123,7 @@
      "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}, "check": "last"},
     {"point": "m2_64_32_8_cg", "recipe": "mlp_int_v2", "W": 64, "sets": ["design.data=full", "D0=256", "D1=256", "D2=128", "D3=16", "W1=64", "W2=32", "W3=8"],
      "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}, "check": "last"},
-    {"point": "i2_32_32_cg", "recipe": "gray_blur_threshold_v2", "W": 32, "sets": ["design.data=full", "ROWS=128", "COLS=128", "W_a=32", "W_b=32"],
+    {"point": "i2_32_32_cg", "recipe": "gray_blur_threshold_v2", "W": 32, "netlist_of": "img_chain_w32_cg", "sets": ["design.data=full", "ROWS=128", "COLS=128", "W_a=32", "W_b=32"],
      "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}, "check": "last"},
     {"point": "i1_16_32_16_32_cg", "recipe": "gray_blur_threshold_v1", "W": 16, "sets": ["design.data=full", "ROWS=128", "COLS=128", "W_g=16", "W_r=32", "W_c=16", "W_t=32"],
      "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}, "check": "last"},
