@@ -27,7 +27,7 @@
      "dma": 7.9709
     },
     "leak_uw": 4231.1775,
-    "leak_nj": 43.4965,
+    "leak_nj": 43.496504699999996,
     "leak_part_uw": {
      "datapath": 212.0233,
      "control": 33.2919,
@@ -209,9 +209,9 @@
     "estimate": {
      "cycles": 1028,
      "dynamic": 43.4056,
-     "dynamic_leak": 86.90209999999999,
-     "total": 156.22082427175198,
-     "total_paper": 89.34899539068564,
+     "dynamic_leak": 86.9021047,
+     "total": 156.22082897175198,
+     "total_paper": 89.34899674175828,
      "area": 951435.1222000001
     },
     "gvsoc": {
@@ -231,7 +231,7 @@
      "area": 961370.296499999
     }
    },
-   "paper_cycles": 1578,
+   "paper_cycles": 1556,
    "paper_dynamic_nj": 47.8658
   },
   {
@@ -249,7 +249,7 @@
      "dma": 6.2481
     },
     "leak_uw": 4297.0563,
-    "leak_nj": 22.1298,
+    "leak_nj": 22.129839945,
     "leak_part_uw": {
      "datapath": 442.4871,
      "control": 33.4592,
@@ -413,9 +413,9 @@
     "estimate": {
      "cycles": 515,
      "dynamic": 39.592,
-     "dynamic_leak": 61.7218,
-     "total": 96.44859280150999,
-     "total_paper": 62.754488374362815,
+     "dynamic_leak": 61.721839945,
+     "total": 96.44863274650999,
+     "total_paper": 62.75449985704296,
      "area": 957510.8543
     },
     "gvsoc": {
@@ -435,7 +435,7 @@
      "area": 966658.9088999988
     }
    },
-   "paper_cycles": 899,
+   "paper_cycles": 989,
    "paper_dynamic_nj": 43.4479
   },
   {
@@ -453,7 +453,7 @@
      "dma": 7.53
     },
     "leak_uw": 3393.5621,
-    "leak_nj": 34.8858,
+    "leak_nj": 34.885818388,
     "leak_part_uw": {
      "datapath": 205.2167,
      "control": 33.2919,
@@ -623,9 +623,9 @@
     "estimate": {
      "cycles": 1028,
      "dynamic": 40.717600000000004,
-     "dynamic_leak": 75.60340000000001,
-     "total": 144.922124271752,
-     "total_paper": 84.17842718606985,
+     "dynamic_leak": 75.603418388,
+     "total": 144.92214265975198,
+     "total_paper": 84.17843247192596,
      "area": 914030.8551999999
     },
     "gvsoc": {
@@ -645,7 +645,7 @@
      "area": 924502.6965999989
     }
    },
-   "paper_cycles": 1477,
+   "paper_cycles": 1454,
    "paper_dynamic_nj": 43.799
   },
   {
@@ -663,7 +663,7 @@
      "dma": 5.8072
     },
     "leak_uw": 3450.0012,
-    "leak_nj": 17.7675,
+    "leak_nj": 17.767506179999998,
     "leak_part_uw": {
      "datapath": 435.6805,
      "control": 33.4592,
@@ -815,9 +815,9 @@
     "estimate": {
      "cycles": 515,
      "dynamic": 37.523999999999994,
-     "dynamic_leak": 55.29149999999999,
-     "total": 90.01829280150999,
-     "total_paper": 59.426862527538184,
+     "dynamic_leak": 55.29150617999999,
+     "total": 90.01829898150999,
+     "total_paper": 59.42686430405497,
      "area": 919601.2726
     },
     "gvsoc": {
@@ -837,7 +837,7 @@
      "area": 928666.6608999989
     }
    },
-   "paper_cycles": 856,
+   "paper_cycles": 899,
    "paper_dynamic_nj": 40.1782
   },
   {
@@ -855,7 +855,7 @@
      "dma": 5.5586
     },
     "leak_uw": 3265.8821,
-    "leak_nj": 17.0806,
+    "leak_nj": 17.080563383,
     "leak_part_uw": {
      "datapath": 595.1063,
      "control": 46.341,
@@ -995,9 +995,9 @@
     "estimate": {
      "cycles": 523,
      "dynamic": 41.0126,
-     "dynamic_leak": 58.093199999999996,
-     "total": 93.35943812658199,
-     "total_paper": 62.98681324074924,
+     "dynamic_leak": 58.093163383000004,
+     "total": 93.359401509582,
+     "total_paper": 62.98680271474352,
      "area": 912209.4572000001
     },
     "gvsoc": {
@@ -1017,7 +1017,7 @@
      "area": 917540.1470999989
     }
    },
-   "paper_cycles": 796,
+   "paper_cycles": 820,
    "paper_dynamic_nj": 42.8764
   },
   {
@@ -1035,7 +1035,7 @@
      "dma": 7.2545
     },
     "leak_uw": 2951.6239,
-    "leak_nj": 30.3427,
+    "leak_nj": 30.342693692,
     "leak_part_uw": {
      "datapath": 302.8449,
      "control": 33.2919,
@@ -1147,44 +1147,44 @@
      ]
     },
     "dyn_nj": {
-     "datapath": 17.453067369099998,
-     "control": 0.6328161844444,
-     "streamers": 9.473933589030002,
-     "crossbar": 5.411998196300001,
+     "datapath": 11.2530932531,
+     "control": 0.6328694651524001,
+     "streamers": 8.945910132030003,
+     "crossbar": 5.4119533693,
      "memory": 9.944067519999999,
-     "dma": 8.885152234777198,
-     "core": 7.8537994172400145,
-     "rest": 29.699369115856964
+     "dma": 8.885181064262797,
+     "core": 7.853377024540014,
+     "rest": 30.182710652363372
     },
     "leak_nj": {
-     "datapath": 4.193313185999999,
-     "control": 0.6057794723000002,
-     "streamers": 7.980397421999985,
-     "crossbar": 7.357430608999995,
+     "datapath": 4.228859135,
+     "control": 0.6057388683,
+     "streamers": 7.980037997999988,
+     "crossbar": 7.357576917999996,
      "memory": 0.06453131264000002,
-     "dma": 19.495086536699993,
-     "core": 12.192117002504009,
-     "rest": 58.680310908855695
+     "dma": 19.4937559207,
+     "core": 12.191713262504006,
+     "rest": 58.77806463485571
     },
     "leak_uw": {
-     "datapath": 292.0134530640668,
-     "control": 42.18520002089137,
-     "streamers": 555.7379820334253,
-     "crossbar": 512.3558919916431,
+     "datapath": 294.48879770194986,
+     "control": 42.1823724442897,
+     "streamers": 555.7129525069629,
+     "crossbar": 512.3660806406682,
      "memory": 4.493824000000002,
-     "dma": 1357.5965554805011,
-     "core": 849.0332174445689,
-     "rest": 4086.372625964882
+     "dma": 1357.5038941991645,
+     "core": 849.005101845683,
+     "rest": 4093.1799884997017
     },
     "area_um2": {
-     "datapath": 14042.406099999998,
-     "control": 2077.1940000000004,
-     "streamers": 31608.24769999992,
-     "crossbar": 25635.750499999987,
+     "datapath": 14045.3321,
+     "control": 2076.9280000000003,
+     "streamers": 31607.18369999992,
+     "crossbar": 25636.01649999999,
      "memory": 432092.81279999996,
-     "dma": 73719.24169999963,
-     "core": 88949.85559999992,
-     "rest": 231305.62409999946
+     "dma": 73718.17769999965,
+     "core": 88948.79159999994,
+     "rest": 231582.2640999996
     },
     "banks": "counted",
     "memory_pt_nj": 8.424979264251501
@@ -1193,9 +1193,9 @@
     "estimate": {
      "cycles": 1028,
      "dynamic": 45.559799999999996,
-     "dynamic_leak": 75.9025,
-     "total": 145.221224271752,
-     "total_paper": 87.72783811353318,
+     "dynamic_leak": 75.902493692,
+     "total": 145.221217963752,
+     "total_paper": 87.72783630022121,
      "area": 893926.4328000001
     },
     "gvsoc": {
@@ -1208,14 +1208,14 @@
     },
     "netlist": {
      "cycles": 1436,
-     "dynamic": 51.801035093651606,
-     "dynamic_leak": 91.49757363229158,
-     "total": 199.92317007674825,
-     "total_paper": 121.14474780612619,
-     "area": 899431.1324999988
+     "dynamic": 45.073074803845195,
+     "dynamic_leak": 84.80357495648518,
+     "total": 193.80944053074828,
+     "total_paper": 114.93518376718998,
+     "area": 899707.506499999
     }
    },
-   "paper_cycles": 1308,
+   "paper_cycles": 1409,
    "paper_dynamic_nj": 47.1507
   },
   {
@@ -1233,7 +1233,7 @@
      "dma": 9.0819
     },
     "leak_uw": 5330.3386,
-    "leak_nj": 27.8244,
+    "leak_nj": 27.824367491999997,
     "leak_part_uw": {
      "datapath": 856.5148,
      "control": 49.5196,
@@ -1397,9 +1397,9 @@
     "estimate": {
      "cycles": 522,
      "dynamic": 46.5787,
-     "dynamic_leak": 74.4031,
-     "total": 109.60190746094798,
-     "total_paper": 71.624087503308,
+     "dynamic_leak": 74.40306749199999,
+     "total": 109.60187495294798,
+     "total_paper": 71.6240781584847,
      "area": 1003240.5719999999
     },
     "gvsoc": {
@@ -1419,7 +1419,7 @@
      "area": 1010068.5126999984
     }
    },
-   "paper_cycles": 918,
+   "paper_cycles": 1033,
    "paper_dynamic_nj": 51.2154
   },
   {
@@ -1437,7 +1437,7 @@
      "dma": 10.808
     },
     "leak_uw": 5502.3704,
-    "leak_nj": 57.0046,
+    "leak_nj": 57.00455734399999,
     "leak_part_uw": {
      "datapath": 856.5148,
      "control": 49.8542,
@@ -1619,9 +1619,9 @@
     "estimate": {
      "cycles": 1036,
      "dynamic": 55.901999999999994,
-     "dynamic_leak": 112.9066,
-     "total": 182.764769596824,
-     "total_paper": 106.02179268000833,
+     "dynamic_leak": 112.90655734399999,
+     "total": 182.764726940824,
+     "total_paper": 106.021780418018,
      "area": 1011386.6592000001
     },
     "gvsoc": {
@@ -1641,7 +1641,7 @@
      "area": 1020814.6467999986
     }
    },
-   "paper_cycles": 1366,
+   "paper_cycles": 1584,
    "paper_dynamic_nj": 61.0208
   },
   {
@@ -1659,7 +1659,7 @@
      "dma": 14.2469
     },
     "leak_uw": 8089.8355,
-    "leak_nj": 166.6506,
+    "leak_nj": 166.6506113,
     "leak_part_uw": {
      "datapath": 678.4217,
      "control": 61.2303,
@@ -1877,9 +1877,9 @@
     "estimate": {
      "cycles": 2060,
      "dynamic": 165.8949,
-     "dynamic_leak": 332.5455,
-     "total": 471.45267120604,
-     "total_paper": 281.0251712868476,
+     "dynamic_leak": 332.54551130000004,
+     "total": 471.45268250604,
+     "total_paper": 281.0251745351712,
      "area": 1121489.7837
     },
     "gvsoc": {
@@ -1899,7 +1899,7 @@
      "area": 1143326.5327000003
     }
    },
-   "paper_cycles": 2438,
+   "paper_cycles": 2805,
    "paper_dynamic_nj": 175.5858
   },
   {
@@ -1917,7 +1917,7 @@
      "dma": 364.4791
     },
     "leak_uw": 2478.8961,
-    "leak_nj": 296.2529,
+    "leak_nj": 296.252872911,
     "leak_part_uw": {
      "datapath": 111.3937,
      "control": 22.0831,
@@ -2105,9 +2105,9 @@
     "estimate": {
      "cycles": 11951,
      "dynamic": 754.2686000000001,
-     "dynamic_leak": 1050.5215,
-     "total": 1856.385384991934,
-     "total_paper": 1228.863569121284,
+     "dynamic_leak": 1050.521472911,
+     "total": 1856.385357902934,
+     "total_paper": 1228.8635613342187,
      "area": 871422.7207
     },
     "gvsoc": {
@@ -2127,7 +2127,7 @@
      "area": 878712.9243999989
     }
    },
-   "paper_cycles": 12509,
+   "paper_cycles": 12518,
    "paper_dynamic_nj": 757.6895
   },
   {
@@ -2145,7 +2145,7 @@
      "dma": 363.7628
     },
     "leak_uw": 3500.6205,
-    "leak_nj": 418.3592,
+    "leak_nj": 418.35915595499995,
     "leak_part_uw": {
      "datapath": 295.4077,
      "control": 44.1661,
@@ -2309,9 +2309,9 @@
     "estimate": {
      "cycles": 11951,
      "dynamic": 782.2257999999999,
-     "dynamic_leak": 1200.585,
-     "total": 2006.448884991934,
-     "total_paper": 1291.9978236522902,
+     "dynamic_leak": 1200.584955955,
+     "total": 2006.4488409469338,
+     "total_paper": 1291.9978109910148,
      "area": 919412.6555000001
     },
     "gvsoc": {
@@ -2331,7 +2331,7 @@
      "area": 930030.7085999988
     }
    },
-   "paper_cycles": 12365,
+   "paper_cycles": 12376,
    "paper_dynamic_nj": 785.3503
   },
   {
@@ -2349,7 +2349,7 @@
      "dma": 34.3108
     },
     "leak_uw": 5792.7645,
-    "leak_nj": 59.5496,
+    "leak_nj": 59.54961906,
     "leak_part_uw": {
      "datapath": 1248.5578,
      "control": 22.0831,
@@ -2531,9 +2531,9 @@
     "estimate": {
      "cycles": 1028,
      "dynamic": 309.3672,
-     "dynamic_leak": 368.9168,
-     "total": 438.235524271752,
-     "total_paper": 360.6492182431194,
+     "dynamic_leak": 368.91681906,
+     "total": 438.235543331752,
+     "total_paper": 360.6492237221501,
      "area": 1025053.4472
     },
     "gvsoc": {
@@ -2553,7 +2553,7 @@
      "area": 1025570.460399999
     }
    },
-   "paper_cycles": 4629,
+   "paper_cycles": 4777,
    "paper_dynamic_nj": 350.9394
   },
   {
@@ -2571,7 +2571,7 @@
      "dma": 34.3108
     },
     "leak_uw": 5792.7645,
-    "leak_nj": 59.5496,
+    "leak_nj": 59.54961906,
     "leak_part_uw": {
      "datapath": 1248.5578,
      "control": 22.0831,
@@ -2753,9 +2753,9 @@
     "estimate": {
      "cycles": 1028,
      "dynamic": 309.3672,
-     "dynamic_leak": 368.9168,
-     "total": 438.235524271752,
-     "total_paper": 360.6492182431194,
+     "dynamic_leak": 368.91681906,
+     "total": 438.235543331752,
+     "total_paper": 360.6492237221501,
      "area": 1025053.4472
     },
     "gvsoc": {
@@ -2775,7 +2775,7 @@
      "area": 1025570.460399999
     }
    },
-   "paper_cycles": 1883,
+   "paper_cycles": 2056,
    "paper_dynamic_nj": 319.2559
   },
   {
@@ -2793,7 +2793,7 @@
      "dma": 6.2447
     },
     "leak_uw": 4231.1775,
-    "leak_nj": 21.7483,
+    "leak_nj": 21.748252349999998,
     "leak_part_uw": {
      "datapath": 212.0233,
      "control": 33.2919,
@@ -2903,9 +2903,9 @@
     "estimate": {
      "cycles": 514,
      "dynamic": 39.0728,
-     "dynamic_leak": 60.8211,
-     "total": 95.480462135876,
-     "total_paper": 62.09179418187084,
+     "dynamic_leak": 60.82105235,
+     "total": 95.480414485876,
+     "total_paper": 62.09178048429395,
      "area": 951435.1222000001
     },
     "gvsoc": {
@@ -2925,7 +2925,7 @@
      "area": 961370.296499999
     }
    },
-   "paper_cycles": 904,
+   "paper_cycles": 909,
    "paper_dynamic_nj": 42.4677
   },
   {
@@ -2943,7 +2943,7 @@
      "dma": 5.8039
     },
     "leak_uw": 3393.5621,
-    "leak_nj": 17.4429,
+    "leak_nj": 17.442909194,
     "leak_part_uw": {
      "datapath": 205.2167,
      "control": 33.2919,
@@ -3053,9 +3053,9 @@
     "estimate": {
      "cycles": 514,
      "dynamic": 37.0069,
-     "dynamic_leak": 54.4498,
-     "total": 89.109162135876,
-     "total_paper": 58.78263065419446,
+     "dynamic_leak": 54.449809194,
+     "total": 89.10917132987599,
+     "total_paper": 58.782633297122516,
      "area": 914030.8551999999
     },
     "gvsoc": {
@@ -3075,7 +3075,7 @@
      "area": 924502.6965999989
     }
    },
-   "paper_cycles": 861,
+   "paper_cycles": 853,
    "paper_dynamic_nj": 39.5136
   },
   {
@@ -3093,7 +3093,7 @@
      "dma": 9.0819
     },
     "leak_uw": 5502.3704,
-    "leak_nj": 28.7224,
+    "leak_nj": 28.722373487999995,
     "leak_part_uw": {
      "datapath": 856.5148,
      "control": 49.8542,
@@ -3203,9 +3203,9 @@
     "estimate": {
      "cycles": 522,
      "dynamic": 51.1119,
-     "dynamic_leak": 79.8343,
-     "total": 115.033107460948,
-     "total_paper": 76.42776824096188,
+     "dynamic_leak": 79.834273488,
+     "total": 115.033080948948,
+     "total_paper": 76.42776061976232,
      "area": 1011386.6592000001
     },
     "gvsoc": {
@@ -3225,7 +3225,7 @@
      "area": 1020814.6467999986
     }
    },
-   "paper_cycles": 912,
+   "paper_cycles": 900,
    "paper_dynamic_nj": 54.6823
   },
   {
@@ -3243,7 +3243,7 @@
      "dma": 130.3643
     },
     "leak_uw": 3286.3489,
-    "leak_nj": 414.0142,
+    "leak_nj": 414.01423442199996,
     "leak_part_uw": {
      "datapath": 115.1691,
      "control": 27.7711,
@@ -3484,9 +3484,9 @@
     "estimate": {
      "cycles": 12598,
      "dynamic": 638.0023,
-     "dynamic_leak": 1052.0165,
-     "total": 1901.5080256571318,
-     "total_paper": 1167.1046042165513,
+     "dynamic_leak": 1052.016534422,
+     "total": 1901.5080600791318,
+     "total_paper": 1167.1046141115773,
      "area": 908276.5789999999
     },
     "gvsoc": {
@@ -3506,7 +3506,7 @@
      "area": 910829.4984999986
     }
    },
-   "paper_cycles": 14543,
+   "paper_cycles": 14917,
    "paper_dynamic_nj": 654.7766
   },
   {
@@ -3524,7 +3524,7 @@
      "dma": 98.649
     },
     "leak_uw": 6934.7318,
-    "leak_nj": 218.7214,
+    "leak_nj": 218.72144097199998,
     "leak_part_uw": {
      "datapath": 416.5665,
      "control": 27.7711,
@@ -3765,9 +3765,9 @@
     "estimate": {
      "cycles": 3154,
      "dynamic": 559.9261,
-     "dynamic_leak": 778.6475,
-     "total": 991.323819409636,
-     "total_paper": 726.558304017874,
+     "dynamic_leak": 778.647540972,
+     "total": 991.323860381636,
+     "total_paper": 726.5583157957778,
      "area": 1070537.56
     },
     "gvsoc": {
@@ -3787,7 +3787,7 @@
      "area": 1041891.1561999983
     }
    },
-   "paper_cycles": 5125,
+   "paper_cycles": 5496,
    "paper_dynamic_nj": 586.2768
   },
   {
@@ -3805,7 +3805,7 @@
      "dma": 130.2098
     },
     "leak_uw": 4166.2394,
-    "leak_nj": 522.9464,
+    "leak_nj": 522.946369488,
     "leak_part_uw": {
      "datapath": 350.3087,
      "control": 77.2908,
@@ -4010,9 +4010,9 @@
     "estimate": {
      "cycles": 12552,
      "dynamic": 653.2223,
-     "dynamic_leak": 1176.1687000000002,
-     "total": 2022.5584150379682,
-     "total_paper": 1212.1888845890107,
+     "dynamic_leak": 1176.168669488,
+     "total": 2022.558384525968,
+     "total_paper": 1212.188875817962,
      "area": 950941.0761
     },
     "gvsoc": {
@@ -4032,7 +4032,7 @@
      "area": 969076.5827999988
     }
    },
-   "paper_cycles": 13963,
+   "paper_cycles": 14742,
    "paper_dynamic_nj": 672.0156
   },
   {
@@ -4050,7 +4050,7 @@
      "dma": 98.6154
     },
     "leak_uw": 7905.3954,
-    "leak_nj": 248.5456,
+    "leak_nj": 248.54563137600002,
     "leak_part_uw": {
      "datapath": 1220.5225,
      "control": 77.2908,
@@ -4255,9 +4255,9 @@
     "estimate": {
      "cycles": 3144,
      "dynamic": 559.2406,
-     "dynamic_leak": 807.7862,
-     "total": 1019.788212753296,
-     "total_paper": 734.1201296349426,
+     "dynamic_leak": 807.7862313759999,
+     "total": 1019.7882441292959,
+     "total_paper": 734.1201386543587,
      "area": 1121022.5150000001
     },
     "gvsoc": {
@@ -4277,7 +4277,7 @@
      "area": 1129208.3168999988
     }
    },
-   "paper_cycles": 4504,
+   "paper_cycles": 5354,
    "paper_dynamic_nj": 585.8053
   },
   {
@@ -4295,7 +4295,7 @@
      "dma": 129.3534
     },
     "leak_uw": 4794.5885,
-    "leak_nj": 589.5906,
+    "leak_nj": 589.5905478449998,
     "leak_part_uw": {
      "datapath": 365.1931,
      "control": 82.4769,
@@ -4482,9 +4482,9 @@
     "estimate": {
      "cycles": 12297,
      "dynamic": 658.802,
-     "dynamic_leak": 1248.3926000000001,
-     "total": 2077.587495301298,
-     "total_paper": 1228.6758834289687,
+     "dynamic_leak": 1248.3925478449999,
+     "total": 2077.587443146298,
+     "total_paper": 1228.6758684363745,
      "area": 979851.6442
     },
     "gvsoc": {
@@ -4504,7 +4504,7 @@
      "area": 994680.4127999985
     }
    },
-   "paper_cycles": 13677,
+   "paper_cycles": 14449,
    "paper_dynamic_nj": 678.3556
   },
   {
@@ -4522,7 +4522,7 @@
      "dma": 98.4039
     },
     "leak_uw": 7285.4807,
-    "leak_nj": 224.4657,
+    "leak_nj": 224.46566036699997,
     "leak_part_uw": {
      "datapath": 945.3356,
      "control": 82.4769,
@@ -4709,9 +4709,9 @@
     "estimate": {
      "cycles": 3081,
      "dynamic": 555.8698,
-     "dynamic_leak": 780.3355,
-     "total": 988.089380818354,
-     "total_paper": 721.7760065789018,
+     "dynamic_leak": 780.335460367,
+     "total": 988.089341185354,
+     "total_paper": 721.7759951859099,
      "area": 1093038.8488
     },
     "gvsoc": {
@@ -4731,7 +4731,7 @@
      "area": 1101056.2068999987
     }
    },
-   "paper_cycles": 4428,
+   "paper_cycles": 5240,
    "paper_dynamic_nj": 580.4694
   },
   {
@@ -4749,7 +4749,7 @@
      "dma": 274.5934
     },
     "leak_uw": 4032.4726,
-    "leak_nj": 2622.3169,
+    "leak_nj": 2622.3169317800002,
     "leak_part_uw": {
      "datapath": 111.6668,
      "control": 28.4403,
@@ -4948,9 +4948,9 @@
     "estimate": {
      "cycles": 65030,
      "dynamic": 1005.6412,
-     "dynamic_leak": 3627.9581,
-     "total": 8012.974286179019,
-     "total_paper": 3870.0812558284,
+     "dynamic_leak": 3627.9581317800003,
+     "total": 8012.97431795902,
+     "total_paper": 3870.081264963951,
      "area": 944484.9087
     },
     "gvsoc": {
@@ -4970,7 +4970,7 @@
      "area": 974418.1291999986
     }
    },
-   "paper_cycles": 66276,
+   "paper_cycles": 66631,
    "paper_dynamic_nj": 1019.9013
   },
   {
@@ -4988,7 +4988,7 @@
      "dma": 83.5058
     },
     "leak_uw": 4006.9034,
-    "leak_nj": 325.7212,
+    "leak_nj": 325.721177386,
     "leak_part_uw": {
      "datapath": 86.2649,
      "control": 28.273,
@@ -5187,9 +5187,9 @@
     "estimate": {
      "cycles": 8129,
      "dynamic": 423.1405,
-     "dynamic_leak": 748.8616999999999,
-     "total": 1297.005580938786,
-     "total_paper": 781.4186556408707,
+     "dynamic_leak": 748.861677386,
+     "total": 1297.0055583247859,
+     "total_paper": 781.4186491401991,
      "area": 942825.1173
     },
     "gvsoc": {
@@ -5209,7 +5209,7 @@
      "area": 976068.6592999988
     }
    },
-   "paper_cycles": 9395,
+   "paper_cycles": 9679,
    "paper_dynamic_nj": 434.094
   },
   {
@@ -5227,7 +5227,7 @@
      "dma": 63.034
     },
     "leak_uw": 10174.4449,
-    "leak_nj": 206.8465,
+    "leak_nj": 206.846464817,
     "leak_part_uw": {
      "datapath": 345.0597,
      "control": 28.273,
@@ -5426,9 +5426,9 @@
     "estimate": {
      "cycles": 2033,
      "dynamic": 371.9034,
-     "dynamic_leak": 578.7499,
-     "total": 715.836443233922,
-     "total_paper": 498.2740631174704,
+     "dynamic_leak": 578.749864817,
+     "total": 715.836408050922,
+     "total_paper": 498.2740530036856,
      "area": 1209777.0333
     },
     "gvsoc": {
@@ -5448,7 +5448,7 @@
      "area": 1225560.4325000043
     }
    },
-   "paper_cycles": 3309,
+   "paper_cycles": 3633,
    "paper_dynamic_nj": 394.2271
   },
   {
@@ -5466,7 +5466,7 @@
      "dma": 69.8646
     },
     "leak_uw": 3250.2795,
-    "leak_nj": 132.1889,
+    "leak_nj": 132.188867265,
     "leak_part_uw": {
      "datapath": 92.537,
      "control": 27.9384,
@@ -5629,9 +5629,9 @@
     "estimate": {
      "cycles": 4067,
      "dynamic": 304.5566,
-     "dynamic_leak": 436.7455,
-     "total": 710.986017133478,
-     "total_paper": 475.21287066658334,
+     "dynamic_leak": 436.745467265,
+     "total": 710.985984398478,
+     "total_paper": 475.21286125650613,
      "area": 908200.7355
     },
     "gvsoc": {
@@ -5651,7 +5651,7 @@
      "area": 929239.8909999987
     }
    },
-   "paper_cycles": 5285,
+   "paper_cycles": 5485,
    "paper_dynamic_nj": 314.8985
   },
   {
@@ -5669,7 +5669,7 @@
      "dma": 59.6287
     },
     "leak_uw": 7396.6953,
-    "leak_nj": 75.3723,
+    "leak_nj": 75.37232510700001,
     "leak_part_uw": {
      "datapath": 370.148,
      "control": 27.9384,
@@ -5832,9 +5832,9 @@
     "estimate": {
      "cycles": 1019,
      "dynamic": 277.93809999999996,
-     "dynamic_leak": 353.31039999999996,
-     "total": 422.02224828104596,
-     "total_paper": 333.3912692137365,
+     "dynamic_leak": 353.31042510699996,
+     "total": 422.02227338804596,
+     "total_paper": 333.39127643105155,
      "area": 1091258.7989
     },
     "gvsoc": {
@@ -5854,7 +5854,7 @@
      "area": 1095172.2866999996
     }
    },
-   "paper_cycles": 2238,
+   "paper_cycles": 2447,
    "paper_dynamic_nj": 294.8612
   },
   {
@@ -5872,7 +5872,7 @@
      "dma": 22.8829
     },
     "leak_uw": 14275.284,
-    "leak_nj": 73.2322,
+    "leak_nj": 73.23220692,
     "leak_part_uw": {
      "datapath": 4775.8287,
      "control": 11.2088,
@@ -6011,9 +6011,9 @@
     "estimate": {
      "cycles": 513,
      "dynamic": 364.8472,
-     "dynamic_leak": 438.07939999999996,
-     "total": 472.67133147024197,
-     "total_paper": 403.52023476950257,
+     "dynamic_leak": 438.07940692,
+     "total": 472.671338390242,
+     "total_paper": 403.5202367587414,
      "area": 1405188.4684
     },
     "gvsoc": {
@@ -6033,7 +6033,7 @@
      "area": 1372412.382000001
     }
    },
-   "paper_cycles": 1747,
+   "paper_cycles": 1751,
    "paper_dynamic_nj": 386.6147
   },
   {
@@ -6051,7 +6051,7 @@
      "dma": 22.8829
     },
     "leak_uw": 14275.284,
-    "leak_nj": 73.2322,
+    "leak_nj": 73.23220692,
     "leak_part_uw": {
      "datapath": 4775.8287,
      "control": 11.2088,
@@ -6190,9 +6190,9 @@
     "estimate": {
      "cycles": 513,
      "dynamic": 364.8472,
-     "dynamic_leak": 438.07939999999996,
-     "total": 472.67133147024197,
-     "total_paper": 403.52023476950257,
+     "dynamic_leak": 438.07940692,
+     "total": 472.671338390242,
+     "total_paper": 403.5202367587414,
      "area": 1405188.4684
     },
     "gvsoc": {
@@ -6212,7 +6212,7 @@
      "area": 1372412.382000001
     }
    },
-   "paper_cycles": 1251,
+   "paper_cycles": 1280,
    "paper_dynamic_nj": 376.9411
   },
   {
@@ -6230,7 +6230,7 @@
      "dma": 28.0412
     },
     "leak_uw": 5726.281,
-    "leak_nj": 117.3315,
+    "leak_nj": 117.33149768999999,
     "leak_part_uw": {
      "datapath": 1193.9572,
      "control": 11.2088,
@@ -6369,9 +6369,9 @@
     "estimate": {
      "cycles": 2049,
      "dynamic": 475.6394,
-     "dynamic_leak": 592.9709,
-     "total": 731.1363338840661,
-     "total_paper": 577.078878502304,
+     "dynamic_leak": 592.97089769,
+     "total": 731.1363315740659,
+     "total_paper": 577.0788778382662,
      "area": 1021459.9061
     },
     "gvsoc": {
@@ -6391,7 +6391,7 @@
      "area": 1018879.2300999986
     }
    },
-   "paper_cycles": 4437,
+   "paper_cycles": 4468,
    "paper_dynamic_nj": 502.4171
   },
   {
@@ -6409,7 +6409,7 @@
      "dma": 28.0412
     },
     "leak_uw": 5726.281,
-    "leak_nj": 117.3315,
+    "leak_nj": 117.33149768999999,
     "leak_part_uw": {
      "datapath": 1193.9572,
      "control": 11.2088,
@@ -6548,9 +6548,9 @@
     "estimate": {
      "cycles": 2049,
      "dynamic": 475.6394,
-     "dynamic_leak": 592.9709,
-     "total": 731.1363338840661,
-     "total_paper": 577.078878502304,
+     "dynamic_leak": 592.97089769,
+     "total": 731.1363315740659,
+     "total_paper": 577.0788778382662,
      "area": 1021459.9061
     },
     "gvsoc": {
@@ -6570,7 +6570,7 @@
      "area": 1018879.2300999986
     }
    },
-   "paper_cycles": 2787,
+   "paper_cycles": 2812,
    "paper_dynamic_nj": 482.7777
   },
   {
@@ -6588,7 +6588,7 @@
      "dma": 34.9222
     },
     "leak_uw": 10033.7942,
-    "leak_nj": 411.1849,
+    "leak_nj": 411.18488631599996,
     "leak_part_uw": {
      "datapath": 1643.9132,
      "control": 11.5434,
@@ -6727,9 +6727,9 @@
     "estimate": {
      "cycles": 4098,
      "dynamic": 715.4533,
-     "dynamic_leak": 1126.6382,
-     "total": 1402.969067768132,
-     "total_paper": 968.4337118253159,
+     "dynamic_leak": 1126.638186316,
+     "total": 1402.969054084132,
+     "total_paper": 968.4337078916823,
      "area": 1216397.4578
     },
     "gvsoc": {
@@ -6749,7 +6749,7 @@
      "area": 1203479.2411999993
     }
    },
-   "paper_cycles": 4705,
+   "paper_cycles": 4713,
    "paper_dynamic_nj": 724.0586
   },
   {
@@ -6767,7 +6767,7 @@
      "dma": 131.2099
     },
     "leak_uw": 2875.8936,
-    "leak_nj": 942.4303,
+    "leak_nj": 942.43033272,
     "leak_part_uw": {
      "datapath": 205.4892,
      "control": 11.5434,
@@ -6906,9 +6906,9 @@
     "estimate": {
      "cycles": 32770,
      "dynamic": 1129.0037,
-     "dynamic_leak": 2071.434,
-     "total": 4281.13691282618,
-     "total_paper": 2465.1983865872144,
+     "dynamic_leak": 2071.43403272,
+     "total": 4281.13694554618,
+     "total_paper": 2465.1983959929794,
      "area": 891407.4997999999
     },
     "gvsoc": {
@@ -6928,7 +6928,7 @@
      "area": 899128.956699999
     }
    },
-   "paper_cycles": 33346,
+   "paper_cycles": 33383,
    "paper_dynamic_nj": 1132.8846
   },
   {
@@ -6946,7 +6946,7 @@
      "dma": 109.2208
     },
     "leak_uw": 4487.3929,
-    "leak_nj": 282.7955,
+    "leak_nj": 282.79550055799996,
     "leak_part_uw": {
      "datapath": 215.6349,
      "control": 27.7711,
@@ -7187,9 +7187,9 @@
     "estimate": {
      "cycles": 6302,
      "dynamic": 585.869,
-     "dynamic_leak": 868.6645000000001,
-     "total": 1293.6125548254681,
-     "total_paper": 873.030128553778,
+     "dynamic_leak": 868.664500558,
+     "total": 1293.612555383468,
+     "total_paper": 873.030128714182,
      "area": 962776.4026000001
     },
     "gvsoc": {
@@ -7209,7 +7209,7 @@
      "area": 955992.5742999986
     }
    },
-   "paper_cycles": 8276,
+   "paper_cycles": 8609,
    "paper_dynamic_nj": 605.6483
   },
   {
@@ -7227,7 +7227,7 @@
      "dma": 109.1469
     },
     "leak_uw": 5372.4365,
-    "leak_nj": 337.389,
+    "leak_nj": 337.38901219999997,
     "leak_part_uw": {
      "datapath": 640.38,
      "control": 77.2908,
@@ -7432,9 +7432,9 @@
     "estimate": {
      "cycles": 6280,
      "dynamic": 590.4841,
-     "dynamic_leak": 927.8731,
-     "total": 1351.33768018152,
-     "total_paper": 892.6382531940471,
+     "dynamic_leak": 927.8731121999999,
+     "total": 1351.33769238152,
+     "total_paper": 892.6382567010868,
      "area": 1007626.6465
     },
     "gvsoc": {
@@ -7454,7 +7454,7 @@
      "area": 1023683.456899999
     }
    },
-   "paper_cycles": 7668,
+   "paper_cycles": 8472,
    "paper_dynamic_nj": 611.8079
   },
   {
@@ -7472,7 +7472,7 @@
      "dma": 69.8579
     },
     "leak_uw": 5935.4732,
-    "leak_nj": 241.277,
+    "leak_nj": 241.27698558,
     "leak_part_uw": {
      "datapath": 172.5299,
      "control": 28.273,
@@ -7671,9 +7671,9 @@
     "estimate": {
      "cycles": 4065,
      "dynamic": 388.91189999999995,
-     "dynamic_leak": 630.1888999999999,
-     "total": 904.2945558022099,
-     "total_paper": 591.0916746446451,
+     "dynamic_leak": 630.1888855799999,
+     "total": 904.2945413822099,
+     "total_paper": 591.0916704994393,
      "area": 1030592.6259999999
     },
     "gvsoc": {
@@ -7693,7 +7693,7 @@
      "area": 1059699.3248999997
     }
    },
-   "paper_cycles": 5305,
+   "paper_cycles": 5682,
    "paper_dynamic_nj": 404.1248
   },
   {
@@ -7711,7 +7711,7 @@
      "dma": 63.0407
     },
     "leak_uw": 4599.5584,
-    "leak_nj": 93.601,
+    "leak_nj": 93.60101343999999,
     "leak_part_uw": {
      "datapath": 185.074,
      "control": 27.9384,
@@ -7874,9 +7874,9 @@
     "estimate": {
      "cycles": 2035,
      "dynamic": 286.7605,
-     "dynamic_leak": 380.3615,
-     "total": 517.58290456519,
-     "total_paper": 380.41041963106335,
+     "dynamic_leak": 380.36151343999995,
+     "total": 517.58291800519,
+     "total_paper": 380.4104234945562,
      "area": 969366.4554000001
     },
     "gvsoc": {
@@ -7896,8 +7896,858 @@
      "area": 984647.4249999989
     }
    },
-   "paper_cycles": 3264,
+   "paper_cycles": 3450,
    "paper_dynamic_nj": 299.2301
+  },
+  {
+   "id": "kws_separate",
+   "point": "kws_separate_cg",
+   "kernel": "kws",
+   "estimate": {
+    "cycles": 16509,
+    "dyn_nj": {
+     "datapath": 2767.8261,
+     "control": 7.4827,
+     "streamers": 919.0106,
+     "crossbar": 542.6398,
+     "memory": 861.8122,
+     "dma": 120.5749
+    },
+    "leak_uw": 24459.0196,
+    "leak_nj": 4037.939545764,
+    "leak_part_uw": {
+     "datapath": 5352.4118,
+     "control": 67.7549,
+     "streamers": 7784.5186,
+     "crossbar": 9842.4794,
+     "memory": 4.4938,
+     "dma": 1407.361,
+     "core": 847.4222,
+     "rest": 4017.0333
+    },
+    "fixed_leak_nj": 803.0729607072047,
+    "idle_nj": 310.13989824450107,
+    "fixed_nj": 1113.2128589517058,
+    "area_um2": {
+     "datapath": 257090.7288,
+     "control": 4290.0662,
+     "streamers": 416020.3342,
+     "crossbar": 319699.238,
+     "memory": 432092.8,
+     "dma": 73719.2417,
+     "core": 88914.368,
+     "rest": 227921.3061
+    }
+   },
+   "gvsoc": {
+    "cycles": 21795,
+    "windows": {
+     "1": 111,
+     "2": 81,
+     "3": 38,
+     "4": 246,
+     "5": 119,
+     "6": 11,
+     "7": 5027,
+     "8": 87,
+     "9": 50,
+     "10": 113,
+     "11": 4,
+     "12": 1328,
+     "13": 337,
+     "14": 49,
+     "15": 249,
+     "16": 87,
+     "17": 5,
+     "18": 1802,
+     "19": 117,
+     "20": 13,
+     "21": 1333,
+     "22": 104,
+     "23": 14,
+     "24": 1813,
+     "25": 242,
+     "26": 104,
+     "27": 2,
+     "28": 1312,
+     "29": 104,
+     "30": 14,
+     "31": 1817,
+     "32": 241,
+     "33": 115,
+     "34": 2,
+     "35": 1317,
+     "36": 112,
+     "37": 5,
+     "38": 1809,
+     "39": 49,
+     "40": 16,
+     "41": 1017,
+     "42": 61,
+     "43": 34,
+     "44": 58,
+     "45": 14,
+     "46": 124,
+     "47": 88
+    },
+    "dyn_nj": {
+     "datapath": 2767.8260676395994,
+     "control": 8.3464929184,
+     "streamers": 1010.8310994082564,
+     "crossbar": 581.4949480043571,
+     "memory": 868.3266930399999,
+     "dma": 146.53713562223265
+    },
+    "background_nj": {
+     "leak_design": 5330.843321173842,
+     "leak_core": 184.6956717156599,
+     "leak_rest": 875.5124074298684,
+     "idle": 409.44327834750146
+    },
+    "background_rates": {
+     "design_uw": 24459.01959703529,
+     "core_uw": 847.4222147999999,
+     "rest_uw": 4017.033298599993,
+     "idle_pj_cycle": 18.786110500000067,
+     "clock_ns": 10.0
+    }
+   },
+   "netlist": {
+    "cycles": 21802,
+    "windows": {
+     "1": 101,
+     "2": 88,
+     "3": 42,
+     "4": 268,
+     "5": 98,
+     "6": 2,
+     "7": 5040,
+     "8": 87,
+     "9": 54,
+     "10": 99,
+     "11": 7,
+     "12": 1345,
+     "13": 328,
+     "14": 51,
+     "15": 254,
+     "16": 73,
+     "17": 11,
+     "18": 1815,
+     "19": 90,
+     "20": 13,
+     "21": 1341,
+     "22": 88,
+     "23": 11,
+     "24": 1825,
+     "25": 241,
+     "26": 88,
+     "27": 2,
+     "28": 1316,
+     "29": 98,
+     "30": 8,
+     "31": 1828,
+     "32": 241,
+     "33": 101,
+     "34": 2,
+     "35": 1335,
+     "36": 85,
+     "37": 8,
+     "38": 1818,
+     "39": 46,
+     "40": 16,
+     "41": 1036,
+     "42": 54,
+     "43": 44,
+     "44": 56,
+     "45": 8,
+     "46": 135,
+     "47": 105
+    },
+    "kinds": {
+     "1": [
+      "dma_in",
+      "dma load_x"
+     ],
+     "2": [
+      "dma_in",
+      "dma load_w0"
+     ],
+     "3": [
+      "dma_in",
+      "dma load_b0"
+     ],
+     "4": [
+      "dma_in",
+      "dma load_pa"
+     ],
+     "5": [
+      "streamer_config",
+      "streamer config conv"
+     ],
+     "6": [
+      "acc_config",
+      "acc config conv"
+     ],
+     "7": [
+      "run",
+      "run conv"
+     ],
+     "8": [
+      "dma_in",
+      "dma load_wd"
+     ],
+     "9": [
+      "dma_in",
+      "dma load_bd"
+     ],
+     "10": [
+      "streamer_config",
+      "streamer config dw1"
+     ],
+     "11": [
+      "acc_config",
+      "acc config dw1"
+     ],
+     "12": [
+      "run",
+      "run dw1"
+     ],
+     "13": [
+      "dma_in",
+      "dma load_wp"
+     ],
+     "14": [
+      "dma_in",
+      "dma load_bp"
+     ],
+     "15": [
+      "dma_in",
+      "dma load_pb"
+     ],
+     "16": [
+      "streamer_config",
+      "streamer config pw1"
+     ],
+     "17": [
+      "acc_config",
+      "acc config pw1"
+     ],
+     "18": [
+      "run",
+      "run pw1"
+     ],
+     "19": [
+      "streamer_config",
+      "streamer config dw1"
+     ],
+     "20": [
+      "acc_config",
+      "acc config dw1"
+     ],
+     "21": [
+      "run",
+      "run dw1"
+     ],
+     "22": [
+      "streamer_config",
+      "streamer config pw1"
+     ],
+     "23": [
+      "acc_config",
+      "acc config pw1"
+     ],
+     "24": [
+      "run",
+      "run pw1"
+     ],
+     "25": [
+      "dma_out",
+      "dma store_pa"
+     ],
+     "26": [
+      "streamer_config",
+      "streamer config dw1"
+     ],
+     "27": [
+      "acc_config",
+      "acc config dw1"
+     ],
+     "28": [
+      "run",
+      "run dw1"
+     ],
+     "29": [
+      "streamer_config",
+      "streamer config pw1"
+     ],
+     "30": [
+      "acc_config",
+      "acc config pw1"
+     ],
+     "31": [
+      "run",
+      "run pw1"
+     ],
+     "32": [
+      "dma_out",
+      "dma store_pb"
+     ],
+     "33": [
+      "streamer_config",
+      "streamer config dw1"
+     ],
+     "34": [
+      "acc_config",
+      "acc config dw1"
+     ],
+     "35": [
+      "run",
+      "run dw1"
+     ],
+     "36": [
+      "streamer_config",
+      "streamer config pw1"
+     ],
+     "37": [
+      "acc_config",
+      "acc config pw1"
+     ],
+     "38": [
+      "run",
+      "run pw1"
+     ],
+     "39": [
+      "streamer_config",
+      "streamer config pool"
+     ],
+     "40": [
+      "acc_config",
+      "acc config pool"
+     ],
+     "41": [
+      "run",
+      "run pool"
+     ],
+     "42": [
+      "dma_in",
+      "dma load_wf"
+     ],
+     "43": [
+      "dma_in",
+      "dma load_bf"
+     ],
+     "44": [
+      "streamer_config",
+      "streamer config fc"
+     ],
+     "45": [
+      "acc_config",
+      "acc config fc"
+     ],
+     "46": [
+      "run",
+      "run fc"
+     ],
+     "47": [
+      "dma_out",
+      "dma store_out"
+     ]
+    },
+    "dyn_nj": {
+     "datapath": 1690.0567337967998,
+     "control": 8.919459086589002,
+     "streamers": 1429.2466977617698,
+     "crossbar": 1577.2183929229006,
+     "memory": 842.8081436504308,
+     "dma": 166.07711771401995,
+     "core": 104.88954559177026,
+     "rest": 616.1682798317017
+    },
+    "leak_nj": {
+     "datapath": 1115.6357712600006,
+     "control": 19.89380682659999,
+     "streamers": 1759.5299558580616,
+     "crossbar": 1655.5628484800006,
+     "memory": 0.9797435084800005,
+     "dma": 287.88756666830017,
+     "core": 184.1762409170281,
+     "rest": 898.7009679815885
+    },
+    "leak_uw": {
+     "datapath": 5117.125819924782,
+     "control": 91.24762327584622,
+     "streamers": 8070.4979169712,
+     "crossbar": 7593.628329877998,
+     "memory": 4.493824000000002,
+     "dma": 1320.4640247147058,
+     "core": 844.7676402028625,
+     "rest": 4122.103329885278
+    },
+    "area_um2": {
+     "datapath": 248495.33920000037,
+     "control": 4462.1501,
+     "streamers": 449619.2614999945,
+     "crossbar": 280119.0204000003,
+     "memory": 432092.81279999996,
+     "dma": 73716.84769999963,
+     "core": 88932.56559999991,
+     "rest": 233710.79610000007
+    },
+    "banks": "PT"
+   },
+   "metrics": {
+    "estimate": {
+     "cycles": 16509,
+     "dynamic": 5219.3463,
+     "dynamic_leak": 9257.285845764,
+     "total": 10370.498704715705,
+     "total_paper": 6929.432403031082,
+     "area": 1819748.0829999999
+    },
+    "gvsoc": {
+     "cycles": 21795,
+     "dynamic": 5383.362436632846,
+     "dynamic_leak": 10714.205757806689,
+     "total": 12183.85711529972,
+     "total_paper": 7636.896701000969,
+     "area": null
+    },
+    "netlist": {
+     "cycles": 21802,
+     "dynamic": 5714.32654493251,
+     "dynamic_leak": 10553.816237533953,
+     "total": 12357.751271856041,
+     "total_paper": 8156.876630628585,
+     "area": 1811148.7933999947
+    }
+   },
+   "paper_cycles": 21795,
+   "paper_dynamic_nj": 5383.3624
+  },
+  {
+   "id": "kws_shared",
+   "point": "kws_shared_cg",
+   "kernel": "kws",
+   "estimate": {
+    "cycles": 16509,
+    "dyn_nj": {
+     "datapath": 2767.8261,
+     "control": 7.4827,
+     "streamers": 925.1408,
+     "crossbar": 497.3717,
+     "memory": 861.8122,
+     "dma": 120.5749
+    },
+    "leak_uw": 16072.07,
+    "leak_nj": 2653.3380363,
+    "leak_part_uw": {
+     "datapath": 5352.4118,
+     "control": 67.7549,
+     "streamers": 4100.4443,
+     "crossbar": 5139.6041,
+     "memory": 4.4938,
+     "dma": 1407.361,
+     "core": 847.4222,
+     "rest": 4017.0333
+    },
+    "fixed_leak_nj": 803.0729607072047,
+    "idle_nj": 310.13989824450107,
+    "fixed_nj": 1113.2128589517058,
+    "area_um2": {
+     "datapath": 257090.7288,
+     "control": 4290.0662,
+     "streamers": 219205.3752,
+     "crossbar": 180393.1109,
+     "memory": 432092.8,
+     "dma": 73719.2417,
+     "core": 88914.368,
+     "rest": 227921.3061
+    }
+   },
+   "gvsoc": {
+    "cycles": 22310,
+    "windows": {
+     "1": 111,
+     "2": 81,
+     "3": 38,
+     "4": 246,
+     "5": 148,
+     "6": 2,
+     "7": 5031,
+     "8": 78,
+     "9": 51,
+     "10": 140,
+     "11": 13,
+     "12": 1329,
+     "13": 338,
+     "14": 49,
+     "15": 249,
+     "16": 137,
+     "17": 5,
+     "18": 1797,
+     "19": 153,
+     "20": 13,
+     "21": 1325,
+     "22": 155,
+     "23": 14,
+     "24": 1805,
+     "25": 242,
+     "26": 148,
+     "27": 2,
+     "28": 1313,
+     "29": 155,
+     "30": 14,
+     "31": 1803,
+     "32": 242,
+     "33": 150,
+     "34": 2,
+     "35": 1337,
+     "36": 153,
+     "37": 14,
+     "38": 1792,
+     "39": 135,
+     "40": 16,
+     "41": 1027,
+     "42": 61,
+     "43": 33,
+     "44": 136,
+     "45": 14,
+     "46": 125,
+     "47": 88
+    },
+    "dyn_nj": {
+     "datapath": 2767.8260676395994,
+     "control": 8.3174737984,
+     "streamers": 860.4214506774028,
+     "crossbar": 524.0936005198344,
+     "memory": 868.3266930399999,
+     "dma": 148.26663198373626
+    },
+    "background_nj": {
+     "leak_design": 3585.6788143188146,
+     "leak_core": 189.05989612187994,
+     "leak_rest": 896.2001289176586,
+     "idle": 419.1181252550015
+    },
+    "background_rates": {
+     "design_uw": 16072.06998798214,
+     "core_uw": 847.4222147999999,
+     "rest_uw": 4017.033298599993,
+     "idle_pj_cycle": 18.786110500000067,
+     "clock_ns": 10.0
+    }
+   },
+   "netlist": {
+    "cycles": 22235,
+    "windows": {
+     "1": 101,
+     "2": 88,
+     "3": 42,
+     "4": 268,
+     "5": 115,
+     "6": 2,
+     "7": 5040,
+     "8": 92,
+     "9": 50,
+     "10": 119,
+     "11": 13,
+     "12": 1338,
+     "13": 339,
+     "14": 51,
+     "15": 254,
+     "16": 114,
+     "17": 8,
+     "18": 1813,
+     "19": 126,
+     "20": 7,
+     "21": 1332,
+     "22": 133,
+     "23": 14,
+     "24": 1816,
+     "25": 242,
+     "26": 128,
+     "27": 2,
+     "28": 1317,
+     "29": 133,
+     "30": 14,
+     "31": 1811,
+     "32": 255,
+     "33": 117,
+     "34": 2,
+     "35": 1345,
+     "36": 126,
+     "37": 11,
+     "38": 1805,
+     "39": 113,
+     "40": 13,
+     "41": 1040,
+     "42": 62,
+     "43": 39,
+     "44": 119,
+     "45": 14,
+     "46": 136,
+     "47": 116
+    },
+    "kinds": {
+     "1": [
+      "dma_in",
+      "dma load_x"
+     ],
+     "2": [
+      "dma_in",
+      "dma load_w0"
+     ],
+     "3": [
+      "dma_in",
+      "dma load_b0"
+     ],
+     "4": [
+      "dma_in",
+      "dma load_pa"
+     ],
+     "5": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "6": [
+      "acc_config",
+      "acc config conv"
+     ],
+     "7": [
+      "run",
+      "run conv"
+     ],
+     "8": [
+      "dma_in",
+      "dma load_wd"
+     ],
+     "9": [
+      "dma_in",
+      "dma load_bd"
+     ],
+     "10": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "11": [
+      "acc_config",
+      "acc config dw1"
+     ],
+     "12": [
+      "run",
+      "run dw1"
+     ],
+     "13": [
+      "dma_in",
+      "dma load_wp"
+     ],
+     "14": [
+      "dma_in",
+      "dma load_bp"
+     ],
+     "15": [
+      "dma_in",
+      "dma load_pb"
+     ],
+     "16": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "17": [
+      "acc_config",
+      "acc config pw1"
+     ],
+     "18": [
+      "run",
+      "run pw1"
+     ],
+     "19": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "20": [
+      "acc_config",
+      "acc config dw1"
+     ],
+     "21": [
+      "run",
+      "run dw1"
+     ],
+     "22": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "23": [
+      "acc_config",
+      "acc config pw1"
+     ],
+     "24": [
+      "run",
+      "run pw1"
+     ],
+     "25": [
+      "dma_out",
+      "dma store_pa"
+     ],
+     "26": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "27": [
+      "acc_config",
+      "acc config dw1"
+     ],
+     "28": [
+      "run",
+      "run dw1"
+     ],
+     "29": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "30": [
+      "acc_config",
+      "acc config pw1"
+     ],
+     "31": [
+      "run",
+      "run pw1"
+     ],
+     "32": [
+      "dma_out",
+      "dma store_pb"
+     ],
+     "33": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "34": [
+      "acc_config",
+      "acc config dw1"
+     ],
+     "35": [
+      "run",
+      "run dw1"
+     ],
+     "36": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "37": [
+      "acc_config",
+      "acc config pw1"
+     ],
+     "38": [
+      "run",
+      "run pw1"
+     ],
+     "39": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "40": [
+      "acc_config",
+      "acc config pool"
+     ],
+     "41": [
+      "run",
+      "run pool"
+     ],
+     "42": [
+      "dma_in",
+      "dma load_wf"
+     ],
+     "43": [
+      "dma_in",
+      "dma load_bf"
+     ],
+     "44": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "45": [
+      "acc_config",
+      "acc config fc"
+     ],
+     "46": [
+      "run",
+      "run fc"
+     ],
+     "47": [
+      "dma_out",
+      "dma store_out"
+     ]
+    },
+    "dyn_nj": {
+     "datapath": 1701.0920764622003,
+     "control": 8.971105895413002,
+     "streamers": 1377.0674626530356,
+     "crossbar": 941.8990146922011,
+     "memory": 842.7926404884217,
+     "dma": 167.64770881464995,
+     "core": 108.49521115347024,
+     "rest": 714.1254114806065
+    },
+    "leak_nj": {
+     "datapath": 1157.9022218500004,
+     "control": 20.288395843099995,
+     "streamers": 892.267323570002,
+     "crossbar": 928.6212846800007,
+     "memory": 0.9992017664000005,
+     "dma": 293.51377936340015,
+     "core": 188.57057334779012,
+     "rest": 948.0770565793056
+    },
+    "leak_uw": {
+     "datapath": 5207.5656480773605,
+     "control": 91.24531523768835,
+     "streamers": 4012.8955411288584,
+     "crossbar": 4176.394354306279,
+     "memory": 4.493824000000002,
+     "dma": 1320.0529766737138,
+     "core": 848.079934102946,
+     "rest": 4263.895014973266
+    },
+    "area_um2": {
+     "datapath": 249133.73919999937,
+     "control": 4462.1501,
+     "streamers": 227184.47830000505,
+     "crossbar": 155095.02730000013,
+     "memory": 432092.81279999996,
+     "dma": 73718.97569999966,
+     "core": 88952.51559999993,
+     "rest": 239693.13589999932
+    },
+    "banks": "PT"
+   },
+   "metrics": {
+    "estimate": {
+     "cycles": 16509,
+     "dynamic": 5180.2084,
+     "dynamic_leak": 7833.546436300001,
+     "total": 8946.759295251706,
+     "total_paper": 6492.167282607696,
+     "area": 1483626.9969
+    },
+    "gvsoc": {
+     "cycles": 22310,
+     "dynamic": 5177.251917658972,
+     "dynamic_leak": 8762.930731977787,
+     "total": 10267.308882272328,
+     "total_paper": 6945.249431494583,
+     "area": null
+    },
+    "netlist": {
+     "cycles": 22235,
+     "dynamic": 5039.470009005922,
+     "dynamic_leak": 8333.062216078826,
+     "total": 10292.330468639999,
+     "total_paper": 7155.462676331653,
+     "area": 1470332.8349000036
+    }
+   },
+   "paper_cycles": 22310,
+   "paper_dynamic_nj": 5177.2519
   }
  ],
  "kernels": {
@@ -9122,6 +9972,167 @@
      }
     }
    }
+  },
+  "kws": {
+   "cycles": {
+    "top": {
+     "estimate": [
+      "kws_separate",
+      "kws_shared"
+     ],
+     "gvsoc": [
+      "kws_separate"
+     ],
+     "netlist": [
+      "kws_separate"
+     ]
+    },
+    "top_agrees": true,
+    "tau": {
+     "estimate-gvsoc": {
+      "tau": 0.0,
+      "discordant": []
+     },
+     "estimate-netlist": {
+      "tau": 0.0,
+      "discordant": []
+     },
+     "gvsoc-netlist": {
+      "tau": 1.0,
+      "discordant": []
+     }
+    }
+   },
+   "dynamic": {
+    "top": {
+     "estimate": [
+      "kws_separate",
+      "kws_shared"
+     ],
+     "gvsoc": [
+      "kws_shared"
+     ],
+     "netlist": [
+      "kws_shared"
+     ]
+    },
+    "top_agrees": true,
+    "tau": {
+     "estimate-gvsoc": {
+      "tau": 0.0,
+      "discordant": []
+     },
+     "estimate-netlist": {
+      "tau": 0.0,
+      "discordant": []
+     },
+     "gvsoc-netlist": {
+      "tau": 1.0,
+      "discordant": []
+     }
+    }
+   },
+   "dynamic_leak": {
+    "top": {
+     "estimate": [
+      "kws_shared"
+     ],
+     "gvsoc": [
+      "kws_shared"
+     ],
+     "netlist": [
+      "kws_shared"
+     ]
+    },
+    "top_agrees": true,
+    "tau": {
+     "estimate-gvsoc": {
+      "tau": 1.0,
+      "discordant": []
+     },
+     "estimate-netlist": {
+      "tau": 1.0,
+      "discordant": []
+     },
+     "gvsoc-netlist": {
+      "tau": 1.0,
+      "discordant": []
+     }
+    }
+   },
+   "total": {
+    "top": {
+     "estimate": [
+      "kws_shared"
+     ],
+     "gvsoc": [
+      "kws_shared"
+     ],
+     "netlist": [
+      "kws_shared"
+     ]
+    },
+    "top_agrees": true,
+    "tau": {
+     "estimate-gvsoc": {
+      "tau": 1.0,
+      "discordant": []
+     },
+     "estimate-netlist": {
+      "tau": 1.0,
+      "discordant": []
+     },
+     "gvsoc-netlist": {
+      "tau": 1.0,
+      "discordant": []
+     }
+    }
+   },
+   "total_paper": {
+    "top": {
+     "estimate": [
+      "kws_shared"
+     ],
+     "gvsoc": [
+      "kws_shared"
+     ],
+     "netlist": [
+      "kws_shared"
+     ]
+    },
+    "top_agrees": true,
+    "tau": {
+     "estimate-gvsoc": {
+      "tau": 1.0,
+      "discordant": []
+     },
+     "estimate-netlist": {
+      "tau": 1.0,
+      "discordant": []
+     },
+     "gvsoc-netlist": {
+      "tau": 1.0,
+      "discordant": []
+     }
+    }
+   },
+   "area": {
+    "top": {
+     "estimate": [
+      "kws_shared"
+     ],
+     "netlist": [
+      "kws_shared"
+     ]
+    },
+    "top_agrees": true,
+    "tau": {
+     "estimate-netlist": {
+      "tau": 1.0,
+      "discordant": []
+     }
+    }
+   }
   }
  },
  "pooled": {
@@ -9146,7 +10157,7 @@
    "top_agrees": true,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.8348348348348348,
+     "tau": 0.8502024291497976,
      "discordant": [
       [
        "mvt_column",
@@ -9259,7 +10270,7 @@
      ]
     },
     "estimate-netlist": {
-     "tau": 0.8378378378378378,
+     "tau": 0.8529014844804319,
      "discordant": [
       [
        "mvt_column",
@@ -9372,7 +10383,7 @@
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9894894894894894,
+     "tau": 0.99055330634278,
      "discordant": [
       [
        "bicg_read_once",
@@ -9398,7 +10409,7 @@
    "top_agrees": true,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.9774774774774775,
+     "tau": 0.9784075573549258,
      "discordant": [
       [
        "mvt_column",
@@ -9411,8 +10422,12 @@
      ]
     },
     "estimate-netlist": {
-     "tau": 0.9624624624624625,
+     "tau": 0.9649122807017544,
      "discordant": [
+      [
+       "mvt_column",
+       "atax_column_shared_movers"
+      ],
       [
        "mvt_read_once",
        "atax_read_once"
@@ -9420,10 +10435,6 @@
       [
        "atax_read_once",
        "mvt_column_pipeline"
-      ],
-      [
-       "atax_column_shared_movers",
-       "gesummv_x_read_once"
       ],
       [
        "mvt_contiguous_w8",
@@ -9436,16 +10447,8 @@
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9714714714714715,
+     "tau": 0.979757085020243,
      "discordant": [
-      [
-       "mvt_column",
-       "atax_column_shared_movers"
-      ],
-      [
-       "atax_column_shared_movers",
-       "gesummv_x_read_once"
-      ],
       [
        "mvt_contiguous_w8",
        "matmul_inner_512_tiled"
@@ -9473,7 +10476,7 @@
    "top_agrees": true,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.9429429429429429,
+     "tau": 0.9487179487179487,
      "discordant": [
       [
        "bicg_two_pass",
@@ -9534,7 +10537,7 @@
      ]
     },
     "estimate-netlist": {
-     "tau": 0.9414414414414415,
+     "tau": 0.9473684210526315,
      "discordant": [
       [
        "bicg_two_pass",
@@ -9599,12 +10602,8 @@
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.963963963963964,
+     "tau": 0.970310391363023,
      "discordant": [
-      [
-       "bicg_two_pass",
-       "atax_column_shared_movers"
-      ],
       [
        "gesummv_x_read_once",
        "gesummv_factor_out_pipeline"
@@ -9661,7 +10660,7 @@
    "top_agrees": false,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.933933933933934,
+     "tau": 0.9406207827260459,
      "discordant": [
       [
        "bicg_read_once",
@@ -9730,7 +10729,7 @@
      ]
     },
     "estimate-netlist": {
-     "tau": 0.9264264264264265,
+     "tau": 0.9338731443994602,
      "discordant": [
       [
        "bicg_read_once",
@@ -9807,7 +10806,7 @@
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.978978978978979,
+     "tau": 0.9811066126855601,
      "discordant": [
       [
        "atax_dma_copy",
@@ -9841,7 +10840,7 @@
    "top_agrees": true,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.9384384384384384,
+     "tau": 0.9446693657219973,
      "discordant": [
       [
        "bicg_read_once",
@@ -9906,7 +10905,7 @@
      ]
     },
     "estimate-netlist": {
-     "tau": 0.93993993993994,
+     "tau": 0.9446693657219973,
      "discordant": [
       [
        "bicg_read_once",
@@ -9967,7 +10966,7 @@
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9429429429429429,
+     "tau": 0.9487179487179487,
      "discordant": [
       [
        "gesummv_x_read_once",
@@ -10037,7 +11036,7 @@
    "top_agrees": true,
    "tau": {
     "estimate-netlist": {
-     "tau": 0.8768768768768769,
+     "tau": 0.8893387314439946,
      "discordant": [
       [
        "mlp_shared_w32",
@@ -10599,6 +11598,90 @@
    "level": 2035,
    "netlist": 3471,
    "pct": -41.4
+  },
+  {
+   "id": "kws_separate",
+   "where": "span, estimate",
+   "level": 16509,
+   "netlist": 21802,
+   "pct": -24.3
+  },
+  {
+   "id": "kws_separate",
+   "where": "window 5 streamer_config (streamer config conv)",
+   "level": 119,
+   "netlist": 98,
+   "pct": 21.4
+  },
+  {
+   "id": "kws_separate",
+   "where": "window 19 streamer_config (streamer config dw1)",
+   "level": 117,
+   "netlist": 90,
+   "pct": 30.0
+  },
+  {
+   "id": "kws_separate",
+   "where": "window 36 streamer_config (streamer config pw1)",
+   "level": 112,
+   "netlist": 85,
+   "pct": 31.8
+  },
+  {
+   "id": "kws_separate",
+   "where": "window 43 dma_in (dma load_bf)",
+   "level": 34,
+   "netlist": 44,
+   "pct": -22.7
+  },
+  {
+   "id": "kws_shared",
+   "where": "span, estimate",
+   "level": 16509,
+   "netlist": 22235,
+   "pct": -25.8
+  },
+  {
+   "id": "kws_shared",
+   "where": "window 5 streamer_config (streamer config kws)",
+   "level": 148,
+   "netlist": 115,
+   "pct": 28.7
+  },
+  {
+   "id": "kws_shared",
+   "where": "window 16 streamer_config (streamer config kws)",
+   "level": 137,
+   "netlist": 114,
+   "pct": 20.2
+  },
+  {
+   "id": "kws_shared",
+   "where": "window 19 streamer_config (streamer config kws)",
+   "level": 153,
+   "netlist": 126,
+   "pct": 21.4
+  },
+  {
+   "id": "kws_shared",
+   "where": "window 33 streamer_config (streamer config kws)",
+   "level": 150,
+   "netlist": 117,
+   "pct": 28.2
+  },
+  {
+   "id": "kws_shared",
+   "where": "window 36 streamer_config (streamer config kws)",
+   "level": 153,
+   "netlist": 126,
+   "pct": 21.4
+  },
+  {
+   "id": "kws_shared",
+   "where": "window 47 dma_out (dma store_out)",
+   "level": 88,
+   "netlist": 116,
+   "pct": -24.1
   }
  ]
 }
