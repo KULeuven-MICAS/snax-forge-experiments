@@ -208,23 +208,24 @@ def failed(checks: dict) -> list[str]:
 def merge_runs(path: Path, row: dict, clear: list[str] | None = None) -> None:
     """runs.csv merged on run: the row's columns written into the run's row (other columns kept; `clear` emptied),
     sorted by config, kernel and type."""
-    table: list[dict] = []
-    if path.is_file():
-        with path.open(newline="") as fh:
-            table = list(csv.DictReader(fh))
-    old = next((t for t in table if t["run"] == row["run"]), None)
-    if old is None:
-        old = {c: "" for c in RUN_COLUMNS}
-        table.append(old)
-    for c in clear or []:
-        old[c] = ""
-    old.update({k: v for k, v in row.items() if k in RUN_COLUMNS})
-    table.sort(key=lambda t: (t["config"], t["kernel"], t["type"]))
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=RUN_COLUMNS, extrasaction="ignore")
-        w.writeheader()
-        w.writerows(table)
+    with cl.arc.results_lock():
+        table: list[dict] = []
+        if path.is_file():
+            with path.open(newline="") as fh:
+                table = list(csv.DictReader(fh))
+        old = next((t for t in table if t["run"] == row["run"]), None)
+        if old is None:
+            old = {c: "" for c in RUN_COLUMNS}
+            table.append(old)
+        for c in clear or []:
+            old[c] = ""
+        old.update({k: v for k, v in row.items() if k in RUN_COLUMNS})
+        table.sort(key=lambda t: (t["config"], t["kernel"], t["type"]))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=RUN_COLUMNS, extrasaction="ignore")
+            w.writeheader()
+            w.writerows(table)
 
 
 def csv_cells(out: dict, prefix: str) -> dict:
