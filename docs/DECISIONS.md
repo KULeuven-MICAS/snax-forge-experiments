@@ -598,7 +598,7 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 
 ### X138 — HWCOST prices a point's dotted sets as flow does
 
-- **Decided:** `cluster-hwcost` takes a point's dotted sets (`design.`, `memory.`, `platform.`, `dtypes.`) through snax-forge's own path: flow's `setting` and `split_sets`, the recipe with its parameters, the design step (`load`, `run_checks`, `DesignPoint.of`) and `estimate` with the point's schedule; a point with only `NAME=INT` sets is priced as before, so the committed estimates stay as they are.
+- **Decided:** `cluster-hwcost` takes a point's dotted sets (`design.`, `memory.`, `platform.`, `dtypes.`) through snax-forge's own path: flow's `setting` and `split_sets`, the recipe with its parameters, the design step (`load`, `run_checks`, `DesignPoint.of`) and `estimate` with the point's schedule; a point with only `NAME=INT` sets is priced as before, so the committed estimates stay as they are. The recipe's parameters are the point's sets alone, `W` the point's label as X104 has it (the dot3 points carry `W` in their sets); `m2_64_32_8_cg`'s `mlp_int_v2` has `W1`, `W2`, `W3` and no `W`.
 - **Why:** GRID1 R6 (`results/cluster/runs/2026-12-08_grid1_r6.md`): every GRID1 star has `design.data=full` and the transformers `memory.passes.*`, which `params` refused, so `hwcost` failed on `t1_4x8x8_w8_cg`; E2E1's points had never run it. With the fix `t1_4x8x8_w8_cg`'s six parts equal the grid row's (`tf_grid.csv`, snax-forge's `paper` through flow) to the 0.1 µm².
 - **Where:** `cluster/hwcost.py` (`params`, `inner`), `report/test_cluster_breakdown.py` (`test_hwcost_params`).
 

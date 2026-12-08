@@ -31,9 +31,10 @@ PLATFORM = "platforms/snax_forge.json"
 
 
 def params(point: dict) -> tuple[dict[str, int], list[str]]:
-    """The recipe's parameters (W and the point's NAME=INT sets) and its dotted sets (`design.`, `memory.`,
-    `platform.`, `dtypes.`), which flow's design step reads (X138)."""
-    out, dotted = {"W": int(point["W"])}, []
+    """The recipe's parameters (the point's NAME=INT sets; W is the point's label, not a parameter, X104) and its
+    dotted sets (`design.`, `memory.`, `platform.`, `dtypes.`), which flow's design step reads (X138)."""
+    out: dict[str, int] = {}
+    dotted: list[str] = []
     for s in point.get("sets", []):
         name, _, value = s.partition("=")
         if not value:
