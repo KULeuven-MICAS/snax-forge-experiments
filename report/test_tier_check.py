@@ -46,6 +46,23 @@ def test_total_at_the_paper_clock():
     assert abs(tc.metrics(e, g, n, k)["netlist"]["total_paper"] - (6.0 + 3.0 + 0.25 * (16.0 + 4.0))) < 1e-9
 
 
+def test_a_configuration_hides_behind_the_run_before_it():
+    w = lambda k, c: {"kind": k, "cycles": c}  # noqa: E731
+    ws = [w("dma_in", 300), w("streamer_config", 40), w("acc_config", 5), w("run", 1000),
+          w("streamer_config", 40), w("acc_config", 7), w("run", 30), w("dma_in", 500),
+          w("streamer_config", 45), w("acc_config", 9), w("run", 400), w("dma_out", 90)]
+    assert tc.hidden_config(ws) == 47 + 30                       # the second run's 47 hide, the third's 54 only 30
+    g = {"cycles": 100, "background_nj": {"leak_design": 10.0, "idle": 5.0}}
+    tc.hide(g, 20, "gvsoc")
+    assert g["cycles"] == 80 and g["background_nj"] == {"leak_design": 8.0, "idle": 4.0} and g["hidden_cycles"] == 20
+    n = {"cycles": 100, "dyn_nj": {"datapath": 7.0, "core": 1.0, "rest": 3.0},
+         "leak_nj": {"datapath": 2.0, "core": 1.0}, "leak_uw": {"datapath": 1000.0, "core": 500.0}}
+    tc.hide(n, 20, "netlist", idle_pj_cycle=40.0)               # 0.8 nJ of idle floor, split 1 : 3
+    assert n["cycles"] == 80 and n["dyn_nj"]["datapath"] == 7.0
+    assert abs(n["dyn_nj"]["core"] - 0.8) < 1e-12 and abs(n["dyn_nj"]["rest"] - 2.4) < 1e-12
+    assert abs(n["leak_nj"]["datapath"] - (2.0 - 1000 * 20 * 10e-6)) < 1e-12
+
+
 def test_committed_points():
     if not (tc.FORGE / "paper" / "data" / "forms.csv").is_file():
         print("  (no snax-forge beside this repo: skipped)")
@@ -61,6 +78,7 @@ def test_committed_points():
             assert {k for k, _ in run["netlist"]["kinds"].values()} <= set(tc.RUN_KINDS), r["id"]
             assert set(run["gvsoc"]["windows"]) == set(run["netlist"]["windows"]), r["id"]
             assert run["netlist"]["cycles"] <= r["netlist"]["cycles"], r["id"]
+            assert run["netlist"].get("hidden_cycles", 0) < run["netlist"]["cycles"], r["id"]
     twins = {p["point"]: p["netlist_of"] for p in json.loads(tc.POINTS.read_text())["points"] if "netlist_of" in p}
     area = {r["point"]: r["netlist"]["area_um2"] for r in j["points"]}
     for point, twin in twins.items():                          # an adopted netlist has its twin's area

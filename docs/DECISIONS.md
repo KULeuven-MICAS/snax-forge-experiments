@@ -6,7 +6,7 @@ Rules:
 
 - An entry is a choice someone may want to reverse: what was decided, why, and where the detail lives. A change is written into the entry, not chained after it.
 - Entries merged into one keep all their numbers in its heading, so a cite of any of them still finds it. A number is never changed or reused; a removed entry's text is in git history.
-- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X141**.
+- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X142**.
 
 Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26, X27, X35 and X43 under "Retired" at the end.
 
@@ -595,6 +595,12 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Decided:** `tier-check` also gives every view over the run side, the `streamer_config`, `acc_config` and `run` windows of the quiet build (snax-forge's D235), beside the program window: the netlist's windows of those kinds, SNAX-GVSoC's energy run over the same marks, the estimate as before (it prices the tasks alone). A pipelined program's one window is a `run` window, so its run side is its program window. It reads the grids' rows too (`{mlp,ip,kws,tf}_grid.csv`, a `_contiguous` id also under its design's name), and puts a grid's designs under their workload (`m1`, `m2` the MLP's; `i1`, `i2` the image pipeline's; `t1`, `t2` the encoder's; `sep`, `shr` KWS's). `cluster-energy` is unchanged: `energy.json` already holds every window with its kind. Amends X131.
 - **Why:** Fig. 14 counts the run side (snax-forge D235), so the gate level's check of its stars must count the same cycles and energy; the program window stays for the earlier sections.
 - **Where:** `report/tier_check.py` (`RUN_KINDS`, `check`, the markdown's run-side table), `report/test_tier_check.py`; run note `results/cluster/runs/2026-12-08_grid1_r6.md`.
+
+### X141 — The run side less the configuration the default build hides
+
+- **Decided:** `tier-check`'s run side leaves out the configuration the default build hides, as snax-forge's D235 counts it: each run's `streamer_config` and `acc_config` windows up to the cycles of the run before it, never the first run's (`hidden_config`), at each level from its own windows in program order. The dynamic energy stays; SNAX-GVSoC's background lines shrink with its cycles, the netlist's leakage per part at its cycle-weighted power and the fixed parts' idle floor at SNAX-GVSoC's rate (`hide`). Amends X134.
+- **Why:** the quiet build waits on every start to keep its windows apart, but the serial schedule configures before its sync and the CSR managers take the next task's values while a run goes, so the default build hides that configuration, as FlexiGen's program hides its own; the gate level's check of the stars must count the same cycles as Fig. 14. On R6's six stars the netlist hides 99–1 589 cycles (the transformer's the most), SNAX-GVSoC up to 17 % more, its configuration windows a little longer.
+- **Where:** `report/tier_check.py` (`hidden_config`, `hide`, `check`), `report/test_tier_check.py`.
 
 ### X136 — Two batches at once, each with its own snax_cluster
 
