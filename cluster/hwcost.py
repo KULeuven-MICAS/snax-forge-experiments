@@ -30,15 +30,19 @@ FORGE = Path(os.environ.get("SNAX_FORGE", ROOT.parent / "snax-forge")).resolve()
 PLATFORM = "platforms/snax_forge.json"
 
 
-def params(point: dict) -> dict[str, int]:
-    """The recipe's parameters: W and the point's `sets` (NAME=VALUE, recipe parameters only)."""
-    out = {"W": int(point["W"])}
+def params(point: dict) -> tuple[dict[str, int], list[str]]:
+    """The recipe's parameters (W and the point's NAME=INT sets) and its dotted sets (`design.`, `memory.`,
+    `platform.`, `dtypes.`), which flow's design step reads (X138)."""
+    out, dotted = {"W": int(point["W"])}, []
     for s in point.get("sets", []):
         name, _, value = s.partition("=")
-        if not value or "." in name:
-            raise ValueError(f"set {s!r}: only recipe parameters (NAME=INT) are priced here")
-        out[name] = int(value)
-    return out
+        if not value:
+            raise ValueError(f"set {s!r}: NAME=VALUE expected")
+        if "." in name:
+            dotted.append(s)
+        else:
+            out[name] = int(value)
+    return out, dotted
 
 
 def find(point: str, points: Path = POINTS) -> dict:
@@ -48,8 +52,10 @@ def find(point: str, points: Path = POINTS) -> dict:
     raise SystemExit(f"no point {point!r} in {points}")
 
 
-def inner(recipe: str, prm: dict[str, int], platform: str, tech: str) -> dict:
-    """In snax-forge's environment, from its folder: the estimate's `cost` for the recipe at `prm`."""
+def inner(recipe: str, prm: dict[str, int], platform: str, tech: str, dotted: list[str] | None = None) -> dict:
+    """In snax-forge's environment, from its folder: the estimate's `cost` for the recipe at `prm`. With dotted
+    sets, the design point flow makes of them (its `setting`, `split_sets`, the design step's `load` and
+    `DesignPoint.of`), priced as flow prices it (X138)."""
     sys.path.insert(0, str(Path.cwd()))
     from snax_forge.design import Platform
     from snax_forge.dfg.import_sdfg import import_kernel
@@ -57,9 +63,29 @@ def inner(recipe: str, prm: dict[str, int], platform: str, tech: str) -> dict:
     from snax_forge.sandbox import Recipe, apply_recipe
     from snax_forge.sandbox.recipe import find_recipe
 
-    r = Recipe.load(find_recipe(recipe)).with_params(prm)
-    graph = apply_recipe(r, import_kernel(r.kernel, dict(r.dtypes or {}) or None))[-1].graph
-    return estimate(graph, Platform.load(Path(platform)), tech).to_dict()["cost"]
+    if not dotted:
+        r = Recipe.load(find_recipe(recipe)).with_params(prm)
+        graph = apply_recipe(r, import_kernel(r.kernel, dict(r.dtypes or {}) or None))[-1].graph
+        return estimate(graph, Platform.load(Path(platform)), tech).to_dict()["cost"]
+
+    import tempfile
+
+    from snax_forge.design import DesignError, DesignPoint, load, run_checks
+    from snax_forge.flow.__main__ import setting
+    from snax_forge.flow.run import split_sets
+
+    sets = split_sets([setting(s) for s in dotted])
+    r = Recipe.load(find_recipe(recipe)).with_params({**prm, **dict(sets["recipe"])})
+    graph = apply_recipe(r, import_kernel(r.kernel, r.dtypes, r.types), check=False)[-1].graph
+    with tempfile.TemporaryDirectory() as t:
+        gp = Path(t) / "graph.snaxdfg"
+        graph.save(gp)
+        design = load(gp, Path(platform), sets["platform"], None, sets["memory"], sets["design"])
+        problems = run_checks(design)
+        if problems:
+            raise DesignError(problems, f"design check of {recipe} on {platform}")
+        point = DesignPoint.of(design, r.name)
+    return estimate(point.graph, point.platform, tech, schedule=point.schedule).to_dict()["cost"]
 
 
 def git(*args: str) -> str:
@@ -73,17 +99,21 @@ def main() -> int:
     ap.add_argument("--platform", default=PLATFORM)
     ap.add_argument("--inner", help=argparse.SUPPRESS)          # recipe name, in snax-forge's environment
     ap.add_argument("--params", help=argparse.SUPPRESS)         # JSON, with --inner
+    ap.add_argument("--dotted", help=argparse.SUPPRESS)         # JSON list of the dotted sets, with --inner
     a = ap.parse_args()
     if a.inner:
-        print(json.dumps(inner(a.inner, json.loads(a.params), a.platform, a.tech)))
+        print(json.dumps(inner(a.inner, json.loads(a.params), a.platform, a.tech,
+                               json.loads(a.dotted) if a.dotted else None)))
         return 0
     if not a.point:
         ap.error("a point is needed")
     p = find(a.point)
-    prm = params(p)
+    prm, dotted = params(p)
     py = os.environ.get("SNAX_FORGE_PYTHON")
     head = [py] if py else ["pixi", "run", "--manifest-path", str(FORGE / "pixi.toml"), "python"]
     cmd = [*head, str(Path(__file__).resolve()), "--inner", p["recipe"], "--params", json.dumps(prm), "--platform", a.platform, "--tech", a.tech]
+    if dotted:
+        cmd += ["--dotted", json.dumps(dotted)]
     run = subprocess.run(cmd, cwd=FORGE, capture_output=True, text=True)
     if run.returncode:
         sys.stderr.write(run.stderr[-3000:])
