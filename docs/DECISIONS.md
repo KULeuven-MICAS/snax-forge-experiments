@@ -6,7 +6,7 @@ Rules:
 
 - An entry is a choice someone may want to reverse: what was decided, why, and where the detail lives. A change is written into the entry, not chained after it.
 - Entries merged into one keep all their numbers in its heading, so a cite of any of them still finds it. A number is never changed or reused; a removed entry's text is in git history.
-- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X134**.
+- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X142**.
 
 Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26, X27, X35 and X43 under "Retired" at the end.
 
@@ -512,11 +512,23 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Where:** `cluster/cluster.py` (`SYN_KEYS`, `clock_of`), `syn/syn.py` (`point_tag`), `cluster/points.json`, `report/clock_scale.py`; `results/cluster/runs/2026-12-03_clk1_a.md`. A per-part timing report (`cluster_timing.rpt`) was tried and dropped: DC refused its queries (PITFALLS DC24).
 - Amended by X128: the scaled leakage is corrected by the 512 array's measured factors.
 
+### X140 — FlexiGen's VersaCore clusters as snb configs, at full-range data
+
+- **Decided:** `flexigen_mlp_cg`, `flexigen_kws_cg` and `flexigen_enc_cg` are snb configs, one netlist each, clock-gated: snax_cluster's `cfg/snax_versacore_{mlp,kws,encoder}_cluster.hjson` as merged, their programs `mlp_int_versacore`, `ds_cnn_versacore` and `encoder_int_versacore` unchanged, the whole encoder layer a kernel of its own (`encoder_int`, with snax-forge's operation count for it, X135). A config may set `range`; these three set `full`, which `snb` passes to the build as `RANGE=full` and checks in data.h's first line. Their run side is the run section, as `gemmx_cg`'s. The cfg's cluster name may be a bare hjson string. Each config's `groups` name VersaCore's array (its shell with the CSR manager) and its streamer, `snb-report`'s accelerator part, and the encoder cluster's xDMA. In the paper the clusters are named FlexiGen.
+- **Why:** FlexiGen was tuned to GRID1's three workloads by its author and runs the same values (its programs import snitch-forge's draws, the encoder's copies snax-forge's), so it is a fair outside comparison in Fig. 14's MLP, KWS and transformer columns. Atelier's points run on full-range data (snax-forge's D199); at the default range KWS's program also moves its first CSR writes and a clearing job into the DMA-in section, out of the run side.
+- **Where:** `cluster/snb_points.json`, `cluster/snb.py` (`run_of`, `make_args`, `data_line`, `cluster_name`), `report/snb_report.py` (`COARSE`), `cluster/test_snb.py`, `report/test_snb_report.py`, `cluster/README.md` ("snb"); run note `results/snb/runs/2026-12-08_grid1_v.md`.
+
 ### X124 — The KUL cluster's GeMMX as an snb config
 
 - **Decided:** `gemmx_cg` is snax_cluster's `cfg/snax_KUL_cluster.hjson` as it is (GeMMX with its streamer, the XDMA, two cores), one gated netlist through `snb`'s four steps; a config's DC top, netlist member and testbench instance follow its cfg's cluster name. Its area groups (the GeMMX array with its CSR manager, its streamer, the XDMA) are its own in `snb_points.json`, ahead of `groups.json`'s, and E11 sums them into two more coarse parts, accelerator and xdma, so a report gives the cluster without the XDMA's cells (idle in the MLP). Its netlist linked the lstp macros, the Snitch-only ones the hp (598 µm² apart, not synthesized again); PT prices the lstp ones for all. Amends X91, whose configs were Snitch-only.
 - **Why:** GMX1's question is a compute cluster built by hand around a GeMM, as it exists; one DC run (55 min), and the XDMA subtracted in the report rather than a second netlist.
 - **Where:** `cluster/snb.py` (`names`), `cluster/snb_points.json`, `report/snb_report.py` (`config_groups`, `COARSE`); `cluster/README.md`, "snb"; `results/snb/runs/2026-12-01_gmx1_r3a.md`.
+
+### X135 — Every requant counts as an operation
+
+- **Decided:** a kernel's $n_\text{op}$ (`snb_points.json`) counts a product two, and every other arithmetic step one: an add, compare, shift, exp, divide and each requant output (its shift and clamp as one). A residual add with its requant (`rqadd`) and a normalise with its requant (`qmul`) count two. So `mlp_int` adds its two requantized layers' outputs (D1 + D2; layer 3 gives int32 logits), `ds_cnn` its conv's, four depthwise's and four pointwise's requants and its average pool's sums and requant (10 H W C), and `encoder_int_mm`, GeMMX's ten jobs, their rescales (5 L D + 4 L² + L F). `gray_blur_threshold`, the vector kernels and gesummv counted every step already.
+- **Why:** the workload figures compare Atelier's designs and OpenGeMM on one count per workload, and a count of products alone left out work both do (the requants) and work only Atelier does on the transformer (its softmax, E V and residual adds, counted on snax-forge's side). The change is small: `mlp_int` 200 704 → 201 088 (+0.19 %), `mlp_int_small` 20 480 → 20 608, `mlp_int_b8` 1 605 632 → 1 608 704, `ds_cnn` 5 313 536 → 5 393 536 (+1.5 %), `encoder_int_mm` 3 276 800 → 3 299 328 (+0.69 %); a run's η_A and η_E move by the same factor, its cycles and energy not at all.
+- **Where:** `cluster/snb_points.json` (`n_op`), `results/snb/nangate45/runs.csv` (its `n_op` column rewritten from the rules) and `e11.json` (`pixi run snb-report`); `cluster/README.md`, "snb"; `results/snb/runs/2026-12-07_grid1_nop.md`.
 
 ### X95 — A copy's energy against D184
 
@@ -577,6 +589,42 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Decided:** `cluster/batch.sh` takes `CORES` (PT's threads, 24 where the licences allow, else 16; DC's cores, capped at 16, as DC refuses more and then runs on one core), `--steps`, and `KEEP_GOING=1` (a failed step skips the rest of its point, the batch goes on); still one DC, Questa or PT run at a time.
 - **Why:** parallel cluster runs would share snax_cluster's generated folders and the Scala caches; more cores per run is safe.
 - **Where:** `cluster/batch.sh`.
+
+### X134 — The run side in tier-check
+
+- **Decided:** `tier-check` also gives every view over the run side, the `streamer_config`, `acc_config` and `run` windows of the quiet build (snax-forge's D235), beside the program window: the netlist's windows of those kinds, SNAX-GVSoC's energy run over the same marks, the estimate as before (it prices the tasks alone). A pipelined program's one window is a `run` window, so its run side is its program window. It reads the grids' rows too (`{mlp,ip,kws,tf}_grid.csv`, a `_contiguous` id also under its design's name), and puts a grid's designs under their workload (`m1`, `m2` the MLP's; `i1`, `i2` the image pipeline's; `t1`, `t2` the encoder's; `sep`, `shr` KWS's). `cluster-energy` is unchanged: `energy.json` already holds every window with its kind. Amends X131.
+- **Why:** Fig. 14 counts the run side (snax-forge D235), so the gate level's check of its stars must count the same cycles and energy; the program window stays for the earlier sections.
+- **Where:** `report/tier_check.py` (`RUN_KINDS`, `check`, the markdown's run-side table), `report/test_tier_check.py`; run note `results/cluster/runs/2026-12-08_grid1_r6.md`.
+
+### X141 — The run side less the configuration the default build hides
+
+- **Decided:** `tier-check`'s run side leaves out the configuration the default build hides, as snax-forge's D235 counts it: each run's `streamer_config` and `acc_config` windows up to the cycles of the run before it, never the first run's (`hidden_config`), at each level from its own windows in program order. The dynamic energy stays; SNAX-GVSoC's background lines shrink with its cycles, the netlist's leakage per part at its cycle-weighted power and the fixed parts' idle floor at SNAX-GVSoC's rate (`hide`). Amends X134.
+- **Why:** the quiet build waits on every start to keep its windows apart, but the serial schedule configures before its sync and the CSR managers take the next task's values while a run goes, so the default build hides that configuration, as FlexiGen's program hides its own; the gate level's check of the stars must count the same cycles as Fig. 14. On R6's six stars the netlist hides 99–1 589 cycles (the transformer's the most), SNAX-GVSoC up to 17 % more, its configuration windows a little longer.
+- **Where:** `report/tier_check.py` (`hidden_config`, `hide`, `check`), `report/test_tier_check.py`.
+
+### X136 — Two batches at once, each with its own snax_cluster
+
+- **Decided:** two `cluster/batch.sh` runs may go at once (two lanes), each on its own points and with its own snax_cluster checkout (`SNAX_CLUSTER`, a second clone or worktree on `origin/main` with its own `pixi install`) and its own `BATCH_OUT`, when the licences leave each lane one Design-Compiler with DC-Expert, one `msimhdlsim` and one PrimeTime with PrimePower (L2) and the host its cores (`CORES` per lane, the two at most `nproc`). The merged CSVs (the run summary, `synth_dc.csv`, `power_pt.csv` and their module CSVs, snb's `runs.csv`) are read, merged and written under `arc.results_lock()` (`tmp/results.lock`, an empty file left in place between runs, which `arc check` does not count). The lanes start some minutes apart, so their first `rtl-gen` runs do not share the Scala caches at the same moment. One lane stays the default. Amends X109.
+- **Why:** a night holds about 12 hours, and GRID1's eight stars at one run at a time take more; what X109 feared shared (snax_cluster's generated, `work-vsim` and `work-syn` folders) is per checkout, and every other output is already per point (`tmp/cluster/<point>/`, the run folders and zips), but for the merged CSVs, which a lock keeps whole.
+- **Where:** `arc/arc.py` (`results_lock`), `syn/syn.py` and `sim/pwr.py` (`_merge`), `cluster/power.py` (`merge_csv`), `cluster/snb.py` (`merge_runs`); `docs/TOOL.md`, section 7.
+
+### X137 — The image mount holds the repos' git data
+
+- **Decided:** the folder the cluster steps mount in every `podman run` is the common folder of this repo, snax_cluster and snax-forge and of each one's git data (`git rev-parse --git-common-dir`), not of the three checkouts alone. Amends X136's worktree lanes.
+- **Why:** GRID1 R6 (`results/cluster/runs/2026-12-08_grid1_r6.md`): with the three repos as git worktrees in `kul_main/grid1/`, the mount was `grid1/` while their git data lay in the main checkouts' `.git`; forge in the image found its `gvsoc/snax-gvsoc` submodule not checked out and every `rtl` step failed at forge. With the git data the mount is `kul_main/`, as in every round before.
+- **Where:** `cluster/cluster.py` (`git_common_dir`, `mount`), `cluster/test_cluster.py`.
+
+### X138 — HWCOST prices a point's dotted sets as flow does
+
+- **Decided:** `cluster-hwcost` takes a point's dotted sets (`design.`, `memory.`, `platform.`, `dtypes.`) through snax-forge's own path: flow's `setting` and `split_sets`, the recipe with its parameters, the design step (`load`, `run_checks`, `DesignPoint.of`) and `estimate` with the point's schedule; a point with only `NAME=INT` sets is priced as before, so the committed estimates stay as they are. The recipe's parameters are the point's sets alone, `W` the point's label as X104 has it (the dot3 points carry `W` in their sets); `m2_64_32_8_cg`'s `mlp_int_v2` has `W1`, `W2`, `W3` and no `W`.
+- **Why:** GRID1 R6 (`results/cluster/runs/2026-12-08_grid1_r6.md`): every GRID1 star has `design.data=full` and the transformers `memory.passes.*`, which `params` refused, so `hwcost` failed on `t1_4x8x8_w8_cg`; E2E1's points had never run it. With the fix `t1_4x8x8_w8_cg`'s six parts equal the grid row's (`tf_grid.csv`, snax-forge's `paper` through flow) to the 0.1 µm².
+- **Where:** `cluster/hwcost.py` (`params`, `inner`), `report/test_cluster_breakdown.py` (`test_hwcost_params`).
+
+### X139 — A twin's netlist only from the same RTL
+
+- **Decided:** a point with `netlist_of` adopts its twin's netlist only when, besides X105's equal bundle hardware, snax_cluster changed no RTL file between the commit the twin's DC read (its `tech.json`) and HEAD (`rtl_changes`, the gate `gls` and `pwr` apply); else it is synthesized on its own. Amends X105.
+- **Why:** GRID1 R6 (`results/cluster/runs/2026-12-08_grid1_r6.md`): `i2_32_32_cg` adopted E2E1's `img_chain_w32_cg` netlist (snax_cluster `7db0f88d`; equal bundles), then its `gls` refused it in a second, as snax_cluster #723 had changed `Bender.yml`, `util/snaxgen/snaxgen.py`, a datapath extension and two cfgs since. The adoption has to fail where the netlist's later steps would.
+- **Where:** `cluster/cluster.py` (`twin_rtl_changes`, `adopt`), `cluster/test_cluster.py` (`test_twin_rtl_changes`).
 
 ### X110 — Untracked files do not make a checkout dirty
 

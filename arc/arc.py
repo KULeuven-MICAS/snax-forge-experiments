@@ -13,11 +13,13 @@ The helpers every script imports (none of them calls zipfile itself):
   names(), read(), read_text(), read_all(), has()       reading in place
   unpacked(zip_path, members=None)   the members in a new folder under tmp/, deleted on exit, also on an exception
   workdir(prefix)                    an empty folder under tmp/, deleted on exit
+  results_lock()                     one writer at a time for a merged results CSV (X136's two lanes)
 """
 from __future__ import annotations
 
 import argparse
 import contextlib
+import fcntl
 import fnmatch
 import os
 import shutil
@@ -170,6 +172,20 @@ def workdir(prefix: str = "work"):
 
 
 @contextlib.contextmanager
+def results_lock(root: Path | None = None):
+    """Holds tmp/results.lock while a results CSV is read, merged and written, so two batches running at once
+    (X136) never write the same CSV together and lose a row. A POSIX lock, which NFS honours; released on exit."""
+    lock = (root or ROOT) / "tmp" / "results.lock"
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    with lock.open("a") as fh:
+        fcntl.lockf(fh, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.lockf(fh, fcntl.LOCK_UN)
+
+
+@contextlib.contextmanager
 def unpacked(zip_path, members=None):
     """The zip's members (fnmatch patterns; default all) in a new folder under tmp/, deleted on exit."""
     zip_path = Path(zip_path)
@@ -244,7 +260,8 @@ def leftovers(root: Path = ROOT) -> dict[str, list[str]]:
                             empty.append(d)
                         if any(not f.endswith(".zip") for f in fns):
                             report_dirs.append(d)
-    tmp = [rel(p) for p in sorted((root / "tmp").iterdir())] if (root / "tmp").is_dir() else []
+    tmp = [rel(p) for p in sorted((root / "tmp").iterdir()) if p.name != "results.lock"] \
+        if (root / "tmp").is_dir() else []  # the results lock is an empty file, kept between runs (X136)
     return {"loose": [rel(p) for p in _top_folders(loose_dirs)],
             "reports": [rel(p) for p in _top_folders(report_dirs)],
             "empty": [rel(p) for p in sorted(set(empty))], "tmp": tmp}

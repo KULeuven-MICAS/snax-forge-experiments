@@ -1,5 +1,5 @@
 {
-  "about": "snax_cluster's own clusters and their programs, read by cluster/snb.py and report/snb_report.py: the Snitch-only clusters (cfg/snax_snitch_cluster_<n>.hjson) and gemmx_cg, the KUL cluster with its GeMMX as it is (X124). A config is one cfg file, synthesized clock-gated as forge's cluster points (one netlist per config, netlist_sha256 the one the runs use, empty before its first DC run); its top and testbench instance follow the cfg's cluster name. A run is <config>_<kernel>_<type>: the kernel's snitch-forge program at its sizes below and seed 42 on that config. n_op is the kernel's operations from its maths (a multiply-accumulate counts two), in the grammar of +, -, *, // over the sizes. A kernel's program is the snitch-forge folder that builds it (default its name; mlp_int_small and mlp_int_b8 are mlp_int at other sizes), and a config's programs maps a program to that config's own (gemmx_cg runs mlp_int_gemmx and ds_cnn_gemmx). ds_cnn is keyword spotting's DS-CNN (snax-forge's kernels/dl/ds_cnn.py, H x W output pixels, C channels, N classes); its n_op is the kernel's multiply-accumulates (the conv's 10 x 4 taps, four depthwise and pointwise pairs, the classifier), the pool's adds left out as forge's flops leave them. A kernel with e11 false is not E11's: dma_transpose, the DMA's transposed copy alone (int8 or int64, its n_op the elements moved), measured against snax-forge's price of a copy (X95), and mlp_int_b8, the MLP at batch 8, run on the RTL only; and encoder_int_mm, a transformer encoder layer's int8 products on gemmx_cg alone (snitch-forge's encoder_int_gemmx: Q, K, V, the 4 heads' scores, Wo, W1, W2 as ten GeMMX jobs; the softmax and E V, int16, on the host), snax-forge's encoder_int at L tokens, D wide, F the FFN's, its n_op those products' multiply-accumulates.",
+  "about": "snax_cluster's own clusters and their programs, read by cluster/snb.py and report/snb_report.py: the Snitch-only clusters (cfg/snax_snitch_cluster_<n>.hjson) and gemmx_cg, the KUL cluster with its GeMMX as it is (X124). A config is one cfg file, synthesized clock-gated as forge's cluster points (one netlist per config, netlist_sha256 the one the runs use, empty before its first DC run); its top and testbench instance follow the cfg's cluster name. A run is <config>_<kernel>_<type>: the kernel's snitch-forge program at its sizes below and seed 42 on that config. n_op is the kernel's operations from its maths (a multiply-accumulate counts two), in the grammar of +, -, *, // over the sizes. A kernel's program is the snitch-forge folder that builds it (default its name; mlp_int_small and mlp_int_b8 are mlp_int at other sizes), and a config's programs maps a program to that config's own (gemmx_cg runs mlp_int_gemmx and ds_cnn_gemmx). ds_cnn is keyword spotting's DS-CNN (snax-forge's kernels/dl/ds_cnn.py, H x W output pixels, C channels, N classes); its n_op is the kernel's multiply-accumulates (the conv's 10 x 4 taps, four depthwise and pointwise pairs, the classifier), the pool's adds left out as forge's flops leave them. A kernel with e11 false is not E11's: dma_transpose, the DMA's transposed copy alone (int8 or int64, its n_op the elements moved), measured against snax-forge's price of a copy (X95), and mlp_int_b8, the MLP at batch 8, run on the RTL only; and encoder_int_mm, a transformer encoder layer's int8 products on gemmx_cg alone (snitch-forge's encoder_int_gemmx: Q, K, V, the 4 heads' scores, Wo, W1, W2 as ten GeMMX jobs; the softmax and E V, int16, on the host), snax-forge's encoder_int at L tokens, D wide, F the FFN's, its n_op those products' multiply-accumulates. The flexigen_* configs are FlexiGen's VersaCore clusters (snax_cluster's cfg/snax_versacore_{mlp,kws,encoder}_cluster.hjson, X140), each running its own program of the MLP, KWS or the whole encoder layer; a config's range (full) is passed to the program's build as RANGE and named in data.h's first line, as snax-forge's full-range data (D199). encoder_int is the whole layer (encoder_int_versacore: the products, the softmax and the normalization in hardware) at L tokens, D wide, H heads, F the FFN's, its n_op snax-forge's count for it: the products, then the row max, exp and sum, the divides, qmul's two, the residual adds and every requant output (X135).",
   "images": {"snax_cluster": "c5db84ad7bce"},
   "seed": 42,
   "types": ["int64", "i32", "i16", "i8", "int32", "int8", "u8"],
@@ -22,7 +22,35 @@
        "rules": [{"path": "i_snax_core_\\d+_acc_\\d+_snax_streamer_gemmX/i_snax_streamer_gemmX_streamer_wrapper"}]},
       {"name": "xdma", "label": "XDMA (idle in the MLP), with its AXI adapter", "rules": [{"path": "i_snax_core_\\d+_xdma"}]}],
      "srams": {"sram_d128_w256_m8": 2, "sram_d128_w39": 2, "sram_d512_w64_m8": 32},
-     "netlist_sha256": "972f1980a080f08b863964d32e1f02d29cea29a548c20eda0cd67696abeabfc7"}
+     "netlist_sha256": "972f1980a080f08b863964d32e1f02d29cea29a548c20eda0cd67696abeabfc7"},
+    {"config": "flexigen_mlp_cg", "cfg": "cfg/snax_versacore_mlp_cluster.hjson", "cores": 1, "workers": 1, "range": "full",
+     "syn": {"clk_gate": true}, "programs": {"mlp_int": "mlp_int_versacore"},
+     "groups": [
+      {"name": "versacore_array", "label": "FlexiGen's VersaCore: the array (its shell) and its CSR manager",
+       "rules": [{"path": "i_snax_core_\\d+_acc_\\d+_snax_versacore/i_snax_versacore_(shell|csrman)_wrapper"}]},
+      {"name": "versacore_streamer", "label": "VersaCore's streamer",
+       "rules": [{"path": "i_snax_core_\\d+_acc_\\d+_snax_versacore/i_snax_versacore_streamer_wrapper"}]}],
+     "srams": {"sram_d128_w256_m8": 2, "sram_d128_w39": 2, "sram_d512_w64_m8": 32},
+     "netlist_sha256": "ea62eae2617804e27b44a78409573fec23317032d459cd9a982a3832872f784d"},
+    {"config": "flexigen_kws_cg", "cfg": "cfg/snax_versacore_kws_cluster.hjson", "cores": 1, "workers": 1, "range": "full",
+     "syn": {"clk_gate": true}, "programs": {"ds_cnn": "ds_cnn_versacore"},
+     "groups": [
+      {"name": "versacore_array", "label": "FlexiGen's VersaCore: the array (its shell) and its CSR manager",
+       "rules": [{"path": "i_snax_core_\\d+_acc_\\d+_snax_versacore/i_snax_versacore_(shell|csrman)_wrapper"}]},
+      {"name": "versacore_streamer", "label": "VersaCore's streamer",
+       "rules": [{"path": "i_snax_core_\\d+_acc_\\d+_snax_versacore/i_snax_versacore_streamer_wrapper"}]}],
+     "srams": {"sram_d128_w256_m8": 2, "sram_d128_w39": 2, "sram_d512_w64_m8": 32},
+     "netlist_sha256": "f27e844e97620d537717cd0095b7c97be879ebc79fb9a12e819b2eb4ea5f38e3"},
+    {"config": "flexigen_enc_cg", "cfg": "cfg/snax_versacore_encoder_cluster.hjson", "cores": 2, "workers": 1, "range": "full",
+     "syn": {"clk_gate": true}, "programs": {"encoder_int": "encoder_int_versacore"},
+     "groups": [
+      {"name": "versacore_array", "label": "FlexiGen's VersaCore: the array (its shell) and its CSR manager",
+       "rules": [{"path": "i_snax_core_\\d+_acc_\\d+_snax_versacore/i_snax_versacore_(shell|csrman)_wrapper"}]},
+      {"name": "versacore_streamer", "label": "VersaCore's streamer",
+       "rules": [{"path": "i_snax_core_\\d+_acc_\\d+_snax_versacore/i_snax_versacore_streamer_wrapper"}]},
+      {"name": "xdma", "label": "XDMA with the softmax and normalization extensions, with its AXI adapter", "rules": [{"path": "i_snax_core_\\d+_xdma"}]}],
+     "srams": {"sram_d128_w256_m8": 2, "sram_d128_w39": 2, "sram_d512_w64_m8": 32},
+     "netlist_sha256": "70b2e8e0bb5fcb0356b0435b3acc3606f37370d29b8ad228fe74d17c03f666b7"}
   ],
   "kernels": {
     "vecadd": {"sizes": {"N": 2048}, "n_op": "N"},
@@ -38,12 +66,13 @@
     "atax":   {"sizes": {"M": 64, "N": 64}, "n_op": "4*M*N"},
     "bicg":   {"sizes": {"M": 64, "N": 64}, "n_op": "4*M*N"},
     "gesummv": {"sizes": {"N": 64}, "n_op": "4*N*N+3*N"},
-    "mlp_int": {"sizes": {"D0": 256, "D1": 256, "D2": 128, "D3": 16}, "n_op": "2*(D0*D1+D1*D2+D2*D3)"},
-    "mlp_int_small": {"program": "mlp_int", "sizes": {"D0": 64, "D1": 64, "D2": 64, "D3": 32}, "n_op": "2*(D0*D1+D1*D2+D2*D3)"},
-    "mlp_int_b8": {"program": "mlp_int", "sizes": {"D0": 256, "D1": 256, "D2": 128, "D3": 16, "BATCH": 8}, "n_op": "2*BATCH*(D0*D1+D1*D2+D2*D3)", "e11": false},
-    "ds_cnn": {"sizes": {"H": 25, "W": 5, "C": 64, "N": 12}, "n_op": "2*(H*W*C*40+4*(H*W*C*9+H*W*C*C)+N*C)"},
+    "mlp_int": {"sizes": {"D0": 256, "D1": 256, "D2": 128, "D3": 16}, "n_op": "2*(D0*D1+D1*D2+D2*D3)+D1+D2"},
+    "mlp_int_small": {"program": "mlp_int", "sizes": {"D0": 64, "D1": 64, "D2": 64, "D3": 32}, "n_op": "2*(D0*D1+D1*D2+D2*D3)+D1+D2"},
+    "mlp_int_b8": {"program": "mlp_int", "sizes": {"D0": 256, "D1": 256, "D2": 128, "D3": 16, "BATCH": 8}, "n_op": "BATCH*(2*(D0*D1+D1*D2+D2*D3)+D1+D2)", "e11": false},
+    "ds_cnn": {"sizes": {"H": 25, "W": 5, "C": 64, "N": 12}, "n_op": "2*(H*W*C*40+4*(H*W*C*9+H*W*C*C)+N*C)+10*H*W*C"},
     "gray_blur_threshold": {"sizes": {"ROWS": 128, "COLS": 128}, "n_op": "5*ROWS*COLS+4*ROWS*(COLS-2)+5*(ROWS-2)*(COLS-2)"},
     "dma_transpose": {"sizes": {"M": 64, "N": 64}, "n_op": "M*N", "e11": false},
-    "encoder_int_mm": {"program": "encoder_int_gemmx", "sizes": {"L": 32, "D": 64, "F": 256}, "n_op": "2*(4*L*D*D+L*L*D+2*L*D*F)", "e11": false}
+    "encoder_int_mm": {"program": "encoder_int_gemmx", "sizes": {"L": 32, "D": 64, "F": 256}, "n_op": "2*(4*L*D*D+L*L*D+2*L*D*F)+5*L*D+4*L*L+L*F", "e11": false},
+    "encoder_int": {"sizes": {"L": 32, "D": 64, "H": 4, "F": 256}, "n_op": "2*(4*L*D*D+2*L*L*D+2*L*D*F)+4*H*L*L+H*L+9*L*D+L*F"}
   }
 }

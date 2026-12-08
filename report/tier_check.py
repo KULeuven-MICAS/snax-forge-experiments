@@ -4,14 +4,16 @@
     pixi run tier-check [--tech nangate45] [--md]
 
 For every point of cluster/points.json whose id is a row of snax-forge's paper/data/{forms,limits,gemm,e2e,kws}.csv
-(read through SNAX_FORGE, default ../snax-forge), over the program window (the quiet build's windows from the first mark to the
+or of a grid (`{mlp,ip,kws,tf}_grid.csv`, a `_contiguous` id also under its design's name), read through SNAX_FORGE
+(default ../snax-forge), over the program window (the quiet build's windows from the first mark to the
 check's): cycles; area in the eight parts (groups.json's `parts`; a point with `netlist_of` takes its twin's);
 dynamic energy in the six parts the graph prices and in the core and the rest, the netlist's banks counted from the
 SAIFs where bank_counts.json has the point (X114, PT's beside as memory_pt); leakage apart (X106). Per kernel, the
 order of its designs at each level in five metrics (cycles, dynamic, dynamic + the design's leakage, + the fixed
 cluster, and the whole cluster at the paper's clock, report/paper_clock.py, X131) and area: top-1 and Kendall's tau-a per pair of levels, a pair within TIE_PCT tied; pooled over every
 design too. "Where they differ" lists every cycle gap over GAP_PCT between levels (spans and windows) and every pair
-two levels order oppositely.
+two levels order oppositely. The same views over the run side (the `streamer_config`, `acc_config` and `run`
+windows, X134) for every point that has them, less the configuration the default build hides (X141).
 Writes results/cluster/<tech>/tier_check.json; --md prints the tables. Standard library and arc/arc.py.
 """
 
@@ -36,22 +38,30 @@ DYN = ("datapath", "control", "streamers", "crossbar", "memory", "dma")    # the
 AREA = (*DYN, "core", "rest")
 LEVELS = ("estimate", "gvsoc", "netlist")
 METRICS = ("cycles", "dynamic", "dynamic_leak", "total", "total_paper", "area")
+RUN_KINDS = ("streamer_config", "acc_config", "run")  # the run side (X134; snax-forge D235)
+CONFIG_KINDS = ("streamer_config", "acc_config")
+GRIDS = ("mlp_grid", "mlp_array_grid", "ip_grid", "kws_grid", "tf_grid")
+WORKLOAD = {"m1": "mlp", "m2": "mlp", "i1": "img", "i2": "img", "t1": "enc", "t2": "enc", "sep": "kws", "shr": "kws"}
 TIE_PCT = 1.0
 GAP_PCT = 20.0
 
 
 def paper_rows() -> dict[str, dict]:
     out = {}
-    for s in ("forms", "limits", "gemm", "e2e", "kws"):
+    for s in ("forms", "limits", "gemm", "e2e", "kws", *GRIDS):
         p = FORGE / "paper" / "data" / f"{s}.csv"
         if p.is_file():
             with p.open(newline="") as fh:
-                out.update({r["id"]: r for r in csv.DictReader(fh)})
+                for r in csv.DictReader(fh):
+                    out.setdefault(r["id"], r)
+                    out.setdefault(r["id"].removesuffix("_contiguous"), r)
     return out
 
 
 def kernel_of(pid: str) -> str:
-    return pid.split("_")[0]
+    """The kernel a design belongs to; a grid's designs by their workload (m1, m2 are the MLP's)."""
+    head = pid.split("_")[0]
+    return WORKLOAD.get(head, head)
 
 
 def gvsoc_side(ge: dict, marks: set[int]) -> dict:
@@ -67,6 +77,39 @@ def gvsoc_side(ge: dict, marks: set[int]) -> dict:
           "idle": bg["idle"] / k["dyn_fixed"]}
     return {"cycles": sum(w["cycles"] for w in ws), "windows": {w["mark"]: w["cycles"] for w in ws},
             "dyn_nj": dyn, "background_nj": bg, "background_rates": ge["background"]}
+
+
+def hidden_config(windows: list[dict]) -> int:
+    """The configuration cycles the default build hides (X141, snax-forge D235): each run's configuration windows
+    up to the cycles of the run before it, never the first run's; ``windows`` in program order."""
+    hidden, pending, before = 0, 0, None
+    for w in windows:
+        if w["kind"] in CONFIG_KINDS:
+            pending += w["cycles"]
+        elif w["kind"] == "run":
+            if before is not None:
+                hidden += min(pending, before)
+            pending, before = 0, w["cycles"]
+    return hidden
+
+
+def hide(side: dict, h: int, level: str, idle_pj_cycle: float = 0.0) -> None:
+    """A run side less ``h`` hidden configuration cycles (X141): its dynamic energy stays, the background shrinks
+    with the cycles. SNAX-GVSoC's background lines scale with its cycles; the netlist's leakage per part goes at
+    its cycle-weighted power, and the fixed parts' idle floor (in their dynamic energy) at SNAX-GVSoC's rate."""
+    if not h:
+        return
+    c = side["cycles"]
+    side["hidden_cycles"] = h
+    if level == "gvsoc":
+        side["background_nj"] = {k: v * (c - h) / c for k, v in side["background_nj"].items()}
+    else:
+        side["leak_nj"] = {p: v - side["leak_uw"][p] * h * pc.BASE_NS * 1e-6 for p, v in side["leak_nj"].items()}
+        fixed = side["dyn_nj"]["core"] + side["dyn_nj"]["rest"]
+        idle = idle_pj_cycle * h / 1e3
+        for p in ("core", "rest"):
+            side["dyn_nj"][p] -= idle * side["dyn_nj"][p] / fixed if fixed else 0.0
+    side["cycles"] = c - h
 
 
 def netlist_side(en: dict, br: dict, parts: dict[str, list[str]]) -> dict:
@@ -226,15 +269,30 @@ def check(tech: str) -> dict:
             n["banks"] = "counted"
         g = gvsoc_side(ge, set(n["windows"]))
         e = estimate_side(paper[pid], ge["background"])
-        rows.append({"id": pid, "point": name, "kernel": kernel_of(pid), "estimate": e, "gvsoc": g, "netlist": n,
-                     "metrics": metrics(e, g, n, kc),
-                     "paper_cycles": int(paper[pid]["cycles"]), "paper_dynamic_nj": float(paper[pid]["dynamic_nj"])})
+        row = {"id": pid, "point": name, "kernel": kernel_of(pid), "estimate": e, "gvsoc": g, "netlist": n,
+               "metrics": metrics(e, g, n, kc),
+               "paper_cycles": int(paper[pid]["cycles"]), "paper_dynamic_nj": float(paper[pid]["dynamic_nj"])}
+        run_wins = [w for w in en[name]["windows"] if w["kind"] in RUN_KINDS]
+        if run_wins:  # a pipelined program's one window is a run window, so its run side is the whole window
+            nr = netlist_side({"windows": run_wins}, area, parts)
+            if name in counted:  # the counted banks are over the program window only
+                nr["banks"] = "PT"
+            gr = gvsoc_side(ge, set(nr["windows"]))
+            rates = ge["background"]
+            hide(nr, hidden_config(en[name]["windows"]), "netlist",
+                 rates["idle_pj_cycle"] / rates.get("k", pc.ONE)["dyn_fixed"])
+            hide(gr, hidden_config([w for w in ge["windows"] if w["mark"] in nr["windows"]]), "gvsoc")
+            row["run"] = {"estimate": e, "gvsoc": gr, "netlist": nr, "metrics": metrics(e, gr, nr, kc)}
+        rows.append(row)
     kernels = {}
     for k in dict.fromkeys(r["kernel"] for r in rows):
         kernels[k] = order([r for r in rows if r["kernel"] == k])
+    runs = [{**r, "metrics": r["run"]["metrics"]} for r in rows if "run" in r]
+    kernels_run = {k: order([r for r in runs if r["kernel"] == k]) for k in dict.fromkeys(r["kernel"] for r in runs)}
     return {"tech": tech, "snax_forge": str(FORGE), "paper_ns": pc.PAPER_NS, "paper_k": kc, "tie_pct": TIE_PCT,
             "gap_pct": GAP_PCT, "missing": missing,
-            "points": rows, "kernels": kernels, "pooled": order(rows), "gaps": gaps(rows)}
+            "points": rows, "kernels": kernels, "pooled": order(rows), "gaps": gaps(rows),
+            "kernels_run": kernels_run}
 
 
 def _n(x: float | None, nd: int = 1) -> str:
@@ -254,7 +312,18 @@ def markdown(j: dict) -> str:
         L.append(f"| `{r['id']}` | {m['estimate']['cycles']} / {m['gvsoc']['cycles']} / {m['netlist']['cycles']} | "
                  + " | ".join(" / ".join(_n(m[lv][k]) for lv in LEVELS) for k in ("dynamic", "dynamic_leak", "total", "total_paper"))
                  + f" | {m['estimate']['area'] / 1e6:.3f} / {m['netlist']['area'] / 1e6:.3f} |")
-    L += ["", "## Per part, over the program window (ratio to the netlist)", "",
+    L += ["", "## Per design, over the run side (X134, X141)", "",
+          "| design | cycles est / GVSoC / netlist | dynamic nJ est / GVSoC / netlist | + design leakage | + fixed cluster "
+          f"| whole cluster at {j['paper_ns']:g} ns |", "|---|---|---|---|---|---|"]
+    for r in j["points"]:
+        if "run" not in r:
+            continue
+        m = r["run"]["metrics"]
+        L.append(f"| `{r['id']}` | {m['estimate']['cycles']} / {m['gvsoc']['cycles']} / {m['netlist']['cycles']} | "
+                 + " | ".join(" / ".join(_n(m[lv][k]) for lv in LEVELS) for k in ("dynamic", "dynamic_leak", "total", "total_paper"))
+                 + " |")
+    L += ["", "The estimate prices the tasks alone, so its column is the same as over the program window.", "",
+          "## Per part, over the program window (ratio to the netlist)", "",
           "| design | " + " | ".join(DYN) + " | core dyn | rest dyn |", "|---|" + "---|" * (len(DYN) + 2)]
     for r in j["points"]:
         e, g, n = r["estimate"]["dyn_nj"], r["gvsoc"]["dyn_nj"], r["netlist"]["dyn_nj"]

@@ -1,0 +1,144 @@
+{
+ "W": 440,
+ "cost": {
+  "area": 1261144.7680491544,
+  "area_design": 438497.05224915524,
+  "clock": {
+   "base_ns": 10.0,
+   "corrected": true,
+   "k": {
+    "dyn_design": 1.0027220560400008,
+    "dyn_fixed": 1.0376251979500657,
+    "leak_design": 1.149849056629667,
+    "leak_fixed": 1.0624914182552332
+   },
+   "ns": 2.5
+  },
+  "clock_ns": 2.5,
+  "dynamic": 5346.720948274142,
+  "energy": 6725.834757039553,
+  "extrapolated": [],
+  "fixed": {
+   "core": {
+    "area": 88914.36799999993,
+    "energy": null,
+    "leak": 847.4222147999999
+   },
+   "rest": {
+    "area": 227921.3060999996,
+    "energy": null,
+    "leak": 4017.033298599993
+   }
+  },
+  "idle": 404.22073962850146,
+  "kernel_energy": 2964.470701726,
+  "leakage": {
+   "clock_ns": 2.5,
+   "corrected": true,
+   "cycles": 21517,
+   "energy": 667.1066806822129,
+   "fixed_energy": 278.0234290592043,
+   "fixed_power": 4864.455513399993,
+   "power": 10785.312375189651
+  },
+  "memory": {
+   "area": 432092.8,
+   "banks": 32,
+   "depth": 512,
+   "e_rd": 3.38552,
+   "e_wr": 6.45356,
+   "energy": 856.84223352,
+   "found": true,
+   "leak": 4.493824,
+   "reads": 223662,
+   "width": 64,
+   "writes": 15438
+  },
+  "missing": [
+   "pool",
+   "poolrq"
+  ],
+  "not_costed": [],
+  "parts": {
+   "control": {
+    "area": 4290.06618,
+    "energy": 9.474996086400001,
+    "leak": 67.75488
+   },
+   "crossbar": {
+    "area": 94165.38987715518,
+    "energy": 483.02169879229695,
+    "leak": 2513.167510689655
+   },
+   "datapath": {
+    "area": 225709.112648,
+    "energy": 2954.9957056396006,
+    "leak": 4657.161113
+   },
+   "dma": {
+    "area": 73719.24169999966,
+    "energy": 137.392963009457,
+    "leak": 1407.3610099999976
+   },
+   "memory": {
+    "area": 432092.8,
+    "energy": 856.84223352,
+    "leak": 4.493824
+   },
+   "streamers": {
+    "area": 114332.48354399999,
+    "energy": 904.9933512263864,
+    "leak": 2135.3740374999998
+   }
+  },
+  "source": {
+   "clk_gate": "1",
+   "snax_forge": "04165576384c4f3031e3b2d27d0ee9c058498b51",
+   "snax_forge_FifoPacker": "3b1e6af1de6f2d4d6976fca5ae2874d7ccee57db",
+   "snax_forge_FifoSlicer": "c5c7d3bad1eb1ccf2e4e4a3d841fea749677d3f3",
+   "snax_forge_e2e1": "aac5c2115f841032c869f09ea4694ad3b3de2769",
+   "snax_forge_e2e3": "a55c0e4348c6fa23d4ffee236942dd0fec145c7e",
+   "snax_forge_e2e3b": "3346cabf2aeb1afbd2c6b83fe40557428cd43d8b",
+   "snax_forge_experiments": "8637d54f039c963460cebf8664e8a828bcc91634",
+   "snax_forge_mixed": "90e9fba98c080676b22e7c95137d26a0faa9636d",
+   "snax_forge_scalar": "8d9128c4452542956aeb715c24a3b0f9742040bf",
+   "stimulus": "rand64 seed 0"
+  },
+  "tech": "nangate45",
+  "xbar": {
+   "accesses": 229644,
+   "area": 94165.38987715518,
+   "banks": 32,
+   "e_access": 2.752585,
+   "e_ro": 1.8392993176799999,
+   "e_wo": 1.454512707945,
+   "energy": 418.9155860091546,
+   "extrapolated": [],
+   "form": "factor",
+   "inputs": 29,
+   "leak": 2513.167510689655,
+   "read_only": 22,
+   "reads": 220630,
+   "write_only": 5,
+   "writes": 9014
+  }
+ },
+ "platform": "platforms/snax_forge.json",
+ "point": "shr_c32_dw8_pw8x8_cg",
+ "recipe": "ds_cnn_v1_3",
+ "sets": [
+  "design.data=full",
+  "memory.passes.layout=padded_rows",
+  "H=25",
+  "W=5",
+  "C=64",
+  "N=12",
+  "C_d=2",
+  "C_u=8",
+  "N_u=8",
+  "K_u=8"
+ ],
+ "snax_forge_clean": true,
+ "snax_forge_commit": "3d66f23735cd115682e9a92dd4b5ff43165b5769",
+ "tech": "nangate45"
+}

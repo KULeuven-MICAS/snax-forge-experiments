@@ -64,8 +64,14 @@ def test_the_real_groups_file_compiles_and_maps_every_part():
 
 
 def test_hwcost_params():
-    assert hwcost.params({"W": 16, "sets": ["N=2048"]}) == {"W": 16, "N": 2048}
-    for bad in ("platform.x=1", "N"):
+    assert hwcost.params({"W": 16, "sets": ["W=16", "N=2048"]}) == ({"W": 16, "N": 2048}, [])
+    # X104: W is the point's label; a recipe without a W parameter (mlp_int_v2's W1, W2, W3) gets none
+    assert hwcost.params({"W": 64, "sets": ["W1=64", "W2=32"]}) == ({"W1": 64, "W2": 32}, [])
+    # X138: the dotted sets go to flow's design step, in their order; the recipe's own stay NAME=INT
+    sets = ["design.data=full", "memory.passes.layout=staggered", "L=32", "platform.x=1"]
+    assert hwcost.params({"W": 8, "sets": sets}) == (
+        {"L": 32}, ["design.data=full", "memory.passes.layout=staggered", "platform.x=1"])
+    for bad in ("N", "design.data"):
         try:
             hwcost.params({"W": 1, "sets": [bad]})
         except ValueError:

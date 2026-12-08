@@ -39,7 +39,8 @@ def test_points_adopt_only_known_twins():
                      "matmul_inner_512_tiled_cg": "matmul_inner_512_cg",
                      "matmul_inner_128_tiled_cg": "matmul_inner_128_cg",
                      "matmul_inner_512_tiled_c2_cg": "matmul_inner_512_c2_cg",
-                     "matmul_inner_512_tiled_c4_cg": "matmul_inner_512_c4_cg"}, twins
+                     "matmul_inner_512_tiled_c4_cg": "matmul_inner_512_c4_cg",
+                     "i2_32_32_cg": "img_chain_w32_cg"}, twins
     assert all(t in names for t in twins.values())
     order = [p["point"] for p in POINTS]
     assert all(order.index(t) < order.index(a) for a, t in twins.items())      # the twin runs first
@@ -107,6 +108,24 @@ def test_adoption():
             assert cl.netlist_point("b") == "a" and cl.netlist_point("none") == "none"
         finally:
             cl.RTL_ZIPS, cl.RUN_ZIPS = old
+
+
+def test_twin_rtl_changes():
+    """X139: a twin's netlist is adopted only when snax_cluster changed no RTL since the commit its DC read."""
+    old = cl.rtl_changes
+    seen = []
+    with tempfile.TemporaryDirectory() as d:
+        tz = Path(d) / "twin.zip"
+        tech = {"resolved": {"cluster": {"snax_cluster_commit": "7db0f88de6fe3ab9"}}}
+        cl.arc.write(tz, {"tech.json": json.dumps(tech).encode()})
+        try:
+            cl.rtl_changes = lambda c: seen.append(c) or []
+            assert cl.twin_rtl_changes(tz) is None and seen == ["7db0f88de6fe3ab9"]
+            cl.rtl_changes = lambda c: ["Bender.yml", "util/snaxgen/snaxgen.py"]
+            why = cl.twin_rtl_changes(tz)
+            assert why.startswith("snax_cluster changed RTL since its netlist's commit 7db0f88de6fe") and "Bender.yml" in why
+        finally:
+            cl.rtl_changes = old
 
 
 def test_quiet_windows():
@@ -190,6 +209,36 @@ def test_rtl_gates():
     assert cl.gates_failed(c) == []
     assert cl.gates_failed({**c, "quiet": {"status": "FAIL"}}) == ["quiet"]
     assert cl.gates_failed({**c, "data": {"status": "FAIL"}}) == ["data"]
+
+
+def test_mount_holds_worktrees_git_data():
+    """X137: three clones in one folder mount that folder; a worktree there whose main checkout lies outside it
+    widens the mount to hold the main checkout's .git."""
+    import subprocess
+
+    def sh(*a, cwd):
+        subprocess.run(a, cwd=cwd, check=True, capture_output=True)
+
+    old = cl.ROOT, cl.SC, cl.FORGE
+    with tempfile.TemporaryDirectory() as t:
+        t = Path(t).resolve()
+        lane = t / "lane"
+        for name in ("exp", "sc", "forge", "main_forge"):
+            d = (t if name == "main_forge" else lane) / name
+            d.mkdir(parents=True)
+            sh("git", "init", "-q", cwd=d)
+            sh("git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "x", cwd=d)
+        try:
+            cl.ROOT, cl.SC, cl.FORGE = lane / "exp", lane / "sc", lane / "forge"
+            assert cl.mount() == lane, cl.mount()
+            assert cl.git_common_dir(lane / "sc") == lane / "sc" / ".git"
+            sh("git", "worktree", "add", "-q", "--detach", str(lane / "wt"), cwd=t / "main_forge")
+            cl.FORGE = lane / "wt"
+            assert cl.git_common_dir(cl.FORGE) == t / "main_forge" / ".git"
+            assert cl.mount() == t, cl.mount()
+            assert cl.git_common_dir(t) is None
+        finally:
+            cl.ROOT, cl.SC, cl.FORGE = old
 
 
 if __name__ == "__main__":

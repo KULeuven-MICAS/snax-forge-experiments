@@ -202,5 +202,36 @@ class TestCheck(Base):
         self.assertEqual(arc.inodes(r / "syn"), 12)
 
 
+class TestResultsLock(Base):
+    def test_two_writers_lose_no_row(self):
+        """Two processes merging rows into one CSV under results_lock keep every row (X136)."""
+        import csv  # noqa: PLC0415
+        import multiprocessing as mp  # noqa: PLC0415
+        out = self.d / "rows.csv"
+        procs = [mp.get_context("fork").Process(target=_merge_rows, args=(self.d, out, w)) for w in ("a", "b")]
+        for pr in procs:
+            pr.start()
+        for pr in procs:
+            pr.join()
+            self.assertEqual(pr.exitcode, 0)
+        with out.open(newline="") as fh:
+            got = sorted(r["k"] for r in csv.DictReader(fh))
+        self.assertEqual(got, sorted(f"{w}{i}" for w in "ab" for i in range(40)))
+        self.assertTrue((self.d / "tmp" / "results.lock").is_file())
+
+
+def _merge_rows(root: Path, out: Path, who: str) -> None:
+    """Forty read-merge-write rounds, each with a pause between the read and the write."""
+    import csv  # noqa: PLC0415
+    for i in range(40):
+        with arc.results_lock(root):
+            rows = list(csv.DictReader(out.open(newline=""))) if out.is_file() else []
+            time.sleep(0.002)
+            with out.open("w", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=["k"])
+                w.writeheader()
+                w.writerows([*rows, {"k": f"{who}{i}"}])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

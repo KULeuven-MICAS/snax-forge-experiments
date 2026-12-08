@@ -1466,18 +1466,19 @@ def _do_point(stack: contextlib.ExitStack, point: str, tech: str, runs: list, th
 
 # ---------------------------------------------------------------- results
 def _merge(path: Path, columns: list[str], key, rows: list[dict], drop: set) -> None:
-    table = []
-    if path.is_file():
-        with path.open(newline="") as fh:
-            table = [r for r in csv.DictReader(fh) if key(r) not in drop]
-    table += [{c: _num(r.get(c, "")) for c in columns} for r in rows]
-    table.sort(key=lambda r: (r["point"], syn.gate_flag(r), r.get("size", ""), str(r.get("seed", "")),
-                              r.get("path", "")))
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=columns, extrasaction="ignore")
-        w.writeheader()
-        w.writerows(table)
+    with arc.results_lock():
+        table = []
+        if path.is_file():
+            with path.open(newline="") as fh:
+                table = [r for r in csv.DictReader(fh) if key(r) not in drop]
+        table += [{c: _num(r.get(c, "")) for c in columns} for r in rows]
+        table.sort(key=lambda r: (r["point"], syn.gate_flag(r), r.get("size", ""), str(r.get("seed", "")),
+                                  r.get("path", "")))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=columns, extrasaction="ignore")
+            w.writeheader()
+            w.writerows(table)
 
 
 def write_results(tech: str, results: list[tuple[dict, dict]]) -> None:

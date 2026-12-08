@@ -58,6 +58,7 @@ Tool behaviour that gives wrong numbers, or none, without an error: one line eac
 - **Q17.** `char_seq_core.svh` is `include`d in each char sequencer's body, so its names (`k` the sample count, `bi`, `beats`, `exps`, `sample`) are the sequencer's: a port of the same name fails vlog (vlog-2388) and every point of the kind fails `vlog_tb` in half a second; the lanes sequencer's scalar port is `scal`.
 - **Q18.** The input-toggle check fails a stream that reads a small array again for every row (gesummv's `x`, bicg_v2_1's `r`: 8 distinct words a lane over 512 beats leave a bit 0 with probability 2^-8, seed 0 hits it): it is enforced only from 64 distinct draws a lane, below that recorded in `untoggled_bits` (X120).
 - **Q19.** A forge program's port carrying two jobs' segments, the next one offered as soon as the first is taken: the port's slicer took job 2's first seed word before its START and the START dropped it, so mvt_v4_1_1's x2 came out one word shifted (31 of 64 beats wrong, SNAX-GVSoC exact): each segment is offered from its job's START (`axis_seg_src.sv`, X120).
+- **Q20.** The MLP's array designs (`mlp_int_v3`, `mlp_int_v4`) read three TCDM banks twice more on the netlist than on the RTL, past Q14's one access, while cycles, counters and every power window are equal: `ram_compare` reports RAMCOUNT FAIL, not a gate (X108); the cause is snax-forge's open item 215.
 
 ## vcd2saif
 
