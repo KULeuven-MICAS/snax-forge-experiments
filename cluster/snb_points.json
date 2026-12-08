@@ -26,15 +26,15 @@
     {"config": "flexigen_mlp_cg", "cfg": "cfg/snax_versacore_mlp_cluster.hjson", "cores": 1, "workers": 1, "range": "full",
      "syn": {"clk_gate": true}, "programs": {"mlp_int": "mlp_int_versacore"},
      "srams": {"sram_d128_w256_m8": 2, "sram_d128_w39": 2, "sram_d512_w64_m8": 32},
-     "netlist_sha256": ""},
+     "netlist_sha256": "ea62eae2617804e27b44a78409573fec23317032d459cd9a982a3832872f784d"},
     {"config": "flexigen_kws_cg", "cfg": "cfg/snax_versacore_kws_cluster.hjson", "cores": 1, "workers": 1, "range": "full",
      "syn": {"clk_gate": true}, "programs": {"ds_cnn": "ds_cnn_versacore"},
      "srams": {"sram_d128_w256_m8": 2, "sram_d128_w39": 2, "sram_d512_w64_m8": 32},
-     "netlist_sha256": ""},
+     "netlist_sha256": "f27e844e97620d537717cd0095b7c97be879ebc79fb9a12e819b2eb4ea5f38e3"},
     {"config": "flexigen_enc_cg", "cfg": "cfg/snax_versacore_encoder_cluster.hjson", "cores": 2, "workers": 1, "range": "full",
      "syn": {"clk_gate": true}, "programs": {"encoder_int": "encoder_int_versacore"},
      "srams": {"sram_d128_w256_m8": 2, "sram_d128_w39": 2, "sram_d512_w64_m8": 32},
-     "netlist_sha256": ""}
+     "netlist_sha256": "70b2e8e0bb5fcb0356b0435b3acc3606f37370d29b8ad228fe74d17c03f666b7"}
   ],
   "kernels": {
     "vecadd": {"sizes": {"N": 2048}, "n_op": "N"},

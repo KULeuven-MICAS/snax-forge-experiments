@@ -154,9 +154,12 @@ def test_report_end_to_end():
                   {"2_run/power.rpt": POWER.encode(), "2_run/units.rpt": UNITS.encode()})
         sr.results = lambda tech: res          # noqa: E731  the made-up folder in place of results/snb/<tech>
         rep = sr.report("nangate45")
-        assert list(rep["configs"]) == ["snitch1_cg", "snitch5_cg", "snitch9_cg", "gemmx_cg"]
+        flexigen = ["flexigen_mlp_cg", "flexigen_kws_cg", "flexigen_enc_cg"]
+        assert list(rep["configs"]) == ["snitch1_cg", "snitch5_cg", "snitch9_cg", "gemmx_cg", *flexigen]
+        # FlexiGen's configs have no groups yet (GRID1 V): VersaCore and the xDMA fall outside the parts
         assert all(c["synth_dc"]["ok"] and c["sum_check"]["ok"] and c["accelerator_groups"]["ok"]
-                   for c in rep["configs"].values())
+                   for n, c in rep["configs"].items() if n not in flexigen)
+        assert all(rep["configs"][n]["synth_dc"]["ok"] for n in flexigen)
         assert list(rep["runs"]) == ["snitch9_cg_dot_int64"]          # the failed RTL run is left out
         r = rep["runs"]["snitch9_cg_dot_int64"]
         assert (r["n_op"], r["c_run"], r["c_run_gls"], r["window_cycles"]) == (4096, 11944, 11944, 11950)
