@@ -36,7 +36,8 @@ T_CLK_NS = 10.0
 COARSE = {"memory": ("tcdm_banks", "tcdm_logic"),
           "interconnect": ("tcdm_interconnect",),
           "cores": ("cores", "icache_macros", "icache_logic", "peripherals"),
-          "accelerator": ("gemmx_array", "gemmx_streamer"),   # a config's own groups (snb_points.json), 0 elsewhere
+          "accelerator": ("gemmx_array", "gemmx_streamer",    # a config's own groups (snb_points.json), 0 elsewhere
+                          "versacore_array", "versacore_streamer"),
           "xdma": ("xdma",),
           "rest": ("dma", "axi", "others", "acc_interface")}
 NONE_HERE = ("acc_datapath", "acc_control", "acc_csr", "streamers")     # forge's accelerator: zero in these clusters

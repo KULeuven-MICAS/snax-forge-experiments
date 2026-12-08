@@ -156,10 +156,9 @@ def test_report_end_to_end():
         rep = sr.report("nangate45")
         flexigen = ["flexigen_mlp_cg", "flexigen_kws_cg", "flexigen_enc_cg"]
         assert list(rep["configs"]) == ["snitch1_cg", "snitch5_cg", "snitch9_cg", "gemmx_cg", *flexigen]
-        # FlexiGen's configs have no groups yet (GRID1 V): VersaCore and the xDMA fall outside the parts
         assert all(c["synth_dc"]["ok"] and c["sum_check"]["ok"] and c["accelerator_groups"]["ok"]
-                   for n, c in rep["configs"].items() if n not in flexigen)
-        assert all(rep["configs"][n]["synth_dc"]["ok"] for n in flexigen)
+                   for c in rep["configs"].values())
+        assert [rep["configs"][n]["parts_um2"]["xdma"] > 0 for n in flexigen] == [False, False, True]  # the encoder's
         assert list(rep["runs"]) == ["snitch9_cg_dot_int64"]          # the failed RTL run is left out
         r = rep["runs"]["snitch9_cg_dot_int64"]
         assert (r["n_op"], r["c_run"], r["c_run_gls"], r["window_cycles"]) == (4096, 11944, 11944, 11950)

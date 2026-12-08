@@ -200,18 +200,20 @@
     "memory": 486333.0,
     "interconnect": 19536.6,
     "cores": 105336.0,
-    "accelerator": 0.0,
+    "accelerator": 253733.0,
     "xdma": 0.0,
-    "rest": 398136.0
+    "rest": 247857.0
    },
    "groups_um2": {
+    "versacore_array": 150279.0,
+    "versacore_streamer": 103454.0,
     "tcdm_banks": 432093.0,
     "icache_macros": 43099.7,
     "acc_datapath": 0.0,
     "acc_control": 0.0,
     "acc_csr": 0.0,
-    "streamers": 103454.0,
-    "acc_interface": 152206.0,
+    "streamers": 0.0,
+    "acc_interface": 1926.9,
     "tcdm_interconnect": 19536.6,
     "tcdm_logic": 54240.6,
     "dma": 89852.4,
@@ -222,14 +224,12 @@
     "others": 478.002
    },
    "sum_check": {
-    "parts_um2": 1009340.0,
-    "ok": false
+    "parts_um2": 1112800.0,
+    "ok": true
    },
    "accelerator_groups": {
-    "um2": {
-     "streamers": 103454.0
-    },
-    "ok": false
+    "um2": {},
+    "ok": true
    },
    "synth_dc": {
     "area_um2": 1112800.0,
@@ -247,18 +247,20 @@
     "memory": 486361.0,
     "interconnect": 116186.0,
     "cores": 105324.0,
-    "accelerator": 0.0,
+    "accelerator": 890940.0,
     "xdma": 0.0,
-    "rest": 878021.0
+    "rest": 247902.0
    },
    "groups_um2": {
+    "versacore_array": 630119.0,
+    "versacore_streamer": 260821.0,
     "tcdm_banks": 432093.0,
     "icache_macros": 43099.7,
     "acc_datapath": 0.0,
     "acc_control": 0.0,
     "acc_csr": 0.0,
-    "streamers": 260821.0,
-    "acc_interface": 632068.0,
+    "streamers": 0.0,
+    "acc_interface": 1949.25,
     "tcdm_interconnect": 116186.0,
     "tcdm_logic": 54268.3,
     "dma": 89854.5,
@@ -269,14 +271,12 @@
     "others": 489.44
    },
    "sum_check": {
-    "parts_um2": 1585890.0,
-    "ok": false
+    "parts_um2": 1846710.0,
+    "ok": true
    },
    "accelerator_groups": {
-    "um2": {
-     "streamers": 260821.0
-    },
-    "ok": false
+    "um2": {},
+    "ok": true
    },
    "synth_dc": {
     "area_um2": 1846710.0,
@@ -294,18 +294,21 @@
     "memory": 486711.0,
     "interconnect": 163788.0,
     "cores": 142410.0,
-    "accelerator": 0.0,
-    "xdma": 0.0,
-    "rest": 780002.0
+    "accelerator": 577071.0,
+    "xdma": 190046.0,
+    "rest": 273495.0
    },
    "groups_um2": {
+    "versacore_array": 316461.0,
+    "versacore_streamer": 260610.0,
+    "xdma": 190046.0,
     "tcdm_banks": 432093.0,
     "icache_macros": 43099.7,
     "acc_datapath": 0.0,
     "acc_control": 0.0,
     "acc_csr": 0.0,
-    "streamers": 260610.0,
-    "acc_interface": 319998.0,
+    "streamers": 0.0,
+    "acc_interface": 3537.0,
     "tcdm_interconnect": 163788.0,
     "tcdm_logic": 54618.3,
     "dma": 89848.4,
@@ -313,17 +316,15 @@
     "icache_logic": 35839.8,
     "axi": 179482.0,
     "peripherals": 16934.9,
-    "others": 190674.0
+    "others": 627.76
    },
    "sum_check": {
-    "parts_um2": 1572910.0,
-    "ok": false
+    "parts_um2": 1833520.0,
+    "ok": true
    },
    "accelerator_groups": {
-    "um2": {
-     "streamers": 260610.0
-    },
-    "ok": false
+    "um2": {},
+    "ok": true
    },
    "synth_dc": {
     "area_um2": 1833520.0,

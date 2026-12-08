@@ -260,7 +260,8 @@ def leftovers(root: Path = ROOT) -> dict[str, list[str]]:
                             empty.append(d)
                         if any(not f.endswith(".zip") for f in fns):
                             report_dirs.append(d)
-    tmp = [rel(p) for p in sorted((root / "tmp").iterdir())] if (root / "tmp").is_dir() else []
+    tmp = [rel(p) for p in sorted((root / "tmp").iterdir()) if p.name != "results.lock"] \
+        if (root / "tmp").is_dir() else []  # the results lock is an empty file, kept between runs (X136)
     return {"loose": [rel(p) for p in _top_folders(loose_dirs)],
             "reports": [rel(p) for p in _top_folders(report_dirs)],
             "empty": [rel(p) for p in sorted(set(empty))], "tmp": tmp}
