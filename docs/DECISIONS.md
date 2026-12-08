@@ -6,7 +6,7 @@ Rules:
 
 - An entry is a choice someone may want to reverse: what was decided, why, and where the detail lives. A change is written into the entry, not chained after it.
 - Entries merged into one keep all their numbers in its heading, so a cite of any of them still finds it. A number is never changed or reused; a removed entry's text is in git history.
-- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X134** (kept for snax-forge GRID1's run side in the reports), then **X140**.
+- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X140**.
 
 Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26, X27, X35 and X43 under "Retired" at the end.
 
@@ -583,6 +583,12 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Decided:** `cluster/batch.sh` takes `CORES` (PT's threads, 24 where the licences allow, else 16; DC's cores, capped at 16, as DC refuses more and then runs on one core), `--steps`, and `KEEP_GOING=1` (a failed step skips the rest of its point, the batch goes on); still one DC, Questa or PT run at a time.
 - **Why:** parallel cluster runs would share snax_cluster's generated folders and the Scala caches; more cores per run is safe.
 - **Where:** `cluster/batch.sh`.
+
+### X134 — The run side in tier-check
+
+- **Decided:** `tier-check` also gives every view over the run side, the `streamer_config`, `acc_config` and `run` windows of the quiet build (snax-forge's D235), beside the program window: the netlist's windows of those kinds, SNAX-GVSoC's energy run over the same marks, the estimate as before (it prices the tasks alone). A pipelined program's one window is a `run` window, so its run side is its program window. It reads the grids' rows too (`{mlp,ip,kws,tf}_grid.csv`, a `_contiguous` id also under its design's name), and puts a grid's designs under their workload (`m1`, `m2` the MLP's; `i1`, `i2` the image pipeline's; `t1`, `t2` the encoder's; `sep`, `shr` KWS's). `cluster-energy` is unchanged: `energy.json` already holds every window with its kind. Amends X131.
+- **Why:** Fig. 14 counts the run side (snax-forge D235), so the gate level's check of its stars must count the same cycles and energy; the program window stays for the earlier sections.
+- **Where:** `report/tier_check.py` (`RUN_KINDS`, `check`, the markdown's run-side table), `report/test_tier_check.py`; run note `results/cluster/runs/2026-12-08_grid1_r6.md`.
 
 ### X136 — Two batches at once, each with its own snax_cluster
 

@@ -21,6 +21,11 @@ def test_kendall_with_ties():
     assert tc.kendall([1], [1]) == (None, [])
 
 
+def test_kernel_of():
+    assert [tc.kernel_of(i) for i in ("mlp_shared_w8", "m1_w64_rq4", "i2_32_32", "t2_4x8x8_w8", "sep_c32_dw8_pw8x8")] \
+        == ["mlp", "mlp", "img", "enc", "kws"]
+
+
 def test_best_keeps_ties():
     assert tc.best([10, 10.05, 12]) == [0, 1]
     assert tc.best([12, 10]) == [1]
@@ -51,6 +56,11 @@ def test_committed_points():
     for r in j["points"]:                                       # the netlist's windows are the RTL's
         assert r["netlist"]["cycles"] == sum(r["netlist"]["windows"].values())
         assert set(r["gvsoc"]["windows"]) == set(r["netlist"]["windows"]), r["id"]
+        if "run" in r:                                          # the run side: its windows alone, at both levels
+            run = r["run"]
+            assert {k for k, _ in run["netlist"]["kinds"].values()} <= set(tc.RUN_KINDS), r["id"]
+            assert set(run["gvsoc"]["windows"]) == set(run["netlist"]["windows"]), r["id"]
+            assert run["netlist"]["cycles"] <= r["netlist"]["cycles"], r["id"]
     twins = {p["point"]: p["netlist_of"] for p in json.loads(tc.POINTS.read_text())["points"] if "netlist_of" in p}
     area = {r["point"]: r["netlist"]["area_um2"] for r in j["points"]}
     for point, twin in twins.items():                          # an adopted netlist has its twin's area
