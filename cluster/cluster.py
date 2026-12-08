@@ -738,6 +738,16 @@ def _sigterm(signum, frame):   # a watchdog's TERM still runs the cleanup (final
     raise SystemExit(f"terminated by signal {signum}")
 
 
+def twin_rtl_changes(tz: Path) -> str | None:
+    """Why the twin's netlist is not of this snax_cluster's RTL: the RTL files changed between the snax_cluster
+    commit its DC run read (tech.json) and HEAD, as gls and pwr check them (rtl_changes); None when none (X139)."""
+    commit = json.loads(arc.read(tz, "tech.json"))["resolved"]["cluster"]["snax_cluster_commit"]
+    changed = rtl_changes(commit)
+    if not changed:
+        return None
+    return f"snax_cluster changed RTL since its netlist's commit {commit[:12]}: {changed[:5]}"
+
+
 def adopt(p: dict, step1: Path) -> bool:
     """X105: the point takes its twin's netlist (points.json's netlist_of) when the twin's syn run has one and the
     two bundles' hardware is byte-equal; syn/adopted.json in the point's run zip records it. False (and any
@@ -752,6 +762,8 @@ def adopt(p: dict, step1: Path) -> bool:
     diff = [] if why else adoption_diff(point, twin)
     if diff:
         why = f"the hardware differs: {diff[:5]}"
+    if not why and (changed := twin_rtl_changes(tz)):
+        why = changed
     members = arc.read_all(step1)
     if why:
         print(f"cluster syn {point}: not adopting {twin}'s netlist ({why}); synthesized on its own", flush=True)

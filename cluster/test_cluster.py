@@ -110,6 +110,24 @@ def test_adoption():
             cl.RTL_ZIPS, cl.RUN_ZIPS = old
 
 
+def test_twin_rtl_changes():
+    """X139: a twin's netlist is adopted only when snax_cluster changed no RTL since the commit its DC read."""
+    old = cl.rtl_changes
+    seen = []
+    with tempfile.TemporaryDirectory() as d:
+        tz = Path(d) / "twin.zip"
+        tech = {"resolved": {"cluster": {"snax_cluster_commit": "7db0f88de6fe3ab9"}}}
+        cl.arc.write(tz, {"tech.json": json.dumps(tech).encode()})
+        try:
+            cl.rtl_changes = lambda c: seen.append(c) or []
+            assert cl.twin_rtl_changes(tz) is None and seen == ["7db0f88de6fe3ab9"]
+            cl.rtl_changes = lambda c: ["Bender.yml", "util/snaxgen/snaxgen.py"]
+            why = cl.twin_rtl_changes(tz)
+            assert why.startswith("snax_cluster changed RTL since its netlist's commit 7db0f88de6fe") and "Bender.yml" in why
+        finally:
+            cl.rtl_changes = old
+
+
 def test_quiet_windows():
     with tempfile.TemporaryDirectory() as d:
         work = Path(d)
