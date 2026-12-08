@@ -1,6 +1,6 @@
 {
  "tech": "nangate45",
- "snax_forge": "/home/claude/snax-forge",
+ "snax_forge": "/users/micas/rantonio/no_backup/kul_main/grid1/snax-forge",
  "paper_ns": 2.5,
  "paper_k": {
   "leak_design": 1.149849056629667,
@@ -21349,6 +21349,978 @@
      }
     }
    }
+  },
+  {
+   "id": "m1_n8_k16_rq4",
+   "point": "m1_n8_k16_rq4_cg",
+   "kernel": "mlp",
+   "estimate": {
+    "cycles": 883,
+    "dyn_nj": {
+     "datapath": 86.323,
+     "control": 0.3051,
+     "streamers": 45.6231,
+     "crossbar": 29.7739,
+     "memory": 133.1818,
+     "dma": 91.0224
+    },
+    "leak_uw": 7513.8012,
+    "leak_nj": 66.346864596,
+    "leak_part_uw": {
+     "datapath": 1176.5597,
+     "control": 16.8969,
+     "streamers": 2203.7969,
+     "crossbar": 2704.6928,
+     "memory": 4.4938,
+     "dma": 1407.361,
+     "core": 847.4222,
+     "rest": 4017.0333
+    },
+    "fixed_leak_nj": 42.95314218332194,
+    "idle_nj": 16.58813557150006,
+    "fixed_nj": 59.541277754822,
+    "area_um2": {
+     "datapath": 56555.9454,
+     "control": 1069.8684,
+     "streamers": 117558.1656,
+     "crossbar": 100372.8264,
+     "memory": 432092.8,
+     "dma": 73719.2417,
+     "core": 88914.368,
+     "rest": 227921.3061
+    }
+   },
+   "gvsoc": {
+    "cycles": 3430,
+    "windows": {
+     "1": 1147,
+     "2": 38,
+     "3": 48,
+     "4": 66,
+     "5": 12,
+     "6": 584,
+     "7": 36,
+     "8": 4,
+     "9": 95,
+     "10": 582,
+     "11": 41,
+     "12": 66,
+     "13": 5,
+     "14": 296,
+     "15": 33,
+     "16": 13,
+     "17": 56,
+     "18": 81,
+     "19": 32,
+     "20": 66,
+     "21": 5,
+     "22": 55,
+     "23": 69
+    },
+    "dyn_nj": {
+     "datapath": 86.32297089536,
+     "control": 0.33508500480000003,
+     "streamers": 57.66707488854046,
+     "crossbar": 37.67027967710283,
+     "memory": 138.24142272,
+     "dma": 104.97612630330113
+    },
+    "background_nj": {
+     "leak_design": 257.7233795821999,
+     "leak_core": 29.066581967639994,
+     "leak_rest": 137.78424214197972,
+     "idle": 64.4363590150002
+    },
+    "background_rates": {
+     "design_uw": 7513.801153999999,
+     "core_uw": 847.4222147999999,
+     "rest_uw": 4017.033298599993,
+     "idle_pj_cycle": 18.786110500000067,
+     "clock_ns": 2.5,
+     "k": {
+      "leak_design": 1.149849056629667,
+      "leak_fixed": 1.0624914182552332,
+      "dyn_design": 1.0027220560400008,
+      "dyn_fixed": 1.0376251979500657
+     }
+    }
+   },
+   "netlist": {
+    "cycles": 3490,
+    "windows": {
+     "1": 1140,
+     "2": 44,
+     "3": 68,
+     "4": 48,
+     "5": 9,
+     "6": 594,
+     "7": 31,
+     "8": 7,
+     "9": 99,
+     "10": 586,
+     "11": 46,
+     "12": 58,
+     "13": 8,
+     "14": 305,
+     "15": 34,
+     "16": 13,
+     "17": 66,
+     "18": 82,
+     "19": 37,
+     "20": 59,
+     "21": 11,
+     "22": 59,
+     "23": 86
+    },
+    "kinds": {
+     "1": [
+      "dma_in",
+      "dma load_w1"
+     ],
+     "2": [
+      "dma_in",
+      "dma load_x"
+     ],
+     "3": [
+      "dma_in",
+      "dma load_b1"
+     ],
+     "4": [
+      "streamer_config",
+      "streamer config layer2"
+     ],
+     "5": [
+      "acc_config",
+      "acc config layer2"
+     ],
+     "6": [
+      "run",
+      "run layer2"
+     ],
+     "7": [
+      "streamer_config",
+      "streamer config requant2"
+     ],
+     "8": [
+      "acc_config",
+      "acc config requant2"
+     ],
+     "9": [
+      "run",
+      "run requant2"
+     ],
+     "10": [
+      "dma_in",
+      "dma load_w2"
+     ],
+     "11": [
+      "dma_in",
+      "dma load_b2"
+     ],
+     "12": [
+      "streamer_config",
+      "streamer config layer2"
+     ],
+     "13": [
+      "acc_config",
+      "acc config layer2"
+     ],
+     "14": [
+      "run",
+      "run layer2"
+     ],
+     "15": [
+      "streamer_config",
+      "streamer config requant2"
+     ],
+     "16": [
+      "acc_config",
+      "acc config requant2"
+     ],
+     "17": [
+      "run",
+      "run requant2"
+     ],
+     "18": [
+      "dma_in",
+      "dma load_w3"
+     ],
+     "19": [
+      "dma_in",
+      "dma load_b3"
+     ],
+     "20": [
+      "streamer_config",
+      "streamer config layer2"
+     ],
+     "21": [
+      "acc_config",
+      "acc config layer2"
+     ],
+     "22": [
+      "run",
+      "run layer2"
+     ],
+     "23": [
+      "dma_out",
+      "dma store_out"
+     ]
+    },
+    "dyn_nj": {
+     "datapath": 62.85843494355699,
+     "control": 0.4288291195381001,
+     "streamers": 56.534605817670005,
+     "crossbar": 37.498640372400025,
+     "memory": 106.32162967032423,
+     "dma": 95.62141717669002,
+     "core": 16.580068901790032,
+     "rest": 173.02363044703117
+    },
+    "leak_nj": {
+     "datapath": 36.54661816099999,
+     "control": 0.8277163528999999,
+     "streamers": 76.77934464899944,
+     "crossbar": 62.5408761800001,
+     "memory": 0.15683445760000006,
+     "dma": 47.193031151400014,
+     "core": 29.485774859860012,
+     "rest": 142.22193508823932
+    },
+    "leak_uw": {
+     "datapath": 1047.1810361318048,
+     "control": 23.716800942693407,
+     "streamers": 2199.9812220343674,
+     "crossbar": 1792.002182808026,
+     "memory": 4.493824000000002,
+     "dma": 1352.235849610316,
+     "core": 844.8646091650432,
+     "rest": 4075.1270798922446
+    },
+    "area_um2": {
+     "datapath": 51655.3380999999,
+     "control": 1134.756,
+     "streamers": 122790.38599999949,
+     "crossbar": 87421.43380000016,
+     "memory": 432092.81279999996,
+     "dma": 73716.58169999966,
+     "core": 88951.98359999992,
+     "rest": 230472.51209999988
+    },
+    "banks": "PT"
+   },
+   "metrics": {
+    "estimate": {
+     "cycles": 883,
+     "dynamic": 386.2293,
+     "dynamic_leak": 452.576164596,
+     "total": 512.117442350822,
+     "total_paper": 434.97446141062136,
+     "area": 1098204.5216
+    },
+    "gvsoc": {
+     "cycles": 3430,
+     "dynamic": 425.2129594891045,
+     "dynamic_leak": 682.9363390713045,
+     "total": 914.2235221959244,
+     "total_paper": 611.6363411792112,
+     "area": null
+    },
+    "netlist": {
+     "cycles": 3490,
+     "dynamic": 359.26355710017936,
+     "dynamic_leak": 583.307978052079,
+     "total": 944.6193873489995,
+     "total_paper": 666.9928772903204,
+     "area": 1088235.804099999
+    }
+   },
+   "paper_cycles": 3430,
+   "paper_dynamic_nj": 425.213,
+   "run": {
+    "estimate": {
+     "cycles": 883,
+     "dyn_nj": {
+      "datapath": 86.323,
+      "control": 0.3051,
+      "streamers": 45.6231,
+      "crossbar": 29.7739,
+      "memory": 133.1818,
+      "dma": 91.0224
+     },
+     "leak_uw": 7513.8012,
+     "leak_nj": 66.346864596,
+     "leak_part_uw": {
+      "datapath": 1176.5597,
+      "control": 16.8969,
+      "streamers": 2203.7969,
+      "crossbar": 2704.6928,
+      "memory": 4.4938,
+      "dma": 1407.361,
+      "core": 847.4222,
+      "rest": 4017.0333
+     },
+     "fixed_leak_nj": 42.95314218332194,
+     "idle_nj": 16.58813557150006,
+     "fixed_nj": 59.541277754822,
+     "area_um2": {
+      "datapath": 56555.9454,
+      "control": 1069.8684,
+      "streamers": 117558.1656,
+      "crossbar": 100372.8264,
+      "memory": 432092.8,
+      "dma": 73719.2417,
+      "core": 88914.368,
+      "rest": 227921.3061
+     }
+    },
+    "gvsoc": {
+     "cycles": 1179,
+     "windows": {
+      "4": 66,
+      "5": 12,
+      "6": 584,
+      "7": 36,
+      "8": 4,
+      "9": 95,
+      "12": 66,
+      "13": 5,
+      "14": 296,
+      "15": 33,
+      "16": 13,
+      "17": 56,
+      "20": 66,
+      "21": 5,
+      "22": 55
+     },
+     "dyn_nj": {
+      "datapath": 86.32297089536,
+      "control": 0.33508500480000003,
+      "streamers": 48.37233164107359,
+      "crossbar": 31.35545027764883,
+      "memory": 50.70406496000001,
+      "dma": 4.674677544102856
+     },
+     "background_nj": {
+      "leak_design": 88.58771560565997,
+      "leak_core": 9.991107912492001,
+      "leak_rest": 47.36082259049392,
+      "idle": 22.148824279500083
+     },
+     "background_rates": {
+      "design_uw": 7513.801153999999,
+      "core_uw": 847.4222147999999,
+      "rest_uw": 4017.033298599993,
+      "idle_pj_cycle": 18.786110500000067,
+      "clock_ns": 2.5,
+      "k": {
+       "leak_design": 1.149849056629667,
+       "leak_fixed": 1.0624914182552332,
+       "dyn_design": 1.0027220560400008,
+       "dyn_fixed": 1.0376251979500657
+      }
+     },
+     "hidden_cycles": 213
+    },
+    "netlist": {
+     "cycles": 1184,
+     "windows": {
+      "4": 48,
+      "5": 9,
+      "6": 594,
+      "7": 31,
+      "8": 7,
+      "9": 99,
+      "12": 58,
+      "13": 8,
+      "14": 305,
+      "15": 34,
+      "16": 13,
+      "17": 66,
+      "20": 59,
+      "21": 11,
+      "22": 59
+     },
+     "kinds": {
+      "4": [
+       "streamer_config",
+       "streamer config layer2"
+      ],
+      "5": [
+       "acc_config",
+       "acc config layer2"
+      ],
+      "6": [
+       "run",
+       "run layer2"
+      ],
+      "7": [
+       "streamer_config",
+       "streamer config requant2"
+      ],
+      "8": [
+       "acc_config",
+       "acc config requant2"
+      ],
+      "9": [
+       "run",
+       "run requant2"
+      ],
+      "12": [
+       "streamer_config",
+       "streamer config layer2"
+      ],
+      "13": [
+       "acc_config",
+       "acc config layer2"
+      ],
+      "14": [
+       "run",
+       "run layer2"
+      ],
+      "15": [
+       "streamer_config",
+       "streamer config requant2"
+      ],
+      "16": [
+       "acc_config",
+       "acc config requant2"
+      ],
+      "17": [
+       "run",
+       "run requant2"
+      ],
+      "20": [
+       "streamer_config",
+       "streamer config layer2"
+      ],
+      "21": [
+       "acc_config",
+       "acc config layer2"
+      ],
+      "22": [
+       "run",
+       "run layer2"
+      ]
+     },
+     "dyn_nj": {
+      "datapath": 62.84819671068799,
+      "control": 0.35318843497810004,
+      "streamers": 47.32199912112993,
+      "crossbar": 31.257107591600015,
+      "memory": 50.77422287400049,
+      "dma": 6.347316900249998,
+      "core": 7.425451620852399,
+      "rest": 37.4852674419706
+     },
+     "leak_nj": {
+      "datapath": 12.726684528673804,
+      "control": 0.2804631738975018,
+      "streamers": 26.673387927000643,
+      "crossbar": 21.82900707951466,
+      "memory": 0.05320687616000001,
+      "dma": 15.976037861392731,
+      "core": 10.039155969553594,
+      "rest": 48.169412808217935
+     },
+     "leak_uw": {
+      "datapath": 1074.888896002855,
+      "control": 23.68776806566738,
+      "streamers": 2252.8199262669464,
+      "crossbar": 1843.6661384725226,
+      "memory": 4.493824000000003,
+      "dma": 1349.3275220770886,
+      "core": 847.9016866177022,
+      "rest": 4068.36256826165
+     },
+     "area_um2": {
+      "datapath": 51655.3380999999,
+      "control": 1134.756,
+      "streamers": 122790.38599999949,
+      "crossbar": 87421.43380000016,
+      "memory": 432092.81279999996,
+      "dma": 73716.58169999966,
+      "core": 88951.98359999992,
+      "rest": 230472.51209999988
+     },
+     "hidden_cycles": 217
+    },
+    "metrics": {
+     "estimate": {
+      "cycles": 883,
+      "dynamic": 386.2293,
+      "dynamic_leak": 452.576164596,
+      "total": 512.117442350822,
+      "total_paper": 434.97446141062136,
+      "area": 1098204.5216
+     },
+     "gvsoc": {
+      "cycles": 1179,
+      "dynamic": 221.7645803229853,
+      "dynamic_leak": 310.3522959286453,
+      "total": 389.8530507111313,
+      "total_paper": 286.0500229151738,
+      "area": null
+     },
+     "netlist": {
+      "cycles": 1184,
+      "dynamic": 198.90203163264653,
+      "dynamic_leak": 276.44081907928586,
+      "total": 379.56010691988035,
+      "total_paper": 283.79494946511915,
+      "area": 1088235.804099999
+     }
+    }
+   }
+  },
+  {
+   "id": "m2_8_8_4_k8",
+   "point": "m2_8_8_4_k8_cg",
+   "kernel": "mlp",
+   "estimate": {
+    "cycles": 1603,
+    "dyn_nj": {
+     "datapath": 90.7597,
+     "control": 0.8535,
+     "streamers": 51.6504,
+     "crossbar": 32.1958,
+     "memory": 131.4011,
+     "dma": 93.4404
+    },
+    "leak_uw": 9434.0014,
+    "leak_nj": 151.22704244199997,
+    "leak_part_uw": {
+     "datapath": 1499.9972,
+     "control": 44.3334,
+     "streamers": 2897.3409,
+     "crossbar": 3580.475,
+     "memory": 4.4938,
+     "dma": 1407.361,
+     "core": 847.4222,
+     "rest": 4017.0333
+    },
+    "fixed_leak_nj": 77.97722187980187,
+    "idle_nj": 30.11413513150011,
+    "fixed_nj": 108.09135701130198,
+    "area_um2": {
+     "datapath": 72418.8101,
+     "control": 2807.0803,
+     "streamers": 154586.1629,
+     "crossbar": 127620.6712,
+     "memory": 432092.8,
+     "dma": 73719.2417,
+     "core": 88914.368,
+     "rest": 227921.3061
+    }
+   },
+   "gvsoc": {
+    "cycles": 3913,
+    "windows": {
+     "1": 1116,
+     "2": 38,
+     "3": 47,
+     "4": 57,
+     "5": 12,
+     "6": 1058,
+     "7": 576,
+     "8": 41,
+     "9": 69,
+     "10": 14,
+     "11": 533,
+     "12": 82,
+     "13": 33,
+     "14": 55,
+     "15": 14,
+     "16": 91,
+     "17": 77
+    },
+    "dyn_nj": {
+     "datapath": 90.75968412671999,
+     "control": 0.8648460704000002,
+     "streamers": 66.45675477968172,
+     "crossbar": 40.455436405257245,
+     "memory": 133.98248896,
+     "dma": 103.95313962327793
+    },
+    "background_nj": {
+     "leak_design": 369.15247566927263,
+     "leak_core": 33.159631265124,
+     "leak_rest": 157.18651297421772,
+     "idle": 73.51005038650027
+    },
+    "background_rates": {
+     "design_uw": 9434.001422674999,
+     "core_uw": 847.4222147999999,
+     "rest_uw": 4017.033298599993,
+     "idle_pj_cycle": 18.786110500000067,
+     "clock_ns": 2.5,
+     "k": {
+      "leak_design": 1.149849056629667,
+      "leak_fixed": 1.0624914182552332,
+      "dyn_design": 1.0027220560400008,
+      "dyn_fixed": 1.0376251979500657
+     }
+    }
+   },
+   "netlist": {
+    "cycles": 3979,
+    "windows": {
+     "1": 1106,
+     "2": 58,
+     "3": 45,
+     "4": 49,
+     "5": 9,
+     "6": 1068,
+     "7": 578,
+     "8": 49,
+     "9": 70,
+     "10": 8,
+     "11": 553,
+     "12": 88,
+     "13": 30,
+     "14": 47,
+     "15": 14,
+     "16": 107,
+     "17": 100
+    },
+    "kinds": {
+     "1": [
+      "dma_in",
+      "dma load_w1"
+     ],
+     "2": [
+      "dma_in",
+      "dma load_x"
+     ],
+     "3": [
+      "dma_in",
+      "dma load_b1"
+     ],
+     "4": [
+      "streamer_config",
+      "streamer config layer1"
+     ],
+     "5": [
+      "acc_config",
+      "acc config layer1"
+     ],
+     "6": [
+      "run",
+      "run layer1"
+     ],
+     "7": [
+      "dma_in",
+      "dma load_w2"
+     ],
+     "8": [
+      "dma_in",
+      "dma load_b2"
+     ],
+     "9": [
+      "streamer_config",
+      "streamer config layer2"
+     ],
+     "10": [
+      "acc_config",
+      "acc config layer2"
+     ],
+     "11": [
+      "run",
+      "run layer2"
+     ],
+     "12": [
+      "dma_in",
+      "dma load_w3"
+     ],
+     "13": [
+      "dma_in",
+      "dma load_b3"
+     ],
+     "14": [
+      "streamer_config",
+      "streamer config layer3"
+     ],
+     "15": [
+      "acc_config",
+      "acc config layer3"
+     ],
+     "16": [
+      "run",
+      "run layer3"
+     ],
+     "17": [
+      "dma_out",
+      "dma store_out"
+     ]
+    },
+    "dyn_nj": {
+     "datapath": 65.06227162806,
+     "control": 0.8658314010621999,
+     "streamers": 70.53183724600048,
+     "crossbar": 57.084791659999915,
+     "memory": 103.24190988080903,
+     "dma": 94.75581376582004,
+     "core": 18.098132079300036,
+     "rest": 178.1030911139493
+    },
+    "leak_nj": {
+     "datapath": 54.20632212999992,
+     "control": 2.3721097270000002,
+     "streamers": 119.63821371499908,
+     "crossbar": 88.16321283000019,
+     "memory": 0.17880925696000008,
+     "dma": 53.82354423370001,
+     "core": 33.70374201880601,
+     "rest": 162.78071988853324
+    },
+    "leak_uw": {
+     "datapath": 1362.310181703944,
+     "control": 59.61572573510933,
+     "streamers": 3006.740731716489,
+     "crossbar": 2215.712813018351,
+     "memory": 4.493824000000001,
+     "dma": 1352.6902295476252,
+     "core": 847.0405131642628,
+     "rest": 4090.995724768365
+    },
+    "area_um2": {
+     "datapath": 68607.25219999992,
+     "control": 2918.8180000000007,
+     "streamers": 172330.757700002,
+     "crossbar": 113198.43020000026,
+     "memory": 432092.81279999996,
+     "dma": 73716.84769999965,
+     "core": 88949.85559999992,
+     "rest": 231373.98609999966
+    },
+    "banks": "PT"
+   },
+   "metrics": {
+    "estimate": {
+     "cycles": 1603,
+     "dynamic": 400.3009,
+     "dynamic_leak": 551.527942442,
+     "total": 659.619299453302,
+     "total_paper": 496.8223271984561,
+     "area": 1180080.4403000001
+    },
+    "gvsoc": {
+     "cycles": 3913,
+     "dynamic": 436.4723499653369,
+     "dynamic_leak": 805.6248256346096,
+     "total": 1069.4810202604515,
+     "total_paper": 670.6140254087381,
+     "area": null
+    },
+    "netlist": {
+     "cycles": 3979,
+     "dynamic": 391.54245558175165,
+     "dynamic_leak": 709.9246674744109,
+     "total": 1102.6103525749995,
+     "total_paper": 739.9052242891966,
+     "area": 1183188.7603000014
+    }
+   },
+   "paper_cycles": 3913,
+   "paper_dynamic_nj": 436.4723,
+   "run": {
+    "estimate": {
+     "cycles": 1603,
+     "dyn_nj": {
+      "datapath": 90.7597,
+      "control": 0.8535,
+      "streamers": 51.6504,
+      "crossbar": 32.1958,
+      "memory": 131.4011,
+      "dma": 93.4404
+     },
+     "leak_uw": 9434.0014,
+     "leak_nj": 151.22704244199997,
+     "leak_part_uw": {
+      "datapath": 1499.9972,
+      "control": 44.3334,
+      "streamers": 2897.3409,
+      "crossbar": 3580.475,
+      "memory": 4.4938,
+      "dma": 1407.361,
+      "core": 847.4222,
+      "rest": 4017.0333
+     },
+     "fixed_leak_nj": 77.97722187980187,
+     "idle_nj": 30.11413513150011,
+     "fixed_nj": 108.09135701130198,
+     "area_um2": {
+      "datapath": 72418.8101,
+      "control": 2807.0803,
+      "streamers": 154586.1629,
+      "crossbar": 127620.6712,
+      "memory": 432092.8,
+      "dma": 73719.2417,
+      "core": 88914.368,
+      "rest": 227921.3061
+     }
+    },
+    "gvsoc": {
+     "cycles": 1751,
+     "windows": {
+      "4": 57,
+      "5": 12,
+      "6": 1058,
+      "9": 69,
+      "10": 14,
+      "11": 533,
+      "14": 55,
+      "15": 14,
+      "16": 91
+     },
+     "dyn_nj": {
+      "datapath": 90.75968412671999,
+      "control": 0.8648460704000002,
+      "streamers": 53.62289437812541,
+      "crossbar": 33.268849658673396,
+      "memory": 48.92329824,
+      "dma": 6.390740924157854
+     },
+     "background_nj": {
+      "leak_design": 165.18936491103926,
+      "leak_core": 14.838362981147998,
+      "leak_rest": 70.33825305848586,
+      "idle": 32.89447948550011
+     },
+     "background_rates": {
+      "design_uw": 9434.001422674999,
+      "core_uw": 847.4222147999999,
+      "rest_uw": 4017.033298599993,
+      "idle_pj_cycle": 18.786110500000067,
+      "clock_ns": 2.5,
+      "k": {
+       "leak_design": 1.149849056629667,
+       "leak_fixed": 1.0624914182552332,
+       "dyn_design": 1.0027220560400008,
+       "dyn_fixed": 1.0376251979500657
+      }
+     },
+     "hidden_cycles": 152
+    },
+    "netlist": {
+     "cycles": 1786,
+     "windows": {
+      "4": 49,
+      "5": 9,
+      "6": 1068,
+      "9": 70,
+      "10": 8,
+      "11": 553,
+      "14": 47,
+      "15": 14,
+      "16": 107
+     },
+     "kinds": {
+      "4": [
+       "streamer_config",
+       "streamer config layer1"
+      ],
+      "5": [
+       "acc_config",
+       "acc config layer1"
+      ],
+      "6": [
+       "run",
+       "run layer1"
+      ],
+      "9": [
+       "streamer_config",
+       "streamer config layer2"
+      ],
+      "10": [
+       "acc_config",
+       "acc config layer2"
+      ],
+      "11": [
+       "run",
+       "run layer2"
+      ],
+      "14": [
+       "streamer_config",
+       "streamer config layer3"
+      ],
+      "15": [
+       "acc_config",
+       "acc config layer3"
+      ],
+      "16": [
+       "run",
+       "run layer3"
+      ]
+     },
+     "dyn_nj": {
+      "datapath": 65.03207154282,
+      "control": 0.6969512745822002,
+      "streamers": 58.22839108950026,
+      "crossbar": 49.63550332239992,
+      "memory": 49.317047126049005,
+      "dma": 8.047577194899999,
+      "core": 9.21894252691629,
+      "rest": 46.71636641605046
+     },
+     "leak_nj": {
+      "datapath": 24.65368740050906,
+      "control": 1.0642440840023897,
+      "streamers": 54.359748146052766,
+      "crossbar": 39.8507480217455,
+      "memory": 0.08025969664000003,
+      "dma": 24.093793204496,
+      "core": 15.169499340569201,
+      "rest": 72.9452410882183
+     },
+     "leak_uw": {
+      "datapath": 1380.3856327272713,
+      "control": 59.5881346025974,
+      "streamers": 3043.6589107532345,
+      "crossbar": 2231.284883636366,
+      "memory": 4.493824000000002,
+      "dma": 1349.0365736000003,
+      "core": 849.356066101299,
+      "rest": 4084.280016137643
+     },
+     "area_um2": {
+      "datapath": 68607.25219999992,
+      "control": 2918.8180000000007,
+      "streamers": 172330.757700002,
+      "crossbar": 113198.43020000026,
+      "memory": 432092.81279999996,
+      "dma": 73716.84769999965,
+      "core": 88949.85559999992,
+      "rest": 231373.98609999966
+     },
+     "hidden_cycles": 139
+    },
+    "metrics": {
+     "estimate": {
+      "cycles": 1603,
+      "dynamic": 400.3009,
+      "dynamic_leak": 551.527942442,
+      "total": 659.619299453302,
+      "total_paper": 496.8223271984561,
+      "area": 1180080.4403000001
+     },
+     "gvsoc": {
+      "cycles": 1751,
+      "dynamic": 233.83031339807667,
+      "dynamic_leak": 399.01967830911593,
+      "total": 517.09077383425,
+      "total_paper": 338.70951814918965,
+      "area": null
+     },
+     "netlist": {
+      "cycles": 1786,
+      "dynamic": 230.9575415502514,
+      "dynamic_leak": 375.0600221036971,
+      "total": 519.1100714754514,
+      "total_paper": 354.4554211479931,
+      "area": 1183188.7603000014
+     }
+    }
+   }
   }
  ],
  "kernels": {
@@ -22032,23 +23004,23 @@
    "cycles": {
     "top": {
      "estimate": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ],
      "gvsoc": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ],
      "netlist": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9333333333333333,
+      "tau": 0.9545454545454546,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9333333333333333,
+      "tau": 0.9545454545454546,
       "discordant": []
      },
      "gvsoc-netlist": {
@@ -22060,27 +23032,27 @@
    "dynamic": {
     "top": {
      "estimate": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ],
      "gvsoc": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ],
      "netlist": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.8666666666666667,
+      "tau": 0.9090909090909091,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.8222222222222222,
+      "tau": 0.8787878787878788,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.8444444444444444,
+      "tau": 0.8939393939393939,
       "discordant": []
      }
     }
@@ -22088,28 +23060,32 @@
    "dynamic_leak": {
     "top": {
      "estimate": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ],
      "gvsoc": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ],
      "netlist": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9111111111111111,
+      "tau": 0.9090909090909091,
       "discordant": [
        [
         "mlp_per_layer_w32",
         "mlp_shared_w16"
+       ],
+       [
+        "m1_w64_rq4",
+        "m2_8_8_4_k8"
        ]
       ]
      },
      "estimate-netlist": {
-      "tau": 0.8222222222222222,
+      "tau": 0.8484848484848485,
       "discordant": [
        [
         "mlp_shared_w32",
@@ -22118,11 +23094,15 @@
        [
         "mlp_per_layer_w32",
         "mlp_shared_w16"
+       ],
+       [
+        "m1_w64_rq4",
+        "m2_8_8_4_k8"
        ]
       ]
      },
      "gvsoc-netlist": {
-      "tau": 0.8666666666666667,
+      "tau": 0.9090909090909091,
       "discordant": [
        [
         "mlp_shared_w32",
@@ -22135,27 +23115,27 @@
    "total": {
     "top": {
      "estimate": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ],
      "gvsoc": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ],
      "netlist": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9777777777777777,
+      "tau": 0.9696969696969697,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9777777777777777,
+      "tau": 0.9696969696969697,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.9777777777777777,
+      "tau": 0.9696969696969697,
       "discordant": []
      }
     }
@@ -22163,27 +23143,27 @@
    "total_paper": {
     "top": {
      "estimate": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ],
      "gvsoc": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ],
      "netlist": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9555555555555556,
+      "tau": 0.9696969696969697,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9555555555555556,
+      "tau": 0.9696969696969697,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.9333333333333333,
+      "tau": 0.9545454545454546,
       "discordant": []
      }
     }
@@ -22200,7 +23180,7 @@
     "top_agrees": true,
     "tau": {
      "estimate-netlist": {
-      "tau": 0.9333333333333333,
+      "tau": 0.9393939393939394,
       "discordant": [
        [
         "mlp_per_layer_w8",
@@ -23016,11 +23996,15 @@
    "top_agrees": true,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.8658649398704903,
+     "tau": 0.8520408163265306,
      "discordant": [
       [
        "mvt_column",
        "matmul_inner_512"
+      ],
+      [
+       "mvt_column",
+       "m1_n8_k16_rq4"
       ],
       [
        "mvt_read_once",
@@ -23033,6 +24017,10 @@
       [
        "bicg_two_pass",
        "matmul_inner_512"
+      ],
+      [
+       "bicg_two_pass",
+       "m1_n8_k16_rq4"
       ],
       [
        "bicg_read_once",
@@ -23059,6 +24047,10 @@
        "matmul_inner_512"
       ],
       [
+       "atax_column_shared_movers",
+       "m1_n8_k16_rq4"
+      ],
+      [
        "gesummv_x_read_once",
        "matmul_inner_512"
       ],
@@ -23079,6 +24071,10 @@
        "i2_32_32"
       ],
       [
+       "gesummv_factor_out",
+       "m1_n8_k16_rq4"
+      ],
+      [
        "gesummv_literal",
        "mvt_contiguous_w8"
       ],
@@ -23093,6 +24089,14 @@
       [
        "gesummv_literal",
        "m1_w64_rq4"
+      ],
+      [
+       "gesummv_literal",
+       "m1_n8_k16_rq4"
+      ],
+      [
+       "gesummv_literal",
+       "m2_8_8_4_k8"
       ],
       [
        "mvt_dma_copy",
@@ -23133,6 +24137,14 @@
       [
        "mvt_contiguous_w8",
        "i1_16_32_16_32"
+      ],
+      [
+       "mvt_contiguous_w8",
+       "m2_8_8_4_k8"
+      ],
+      [
+       "mvt_padded_w8",
+       "m1_n8_k16_rq4"
       ],
       [
        "gesummv_factor_out_pipeline",
@@ -23171,21 +24183,49 @@
        "m1_w64_rq4"
       ],
       [
+       "img_stage_w32",
+       "m2_8_8_4_k8"
+      ],
+      [
+       "img_chain_w32",
+       "m1_n8_k16_rq4"
+      ],
+      [
        "matmul_inner_128_tiled",
        "m1_w64_rq4"
       ],
       [
+       "matmul_inner_128_tiled",
+       "m1_n8_k16_rq4"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m2_8_8_4_k8"
+      ],
+      [
        "img_chain_w16",
        "m1_w64_rq4"
+      ],
+      [
+       "img_chain_w16",
+       "m2_8_8_4_k8"
+      ],
+      [
+       "i2_32_32",
+       "m1_n8_k16_rq4"
       ]
      ]
     },
     "estimate-netlist": {
-     "tau": 0.8677150786308974,
+     "tau": 0.8537414965986394,
      "discordant": [
       [
        "mvt_column",
        "matmul_inner_512"
+      ],
+      [
+       "mvt_column",
+       "m1_n8_k16_rq4"
       ],
       [
        "mvt_read_once",
@@ -23198,6 +24238,10 @@
       [
        "bicg_two_pass",
        "matmul_inner_512"
+      ],
+      [
+       "bicg_two_pass",
+       "m1_n8_k16_rq4"
       ],
       [
        "bicg_read_once",
@@ -23220,6 +24264,10 @@
        "matmul_inner_512"
       ],
       [
+       "atax_column_shared_movers",
+       "m1_n8_k16_rq4"
+      ],
+      [
        "gesummv_x_read_once",
        "matmul_inner_512"
       ],
@@ -23240,6 +24288,10 @@
        "i2_32_32"
       ],
       [
+       "gesummv_factor_out",
+       "m1_n8_k16_rq4"
+      ],
+      [
        "gesummv_literal",
        "mvt_contiguous_w8"
       ],
@@ -23254,6 +24306,14 @@
       [
        "gesummv_literal",
        "m1_w64_rq4"
+      ],
+      [
+       "gesummv_literal",
+       "m1_n8_k16_rq4"
+      ],
+      [
+       "gesummv_literal",
+       "m2_8_8_4_k8"
       ],
       [
        "mvt_dma_copy",
@@ -23294,6 +24354,14 @@
       [
        "mvt_contiguous_w8",
        "i1_16_32_16_32"
+      ],
+      [
+       "mvt_contiguous_w8",
+       "m2_8_8_4_k8"
+      ],
+      [
+       "mvt_padded_w8",
+       "m1_n8_k16_rq4"
       ],
       [
        "gesummv_factor_out_pipeline",
@@ -23336,17 +24404,41 @@
        "m1_w64_rq4"
       ],
       [
+       "img_stage_w32",
+       "m2_8_8_4_k8"
+      ],
+      [
+       "img_chain_w32",
+       "m1_n8_k16_rq4"
+      ],
+      [
        "matmul_inner_128_tiled",
        "m1_w64_rq4"
       ],
       [
+       "matmul_inner_128_tiled",
+       "m1_n8_k16_rq4"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m2_8_8_4_k8"
+      ],
+      [
        "img_chain_w16",
        "m1_w64_rq4"
+      ],
+      [
+       "img_chain_w16",
+       "m2_8_8_4_k8"
+      ],
+      [
+       "i2_32_32",
+       "m1_n8_k16_rq4"
       ]
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9916743755781684,
+     "tau": 0.9914965986394558,
      "discordant": [
       [
        "bicg_read_once",
@@ -23372,7 +24464,7 @@
    "top_agrees": true,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.9805735430157262,
+     "tau": 0.9804421768707483,
      "discordant": [
       [
        "mvt_column",
@@ -23389,7 +24481,7 @@
      ]
     },
     "estimate-netlist": {
-     "tau": 0.9629972247918593,
+     "tau": 0.9608843537414966,
      "discordant": [
       [
        "mvt_column",
@@ -23416,6 +24508,10 @@
        "i1_16_32_16_32"
       ],
       [
+       "img_stage_w32",
+       "m1_n8_k16_rq4"
+      ],
+      [
        "kws_separate",
        "sep_c32_dw8_pw8x8"
       ],
@@ -23426,11 +24522,15 @@
       [
        "kws_shared",
        "shr_c32_dw8_pw8x8"
+      ],
+      [
+       "i1_16_32_16_32",
+       "m1_n8_k16_rq4"
       ]
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9759481961147086,
+     "tau": 0.9710884353741497,
      "discordant": [
       [
        "mvt_contiguous_w8",
@@ -23445,12 +24545,24 @@
        "i1_16_32_16_32"
       ],
       [
+       "img_stage_w32",
+       "m1_n8_k16_rq4"
+      ],
+      [
+       "img_stage_w16",
+       "m1_n8_k16_rq4"
+      ],
+      [
        "kws_separate",
        "sep_c32_dw8_pw8x8"
       ],
       [
        "kws_shared",
        "shr_c32_dw8_pw8x8"
+      ],
+      [
+       "i1_16_32_16_32",
+       "m1_n8_k16_rq4"
       ]
      ]
     }
@@ -23471,7 +24583,7 @@
    "top_agrees": true,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.9528214616096207,
+     "tau": 0.9447278911564626,
      "discordant": [
       [
        "bicg_two_pass",
@@ -23530,6 +24642,10 @@
        "i1_16_32_16_32"
       ],
       [
+       "img_stage_w32",
+       "m2_8_8_4_k8"
+      ],
+      [
        "img_chain_w32",
        "img_chain_w16"
       ],
@@ -23542,13 +24658,37 @@
        "i1_16_32_16_32"
       ],
       [
+       "matmul_inner_128",
+       "m2_8_8_4_k8"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m1_n8_k16_rq4"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m2_8_8_4_k8"
+      ],
+      [
+       "img_stage_w16",
+       "m2_8_8_4_k8"
+      ],
+      [
        "img_chain_w16",
        "i2_32_32"
+      ],
+      [
+       "m1_w64_rq4",
+       "m2_8_8_4_k8"
+      ],
+      [
+       "i1_16_32_16_32",
+       "m2_8_8_4_k8"
       ]
      ]
     },
     "estimate-netlist": {
-     "tau": 0.9472710453283997,
+     "tau": 0.9379251700680272,
      "discordant": [
       [
        "bicg_two_pass",
@@ -23581,6 +24721,10 @@
       [
        "mvt_contiguous_w8",
        "img_chain_w16"
+      ],
+      [
+       "mvt_contiguous_w8",
+       "m1_n8_k16_rq4"
       ],
       [
        "mvt_padded_w8",
@@ -23627,17 +24771,41 @@
        "m1_w64_rq4"
       ],
       [
+       "matmul_inner_128",
+       "m2_8_8_4_k8"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m1_n8_k16_rq4"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m2_8_8_4_k8"
+      ],
+      [
+       "img_stage_w16",
+       "m2_8_8_4_k8"
+      ],
+      [
        "img_chain_w16",
        "i2_32_32"
       ],
       [
        "m1_w64_rq4",
        "i1_16_32_16_32"
+      ],
+      [
+       "m1_w64_rq4",
+       "m2_8_8_4_k8"
+      ],
+      [
+       "i1_16_32_16_32",
+       "m2_8_8_4_k8"
       ]
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9639222941720629,
+     "tau": 0.9634353741496599,
      "discordant": [
       [
        "gesummv_x_read_once",
@@ -23658,6 +24826,10 @@
       [
        "mvt_contiguous_w8",
        "matmul_inner_128_tiled"
+      ],
+      [
+       "mvt_contiguous_w8",
+       "m1_n8_k16_rq4"
       ],
       [
        "mvt_padded_w8",
@@ -23719,7 +24891,7 @@
    "top_agrees": false,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.9463459759481961,
+     "tau": 0.935374149659864,
      "discordant": [
       [
        "bicg_read_once",
@@ -23766,6 +24938,10 @@
        "img_chain_w16"
       ],
       [
+       "mvt_contiguous_w8",
+       "m1_n8_k16_rq4"
+      ],
+      [
        "mvt_padded_w8",
        "img_chain_w32"
       ],
@@ -23778,12 +24954,32 @@
        "matmul_inner_128_tiled"
       ],
       [
+       "img_stage_w32",
+       "m2_8_8_4_k8"
+      ],
+      [
        "img_chain_w8",
        "matmul_inner_128_tiled"
       ],
       [
+       "img_chain_w8",
+       "m1_n8_k16_rq4"
+      ],
+      [
+       "img_chain_w8",
+       "m2_8_8_4_k8"
+      ],
+      [
        "matmul_inner_512",
        "img_chain_w16"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m1_n8_k16_rq4"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m2_8_8_4_k8"
       ],
       [
        "matmul_outer",
@@ -23794,17 +24990,25 @@
        "mlp_per_layer_w16"
       ],
       [
+       "img_chain_w16",
+       "m1_n8_k16_rq4"
+      ],
+      [
        "kws_separate",
        "sep_c32_dw8_pw8x8"
       ],
       [
        "kws_shared",
        "shr_c32_dw8_pw8x8"
+      ],
+      [
+       "i1_16_32_16_32",
+       "m2_8_8_4_k8"
       ]
      ]
     },
     "estimate-netlist": {
-     "tau": 0.9435707678075855,
+     "tau": 0.9328231292517006,
      "discordant": [
       [
        "bicg_read_once",
@@ -23851,6 +25055,10 @@
        "img_chain_w16"
       ],
       [
+       "mvt_contiguous_w8",
+       "m1_n8_k16_rq4"
+      ],
+      [
        "mvt_padded_w8",
        "img_chain_w32"
       ],
@@ -23871,8 +25079,20 @@
        "matmul_inner_128_tiled"
       ],
       [
+       "img_stage_w32",
+       "m2_8_8_4_k8"
+      ],
+      [
        "img_chain_w8",
        "matmul_inner_128_tiled"
+      ],
+      [
+       "img_chain_w8",
+       "m1_n8_k16_rq4"
+      ],
+      [
+       "img_chain_w8",
+       "m2_8_8_4_k8"
       ],
       [
        "img_chain_w32",
@@ -23883,12 +25103,28 @@
        "i2_32_32"
       ],
       [
+       "matmul_inner_128",
+       "m2_8_8_4_k8"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m1_n8_k16_rq4"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m2_8_8_4_k8"
+      ],
+      [
        "matmul_outer",
        "mlp_shared_w16"
       ],
       [
        "matmul_outer",
        "mlp_per_layer_w16"
+      ],
+      [
+       "img_chain_w16",
+       "m1_n8_k16_rq4"
       ],
       [
        "kws_separate",
@@ -23901,7 +25137,7 @@
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9824236817761333,
+     "tau": 0.9812925170068028,
      "discordant": [
       [
        "atax_dma_copy",
@@ -23935,7 +25171,7 @@
    "top_agrees": true,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.9574468085106383,
+     "tau": 0.9549319727891157,
      "discordant": [
       [
        "bicg_read_once",
@@ -23998,17 +25234,29 @@
        "img_stage_w8"
       ],
       [
+       "img_chain_w8",
+       "m1_n8_k16_rq4"
+      ],
+      [
        "matmul_inner_128",
        "img_stage_w16"
       ],
       [
        "matmul_inner_128_tiled",
        "i1_16_32_16_32"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m2_8_8_4_k8"
+      ],
+      [
+       "i1_16_32_16_32",
+       "m2_8_8_4_k8"
       ]
      ]
     },
     "estimate-netlist": {
-     "tau": 0.9518963922294172,
+     "tau": 0.9464285714285714,
      "discordant": [
       [
        "bicg_read_once",
@@ -24051,6 +25299,10 @@
        "matmul_inner_128_tiled"
       ],
       [
+       "img_chain_w8",
+       "m1_n8_k16_rq4"
+      ],
+      [
        "img_chain_w32",
        "matmul_inner_512_tiled"
       ],
@@ -24063,8 +25315,20 @@
        "i2_32_32"
       ],
       [
+       "matmul_inner_128",
+       "m2_8_8_4_k8"
+      ],
+      [
        "matmul_inner_128_tiled",
        "i1_16_32_16_32"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m1_n8_k16_rq4"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m2_8_8_4_k8"
       ],
       [
        "matmul_outer",
@@ -24081,11 +25345,15 @@
       [
        "kws_shared",
        "shr_c32_dw8_pw8x8"
+      ],
+      [
+       "i1_16_32_16_32",
+       "m2_8_8_4_k8"
       ]
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9565217391304348,
+     "tau": 0.9566326530612245,
      "discordant": [
       [
        "gesummv_x_read_once",
@@ -24140,6 +25408,14 @@
        "img_stage_w16"
       ],
       [
+       "matmul_inner_128",
+       "m2_8_8_4_k8"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m1_n8_k16_rq4"
+      ],
+      [
        "matmul_outer",
        "mlp_shared_w16"
       ],
@@ -24167,7 +25443,7 @@
    "top_agrees": true,
    "tau": {
     "estimate-netlist": {
-     "tau": 0.910268270120259,
+     "tau": 0.9141156462585034,
      "discordant": [
       [
        "mlp_shared_w32",
@@ -24995,6 +26271,48 @@
    "level": 88,
    "netlist": 116,
    "pct": -24.1
+  },
+  {
+   "id": "m1_n8_k16_rq4",
+   "where": "span, estimate",
+   "level": 883,
+   "netlist": 3490,
+   "pct": -74.7
+  },
+  {
+   "id": "m1_n8_k16_rq4",
+   "where": "window 3 dma_in (dma load_b1)",
+   "level": 48,
+   "netlist": 68,
+   "pct": -29.4
+  },
+  {
+   "id": "m1_n8_k16_rq4",
+   "where": "window 4 streamer_config (streamer config layer2)",
+   "level": 66,
+   "netlist": 48,
+   "pct": 37.5
+  },
+  {
+   "id": "m2_8_8_4_k8",
+   "where": "span, estimate",
+   "level": 1603,
+   "netlist": 3979,
+   "pct": -59.7
+  },
+  {
+   "id": "m2_8_8_4_k8",
+   "where": "window 2 dma_in (dma load_x)",
+   "level": 38,
+   "netlist": 58,
+   "pct": -34.5
+  },
+  {
+   "id": "m2_8_8_4_k8",
+   "where": "window 17 dma_out (dma store_out)",
+   "level": 77,
+   "netlist": 100,
+   "pct": -23.0
   }
  ],
  "kernels_run": {
@@ -25886,27 +27204,27 @@
    "cycles": {
     "top": {
      "estimate": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ],
      "gvsoc": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ],
      "netlist": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9333333333333333,
+      "tau": 0.9545454545454546,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9333333333333333,
+      "tau": 0.9545454545454546,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.9777777777777777,
+      "tau": 0.9848484848484849,
       "discordant": []
      }
     }
@@ -25914,27 +27232,27 @@
    "dynamic": {
     "top": {
      "estimate": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ],
      "gvsoc": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ],
      "netlist": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.8888888888888888,
+      "tau": 0.9242424242424242,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.8666666666666667,
+      "tau": 0.9090909090909091,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.9111111111111111,
+      "tau": 0.9393939393939394,
       "discordant": []
      }
     }
@@ -25942,27 +27260,27 @@
    "dynamic_leak": {
     "top": {
      "estimate": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ],
      "gvsoc": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ],
      "netlist": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9777777777777777,
+      "tau": 0.9848484848484849,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9777777777777777,
+      "tau": 0.9848484848484849,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.9555555555555556,
+      "tau": 0.9696969696969697,
       "discordant": [
        [
         "mlp_shared_w32",
@@ -25975,27 +27293,27 @@
    "total": {
     "top": {
      "estimate": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ],
      "gvsoc": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ],
      "netlist": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9555555555555556,
+      "tau": 0.9696969696969697,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9777777777777777,
+      "tau": 0.9848484848484849,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.9555555555555556,
+      "tau": 0.9696969696969697,
       "discordant": []
      }
     }
@@ -26003,27 +27321,27 @@
    "total_paper": {
     "top": {
      "estimate": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ],
      "gvsoc": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ],
      "netlist": [
-      "m1_w64_rq4"
+      "m1_n8_k16_rq4"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9555555555555556,
+      "tau": 0.9696969696969697,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9777777777777777,
+      "tau": 0.9848484848484849,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.9777777777777777,
+      "tau": 0.9848484848484849,
       "discordant": []
      }
     }
@@ -26040,7 +27358,7 @@
     "top_agrees": true,
     "tau": {
      "estimate-netlist": {
-      "tau": 0.9333333333333333,
+      "tau": 0.9393939393939394,
       "discordant": [
        [
         "mlp_per_layer_w8",
