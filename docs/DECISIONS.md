@@ -6,7 +6,7 @@ Rules:
 
 - An entry is a choice someone may want to reverse: what was decided, why, and where the detail lives. A change is written into the entry, not chained after it.
 - Entries merged into one keep all their numbers in its heading, so a cite of any of them still finds it. A number is never changed or reused; a removed entry's text is in git history.
-- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X140**.
+- A new decision gets the next free number, under its area, and names the run note that found it. Next free number: **X141**.
 
 Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26, X27, X35 and X43 under "Retired" at the end.
 
@@ -511,6 +511,12 @@ Retired numbers: X10 (now in X25's heading), X36 (in X37's), X46 (in X64's); X26
 - **Why:** at 10 ns a design's leakage is 0.3–2.7× its dynamic energy, enough to reorder the limits; a faster clock divides it, but needs bigger cells (Nangate 45 has one threshold voltage, so only sizing and buffers). One design synthesized at 2 and 4 ns says how far the scaled bound is off before anything else is synthesized again (Ryan, 3 Dec).
 - **Where:** `cluster/cluster.py` (`SYN_KEYS`, `clock_of`), `syn/syn.py` (`point_tag`), `cluster/points.json`, `report/clock_scale.py`; `results/cluster/runs/2026-12-03_clk1_a.md`. A per-part timing report (`cluster_timing.rpt`) was tried and dropped: DC refused its queries (PITFALLS DC24).
 - Amended by X128: the scaled leakage is corrected by the 512 array's measured factors.
+
+### X140 — FlexiGen's VersaCore clusters as snb configs, at full-range data
+
+- **Decided:** `flexigen_mlp_cg`, `flexigen_kws_cg` and `flexigen_enc_cg` are snb configs, one netlist each, clock-gated: snax_cluster's `cfg/snax_versacore_{mlp,kws,encoder}_cluster.hjson` as merged, their programs `mlp_int_versacore`, `ds_cnn_versacore` and `encoder_int_versacore` unchanged, the whole encoder layer a kernel of its own (`encoder_int`, with snax-forge's operation count for it, X135). A config may set `range`; these three set `full`, which `snb` passes to the build as `RANGE=full` and checks in data.h's first line. Their run side is the run section, as `gemmx_cg`'s. The cfg's cluster name may be a bare hjson string. In the paper the clusters are named FlexiGen.
+- **Why:** FlexiGen was tuned to GRID1's three workloads by its author and runs the same values (its programs import snitch-forge's draws, the encoder's copies snax-forge's), so it is a fair outside comparison in Fig. 14's MLP, KWS and transformer columns. Atelier's points run on full-range data (snax-forge's D199); at the default range KWS's program also moves its first CSR writes and a clearing job into the DMA-in section, out of the run side.
+- **Where:** `cluster/snb_points.json`, `cluster/snb.py` (`run_of`, `make_args`, `data_line`, `cluster_name`), `cluster/test_snb.py`, `cluster/README.md` ("snb").
 
 ### X124 — The KUL cluster's GeMMX as an snb config
 
