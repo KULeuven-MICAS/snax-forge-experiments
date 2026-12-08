@@ -134,6 +134,10 @@
     {"point": "sep_c32_dw8_pw8x8_cg", "recipe": "ds_cnn_v1_2", "W": 440, "sets": ["design.data=full", "memory.passes.layout=padded_rows", "H=25", "W=5", "C=64", "N=12", "C_d=2", "C_u=8", "N_u=8", "K_u=8"],
      "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}, "check": "last"},
     {"point": "shr_c32_dw8_pw8x8_cg", "recipe": "ds_cnn_v1_3", "W": 440, "sets": ["design.data=full", "memory.passes.layout=padded_rows", "H=25", "W=5", "C=64", "N=12", "C_d=2", "C_u=8", "N_u=8", "K_u=8"],
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}, "check": "last"},
+    {"point": "m1_n8_k16_rq4_cg", "recipe": "mlp_int_v3", "W": 128, "sets": ["design.data=full", "memory.passes.layout=staggered", "D0=256", "D1=256", "D2=128", "D3=16", "N_u=8", "K_u=16", "W_rq=4"],
+     "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}, "check": "last"},
+    {"point": "m2_8_8_4_k8_cg", "recipe": "mlp_int_v4", "W": 64, "sets": ["design.data=full", "memory.passes.layout=staggered", "D0=256", "D1=256", "D2=128", "D3=16", "N1=8", "N2=8", "N3=4", "K_u=8"],
      "srams": {"sram_d512_w64_m8": 32, "sram_d128_w256_m8": 2, "sram_d128_w39": 2}, "syn": {"clk_gate": true}, "check": "last"}
   ]
 }
