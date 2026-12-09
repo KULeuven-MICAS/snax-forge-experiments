@@ -112,7 +112,6 @@ Steps and checks in [`cluster/README.md`](../cluster/README.md); one cluster run
 | `cluster-energy [--md]` | energy per window in groups, leakage per group beside it (X106), `energy.json` |
 | `tier-check [--md]` | tier A, gemm and the workloads' picks at three levels (the estimate from `$SNAX_FORGE`'s `paper/data/` forms, limits, gemm and e2e, SNAX-GVSoC, the netlist with its banks counted where `bank_counts.json` has them, X114) over the program window, per part, the order per kernel, and the whole cluster at the paper's clock (X131); the same over the run side less its hidden configuration (X134, X141); `tier_check.json` |
 | `clock-scale [--md]` | the designs' orders with leakage at 10, 4, 2.5 (the paper's clock, X130) and 2 ns from the 10 ns netlists (leakage energy times T / 10, the lower bound at T): the netlist's from `tier_check.json`, the model's from `$SNAX_FORGE`'s `paper/data/`; `clock_scale.json` |
-| `pixi run python results/initial_findings/figures.py` | the tier A points' area and energy at three levels as figures, with `numbers.csv` (`results/initial_findings/README.md`) |
 | `cluster-sweep [--recipe dot_v3] [--points A,B,... --out NAME] [--md]` | `sweep.csv` and figures (X78 · X80 · X86) |
 | `ge-check [--recipe dot_v3] [--md]` | snax-forge's D177 energy against hwcost and the netlist, Kendall's tau (cluster/README.md, "ge-check") |
 | `snb rtl RUN`, `snb gls RUN`, `snb pwr RUN [--cores 16] [--again]` (all `[--allow-branch]`) | Snitch-only runs `<config>_<kernel>_<type>` (X91) |
