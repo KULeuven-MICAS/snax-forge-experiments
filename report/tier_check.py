@@ -4,7 +4,7 @@
     pixi run tier-check [--tech nangate45] [--md]
 
 For every point of cluster/points.json whose id is a row of snax-forge's paper/data/{forms,limits,gemm,e2e,kws}.csv
-or of a grid (`{mlp,ip,kws,tf}_grid.csv`, a `_contiguous` id also under its design's name), read through SNAX_FORGE
+or of a grid (`{mlp,mlp_array,mlp_v5,ip,kws,tf}_grid.csv`, a `_contiguous` id also under its design's name), read through SNAX_FORGE
 (default ../snax-forge), over the program window (the quiet build's windows from the first mark to the
 check's): cycles; area in the eight parts (groups.json's `parts`; a point with `netlist_of` takes its twin's);
 dynamic energy in the six parts the graph prices and in the core and the rest, the netlist's banks counted from the
@@ -40,8 +40,8 @@ LEVELS = ("estimate", "gvsoc", "netlist")
 METRICS = ("cycles", "dynamic", "dynamic_leak", "total", "total_paper", "area")
 RUN_KINDS = ("streamer_config", "acc_config", "run")  # the run side (X134; snax-forge D235)
 CONFIG_KINDS = ("streamer_config", "acc_config")
-GRIDS = ("mlp_grid", "mlp_array_grid", "ip_grid", "kws_grid", "tf_grid")
-WORKLOAD = {"m1": "mlp", "m2": "mlp", "i1": "img", "i2": "img", "t1": "enc", "t2": "enc", "sep": "kws", "shr": "kws"}
+GRIDS = ("mlp_grid", "mlp_array_grid", "mlp_v5_grid", "ip_grid", "kws_grid", "tf_grid")
+WORKLOAD = {"m1": "mlp", "m2": "mlp", "m3": "mlp", "i1": "img", "i2": "img", "t1": "enc", "t2": "enc", "sep": "kws", "shr": "kws"}
 TIE_PCT = 1.0
 GAP_PCT = 20.0
 
