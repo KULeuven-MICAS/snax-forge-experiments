@@ -22321,6 +22321,906 @@
      }
     }
    }
+  },
+  {
+   "id": "m3_n8_k16_b1",
+   "point": "m3_n8_k16_b1_cg",
+   "kernel": "mlp",
+   "estimate": {
+    "cycles": 805,
+    "dyn_nj": {
+     "datapath": 91.6122,
+     "control": 0.4343,
+     "streamers": 43.0844,
+     "crossbar": 28.468,
+     "memory": 131.2927,
+     "dma": 90.7605
+    },
+    "leak_uw": 6218.1506,
+    "leak_nj": 50.05611233,
+    "leak_part_uw": {
+     "datapath": 1361.123,
+     "control": 16.5623,
+     "streamers": 1541.5957,
+     "crossbar": 1887.0148,
+     "memory": 4.4938,
+     "dma": 1407.361,
+     "core": 847.4222,
+     "rest": 4017.0333
+    },
+    "fixed_leak_nj": 39.158866882869944,
+    "idle_nj": 15.122818952500054,
+    "fixed_nj": 54.28168583537,
+    "area_um2": {
+     "datapath": 65428.8353,
+     "control": 1048.6828,
+     "streamers": 82287.3643,
+     "crossbar": 72779.6932,
+     "memory": 432092.8,
+     "dma": 73719.2417,
+     "core": 88914.368,
+     "rest": 227921.3061
+    }
+   },
+   "gvsoc": {
+    "cycles": 3264,
+    "windows": {
+     "1": 1147,
+     "2": 38,
+     "3": 48,
+     "4": 82,
+     "5": 17,
+     "6": 578,
+     "7": 592,
+     "8": 40,
+     "9": 84,
+     "10": 19,
+     "11": 296,
+     "12": 81,
+     "13": 32,
+     "14": 82,
+     "15": 19,
+     "16": 49,
+     "17": 60
+    },
+    "dyn_nj": {
+     "datapath": 91.61216033279997,
+     "control": 0.4731506208000001,
+     "streamers": 51.18959149231642,
+     "crossbar": 34.77196896476394,
+     "memory": 136.35231936000002,
+     "dma": 104.41865757318541
+    },
+    "background_nj": {
+     "leak_design": 202.9604351050079,
+     "leak_core": 27.659861091072006,
+     "leak_rest": 131.11596686630378,
+     "idle": 61.31786467200022
+    },
+    "background_rates": {
+     "design_uw": 6218.150585324998,
+     "core_uw": 847.4222147999999,
+     "rest_uw": 4017.033298599993,
+     "idle_pj_cycle": 18.786110500000067,
+     "clock_ns": 2.5,
+     "k": {
+      "leak_design": 1.149849056629667,
+      "leak_fixed": 1.0624914182552332,
+      "dyn_design": 1.0027220560400008,
+      "dyn_fixed": 1.0376251979500657
+     }
+    }
+   },
+   "netlist": {
+    "cycles": 3310,
+    "windows": {
+     "1": 1140,
+     "2": 44,
+     "3": 68,
+     "4": 61,
+     "5": 14,
+     "6": 598,
+     "7": 598,
+     "8": 34,
+     "9": 71,
+     "10": 19,
+     "11": 305,
+     "12": 83,
+     "13": 38,
+     "14": 73,
+     "15": 19,
+     "16": 57,
+     "17": 88
+    },
+    "kinds": {
+     "1": [
+      "dma_in",
+      "dma load_w1"
+     ],
+     "2": [
+      "dma_in",
+      "dma load_x"
+     ],
+     "3": [
+      "dma_in",
+      "dma load_b1"
+     ],
+     "4": [
+      "streamer_config",
+      "streamer config layer1"
+     ],
+     "5": [
+      "acc_config",
+      "acc config layer1"
+     ],
+     "6": [
+      "run",
+      "run layer1"
+     ],
+     "7": [
+      "dma_in",
+      "dma load_w2"
+     ],
+     "8": [
+      "dma_in",
+      "dma load_b2"
+     ],
+     "9": [
+      "streamer_config",
+      "streamer config layer1"
+     ],
+     "10": [
+      "acc_config",
+      "acc config layer1"
+     ],
+     "11": [
+      "run",
+      "run layer1"
+     ],
+     "12": [
+      "dma_in",
+      "dma load_w3"
+     ],
+     "13": [
+      "dma_in",
+      "dma load_b3"
+     ],
+     "14": [
+      "streamer_config",
+      "streamer config layer1"
+     ],
+     "15": [
+      "acc_config",
+      "acc config layer1"
+     ],
+     "16": [
+      "run",
+      "run layer1"
+     ],
+     "17": [
+      "dma_out",
+      "dma store_out"
+     ]
+    },
+    "dyn_nj": {
+     "datapath": 63.88165354071701,
+     "control": 0.516699130768,
+     "streamers": 47.099256571220074,
+     "crossbar": 35.496605449200004,
+     "memory": 104.7244046852718,
+     "dma": 94.96253018324009,
+     "core": 15.65882083282003,
+     "rest": 168.65542024376367
+    },
+    "leak_nj": {
+     "datapath": 38.514116339999994,
+     "control": 1.3375067472000002,
+     "streamers": 53.13413431999953,
+     "crossbar": 42.806772890000104,
+     "memory": 0.14874557440000008,
+     "dma": 44.76565275119998,
+     "core": 27.98834161234001,
+     "rest": 137.64977486485944
+    },
+    "leak_uw": {
+     "datapath": 1163.5684694864049,
+     "control": 40.40805882779458,
+     "streamers": 1605.2608555891095,
+     "crossbar": 1293.2559785498522,
+     "memory": 4.493824000000001,
+     "dma": 1352.436639009063,
+     "core": 845.5692330012085,
+     "rest": 4158.603470237445
+    },
+    "area_um2": {
+     "datapath": 56567.82619999995,
+     "control": 1911.4760000000006,
+     "streamers": 89772.07269999968,
+     "crossbar": 65694.81919999998,
+     "memory": 432092.81279999996,
+     "dma": 73715.51769999965,
+     "core": 88951.45159999991,
+     "rest": 235627.59219999966
+    },
+    "banks": "PT"
+   },
+   "metrics": {
+    "estimate": {
+     "cycles": 805,
+     "dynamic": 385.65209999999996,
+     "dynamic_leak": 435.70821233,
+     "total": 489.98989816537,
+     "total_paper": 427.1844180255067,
+     "area": 1044192.2914
+    },
+    "gvsoc": {
+     "cycles": 3264,
+     "dynamic": 418.81784834386576,
+     "dynamic_leak": 621.7782834488737,
+     "total": 841.8719760782498,
+     "total_paper": 584.1008103332001,
+     "area": null
+    },
+    "netlist": {
+     "cycles": 3310,
+     "dynamic": 346.681149560417,
+     "dynamic_leak": 527.3880781832166,
+     "total": 877.3404357369998,
+     "total_paper": 634.8176281337276,
+     "area": 1044333.5683999988
+    }
+   },
+   "paper_cycles": 3264,
+   "paper_dynamic_nj": 418.8178,
+   "run": {
+    "estimate": {
+     "cycles": 805,
+     "dyn_nj": {
+      "datapath": 91.6122,
+      "control": 0.4343,
+      "streamers": 43.0844,
+      "crossbar": 28.468,
+      "memory": 131.2927,
+      "dma": 90.7605
+     },
+     "leak_uw": 6218.1506,
+     "leak_nj": 50.05611233,
+     "leak_part_uw": {
+      "datapath": 1361.123,
+      "control": 16.5623,
+      "streamers": 1541.5957,
+      "crossbar": 1887.0148,
+      "memory": 4.4938,
+      "dma": 1407.361,
+      "core": 847.4222,
+      "rest": 4017.0333
+     },
+     "fixed_leak_nj": 39.158866882869944,
+     "idle_nj": 15.122818952500054,
+     "fixed_nj": 54.28168583537,
+     "area_um2": {
+      "datapath": 65428.8353,
+      "control": 1048.6828,
+      "streamers": 82287.3643,
+      "crossbar": 72779.6932,
+      "memory": 432092.8,
+      "dma": 73719.2417,
+      "core": 88914.368,
+      "rest": 227921.3061
+     }
+    },
+    "gvsoc": {
+     "cycles": 1022,
+     "windows": {
+      "4": 82,
+      "5": 17,
+      "6": 578,
+      "9": 84,
+      "10": 19,
+      "11": 296,
+      "14": 82,
+      "15": 19,
+      "16": 49
+     },
+     "dyn_nj": {
+      "datapath": 91.61216033279997,
+      "control": 0.4731506208000001,
+      "streamers": 44.81605326548199,
+      "crossbar": 29.550492194023743,
+      "memory": 48.8149616,
+      "dma": 4.1172088139871414
+     },
+     "background_nj": {
+      "leak_design": 63.549498982021476,
+      "leak_core": 8.660655035256,
+      "leak_rest": 41.054080311691926,
+      "idle": 19.199404931000064
+     },
+     "background_rates": {
+      "design_uw": 6218.150585324998,
+      "core_uw": 847.4222147999999,
+      "rest_uw": 4017.033298599993,
+      "idle_pj_cycle": 18.786110500000067,
+      "clock_ns": 2.5,
+      "k": {
+       "leak_design": 1.149849056629667,
+       "leak_fixed": 1.0624914182552332,
+       "dyn_design": 1.0027220560400008,
+       "dyn_fixed": 1.0376251979500657
+      }
+     },
+     "hidden_cycles": 204
+    },
+    "netlist": {
+     "cycles": 1035,
+     "windows": {
+      "4": 61,
+      "5": 14,
+      "6": 598,
+      "9": 71,
+      "10": 19,
+      "11": 305,
+      "14": 73,
+      "15": 19,
+      "16": 57
+     },
+     "kinds": {
+      "4": [
+       "streamer_config",
+       "streamer config layer1"
+      ],
+      "5": [
+       "acc_config",
+       "acc config layer1"
+      ],
+      "6": [
+       "run",
+       "run layer1"
+      ],
+      "9": [
+       "streamer_config",
+       "streamer config layer1"
+      ],
+      "10": [
+       "acc_config",
+       "acc config layer1"
+      ],
+      "11": [
+       "run",
+       "run layer1"
+      ],
+      "14": [
+       "streamer_config",
+       "streamer config layer1"
+      ],
+      "15": [
+       "acc_config",
+       "acc config layer1"
+      ],
+      "16": [
+       "run",
+       "run layer1"
+      ]
+     },
+     "dyn_nj": {
+      "datapath": 63.87139570376401,
+      "control": 0.410140105468,
+      "streamers": 40.82091189469008,
+      "crossbar": 29.676563292800004,
+      "memory": 49.24072097705099,
+      "dma": 5.71057447926,
+      "core": 6.648176802412987,
+      "rest": 33.47573769814143
+     },
+     "leak_nj": {
+      "datapath": 12.364713871898111,
+      "control": 0.4178854980924404,
+      "streamers": 17.048716624486342,
+      "crossbar": 13.60189392707479,
+      "memory": 0.04651107840000001,
+      "dma": 13.971114417520132,
+      "core": 8.795312884552041,
+      "rest": 42.965988888197714
+     },
+     "leak_uw": {
+      "datapath": 1194.6583451109286,
+      "control": 40.37541044371406,
+      "streamers": 1647.2189975349124,
+      "crossbar": 1314.1926499589167,
+      "memory": 4.493824000000002,
+      "dma": 1349.8661272966315,
+      "core": 849.7886844977818,
+      "rest": 4151.303274222002
+     },
+     "area_um2": {
+      "datapath": 56567.82619999995,
+      "control": 1911.4760000000006,
+      "streamers": 89772.07269999968,
+      "crossbar": 65694.81919999998,
+      "memory": 432092.81279999996,
+      "dma": 73715.51769999965,
+      "core": 88951.45159999991,
+      "rest": 235627.59219999966
+     },
+     "hidden_cycles": 182
+    },
+    "metrics": {
+     "estimate": {
+      "cycles": 805,
+      "dynamic": 385.65209999999996,
+      "dynamic_leak": 435.70821233,
+      "total": 489.98989816537,
+      "total_paper": 427.1844180255067,
+      "area": 1044192.2914
+     },
+     "gvsoc": {
+      "cycles": 1022,
+      "dynamic": 219.38402682709284,
+      "dynamic_leak": 282.9335258091143,
+      "total": 351.8476660870623,
+      "total_paper": 271.37644156463153,
+      "area": null
+     },
+     "netlist": {
+      "cycles": 1035,
+      "dynamic": 189.73030645303308,
+      "dynamic_leak": 247.18114187050492,
+      "total": 339.0663581438091,
+      "total_paper": 262.1442796655121,
+      "area": 1044333.5683999988
+     }
+    }
+   }
+  },
+  {
+   "id": "m3_n16_k16_b2",
+   "point": "m3_n16_k16_b2_cg",
+   "kernel": "mlp",
+   "estimate": {
+    "cycles": 413,
+    "dyn_nj": {
+     "datapath": 91.6122,
+     "control": 0.2228,
+     "streamers": 40.1968,
+     "crossbar": 26.4648,
+     "memory": 128.6385,
+     "dma": 89.4441
+    },
+    "leak_uw": 10698.0268,
+    "leak_nj": 44.182850684,
+    "leak_part_uw": {
+     "datapath": 2722.246,
+     "control": 16.5623,
+     "streamers": 2851.6205,
+     "crossbar": 3695.7432,
+     "memory": 4.4938,
+     "dma": 1407.361,
+     "core": 847.4222,
+     "rest": 4017.0333
+    },
+    "fixed_leak_nj": 20.090201270341968,
+    "idle_nj": 7.758663636500028,
+    "fixed_nj": 27.848864906841996,
+    "area_um2": {
+     "datapath": 130857.6705,
+     "control": 1048.6828,
+     "streamers": 152160.7748,
+     "crossbar": 131209.2024,
+     "memory": 432092.8,
+     "dma": 73719.2417,
+     "core": 88914.368,
+     "rest": 227921.3061
+    }
+   },
+   "gvsoc": {
+    "cycles": 2880,
+    "windows": {
+     "1": 1147,
+     "2": 38,
+     "3": 48,
+     "4": 82,
+     "5": 17,
+     "6": 326,
+     "7": 592,
+     "8": 40,
+     "9": 84,
+     "10": 19,
+     "11": 164,
+     "12": 85,
+     "13": 32,
+     "14": 79,
+     "15": 19,
+     "16": 46,
+     "17": 62
+    },
+    "dyn_nj": {
+     "datapath": 91.61216033279997,
+     "control": 0.26382058560000005,
+     "streamers": 54.226782109272214,
+     "crossbar": 35.43892466280685,
+     "memory": 133.80132864,
+     "dma": 103.23930048703667
+    },
+    "background_nj": {
+     "leak_design": 308.1031716775679,
+     "leak_core": 24.40575978624,
+     "leak_rest": 115.6905589996798,
+     "idle": 54.10399824000019
+    },
+    "background_rates": {
+     "design_uw": 10698.026794359996,
+     "core_uw": 847.4222147999999,
+     "rest_uw": 4017.033298599993,
+     "idle_pj_cycle": 18.786110500000067,
+     "clock_ns": 2.5,
+     "k": {
+      "leak_design": 1.149849056629667,
+      "leak_fixed": 1.0624914182552332,
+      "dyn_design": 1.0027220560400008,
+      "dyn_fixed": 1.0376251979500657
+     }
+    }
+   },
+   "netlist": {
+    "cycles": 2919,
+    "windows": {
+     "1": 1140,
+     "2": 44,
+     "3": 68,
+     "4": 61,
+     "5": 14,
+     "6": 346,
+     "7": 598,
+     "8": 34,
+     "9": 71,
+     "10": 19,
+     "11": 173,
+     "12": 85,
+     "13": 53,
+     "14": 58,
+     "15": 19,
+     "16": 53,
+     "17": 83
+    },
+    "kinds": {
+     "1": [
+      "dma_in",
+      "dma load_w1"
+     ],
+     "2": [
+      "dma_in",
+      "dma load_x"
+     ],
+     "3": [
+      "dma_in",
+      "dma load_b1"
+     ],
+     "4": [
+      "streamer_config",
+      "streamer config layer1"
+     ],
+     "5": [
+      "acc_config",
+      "acc config layer1"
+     ],
+     "6": [
+      "run",
+      "run layer1"
+     ],
+     "7": [
+      "dma_in",
+      "dma load_w2"
+     ],
+     "8": [
+      "dma_in",
+      "dma load_b2"
+     ],
+     "9": [
+      "streamer_config",
+      "streamer config layer1"
+     ],
+     "10": [
+      "acc_config",
+      "acc config layer1"
+     ],
+     "11": [
+      "run",
+      "run layer1"
+     ],
+     "12": [
+      "dma_in",
+      "dma load_w3"
+     ],
+     "13": [
+      "dma_in",
+      "dma load_b3"
+     ],
+     "14": [
+      "streamer_config",
+      "streamer config layer1"
+     ],
+     "15": [
+      "acc_config",
+      "acc config layer1"
+     ],
+     "16": [
+      "run",
+      "run layer1"
+     ],
+     "17": [
+      "dma_out",
+      "dma store_out"
+     ]
+    },
+    "dyn_nj": {
+     "datapath": 64.636706423954,
+     "control": 0.3279423714760001,
+     "streamers": 50.8569456174903,
+     "crossbar": 41.94141366440005,
+     "memory": 102.15224166117679,
+     "dma": 93.61110095128994,
+     "core": 13.833966624360025,
+     "rest": 161.78430610485398
+    },
+    "leak_nj": {
+     "datapath": 67.87892364000008,
+     "control": 1.1795678581,
+     "streamers": 82.19470849999935,
+     "crossbar": 66.20257166000007,
+     "memory": 0.13117472256000007,
+     "dma": 39.489024116699994,
+     "core": 24.711666097966006,
+     "rest": 123.91879220467351
+    },
+    "leak_uw": {
+     "datapath": 2325.417048304218,
+     "control": 40.409998564576924,
+     "streamers": 2815.851610140436,
+     "crossbar": 2267.9880664611196,
+     "memory": 4.493824000000002,
+     "dma": 1352.8271365775943,
+     "core": 846.5798594712577,
+     "rest": 4245.248105675694
+    },
+    "area_um2": {
+     "datapath": 113415.7503999999,
+     "control": 1912.2740000000003,
+     "streamers": 157263.18720000074,
+     "crossbar": 115657.06830000001,
+     "memory": 432092.81279999996,
+     "dma": 73714.98569999964,
+     "core": 88951.98359999992,
+     "rest": 240757.13619999983
+    },
+    "banks": "PT"
+   },
+   "metrics": {
+    "estimate": {
+     "cycles": 413,
+     "dynamic": 376.57919999999996,
+     "dynamic_leak": 420.762050684,
+     "total": 448.61091559084196,
+     "total_paper": 403.6921734822913,
+     "area": 1237924.0463
+    },
+    "gvsoc": {
+     "cycles": 2880,
+     "dynamic": 418.5823168175157,
+     "dynamic_leak": 726.6854884950835,
+     "total": 920.8858055210035,
+     "total_paper": 601.6422126592287,
+     "area": null
+    },
+    "netlist": {
+     "cycles": 2919,
+     "dynamic": 353.526350689787,
+     "dynamic_leak": 610.6023211871466,
+     "total": 934.8510522190002,
+     "total_paper": 650.0939013813912,
+     "area": 1223765.1982
+    }
+   },
+   "paper_cycles": 2880,
+   "paper_dynamic_nj": 418.5823,
+   "run": {
+    "estimate": {
+     "cycles": 413,
+     "dyn_nj": {
+      "datapath": 91.6122,
+      "control": 0.2228,
+      "streamers": 40.1968,
+      "crossbar": 26.4648,
+      "memory": 128.6385,
+      "dma": 89.4441
+     },
+     "leak_uw": 10698.0268,
+     "leak_nj": 44.182850684,
+     "leak_part_uw": {
+      "datapath": 2722.246,
+      "control": 16.5623,
+      "streamers": 2851.6205,
+      "crossbar": 3695.7432,
+      "memory": 4.4938,
+      "dma": 1407.361,
+      "core": 847.4222,
+      "rest": 4017.0333
+     },
+     "fixed_leak_nj": 20.090201270341968,
+     "idle_nj": 7.758663636500028,
+     "fixed_nj": 27.848864906841996,
+     "area_um2": {
+      "datapath": 130857.6705,
+      "control": 1048.6828,
+      "streamers": 152160.7748,
+      "crossbar": 131209.2024,
+      "memory": 432092.8,
+      "dma": 73719.2417,
+      "core": 88914.368,
+      "rest": 227921.3061
+     }
+    },
+    "gvsoc": {
+     "cycles": 635,
+     "windows": {
+      "4": 82,
+      "5": 17,
+      "6": 326,
+      "9": 84,
+      "10": 19,
+      "11": 164,
+      "14": 79,
+      "15": 19,
+      "16": 46
+     },
+     "dyn_nj": {
+      "datapath": 91.61216033279997,
+      "control": 0.26382058560000005,
+      "streamers": 43.040253042841044,
+      "crossbar": 28.00893248146484,
+      "memory": 46.160713920000006,
+      "dma": 2.8074931227514277
+     },
+     "background_nj": {
+      "leak_design": 67.93247014418598,
+      "leak_core": 5.38113106398,
+      "leak_rest": 25.508161446109952,
+      "idle": 11.929180167500043
+     },
+     "background_rates": {
+      "design_uw": 10698.026794359996,
+      "core_uw": 847.4222147999999,
+      "rest_uw": 4017.033298599993,
+      "idle_pj_cycle": 18.786110500000067,
+      "clock_ns": 2.5,
+      "k": {
+       "leak_design": 1.149849056629667,
+       "leak_fixed": 1.0624914182552332,
+       "dyn_design": 1.0027220560400008,
+       "dyn_fixed": 1.0376251979500657
+      }
+     },
+     "hidden_cycles": 201
+    },
+    "netlist": {
+     "cycles": 647,
+     "windows": {
+      "4": 61,
+      "5": 14,
+      "6": 346,
+      "9": 71,
+      "10": 19,
+      "11": 173,
+      "14": 58,
+      "15": 19,
+      "16": 53
+     },
+     "kinds": {
+      "4": [
+       "streamer_config",
+       "streamer config layer1"
+      ],
+      "5": [
+       "acc_config",
+       "acc config layer1"
+      ],
+      "6": [
+       "run",
+       "run layer1"
+      ],
+      "9": [
+       "streamer_config",
+       "streamer config layer1"
+      ],
+      "10": [
+       "acc_config",
+       "acc config layer1"
+      ],
+      "11": [
+       "run",
+       "run layer1"
+      ],
+      "14": [
+       "streamer_config",
+       "streamer config layer1"
+      ],
+      "15": [
+       "acc_config",
+       "acc config layer1"
+      ],
+      "16": [
+       "run",
+       "run layer1"
+      ]
+     },
+     "dyn_nj": {
+      "datapath": 64.626389774749,
+      "control": 0.22077240097599998,
+      "streamers": 39.83992280266013,
+      "crossbar": 34.05126407940005,
+      "memory": 46.606745842228996,
+      "dma": 4.29755049038,
+      "core": 4.826751719772549,
+      "rest": 26.53368203275708
+     },
+     "leak_nj": {
+      "datapath": 15.460778830171996,
+      "control": 0.2610873858366093,
+      "streamers": 18.752991347162105,
+      "crossbar": 15.002482619668317,
+      "memory": 0.029075041280000005,
+      "dma": 8.7382144648344,
+      "core": 5.4995919248666025,
+      "rest": 27.433946736794052
+     },
+     "leak_uw": {
+      "datapath": 2389.6103292383295,
+      "control": 40.35353722358722,
+      "streamers": 2898.4530675675587,
+      "crossbar": 2318.7762936117956,
+      "memory": 4.493824000000003,
+      "dma": 1350.5741058476665,
+      "core": 850.0142078619167,
+      "rest": 4240.177239071724
+     },
+     "area_um2": {
+      "datapath": 113415.7503999999,
+      "control": 1912.2740000000003,
+      "streamers": 157263.18720000074,
+      "crossbar": 115657.06830000001,
+      "memory": 432092.81279999996,
+      "dma": 73714.98569999964,
+      "core": 88951.98359999992,
+      "rest": 240757.13619999983
+     },
+     "hidden_cycles": 167
+    },
+    "metrics": {
+     "estimate": {
+      "cycles": 413,
+      "dynamic": 376.57919999999996,
+      "dynamic_leak": 420.762050684,
+      "total": 448.61091559084196,
+      "total_paper": 403.6921734822913,
+      "area": 1237924.0463
+     },
+     "gvsoc": {
+      "cycles": 635,
+      "dynamic": 211.8933734854573,
+      "dynamic_leak": 279.82584362964326,
+      "total": 322.6443163072332,
+      "total_paper": 252.58110078471412,
+      "area": null
+     },
+     "netlist": {
+      "cycles": 647,
+      "dynamic": 189.6426453903942,
+      "dynamic_leak": 247.88727507934763,
+      "total": 312.1812474935379,
+      "total_paper": 248.19027325458399,
+      "area": 1223765.1982
+     }
+    }
+   }
   }
  ],
  "kernels": {
@@ -23004,23 +23904,23 @@
    "cycles": {
     "top": {
      "estimate": [
-      "m1_n8_k16_rq4"
+      "m3_n16_k16_b2"
      ],
      "gvsoc": [
-      "m1_n8_k16_rq4"
+      "m3_n16_k16_b2"
      ],
      "netlist": [
-      "m1_n8_k16_rq4"
+      "m3_n16_k16_b2"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9545454545454546,
+      "tau": 0.967032967032967,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9545454545454546,
+      "tau": 0.967032967032967,
       "discordant": []
      },
      "gvsoc-netlist": {
@@ -23032,27 +23932,33 @@
    "dynamic": {
     "top": {
      "estimate": [
-      "m1_n8_k16_rq4"
+      "m3_n16_k16_b2"
      ],
      "gvsoc": [
-      "m1_n8_k16_rq4"
+      "m3_n8_k16_b1",
+      "m3_n16_k16_b2"
      ],
      "netlist": [
-      "m1_n8_k16_rq4"
+      "m3_n8_k16_b1"
      ]
     },
-    "top_agrees": true,
+    "top_agrees": false,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9090909090909091,
+      "tau": 0.9120879120879121,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.8787878787878788,
-      "discordant": []
+      "tau": 0.8791208791208791,
+      "discordant": [
+       [
+        "m3_n8_k16_b1",
+        "m3_n16_k16_b2"
+       ]
+      ]
      },
      "gvsoc-netlist": {
-      "tau": 0.8939393939393939,
+      "tau": 0.9120879120879121,
       "discordant": []
      }
     }
@@ -23060,19 +23966,19 @@
    "dynamic_leak": {
     "top": {
      "estimate": [
-      "m1_n8_k16_rq4"
+      "m3_n16_k16_b2"
      ],
      "gvsoc": [
-      "m1_n8_k16_rq4"
+      "m3_n8_k16_b1"
      ],
      "netlist": [
-      "m1_n8_k16_rq4"
+      "m3_n8_k16_b1"
      ]
     },
-    "top_agrees": true,
+    "top_agrees": false,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9090909090909091,
+      "tau": 0.8901098901098901,
       "discordant": [
        [
         "mlp_per_layer_w32",
@@ -23081,11 +23987,19 @@
        [
         "m1_w64_rq4",
         "m2_8_8_4_k8"
+       ],
+       [
+        "m1_n8_k16_rq4",
+        "m3_n16_k16_b2"
+       ],
+       [
+        "m3_n8_k16_b1",
+        "m3_n16_k16_b2"
        ]
       ]
      },
      "estimate-netlist": {
-      "tau": 0.8484848484848485,
+      "tau": 0.8461538461538461,
       "discordant": [
        [
         "mlp_shared_w32",
@@ -23098,11 +24012,19 @@
        [
         "m1_w64_rq4",
         "m2_8_8_4_k8"
+       ],
+       [
+        "m1_n8_k16_rq4",
+        "m3_n16_k16_b2"
+       ],
+       [
+        "m3_n8_k16_b1",
+        "m3_n16_k16_b2"
        ]
       ]
      },
      "gvsoc-netlist": {
-      "tau": 0.9090909090909091,
+      "tau": 0.9340659340659341,
       "discordant": [
        [
         "mlp_shared_w32",
@@ -23115,27 +24037,37 @@
    "total": {
     "top": {
      "estimate": [
-      "m1_n8_k16_rq4"
+      "m3_n16_k16_b2"
      ],
      "gvsoc": [
-      "m1_n8_k16_rq4"
+      "m3_n8_k16_b1"
      ],
      "netlist": [
-      "m1_n8_k16_rq4"
+      "m3_n8_k16_b1"
      ]
     },
-    "top_agrees": true,
+    "top_agrees": false,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9696969696969697,
-      "discordant": []
+      "tau": 0.945054945054945,
+      "discordant": [
+       [
+        "m3_n8_k16_b1",
+        "m3_n16_k16_b2"
+       ]
+      ]
      },
      "estimate-netlist": {
-      "tau": 0.9696969696969697,
-      "discordant": []
+      "tau": 0.9560439560439561,
+      "discordant": [
+       [
+        "m3_n8_k16_b1",
+        "m3_n16_k16_b2"
+       ]
+      ]
      },
      "gvsoc-netlist": {
-      "tau": 0.9696969696969697,
+      "tau": 0.967032967032967,
       "discordant": []
      }
     }
@@ -23143,27 +24075,37 @@
    "total_paper": {
     "top": {
      "estimate": [
-      "m1_n8_k16_rq4"
+      "m3_n16_k16_b2"
      ],
      "gvsoc": [
-      "m1_n8_k16_rq4"
+      "m3_n8_k16_b1"
      ],
      "netlist": [
-      "m1_n8_k16_rq4"
+      "m3_n8_k16_b1"
      ]
     },
-    "top_agrees": true,
+    "top_agrees": false,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9696969696969697,
-      "discordant": []
+      "tau": 0.9560439560439561,
+      "discordant": [
+       [
+        "m3_n8_k16_b1",
+        "m3_n16_k16_b2"
+       ]
+      ]
      },
      "estimate-netlist": {
-      "tau": 0.9696969696969697,
-      "discordant": []
+      "tau": 0.9560439560439561,
+      "discordant": [
+       [
+        "m3_n8_k16_b1",
+        "m3_n16_k16_b2"
+       ]
+      ]
      },
      "gvsoc-netlist": {
-      "tau": 0.9545454545454546,
+      "tau": 0.967032967032967,
       "discordant": []
      }
     }
@@ -23180,7 +24122,7 @@
     "top_agrees": true,
     "tau": {
      "estimate-netlist": {
-      "tau": 0.9393939393939394,
+      "tau": 0.945054945054945,
       "discordant": [
        [
         "mlp_per_layer_w8",
@@ -23918,12 +24860,7 @@
   "cycles": {
    "top": {
     "estimate": [
-     "mvt_read_once",
-     "bicg_read_once",
-     "mvt_column_pipeline",
-     "bicg_two_pass_pipeline",
-     "matmul_inner_512",
-     "matmul_inner_512_tiled"
+     "m3_n16_k16_b2"
     ],
     "gvsoc": [
      "atax_read_once"
@@ -23933,10 +24870,10 @@
      "bicg_two_pass_pipeline"
     ]
    },
-   "top_agrees": true,
+   "top_agrees": false,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.8520408163265306,
+     "tau": 0.8211764705882353,
      "discordant": [
       [
        "mvt_column",
@@ -23947,12 +24884,24 @@
        "m1_n8_k16_rq4"
       ],
       [
+       "mvt_column",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "mvt_column",
+       "m3_n16_k16_b2"
+      ],
+      [
        "mvt_read_once",
        "atax_read_once"
       ],
       [
        "mvt_read_once",
        "gesummv_factor_out_pipeline"
+      ],
+      [
+       "mvt_read_once",
+       "m3_n16_k16_b2"
       ],
       [
        "bicg_two_pass",
@@ -23963,8 +24912,20 @@
        "m1_n8_k16_rq4"
       ],
       [
+       "bicg_two_pass",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "bicg_two_pass",
+       "m3_n16_k16_b2"
+      ],
+      [
        "bicg_read_once",
        "atax_read_once"
+      ],
+      [
+       "bicg_read_once",
+       "m3_n16_k16_b2"
       ],
       [
        "atax_read_once",
@@ -23983,6 +24944,10 @@
        "matmul_inner_512_tiled"
       ],
       [
+       "atax_read_once",
+       "m3_n16_k16_b2"
+      ],
+      [
        "atax_column_shared_movers",
        "matmul_inner_512"
       ],
@@ -23991,12 +24956,24 @@
        "m1_n8_k16_rq4"
       ],
       [
+       "atax_column_shared_movers",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "atax_column_shared_movers",
+       "m3_n16_k16_b2"
+      ],
+      [
        "gesummv_x_read_once",
        "matmul_inner_512"
       ],
       [
        "gesummv_x_read_once",
        "matmul_inner_512_tiled"
+      ],
+      [
+       "gesummv_x_read_once",
+       "m3_n16_k16_b2"
       ],
       [
        "gesummv_factor_out",
@@ -24013,6 +24990,14 @@
       [
        "gesummv_factor_out",
        "m1_n8_k16_rq4"
+      ],
+      [
+       "gesummv_factor_out",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "gesummv_factor_out",
+       "m3_n16_k16_b2"
       ],
       [
        "gesummv_literal",
@@ -24037,6 +25022,14 @@
       [
        "gesummv_literal",
        "m2_8_8_4_k8"
+      ],
+      [
+       "gesummv_literal",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "gesummv_literal",
+       "m3_n16_k16_b2"
       ],
       [
        "mvt_dma_copy",
@@ -24087,12 +25080,32 @@
        "m1_n8_k16_rq4"
       ],
       [
+       "mvt_padded_w8",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "mvt_padded_w8",
+       "m3_n16_k16_b2"
+      ],
+      [
+       "mvt_column_pipeline",
+       "m3_n16_k16_b2"
+      ],
+      [
+       "bicg_two_pass_pipeline",
+       "m3_n16_k16_b2"
+      ],
+      [
        "gesummv_factor_out_pipeline",
        "matmul_inner_512"
       ],
       [
        "gesummv_factor_out_pipeline",
        "matmul_inner_512_tiled"
+      ],
+      [
+       "gesummv_factor_out_pipeline",
+       "m3_n16_k16_b2"
       ],
       [
        "mlp_shared_w8",
@@ -24131,6 +25144,22 @@
        "m1_n8_k16_rq4"
       ],
       [
+       "img_chain_w32",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "img_chain_w32",
+       "m3_n16_k16_b2"
+      ],
+      [
+       "matmul_inner_512",
+       "m3_n16_k16_b2"
+      ],
+      [
+       "matmul_inner_512_tiled",
+       "m3_n16_k16_b2"
+      ],
+      [
        "matmul_inner_128_tiled",
        "m1_w64_rq4"
       ],
@@ -24141,6 +25170,14 @@
       [
        "matmul_inner_128_tiled",
        "m2_8_8_4_k8"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m3_n16_k16_b2"
       ],
       [
        "img_chain_w16",
@@ -24153,11 +25190,19 @@
       [
        "i2_32_32",
        "m1_n8_k16_rq4"
+      ],
+      [
+       "i2_32_32",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "i2_32_32",
+       "m3_n16_k16_b2"
       ]
      ]
     },
     "estimate-netlist": {
-     "tau": 0.8537414965986394,
+     "tau": 0.8227450980392157,
      "discordant": [
       [
        "mvt_column",
@@ -24168,12 +25213,24 @@
        "m1_n8_k16_rq4"
       ],
       [
+       "mvt_column",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "mvt_column",
+       "m3_n16_k16_b2"
+      ],
+      [
        "mvt_read_once",
        "atax_read_once"
       ],
       [
        "mvt_read_once",
        "gesummv_factor_out_pipeline"
+      ],
+      [
+       "mvt_read_once",
+       "m3_n16_k16_b2"
       ],
       [
        "bicg_two_pass",
@@ -24184,8 +25241,20 @@
        "m1_n8_k16_rq4"
       ],
       [
+       "bicg_two_pass",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "bicg_two_pass",
+       "m3_n16_k16_b2"
+      ],
+      [
        "bicg_read_once",
        "atax_read_once"
+      ],
+      [
+       "bicg_read_once",
+       "m3_n16_k16_b2"
       ],
       [
        "atax_read_once",
@@ -24200,6 +25269,10 @@
        "matmul_inner_512_tiled"
       ],
       [
+       "atax_read_once",
+       "m3_n16_k16_b2"
+      ],
+      [
        "atax_column_shared_movers",
        "matmul_inner_512"
       ],
@@ -24208,12 +25281,24 @@
        "m1_n8_k16_rq4"
       ],
       [
+       "atax_column_shared_movers",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "atax_column_shared_movers",
+       "m3_n16_k16_b2"
+      ],
+      [
        "gesummv_x_read_once",
        "matmul_inner_512"
       ],
       [
        "gesummv_x_read_once",
        "matmul_inner_512_tiled"
+      ],
+      [
+       "gesummv_x_read_once",
+       "m3_n16_k16_b2"
       ],
       [
        "gesummv_factor_out",
@@ -24230,6 +25315,14 @@
       [
        "gesummv_factor_out",
        "m1_n8_k16_rq4"
+      ],
+      [
+       "gesummv_factor_out",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "gesummv_factor_out",
+       "m3_n16_k16_b2"
       ],
       [
        "gesummv_literal",
@@ -24254,6 +25347,14 @@
       [
        "gesummv_literal",
        "m2_8_8_4_k8"
+      ],
+      [
+       "gesummv_literal",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "gesummv_literal",
+       "m3_n16_k16_b2"
       ],
       [
        "mvt_dma_copy",
@@ -24304,12 +25405,32 @@
        "m1_n8_k16_rq4"
       ],
       [
+       "mvt_padded_w8",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "mvt_padded_w8",
+       "m3_n16_k16_b2"
+      ],
+      [
+       "mvt_column_pipeline",
+       "m3_n16_k16_b2"
+      ],
+      [
+       "bicg_two_pass_pipeline",
+       "m3_n16_k16_b2"
+      ],
+      [
        "gesummv_factor_out_pipeline",
        "matmul_inner_512"
       ],
       [
        "gesummv_factor_out_pipeline",
        "matmul_inner_512_tiled"
+      ],
+      [
+       "gesummv_factor_out_pipeline",
+       "m3_n16_k16_b2"
       ],
       [
        "mlp_shared_w8",
@@ -24352,6 +25473,22 @@
        "m1_n8_k16_rq4"
       ],
       [
+       "img_chain_w32",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "img_chain_w32",
+       "m3_n16_k16_b2"
+      ],
+      [
+       "matmul_inner_512",
+       "m3_n16_k16_b2"
+      ],
+      [
+       "matmul_inner_512_tiled",
+       "m3_n16_k16_b2"
+      ],
+      [
        "matmul_inner_128_tiled",
        "m1_w64_rq4"
       ],
@@ -24362,6 +25499,14 @@
       [
        "matmul_inner_128_tiled",
        "m2_8_8_4_k8"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m3_n16_k16_b2"
       ],
       [
        "img_chain_w16",
@@ -24374,11 +25519,19 @@
       [
        "i2_32_32",
        "m1_n8_k16_rq4"
+      ],
+      [
+       "i2_32_32",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "i2_32_32",
+       "m3_n16_k16_b2"
       ]
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9914965986394558,
+     "tau": 0.9921568627450981,
      "discordant": [
       [
        "bicg_read_once",
@@ -24404,7 +25557,7 @@
    "top_agrees": true,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.9795918367346939,
+     "tau": 0.9756862745098039,
      "discordant": [
       [
        "mvt_column",
@@ -24413,11 +25566,19 @@
       [
        "mvt_read_once",
        "atax_read_once"
+      ],
+      [
+       "img_stage_w16",
+       "m3_n16_k16_b2"
+      ],
+      [
+       "i1_16_32_16_32",
+       "m3_n16_k16_b2"
       ]
      ]
     },
     "estimate-netlist": {
-     "tau": 0.9642857142857143,
+     "tau": 0.9545098039215686,
      "discordant": [
       [
        "mvt_column",
@@ -24436,6 +25597,10 @@
        "matmul_inner_512_tiled"
       ],
       [
+       "mvt_contiguous_w8",
+       "m3_n8_k16_b1"
+      ],
+      [
        "img_stage_w32",
        "img_stage_w16"
       ],
@@ -24448,19 +25613,43 @@
        "m1_n8_k16_rq4"
       ],
       [
+       "img_stage_w32",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "img_stage_w32",
+       "m3_n16_k16_b2"
+      ],
+      [
+       "matmul_inner_512",
+       "m3_n8_k16_b1"
+      ],
+      [
        "i1_16_32_16_32",
        "m1_n8_k16_rq4"
+      ],
+      [
+       "i1_16_32_16_32",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "m3_n8_k16_b1",
+       "m3_n16_k16_b2"
       ]
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9736394557823129,
+     "tau": 0.9607843137254902,
      "discordant": [
       [
        "mvt_contiguous_w8",
        "matmul_inner_512_tiled"
       ],
       [
+       "mvt_contiguous_w8",
+       "m3_n8_k16_b1"
+      ],
+      [
        "img_stage_w32",
        "img_stage_w16"
       ],
@@ -24473,12 +25662,40 @@
        "m1_n8_k16_rq4"
       ],
       [
+       "img_stage_w32",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "img_stage_w32",
+       "m3_n16_k16_b2"
+      ],
+      [
+       "matmul_inner_512",
+       "m3_n8_k16_b1"
+      ],
+      [
        "img_stage_w16",
        "m1_n8_k16_rq4"
       ],
       [
+       "img_stage_w16",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "img_stage_w16",
+       "m3_n16_k16_b2"
+      ],
+      [
        "i1_16_32_16_32",
        "m1_n8_k16_rq4"
+      ],
+      [
+       "i1_16_32_16_32",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "i1_16_32_16_32",
+       "m3_n16_k16_b2"
       ]
      ]
     }
@@ -24499,7 +25716,7 @@
    "top_agrees": true,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.9447278911564626,
+     "tau": 0.9364705882352942,
      "discordant": [
       [
        "bicg_two_pass",
@@ -24562,8 +25779,20 @@
        "m2_8_8_4_k8"
       ],
       [
+       "img_chain_w8",
+       "m3_n16_k16_b2"
+      ],
+      [
        "img_chain_w32",
        "img_chain_w16"
+      ],
+      [
+       "matmul_inner_512",
+       "m3_n16_k16_b2"
+      ],
+      [
+       "matmul_inner_512_tiled",
+       "m3_n16_k16_b2"
       ],
       [
        "matmul_inner_128",
@@ -24586,6 +25815,10 @@
        "m2_8_8_4_k8"
       ],
       [
+       "matmul_inner_128_tiled",
+       "m3_n16_k16_b2"
+      ],
+      [
        "img_stage_w16",
        "m2_8_8_4_k8"
       ],
@@ -24600,11 +25833,19 @@
       [
        "i1_16_32_16_32",
        "m2_8_8_4_k8"
+      ],
+      [
+       "m1_n8_k16_rq4",
+       "m3_n16_k16_b2"
+      ],
+      [
+       "m3_n8_k16_b1",
+       "m3_n16_k16_b2"
       ]
      ]
     },
     "estimate-netlist": {
-     "tau": 0.9379251700680272,
+     "tau": 0.9286274509803921,
      "discordant": [
       [
        "bicg_two_pass",
@@ -24643,6 +25884,10 @@
        "m1_n8_k16_rq4"
       ],
       [
+       "mvt_contiguous_w8",
+       "m3_n8_k16_b1"
+      ],
+      [
        "mvt_padded_w8",
        "img_chain_w16"
       ],
@@ -24675,12 +25920,24 @@
        "i1_16_32_16_32"
       ],
       [
+       "img_chain_w8",
+       "m3_n16_k16_b2"
+      ],
+      [
        "img_chain_w32",
        "img_chain_w16"
       ],
       [
        "matmul_inner_512",
        "matmul_inner_128_tiled"
+      ],
+      [
+       "matmul_inner_512",
+       "m3_n16_k16_b2"
+      ],
+      [
+       "matmul_inner_512_tiled",
+       "m3_n16_k16_b2"
       ],
       [
        "matmul_inner_128",
@@ -24697,6 +25954,10 @@
       [
        "matmul_inner_128_tiled",
        "m2_8_8_4_k8"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m3_n16_k16_b2"
       ],
       [
        "img_stage_w16",
@@ -24717,11 +25978,19 @@
       [
        "i1_16_32_16_32",
        "m2_8_8_4_k8"
+      ],
+      [
+       "m1_n8_k16_rq4",
+       "m3_n16_k16_b2"
+      ],
+      [
+       "m3_n8_k16_b1",
+       "m3_n16_k16_b2"
       ]
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9634353741496599,
+     "tau": 0.9647058823529412,
      "discordant": [
       [
        "gesummv_x_read_once",
@@ -24807,7 +26076,7 @@
    "top_agrees": false,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.9370748299319728,
+     "tau": 0.923921568627451,
      "discordant": [
       [
        "bicg_read_once",
@@ -24828,6 +26097,10 @@
       [
        "gesummv_literal",
        "i2_32_32"
+      ],
+      [
+       "gesummv_literal",
+       "m3_n16_k16_b2"
       ],
       [
        "atax_dma_copy",
@@ -24858,6 +26131,14 @@
        "m1_n8_k16_rq4"
       ],
       [
+       "mvt_contiguous_w8",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "mvt_contiguous_w8",
+       "m3_n16_k16_b2"
+      ],
+      [
        "mvt_padded_w8",
        "img_chain_w32"
       ],
@@ -24886,8 +26167,20 @@
        "m2_8_8_4_k8"
       ],
       [
+       "img_chain_w8",
+       "m3_n16_k16_b2"
+      ],
+      [
        "matmul_inner_512",
        "img_chain_w16"
+      ],
+      [
+       "matmul_inner_512",
+       "m3_n16_k16_b2"
+      ],
+      [
+       "matmul_inner_512_tiled",
+       "m3_n16_k16_b2"
       ],
       [
        "matmul_inner_128_tiled",
@@ -24896,6 +26189,14 @@
       [
        "matmul_inner_128_tiled",
        "m2_8_8_4_k8"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m3_n16_k16_b2"
       ],
       [
        "matmul_outer",
@@ -24910,13 +26211,25 @@
        "m1_n8_k16_rq4"
       ],
       [
+       "img_chain_w16",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "img_chain_w16",
+       "m3_n16_k16_b2"
+      ],
+      [
        "i1_16_32_16_32",
        "m2_8_8_4_k8"
+      ],
+      [
+       "m3_n8_k16_b1",
+       "m3_n16_k16_b2"
       ]
      ]
     },
     "estimate-netlist": {
-     "tau": 0.9345238095238095,
+     "tau": 0.9223529411764706,
      "discordant": [
       [
        "bicg_read_once",
@@ -24943,6 +26256,10 @@
        "i2_32_32"
       ],
       [
+       "gesummv_literal",
+       "m3_n16_k16_b2"
+      ],
+      [
        "mvt_contiguous_w8",
        "img_chain_w8"
       ],
@@ -24965,6 +26282,14 @@
       [
        "mvt_contiguous_w8",
        "m1_n8_k16_rq4"
+      ],
+      [
+       "mvt_contiguous_w8",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "mvt_contiguous_w8",
+       "m3_n16_k16_b2"
       ],
       [
        "mvt_padded_w8",
@@ -25003,12 +26328,24 @@
        "m2_8_8_4_k8"
       ],
       [
+       "img_chain_w8",
+       "m3_n16_k16_b2"
+      ],
+      [
        "img_chain_w32",
        "matmul_inner_512_tiled"
       ],
       [
+       "matmul_inner_512",
+       "m3_n16_k16_b2"
+      ],
+      [
        "matmul_inner_512_tiled",
        "i2_32_32"
+      ],
+      [
+       "matmul_inner_512_tiled",
+       "m3_n16_k16_b2"
       ],
       [
        "matmul_inner_128",
@@ -25023,6 +26360,14 @@
        "m2_8_8_4_k8"
       ],
       [
+       "matmul_inner_128_tiled",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m3_n16_k16_b2"
+      ],
+      [
        "matmul_outer",
        "mlp_shared_w16"
       ],
@@ -25033,11 +26378,23 @@
       [
        "img_chain_w16",
        "m1_n8_k16_rq4"
+      ],
+      [
+       "img_chain_w16",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "img_chain_w16",
+       "m3_n16_k16_b2"
+      ],
+      [
+       "m3_n8_k16_b1",
+       "m3_n16_k16_b2"
       ]
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9812925170068028,
+     "tau": 0.9819607843137255,
      "discordant": [
       [
        "atax_dma_copy",
@@ -25071,7 +26428,7 @@
    "top_agrees": true,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.9532312925170068,
+     "tau": 0.9498039215686275,
      "discordant": [
       [
        "bicg_read_once",
@@ -25138,6 +26495,14 @@
        "m1_n8_k16_rq4"
       ],
       [
+       "img_chain_w8",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "img_chain_w8",
+       "m3_n16_k16_b2"
+      ],
+      [
        "matmul_inner_128",
        "img_stage_w16"
       ],
@@ -25152,11 +26517,15 @@
       [
        "i1_16_32_16_32",
        "m2_8_8_4_k8"
+      ],
+      [
+       "m3_n8_k16_b1",
+       "m3_n16_k16_b2"
       ]
      ]
     },
     "estimate-netlist": {
-     "tau": 0.9481292517006803,
+     "tau": 0.9403921568627451,
      "discordant": [
       [
        "bicg_read_once",
@@ -25187,6 +26556,10 @@
        "img_chain_w16"
       ],
       [
+       "mvt_contiguous_w8",
+       "m3_n8_k16_b1"
+      ],
+      [
        "mvt_padded_w8",
        "matmul_inner_512_tiled"
       ],
@@ -25201,6 +26574,14 @@
       [
        "img_chain_w8",
        "m1_n8_k16_rq4"
+      ],
+      [
+       "img_chain_w8",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "img_chain_w8",
+       "m3_n16_k16_b2"
       ],
       [
        "img_chain_w32",
@@ -25231,6 +26612,14 @@
        "m2_8_8_4_k8"
       ],
       [
+       "matmul_inner_128_tiled",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m3_n16_k16_b2"
+      ],
+      [
        "matmul_outer",
        "mlp_shared_w16"
       ],
@@ -25241,11 +26630,15 @@
       [
        "i1_16_32_16_32",
        "m2_8_8_4_k8"
+      ],
+      [
+       "m3_n8_k16_b1",
+       "m3_n16_k16_b2"
       ]
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9591836734693877,
+     "tau": 0.9576470588235294,
      "discordant": [
       [
        "gesummv_x_read_once",
@@ -25308,6 +26701,14 @@
        "m1_n8_k16_rq4"
       ],
       [
+       "matmul_inner_128_tiled",
+       "m3_n8_k16_b1"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m3_n16_k16_b2"
+      ],
+      [
        "matmul_outer",
        "mlp_shared_w16"
       ]
@@ -25327,7 +26728,7 @@
    "top_agrees": true,
    "tau": {
     "estimate-netlist": {
-     "tau": 0.9141156462585034,
+     "tau": 0.9176470588235294,
      "discordant": [
       [
        "mlp_shared_w32",
@@ -25344,6 +26745,10 @@
       [
        "img_stage_w8",
        "mlp_shared_w16"
+      ],
+      [
+       "img_stage_w16",
+       "m3_n8_k16_b1"
       ]
      ]
     }
@@ -26197,6 +27602,76 @@
    "level": 77,
    "netlist": 100,
    "pct": -23.0
+  },
+  {
+   "id": "m3_n8_k16_b1",
+   "where": "span, estimate",
+   "level": 805,
+   "netlist": 3310,
+   "pct": -75.7
+  },
+  {
+   "id": "m3_n8_k16_b1",
+   "where": "window 3 dma_in (dma load_b1)",
+   "level": 48,
+   "netlist": 68,
+   "pct": -29.4
+  },
+  {
+   "id": "m3_n8_k16_b1",
+   "where": "window 4 streamer_config (streamer config layer1)",
+   "level": 82,
+   "netlist": 61,
+   "pct": 34.4
+  },
+  {
+   "id": "m3_n8_k16_b1",
+   "where": "window 17 dma_out (dma store_out)",
+   "level": 60,
+   "netlist": 88,
+   "pct": -31.8
+  },
+  {
+   "id": "m3_n16_k16_b2",
+   "where": "span, estimate",
+   "level": 413,
+   "netlist": 2919,
+   "pct": -85.9
+  },
+  {
+   "id": "m3_n16_k16_b2",
+   "where": "window 3 dma_in (dma load_b1)",
+   "level": 48,
+   "netlist": 68,
+   "pct": -29.4
+  },
+  {
+   "id": "m3_n16_k16_b2",
+   "where": "window 4 streamer_config (streamer config layer1)",
+   "level": 82,
+   "netlist": 61,
+   "pct": 34.4
+  },
+  {
+   "id": "m3_n16_k16_b2",
+   "where": "window 13 dma_in (dma load_b3)",
+   "level": 32,
+   "netlist": 53,
+   "pct": -39.6
+  },
+  {
+   "id": "m3_n16_k16_b2",
+   "where": "window 14 streamer_config (streamer config layer1)",
+   "level": 79,
+   "netlist": 58,
+   "pct": 36.2
+  },
+  {
+   "id": "m3_n16_k16_b2",
+   "where": "window 17 dma_out (dma store_out)",
+   "level": 62,
+   "netlist": 83,
+   "pct": -25.3
   }
  ],
  "kernels_run": {
@@ -27088,27 +28563,27 @@
    "cycles": {
     "top": {
      "estimate": [
-      "m1_n8_k16_rq4"
+      "m3_n16_k16_b2"
      ],
      "gvsoc": [
-      "m1_n8_k16_rq4"
+      "m3_n16_k16_b2"
      ],
      "netlist": [
-      "m1_n8_k16_rq4"
+      "m3_n16_k16_b2"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9545454545454546,
+      "tau": 0.967032967032967,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9545454545454546,
+      "tau": 0.967032967032967,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.9848484848484849,
+      "tau": 0.989010989010989,
       "discordant": []
      }
     }
@@ -27116,27 +28591,28 @@
    "dynamic": {
     "top": {
      "estimate": [
-      "m1_n8_k16_rq4"
+      "m3_n16_k16_b2"
      ],
      "gvsoc": [
-      "m1_n8_k16_rq4"
+      "m3_n16_k16_b2"
      ],
      "netlist": [
-      "m1_n8_k16_rq4"
+      "m3_n8_k16_b1",
+      "m3_n16_k16_b2"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9242424242424242,
+      "tau": 0.9340659340659341,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9090909090909091,
+      "tau": 0.9120879120879121,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.9393939393939394,
+      "tau": 0.945054945054945,
       "discordant": []
      }
     }
@@ -27144,27 +28620,28 @@
    "dynamic_leak": {
     "top": {
      "estimate": [
-      "m1_n8_k16_rq4"
+      "m3_n16_k16_b2"
      ],
      "gvsoc": [
-      "m1_n8_k16_rq4"
+      "m3_n16_k16_b2"
      ],
      "netlist": [
-      "m1_n8_k16_rq4"
+      "m3_n8_k16_b1",
+      "m3_n16_k16_b2"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9848484848484849,
+      "tau": 0.989010989010989,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9848484848484849,
+      "tau": 0.978021978021978,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.9696969696969697,
+      "tau": 0.967032967032967,
       "discordant": [
        [
         "mlp_shared_w32",
@@ -27177,27 +28654,27 @@
    "total": {
     "top": {
      "estimate": [
-      "m1_n8_k16_rq4"
+      "m3_n16_k16_b2"
      ],
      "gvsoc": [
-      "m1_n8_k16_rq4"
+      "m3_n16_k16_b2"
      ],
      "netlist": [
-      "m1_n8_k16_rq4"
+      "m3_n16_k16_b2"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9696969696969697,
+      "tau": 0.978021978021978,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9848484848484849,
+      "tau": 0.989010989010989,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.9696969696969697,
+      "tau": 0.978021978021978,
       "discordant": []
      }
     }
@@ -27205,27 +28682,27 @@
    "total_paper": {
     "top": {
      "estimate": [
-      "m1_n8_k16_rq4"
+      "m3_n16_k16_b2"
      ],
      "gvsoc": [
-      "m1_n8_k16_rq4"
+      "m3_n16_k16_b2"
      ],
      "netlist": [
-      "m1_n8_k16_rq4"
+      "m3_n16_k16_b2"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9696969696969697,
+      "tau": 0.978021978021978,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9848484848484849,
+      "tau": 0.989010989010989,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.9848484848484849,
+      "tau": 0.989010989010989,
       "discordant": []
      }
     }
@@ -27242,7 +28719,7 @@
     "top_agrees": true,
     "tau": {
      "estimate-netlist": {
-      "tau": 0.9393939393939394,
+      "tau": 0.945054945054945,
       "discordant": [
        [
         "mlp_per_layer_w8",
