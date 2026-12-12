@@ -8,7 +8,7 @@
   2.5,
   2.0
  ],
- "snax_forge": "/home/claude/snax-forge",
+ "snax_forge": "/users/micas/rantonio/no_backup/kul_main/snax-forge",
  "correction": {
   "point": "matmul_inner_512",
   "k": {
@@ -55,11 +55,11 @@
     "10": {
      "leak_over_dyn": [
       0.5154054428931282,
-      0.7663271296967754
+      0.8814686001685992
      ],
      "leak_over_dyn_k": [
       0.5154054428931282,
-      0.7663271296967754
+      0.8814686001685992
      ],
      "design": {
       "top": [
@@ -93,11 +93,11 @@
     "4": {
      "leak_over_dyn": [
       0.20616217715725127,
-      0.30653085187871015
+      0.3525874400674397
      ],
      "leak_over_dyn_k": [
       0.21224492140510196,
-      0.3155749394109824
+      0.3629904114199334
      ],
      "design": {
       "top": [
@@ -131,11 +131,11 @@
     "2.5": {
      "leak_over_dyn": [
       0.12885136072328204,
-      0.19158178242419385
+      0.2203671500421498
      ],
      "leak_over_dyn_k": [
       0.14775741161836414,
-      0.21969211753241974
+      0.25270109305147864
      ],
      "design": {
       "top": [
@@ -169,11 +169,11 @@
     "2": {
      "leak_over_dyn": [
       0.10308108857862563,
-      0.15326542593935508
+      0.17629372003371985
      ],
      "leak_over_dyn_k": [
       0.11820592929469131,
-      0.1757536940259358
+      0.20216087444118294
      ],
      "design": {
       "top": [
@@ -371,6 +371,169 @@
     }
    }
   },
+  "enc": {
+   "designs": [
+    "t1_4x8x8_w8",
+    "t2_4x8x8_w8"
+   ],
+   "top_dynamic": [
+    "t2_4x8x8_w8"
+   ],
+   "clocks": {
+    "10": {
+     "leak_over_dyn": [
+      0.6016474858497248,
+      0.6917541286743462
+     ],
+     "leak_over_dyn_k": [
+      0.6016474858497248,
+      0.6917541286743462
+     ],
+     "design": {
+      "top": [
+       "t2_4x8x8_w8"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "t2_4x8x8_w8"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "t2_4x8x8_w8"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "t2_4x8x8_w8"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     }
+    },
+    "4": {
+     "leak_over_dyn": [
+      0.24065899433988994,
+      0.27670165146973846
+     ],
+     "leak_over_dyn_k": [
+      0.24775955533366487,
+      0.2848656386862905
+     ],
+     "design": {
+      "top": [
+       "t2_4x8x8_w8"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "t2_4x8x8_w8"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "t2_4x8x8_w8"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "t2_4x8x8_w8"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     }
+    },
+    "2.5": {
+     "leak_over_dyn": [
+      0.1504118714624312,
+      0.17293853216858654
+     ],
+     "leak_over_dyn_k": [
+      0.1724814443495994,
+      0.19831338791358538
+     ],
+     "design": {
+      "top": [
+       "t2_4x8x8_w8"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "t2_4x8x8_w8"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "t2_4x8x8_w8"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "t2_4x8x8_w8"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     }
+    },
+    "2": {
+     "leak_over_dyn": [
+      0.12032949716994497,
+      0.13835082573486923
+     ],
+     "leak_over_dyn_k": [
+      0.1379851554796795,
+      0.1586507103308683
+     ],
+     "design": {
+      "top": [
+       "t2_4x8x8_w8"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "t2_4x8x8_w8"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "t2_4x8x8_w8"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "t2_4x8x8_w8"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     }
+    }
+   }
+  },
   "gesummv": {
    "designs": [
     "gesummv_x_read_once",
@@ -556,11 +719,14 @@
     "img_chain_w8",
     "img_chain_w32",
     "img_stage_w16",
-    "img_chain_w16"
+    "img_chain_w16",
+    "i2_32_32",
+    "i1_16_32_16_32"
    ],
    "top_dynamic": [
     "img_chain_w32",
-    "img_chain_w16"
+    "img_chain_w16",
+    "i2_32_32"
    ],
    "clocks": {
     "10": {
@@ -576,37 +742,47 @@
       "top": [
        "img_chain_w16"
       ],
-      "tau": 0.9523809523809523,
+      "tau": 0.8888888888888888,
       "discordant": []
      },
      "design_k": {
       "top": [
        "img_chain_w16"
       ],
-      "tau": 0.9523809523809523,
+      "tau": 0.8888888888888888,
       "discordant": []
      },
      "total": {
       "top": [
-       "img_chain_w32"
+       "img_chain_w32",
+       "i2_32_32"
       ],
-      "tau": 0.8571428571428571,
+      "tau": 0.7777777777777778,
       "discordant": [
        [
         "img_stage_w32",
         "img_stage_w16"
+       ],
+       [
+        "img_stage_w32",
+        "i1_16_32_16_32"
        ]
       ]
      },
      "total_k": {
       "top": [
-       "img_chain_w32"
+       "img_chain_w32",
+       "i2_32_32"
       ],
-      "tau": 0.8571428571428571,
+      "tau": 0.7777777777777778,
       "discordant": [
        [
         "img_stage_w32",
         "img_stage_w16"
+       ],
+       [
+        "img_stage_w32",
+        "i1_16_32_16_32"
        ]
       ]
      }
@@ -624,37 +800,47 @@
       "top": [
        "img_chain_w16"
       ],
-      "tau": 0.9523809523809523,
+      "tau": 0.8888888888888888,
       "discordant": []
      },
      "design_k": {
       "top": [
        "img_chain_w16"
       ],
-      "tau": 0.9523809523809523,
+      "tau": 0.8888888888888888,
       "discordant": []
      },
      "total": {
       "top": [
-       "img_chain_w32"
+       "img_chain_w32",
+       "i2_32_32"
       ],
-      "tau": 0.8571428571428571,
+      "tau": 0.7777777777777778,
       "discordant": [
        [
         "img_stage_w32",
         "img_stage_w16"
+       ],
+       [
+        "img_stage_w32",
+        "i1_16_32_16_32"
        ]
       ]
      },
      "total_k": {
       "top": [
-       "img_chain_w32"
+       "img_chain_w32",
+       "i2_32_32"
       ],
-      "tau": 0.8571428571428571,
+      "tau": 0.7777777777777778,
       "discordant": [
        [
         "img_stage_w32",
         "img_stage_w16"
+       ],
+       [
+        "img_stage_w32",
+        "i1_16_32_16_32"
        ]
       ]
      }
@@ -672,37 +858,47 @@
       "top": [
        "img_chain_w16"
       ],
-      "tau": 0.9523809523809523,
+      "tau": 0.8888888888888888,
       "discordant": []
      },
      "design_k": {
       "top": [
        "img_chain_w16"
       ],
-      "tau": 0.9523809523809523,
+      "tau": 0.8888888888888888,
       "discordant": []
      },
      "total": {
       "top": [
-       "img_chain_w32"
+       "img_chain_w32",
+       "i2_32_32"
       ],
-      "tau": 0.8571428571428571,
+      "tau": 0.7777777777777778,
       "discordant": [
        [
         "img_stage_w32",
         "img_stage_w16"
+       ],
+       [
+        "img_stage_w32",
+        "i1_16_32_16_32"
        ]
       ]
      },
      "total_k": {
       "top": [
-       "img_chain_w32"
+       "img_chain_w32",
+       "i2_32_32"
       ],
-      "tau": 0.8571428571428571,
+      "tau": 0.7777777777777778,
       "discordant": [
        [
         "img_stage_w32",
         "img_stage_w16"
+       ],
+       [
+        "img_stage_w32",
+        "i1_16_32_16_32"
        ]
       ]
      }
@@ -720,39 +916,214 @@
       "top": [
        "img_chain_w16"
       ],
-      "tau": 0.9523809523809523,
+      "tau": 0.8888888888888888,
       "discordant": []
      },
      "design_k": {
       "top": [
        "img_chain_w16"
       ],
-      "tau": 0.9523809523809523,
+      "tau": 0.8888888888888888,
       "discordant": []
      },
      "total": {
       "top": [
-       "img_chain_w32"
+       "img_chain_w32",
+       "i2_32_32"
       ],
-      "tau": 0.8571428571428571,
+      "tau": 0.7777777777777778,
       "discordant": [
        [
         "img_stage_w32",
         "img_stage_w16"
+       ],
+       [
+        "img_stage_w32",
+        "i1_16_32_16_32"
        ]
       ]
      },
      "total_k": {
       "top": [
-       "img_chain_w32"
+       "img_chain_w32",
+       "i2_32_32"
       ],
-      "tau": 0.8571428571428571,
+      "tau": 0.7777777777777778,
       "discordant": [
        [
         "img_stage_w32",
         "img_stage_w16"
+       ],
+       [
+        "img_stage_w32",
+        "i1_16_32_16_32"
        ]
       ]
+     }
+    }
+   }
+  },
+  "kws": {
+   "designs": [
+    "kws_separate",
+    "kws_shared",
+    "sep_c32_dw8_pw8x8",
+    "shr_c32_dw8_pw8x8"
+   ],
+   "top_dynamic": [
+    "shr_c32_dw8_pw8x8"
+   ],
+   "clocks": {
+    "10": {
+     "leak_over_dyn": [
+      0.6287932579797834,
+      0.8621230960646891
+     ],
+     "leak_over_dyn_k": [
+      0.6287932579797834,
+      0.8621230960646891
+     ],
+     "design": {
+      "top": [
+       "shr_c32_dw8_pw8x8"
+      ],
+      "tau": 0.8333333333333334,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "shr_c32_dw8_pw8x8"
+      ],
+      "tau": 0.8333333333333334,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "shr_c32_dw8_pw8x8"
+      ],
+      "tau": 0.8333333333333334,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "shr_c32_dw8_pw8x8"
+      ],
+      "tau": 0.8333333333333334,
+      "discordant": []
+     }
+    },
+    "4": {
+     "leak_over_dyn": [
+      0.25151730319191334,
+      0.3448492384258756
+     ],
+     "leak_over_dyn_k": [
+      0.25893823485998835,
+      0.3550238967959738
+     ],
+     "design": {
+      "top": [
+       "shr_c32_dw8_pw8x8"
+      ],
+      "tau": 0.8333333333333334,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "shr_c32_dw8_pw8x8"
+      ],
+      "tau": 0.8333333333333334,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "shr_c32_dw8_pw8x8"
+      ],
+      "tau": 0.8333333333333334,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "shr_c32_dw8_pw8x8"
+      ],
+      "tau": 0.8333333333333334,
+      "discordant": []
+     }
+    },
+    "2.5": {
+     "leak_over_dyn": [
+      0.15719831449494584,
+      0.21553077401617227
+     ],
+     "leak_over_dyn_k": [
+      0.1802636458797277,
+      0.24715508717928436
+     ],
+     "design": {
+      "top": [
+       "shr_c32_dw8_pw8x8"
+      ],
+      "tau": 0.8333333333333334,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "shr_c32_dw8_pw8x8"
+      ],
+      "tau": 0.8333333333333334,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "shr_c32_dw8_pw8x8"
+      ],
+      "tau": 0.8333333333333334,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "shr_c32_dw8_pw8x8"
+      ],
+      "tau": 0.8333333333333334,
+      "discordant": []
+     }
+    },
+    "2": {
+     "leak_over_dyn": [
+      0.12575865159595667,
+      0.1724246192129378
+     ],
+     "leak_over_dyn_k": [
+      0.14421091670378217,
+      0.1977240697434275
+     ],
+     "design": {
+      "top": [
+       "shr_c32_dw8_pw8x8"
+      ],
+      "tau": 0.8333333333333334,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "shr_c32_dw8_pw8x8"
+      ],
+      "tau": 0.8333333333333334,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "shr_c32_dw8_pw8x8"
+      ],
+      "tau": 0.8333333333333334,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "shr_c32_dw8_pw8x8"
+      ],
+      "tau": 0.8333333333333334,
+      "discordant": []
      }
     }
    }
@@ -943,76 +1314,94 @@
     "mlp_chain_w8",
     "mlp_chain_w32",
     "mlp_shared_w16",
-    "mlp_per_layer_w16"
+    "mlp_per_layer_w16",
+    "m1_w64_rq4",
+    "m2_64_32_8",
+    "m1_n8_k16_rq4",
+    "m2_8_8_4_k8"
    ],
    "top_dynamic": [
-    "mlp_chain_w32"
+    "m1_n8_k16_rq4"
    ],
    "clocks": {
     "10": {
      "leak_over_dyn": [
-      0.5852500747765965,
+      0.43882181135523013,
       1.0986944812511839
      ],
      "leak_over_dyn_k": [
-      0.5852500747765965,
+      0.43882181135523013,
       1.0986944812511839
      ],
      "design": {
       "top": [
-       "mlp_shared_w32"
+       "m1_n8_k16_rq4"
       ],
-      "tau": 0.8214285714285714,
+      "tau": 0.8333333333333334,
       "discordant": [
        [
         "mlp_shared_w32",
         "mlp_chain_w32"
+       ],
+       [
+        "mlp_shared_w32",
+        "m2_64_32_8"
+       ],
+       [
+        "m1_w64_rq4",
+        "m2_8_8_4_k8"
        ]
       ]
      },
      "design_k": {
       "top": [
-       "mlp_shared_w32"
+       "m1_n8_k16_rq4"
       ],
-      "tau": 0.8214285714285714,
+      "tau": 0.8333333333333334,
       "discordant": [
        [
         "mlp_shared_w32",
         "mlp_chain_w32"
+       ],
+       [
+        "mlp_shared_w32",
+        "m2_64_32_8"
+       ],
+       [
+        "m1_w64_rq4",
+        "m2_8_8_4_k8"
        ]
       ]
      },
      "total": {
       "top": [
-       "mlp_shared_w32",
-       "mlp_chain_w32"
+       "m1_n8_k16_rq4"
       ],
-      "tau": 0.8928571428571429,
+      "tau": 0.9242424242424242,
       "discordant": []
      },
      "total_k": {
       "top": [
-       "mlp_shared_w32",
-       "mlp_chain_w32"
+       "m1_n8_k16_rq4"
       ],
-      "tau": 0.8928571428571429,
+      "tau": 0.9242424242424242,
       "discordant": []
      }
     },
     "4": {
      "leak_over_dyn": [
-      0.23410002991063858,
+      0.17552872454209206,
       0.4394777925004736
      ],
      "leak_over_dyn_k": [
-      0.24100707091105678,
+      0.18070763928903225,
       0.4524444338662725
      ],
      "design": {
       "top": [
-       "mlp_shared_w32"
+       "m1_n8_k16_rq4"
       ],
-      "tau": 0.8571428571428571,
+      "tau": 0.9090909090909091,
       "discordant": [
        [
         "mlp_shared_w32",
@@ -1022,9 +1411,9 @@
      },
      "design_k": {
       "top": [
-       "mlp_shared_w32"
+       "m1_n8_k16_rq4"
       ],
-      "tau": 0.8571428571428571,
+      "tau": 0.9090909090909091,
       "discordant": [
        [
         "mlp_shared_w32",
@@ -1034,102 +1423,92 @@
      },
      "total": {
       "top": [
-       "mlp_shared_w32",
-       "mlp_chain_w32"
+       "m1_n8_k16_rq4"
       ],
-      "tau": 0.8928571428571429,
+      "tau": 0.9393939393939394,
       "discordant": []
      },
      "total_k": {
       "top": [
-       "mlp_shared_w32",
-       "mlp_chain_w32"
+       "m1_n8_k16_rq4"
       ],
-      "tau": 0.8928571428571429,
+      "tau": 0.9393939393939394,
       "discordant": []
      }
     },
     "2.5": {
      "leak_over_dyn": [
-      0.14631251869414913,
+      0.10970545283880753,
       0.27467362031279596
      ],
      "leak_over_dyn_k": [
-      0.16778060338872866,
+      0.12580227062323748,
       0.3149758213607346
      ],
      "design": {
       "top": [
-       "mlp_shared_w32",
-       "mlp_chain_w32"
+       "m1_n8_k16_rq4"
       ],
-      "tau": 0.8928571428571429,
+      "tau": 0.9242424242424242,
       "discordant": []
      },
      "design_k": {
       "top": [
-       "mlp_shared_w32",
-       "mlp_chain_w32"
+       "m1_n8_k16_rq4"
       ],
-      "tau": 0.8928571428571429,
+      "tau": 0.9242424242424242,
       "discordant": []
      },
      "total": {
       "top": [
-       "mlp_shared_w32",
-       "mlp_chain_w32"
+       "m1_n8_k16_rq4"
       ],
-      "tau": 0.8571428571428571,
+      "tau": 0.9242424242424242,
       "discordant": []
      },
      "total_k": {
       "top": [
-       "mlp_shared_w32",
-       "mlp_chain_w32"
+       "m1_n8_k16_rq4"
       ],
-      "tau": 0.8571428571428571,
+      "tau": 0.9242424242424242,
       "discordant": []
      }
     },
     "2": {
      "leak_over_dyn": [
-      0.11705001495531929,
+      0.08776436227104603,
       0.2197388962502368
      ],
      "leak_over_dyn_k": [
-      0.1342244827109829,
+      0.10064181649858998,
       0.2519806570885877
      ],
      "design": {
       "top": [
-       "mlp_shared_w32",
-       "mlp_chain_w32"
+       "m1_n8_k16_rq4"
       ],
-      "tau": 0.8928571428571429,
+      "tau": 0.9242424242424242,
       "discordant": []
      },
      "design_k": {
       "top": [
-       "mlp_shared_w32",
-       "mlp_chain_w32"
+       "m1_n8_k16_rq4"
       ],
-      "tau": 0.8928571428571429,
+      "tau": 0.9242424242424242,
       "discordant": []
      },
      "total": {
       "top": [
-       "mlp_shared_w32",
-       "mlp_chain_w32"
+       "m1_n8_k16_rq4"
       ],
-      "tau": 0.8571428571428571,
+      "tau": 0.9242424242424242,
       "discordant": []
      },
      "total_k": {
       "top": [
-       "mlp_shared_w32",
-       "mlp_chain_w32"
+       "m1_n8_k16_rq4"
       ],
-      "tau": 0.8571428571428571,
+      "tau": 0.9242424242424242,
       "discordant": []
      }
     }
@@ -1304,6 +1683,188 @@
   }
  },
  "model": {
+  "e2e/encoder_int": {
+   "designs": [
+    "enc_shared_w8",
+    "enc_shared_w16",
+    "enc_shared_w32",
+    "enc_linked_w8",
+    "enc_linked_w16",
+    "enc_linked_w32"
+   ],
+   "top_dynamic": [
+    "enc_linked_w8",
+    "enc_linked_w16",
+    "enc_linked_w32"
+   ],
+   "clocks": {
+    "10": {
+     "leak_over_dyn": [
+      0.6242002075761123,
+      0.7989637403759527
+     ],
+     "leak_over_dyn_k": [
+      0.6242002075761123,
+      0.7989637403759527
+     ],
+     "design": {
+      "top": [
+       "enc_linked_w8",
+       "enc_linked_w16"
+      ],
+      "tau": 0.6,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "enc_linked_w8",
+       "enc_linked_w16"
+      ],
+      "tau": 0.6,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "enc_linked_w16"
+      ],
+      "tau": 0.6,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "enc_linked_w16"
+      ],
+      "tau": 0.6,
+      "discordant": []
+     }
+    },
+    "4": {
+     "leak_over_dyn": [
+      0.2496800830304449,
+      0.3195854961503811
+     ],
+     "leak_over_dyn_k": [
+      0.2570468081484955,
+      0.32901475647936224
+     ],
+     "design": {
+      "top": [
+       "enc_linked_w8",
+       "enc_linked_w16"
+      ],
+      "tau": 0.6,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "enc_linked_w8",
+       "enc_linked_w16"
+      ],
+      "tau": 0.6,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "enc_linked_w16"
+      ],
+      "tau": 0.6,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "enc_linked_w16"
+      ],
+      "tau": 0.6,
+      "discordant": []
+     }
+    },
+    "2.5": {
+     "leak_over_dyn": [
+      0.15605005189402807,
+      0.1997409350939882
+     ],
+     "leak_over_dyn_k": [
+      0.1789469014633909,
+      0.22904844309018346
+     ],
+     "design": {
+      "top": [
+       "enc_linked_w8",
+       "enc_linked_w16"
+      ],
+      "tau": 0.6,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "enc_linked_w8",
+       "enc_linked_w16"
+      ],
+      "tau": 0.6,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "enc_linked_w8",
+       "enc_linked_w16"
+      ],
+      "tau": 0.6,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "enc_linked_w16"
+      ],
+      "tau": 0.6,
+      "discordant": []
+     }
+    },
+    "2": {
+     "leak_over_dyn": [
+      0.12484004151522245,
+      0.15979274807519056
+     ],
+     "leak_over_dyn_k": [
+      0.14315752117071273,
+      0.1832387544721468
+     ],
+     "design": {
+      "top": [
+       "enc_linked_w8",
+       "enc_linked_w16"
+      ],
+      "tau": 0.6,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "enc_linked_w8",
+       "enc_linked_w16"
+      ],
+      "tau": 0.6,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "enc_linked_w8",
+       "enc_linked_w16",
+       "enc_linked_w32"
+      ],
+      "tau": 0.6,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "enc_linked_w8",
+       "enc_linked_w16",
+       "enc_linked_w32"
+      ],
+      "tau": 0.6,
+      "discordant": []
+     }
+    }
+   }
+  },
   "e2e/gray_blur_threshold": {
    "designs": [
     "img_stage_w1",
@@ -1325,12 +1886,12 @@
    "clocks": {
     "10": {
      "leak_over_dyn": [
-      0.5017195796813222,
-      2.62041189671981
+      0.5303103805189684,
+      2.6344479021782337
      ],
      "leak_over_dyn_k": [
-      0.5017195796813222,
-      2.62041189671981
+      0.5303103805189684,
+      2.6344479021782337
      ],
      "design": {
       "top": [
@@ -1399,28 +1960,36 @@
     },
     "4": {
      "leak_over_dyn": [
-      0.2006878318725289,
-      1.048164758687924
+      0.21212415220758735,
+      1.0537791608712934
      ],
      "leak_over_dyn_k": [
-      0.20660905744246033,
-      1.0790904999884035
+      0.21838280248215602,
+      1.084870553180396
      ],
      "design": {
       "top": [
-       "img_chain_w16",
-       "img_chain_w32"
+       "img_chain_w16"
       ],
-      "tau": 0.9696969696969697,
-      "discordant": []
+      "tau": 0.9545454545454546,
+      "discordant": [
+       [
+        "img_chain_w16",
+        "img_chain_w32"
+       ]
+      ]
      },
      "design_k": {
       "top": [
-       "img_chain_w16",
-       "img_chain_w32"
+       "img_chain_w16"
       ],
-      "tau": 0.9696969696969697,
-      "discordant": []
+      "tau": 0.9545454545454546,
+      "discordant": [
+       [
+        "img_chain_w16",
+        "img_chain_w32"
+       ]
+      ]
      },
      "total": {
       "top": [
@@ -1457,12 +2026,12 @@
     },
     "2.5": {
      "leak_over_dyn": [
-      0.12542989492033055,
-      0.6551029741799524
+      0.1325775951297421,
+      0.6586119755445584
      ],
      "leak_over_dyn_k": [
-      0.14383392235020998,
-      0.7512246612296098
+      0.15203038745572636,
+      0.7552485299422808
      ],
      "design": {
       "top": [
@@ -1515,19 +2084,19 @@
     },
     "2": {
      "leak_over_dyn": [
-      0.10034391593626445,
-      0.524082379343962
+      0.10606207610379367,
+      0.5268895804356467
      ],
      "leak_over_dyn_k": [
-      0.11506713788016798,
-      0.6009797289836879
+      0.12162430996458111,
+      0.6041988239538246
      ],
      "design": {
       "top": [
        "img_chain_w16",
        "img_chain_w32"
       ],
-      "tau": 0.9848484848484849,
+      "tau": 0.9696969696969697,
       "discordant": []
      },
      "design_k": {
@@ -1535,7 +2104,7 @@
        "img_chain_w16",
        "img_chain_w32"
       ],
-      "tau": 0.9848484848484849,
+      "tau": 0.9696969696969697,
       "discordant": []
      },
      "total": {
@@ -1601,91 +2170,106 @@
    "clocks": {
     "10": {
      "leak_over_dyn": [
-      0.5557590115861405,
-      2.4543962710399194
+      0.6378612405608772,
+      2.476007062408389
      ],
      "leak_over_dyn_k": [
-      0.5557590115861405,
-      2.4543962710399194
+      0.6378612405608772,
+      2.476007062408389
      ],
      "design": {
       "top": [
+       "mlp_shared_w32",
        "mlp_chain_w32"
       ],
-      "tau": 0.9485294117647058,
-      "discordant": []
+      "tau": 0.9338235294117647,
+      "discordant": [
+       [
+        "mlp_shared_w16",
+        "mlp_per_layer_w32"
+       ]
+      ]
      },
      "design_k": {
       "top": [
+       "mlp_shared_w32",
        "mlp_chain_w32"
       ],
-      "tau": 0.9485294117647058,
-      "discordant": []
+      "tau": 0.9338235294117647,
+      "discordant": [
+       [
+        "mlp_shared_w16",
+        "mlp_per_layer_w32"
+       ]
+      ]
      },
      "total": {
       "top": [
        "mlp_chain_w32"
       ],
-      "tau": 0.9411764705882353,
+      "tau": 0.9485294117647058,
       "discordant": []
      },
      "total_k": {
       "top": [
        "mlp_chain_w32"
       ],
-      "tau": 0.9411764705882353,
+      "tau": 0.9485294117647058,
       "discordant": []
      }
     },
     "4": {
      "leak_over_dyn": [
-      0.2223036046344562,
-      0.9817585084159677
+      0.25514449622435087,
+      0.9904028249633557
      ],
      "leak_over_dyn_k": [
-      0.22886259615759724,
-      1.0107249561038512
+      0.2626724469773915,
+      1.0196243202428017
      ],
      "design": {
       "top": [
+       "mlp_shared_w32",
        "mlp_chain_w32"
       ],
-      "tau": 0.9485294117647058,
+      "tau": 0.9411764705882353,
       "discordant": []
      },
      "design_k": {
       "top": [
+       "mlp_shared_w32",
        "mlp_chain_w32"
       ],
-      "tau": 0.9485294117647058,
+      "tau": 0.9411764705882353,
       "discordant": []
      },
      "total": {
       "top": [
        "mlp_chain_w32"
       ],
-      "tau": 0.9411764705882353,
+      "tau": 0.9485294117647058,
       "discordant": []
      },
      "total_k": {
       "top": [
        "mlp_chain_w32"
       ],
-      "tau": 0.9411764705882353,
+      "tau": 0.9485294117647058,
       "discordant": []
      }
     },
     "2.5": {
      "leak_over_dyn": [
-      0.13893975289653512,
-      0.6135990677599799
+      0.1594653101402193,
+      0.6190017656020973
      ],
      "leak_over_dyn_k": [
-      0.1593260493614462,
-      0.7036309862366389
+      0.18286327235488056,
+      0.7098264089657925
      ],
      "design": {
       "top": [
+       "mlp_shared_w32",
        "mlp_chain_w32"
       ],
       "tau": 0.9485294117647058,
@@ -1693,6 +2277,7 @@
      },
      "design_k": {
       "top": [
+       "mlp_shared_w32",
        "mlp_chain_w32"
       ],
       "tau": 0.9485294117647058,
@@ -1702,28 +2287,29 @@
       "top": [
        "mlp_chain_w32"
       ],
-      "tau": 0.9411764705882353,
+      "tau": 0.9485294117647058,
       "discordant": []
      },
      "total_k": {
       "top": [
        "mlp_chain_w32"
       ],
-      "tau": 0.9411764705882353,
+      "tau": 0.9485294117647058,
       "discordant": []
      }
     },
     "2": {
      "leak_over_dyn": [
-      0.1111518023172281,
-      0.49087925420798384
+      0.12757224811217543,
+      0.49520141248167787
      ],
      "leak_over_dyn_k": [
-      0.12746083948915696,
-      0.5629047889893111
+      0.1462906178839044,
+      0.567861127172634
      ],
      "design": {
       "top": [
+       "mlp_shared_w32",
        "mlp_chain_w32"
       ],
       "tau": 0.9485294117647058,
@@ -1731,6 +2317,7 @@
      },
      "design_k": {
       "top": [
+       "mlp_shared_w32",
        "mlp_chain_w32"
       ],
       "tau": 0.9485294117647058,
@@ -1740,14 +2327,14 @@
       "top": [
        "mlp_chain_w32"
       ],
-      "tau": 0.9411764705882353,
+      "tau": 0.9485294117647058,
       "discordant": []
      },
      "total_k": {
       "top": [
        "mlp_chain_w32"
       ],
-      "tau": 0.9411764705882353,
+      "tau": 0.9485294117647058,
       "discordant": []
      }
     }
@@ -1768,12 +2355,12 @@
    "clocks": {
     "10": {
      "leak_over_dyn": [
-      0.4748145520747185,
-      0.9411448042010254
+      0.4745848936487618,
+      1.0124309552227184
      ],
      "leak_over_dyn_k": [
-      0.4748145520747185,
-      0.9411448042010254
+      0.4745848936487618,
+      1.0124309552227184
      ],
      "design": {
       "top": [
@@ -1806,12 +2393,12 @@
     },
     "4": {
      "leak_over_dyn": [
-      0.18992582082988738,
-      0.3764579216804102
+      0.1898339574595047,
+      0.40497238208908737
      ],
      "leak_over_dyn_k": [
-      0.19552951695931917,
-      0.3875651833965722
+      0.19543494319173615,
+      0.4169209531686984
      ],
      "design": {
       "top": [
@@ -1844,12 +2431,12 @@
     },
     "2.5": {
      "leak_over_dyn": [
-      0.11870363801867963,
-      0.23528620105025636
+      0.11864622341219044,
+      0.2531077388056796
      ],
      "leak_over_dyn_k": [
-      0.13612073791747065,
-      0.26980918060589953
+      0.13605489900357554,
+      0.29024562982163904
      ],
      "design": {
       "top": [
@@ -1882,12 +2469,12 @@
     },
     "2": {
      "leak_over_dyn": [
-      0.09496291041494369,
-      0.1882289608402051
+      0.09491697872975235,
+      0.20248619104454368
      ],
      "leak_over_dyn_k": [
-      0.1088965903339765,
-      0.21584734448471962
+      0.10884391920286042,
+      0.23219650385731125
      ],
      "design": {
       "top": [
@@ -1933,12 +2520,12 @@
    "clocks": {
     "10": {
      "leak_over_dyn": [
-      0.47666664352843535,
-      1.1443845749902966
+      0.47651315999105026,
+      1.1265662789540802
      ],
      "leak_over_dyn_k": [
-      0.47666664352843535,
-      1.1443845749902966
+      0.47651315999105026,
+      1.1265662789540802
      ],
      "design": {
       "top": [
@@ -1956,29 +2543,27 @@
      },
      "total": {
       "top": [
-       "bicg_two_pass_pipeline",
-       "bicg_read_once"
+       "bicg_two_pass_pipeline"
       ],
-      "tau": 0.8333333333333334,
+      "tau": 1.0,
       "discordant": []
      },
      "total_k": {
       "top": [
-       "bicg_two_pass_pipeline",
-       "bicg_read_once"
+       "bicg_two_pass_pipeline"
       ],
-      "tau": 0.8333333333333334,
+      "tau": 1.0,
       "discordant": []
      }
     },
     "4": {
      "leak_over_dyn": [
-      0.19066665741137412,
-      0.45775382999611863
+      0.1906052639964201,
+      0.45062651158163214
      ],
      "leak_over_dyn_k": [
-      0.19629221166976424,
-      0.4712596995728485
+      0.19622900686318245,
+      0.4639220920758246
      ],
      "design": {
       "top": [
@@ -1996,29 +2581,27 @@
      },
      "total": {
       "top": [
-       "bicg_two_pass_pipeline",
-       "bicg_read_once"
+       "bicg_two_pass_pipeline"
       ],
-      "tau": 0.8333333333333334,
+      "tau": 1.0,
       "discordant": []
      },
      "total_k": {
       "top": [
-       "bicg_two_pass_pipeline",
-       "bicg_read_once"
+       "bicg_two_pass_pipeline"
       ],
-      "tau": 0.8333333333333334,
+      "tau": 1.0,
       "discordant": []
      }
     },
     "2.5": {
      "leak_over_dyn": [
-      0.11916666088210884,
-      0.28609614374757414
+      0.11912828999776257,
+      0.28164156973852006
      ],
      "leak_over_dyn_k": [
-      0.136651699014322,
-      0.3280743442432172
+      0.13660769806221185,
+      0.3229661612815037
      ],
      "design": {
       "top": [
@@ -2036,29 +2619,27 @@
      },
      "total": {
       "top": [
-       "bicg_two_pass_pipeline",
-       "bicg_read_once"
+       "bicg_two_pass_pipeline"
       ],
-      "tau": 0.8333333333333334,
+      "tau": 1.0,
       "discordant": []
      },
      "total_k": {
       "top": [
-       "bicg_two_pass_pipeline",
-       "bicg_read_once"
+       "bicg_two_pass_pipeline"
       ],
-      "tau": 0.8333333333333334,
+      "tau": 1.0,
       "discordant": []
      }
     },
     "2": {
      "leak_over_dyn": [
-      0.09533332870568706,
-      0.22887691499805932
+      0.09530263199821006,
+      0.22531325579081607
      ],
      "leak_over_dyn_k": [
-      0.1093213592114576,
-      0.26245947539457376
+      0.10928615844976948,
+      0.258372929025203
      ],
      "design": {
       "top": [
@@ -2076,18 +2657,16 @@
      },
      "total": {
       "top": [
-       "bicg_two_pass_pipeline",
-       "bicg_read_once"
+       "bicg_two_pass_pipeline"
       ],
-      "tau": 0.8333333333333334,
+      "tau": 1.0,
       "discordant": []
      },
      "total_k": {
       "top": [
-       "bicg_two_pass_pipeline",
-       "bicg_read_once"
+       "bicg_two_pass_pipeline"
       ],
-      "tau": 0.8333333333333334,
+      "tau": 1.0,
       "discordant": []
      }
     }
@@ -2109,50 +2688,70 @@
    "clocks": {
     "10": {
      "leak_over_dyn": [
-      0.6640475734981726,
-      1.2317504850804972
+      0.7832414579986102,
+      1.4283248798249994
      ],
      "leak_over_dyn_k": [
-      0.6640475734981726,
-      1.2317504850804972
+      0.7832414579986102,
+      1.4283248798249994
      ],
      "design": {
       "top": [
-       "gesummv_x_read_once"
+       "gesummv_factor_out_pipeline"
       ],
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.9047619047619048,
+      "discordant": [
+       [
+        "gesummv_factor_out_pipeline",
+        "gesummv_x_read_once"
+       ]
+      ]
      },
      "design_k": {
       "top": [
-       "gesummv_x_read_once"
+       "gesummv_factor_out_pipeline"
       ],
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.9047619047619048,
+      "discordant": [
+       [
+        "gesummv_factor_out_pipeline",
+        "gesummv_x_read_once"
+       ]
+      ]
      },
      "total": {
       "top": [
-       "gesummv_x_read_once"
+       "gesummv_factor_out_pipeline"
       ],
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.9047619047619048,
+      "discordant": [
+       [
+        "gesummv_factor_out_pipeline",
+        "gesummv_x_read_once"
+       ]
+      ]
      },
      "total_k": {
       "top": [
-       "gesummv_x_read_once"
+       "gesummv_factor_out_pipeline"
       ],
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.9047619047619048,
+      "discordant": [
+       [
+        "gesummv_factor_out_pipeline",
+        "gesummv_x_read_once"
+       ]
+      ]
      }
     },
     "4": {
      "leak_over_dyn": [
-      0.26561902939926907,
-      0.4927001940321989
+      0.3132965831994441,
+      0.5713299519299998
      ],
      "leak_over_dyn_k": [
-      0.2734560276570325,
-      0.5072371440804044
+      0.3225402913112095,
+      0.5881868459861596
      ],
      "design": {
       "top": [
@@ -2170,27 +2769,37 @@
      },
      "total": {
       "top": [
-       "gesummv_x_read_once"
+       "gesummv_factor_out_pipeline"
       ],
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.9047619047619048,
+      "discordant": [
+       [
+        "gesummv_factor_out_pipeline",
+        "gesummv_x_read_once"
+       ]
+      ]
      },
      "total_k": {
       "top": [
-       "gesummv_x_read_once"
+       "gesummv_factor_out_pipeline"
       ],
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.9047619047619048,
+      "discordant": [
+       [
+        "gesummv_factor_out_pipeline",
+        "gesummv_x_read_once"
+       ]
+      ]
      }
     },
     "2.5": {
      "leak_over_dyn": [
-      0.16601189337454314,
-      0.3079376212701243
+      0.19581036449965256,
+      0.35708121995624986
      ],
      "leak_over_dyn_k": [
-      0.19037042003433136,
-      0.3531205693396167
+      0.22454114930653818,
+      0.40947489030847173
      ],
      "design": {
       "top": [
@@ -2208,27 +2817,37 @@
      },
      "total": {
       "top": [
-       "gesummv_x_read_once"
+       "gesummv_factor_out_pipeline"
       ],
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.9047619047619048,
+      "discordant": [
+       [
+        "gesummv_factor_out_pipeline",
+        "gesummv_x_read_once"
+       ]
+      ]
      },
      "total_k": {
       "top": [
-       "gesummv_x_read_once"
+       "gesummv_factor_out_pipeline"
       ],
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.9047619047619048,
+      "discordant": [
+       [
+        "gesummv_factor_out_pipeline",
+        "gesummv_x_read_once"
+       ]
+      ]
      }
     },
     "2": {
      "leak_over_dyn": [
-      0.13280951469963453,
-      0.24635009701609945
+      0.15664829159972204,
+      0.2856649759649999
      ],
      "leak_over_dyn_k": [
-      0.15229633602746512,
-      0.2824964554716934
+      0.17963291944523052,
+      0.3275799122467774
      ],
      "design": {
       "top": [
@@ -2246,17 +2865,27 @@
      },
      "total": {
       "top": [
-       "gesummv_x_read_once"
+       "gesummv_factor_out_pipeline"
       ],
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.9047619047619048,
+      "discordant": [
+       [
+        "gesummv_factor_out_pipeline",
+        "gesummv_x_read_once"
+       ]
+      ]
      },
      "total_k": {
       "top": [
-       "gesummv_x_read_once"
+       "gesummv_factor_out_pipeline"
       ],
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.9047619047619048,
+      "discordant": [
+       [
+        "gesummv_factor_out_pipeline",
+        "gesummv_x_read_once"
+       ]
+      ]
      }
     }
    }
@@ -2275,12 +2904,12 @@
    "clocks": {
     "10": {
      "leak_over_dyn": [
-      0.40925088707181506,
-      1.4087267641163652
+      0.40954534515412155,
+      1.389125138178332
      ],
      "leak_over_dyn_k": [
-      0.40925088707181506,
-      1.4087267641163652
+      0.40954534515412155,
+      1.389125138178332
      ],
      "design": {
       "top": [
@@ -2298,29 +2927,27 @@
      },
      "total": {
       "top": [
-       "mvt_column_pipeline",
-       "mvt_read_once"
+       "mvt_column_pipeline"
       ],
-      "tau": 0.8,
+      "tau": 0.9,
       "discordant": []
      },
      "total_k": {
       "top": [
-       "mvt_column_pipeline",
-       "mvt_read_once"
+       "mvt_column_pipeline"
       ],
-      "tau": 0.8,
+      "tau": 0.9,
       "discordant": []
      }
     },
     "4": {
      "leak_over_dyn": [
-      0.16370035482872602,
-      0.563490705646546
+      0.16381813806164863,
+      0.5556500552713328
      ],
      "leak_over_dyn_k": [
-      0.1685302775887386,
-      0.5801163054328465
+      0.16865153597550578,
+      0.572044319360529
      ],
      "design": {
       "top": [
@@ -2345,21 +2972,20 @@
      },
      "total_k": {
       "top": [
-       "mvt_column_pipeline",
-       "mvt_read_once"
+       "mvt_column_pipeline"
       ],
-      "tau": 0.8,
+      "tau": 0.9,
       "discordant": []
      }
     },
     "2.5": {
      "leak_over_dyn": [
-      0.10231272176795377,
-      0.3521816910290913
+      0.10238633628853039,
+      0.347281284544583
      ],
      "leak_over_dyn_k": [
-      0.11732482186609264,
-      0.4038564652614831
+      0.11740923766858685,
+      0.39823703389526116
      ],
      "design": {
       "top": [
@@ -2392,12 +3018,12 @@
     },
     "2": {
      "leak_over_dyn": [
-      0.08185017741436301,
-      0.281745352823273
+      0.08190906903082432,
+      0.2778250276356664
      ],
      "leak_over_dyn_k": [
-      0.09385985749287411,
-      0.3230851722091865
+      0.09392739013486949,
+      0.3185896271162089
      ],
      "design": {
       "top": [
@@ -2444,12 +3070,12 @@
    "clocks": {
     "10": {
      "leak_over_dyn": [
-      0.6511338484494428,
-      1.440199284289255
+      0.7632450932050061,
+      1.4617433458977602
      ],
      "leak_over_dyn_k": [
-      0.6511338484494428,
-      1.440199284289255
+      0.7632450932050061,
+      1.4617433458977602
      ],
      "design": {
       "top": [
@@ -2482,12 +3108,12 @@
     },
     "4": {
      "leak_over_dyn": [
-      0.2604535393797771,
-      0.576079713715702
+      0.30529803728200244,
+      0.5846973383591041
      ],
      "leak_over_dyn_k": [
-      0.26813813162817135,
-      0.59307674786244
+      0.314305751042906,
+      0.6019486325619425
      ],
      "design": {
       "top": [
@@ -2520,12 +3146,12 @@
     },
     "2.5": {
      "leak_over_dyn": [
-      0.1627834621123607,
-      0.36004982107231376
+      0.19081127330125153,
+      0.36543583647444006
      ],
      "leak_over_dyn_k": [
-      0.18666828880179953,
-      0.4128790671411789
+      0.21880855345521305,
+      0.419055359655962
      ],
      "design": {
       "top": [
@@ -2558,12 +3184,12 @@
     },
     "2": {
      "leak_over_dyn": [
-      0.13022676968988856,
-      0.288039856857851
+      0.15264901864100122,
+      0.29234866917955205
      ],
      "leak_over_dyn_k": [
-      0.14933463104143965,
-      0.3303032537129431
+      0.17504684276417046,
+      0.33524428772476955
      ],
      "design": {
       "top": [
@@ -2618,12 +3244,12 @@
    "clocks": {
     "10": {
      "leak_over_dyn": [
-      0.33056932828504715,
-      0.8465076672416589
+      0.33353420053295235,
+      0.847446931433044
      ],
      "leak_over_dyn_k": [
-      0.33056932828504715,
-      0.8465076672416589
+      0.33353420053295235,
+      0.847446931433044
      ],
      "design": {
       "top": [
@@ -2635,6 +3261,10 @@
        [
         "matmul_inner_256_tiled",
         "matmul_inner_512"
+       ],
+       [
+        "matmul_inner_256_tiled",
+        "matmul_inner_512_padded"
        ],
        [
         "matmul_inner_256_tiled",
@@ -2652,6 +3282,10 @@
        [
         "matmul_inner_256_tiled",
         "matmul_inner_512"
+       ],
+       [
+        "matmul_inner_256_tiled",
+        "matmul_inner_512_padded"
        ],
        [
         "matmul_inner_256_tiled",
@@ -2694,18 +3328,18 @@
     },
     "4": {
      "leak_over_dyn": [
-      0.13222773131401885,
-      0.3386030668966636
+      0.13341368021318092,
+      0.3389787725732176
      ],
      "leak_over_dyn_k": [
-      0.13612906512387288,
-      0.3485934341205181
+      0.13735000503808964,
+      0.34898022486405406
      ],
      "design": {
       "top": [
        "matmul_inner_512_tiled"
       ],
-      "tau": 0.9090909090909091,
+      "tau": 0.8909090909090909,
       "discordant": [
        [
         "matmul_inner_256_tiled",
@@ -2752,12 +3386,12 @@
     },
     "2.5": {
      "leak_over_dyn": [
-      0.08264233207126179,
-      0.21162691681041473
+      0.08338355013323809,
+      0.211861732858261
      ],
      "leak_over_dyn_k": [
-      0.09476824310128194,
-      0.24267842637560683
+      0.0956182183104503,
+      0.24294769641855754
      ],
      "design": {
       "top": [
@@ -2770,13 +3404,8 @@
       "top": [
        "matmul_inner_512_tiled"
       ],
-      "tau": 0.9090909090909091,
-      "discordant": [
-       [
-        "matmul_inner_256_tiled",
-        "matmul_inner_512"
-       ]
-      ]
+      "tau": 0.9272727272727272,
+      "discordant": []
      },
      "total": {
       "top": [
@@ -2795,12 +3424,12 @@
     },
     "2": {
      "leak_over_dyn": [
-      0.06611386565700943,
-      0.1693015334483318
+      0.06670684010659046,
+      0.1694893862866088
      ],
      "leak_over_dyn_k": [
-      0.07581459448102555,
-      0.19414274110048546
+      0.07649457464836022,
+      0.19435815713484605
      ],
      "design": {
       "top": [
@@ -2828,6 +3457,526 @@
        "matmul_inner_512_tiled"
       ],
       "tau": 0.9272727272727272,
+      "discordant": []
+     }
+    }
+   }
+  },
+  "kws/conv2d_int": {
+   "designs": [
+    "conv_column",
+    "conv_row"
+   ],
+   "top_dynamic": [
+    "conv_row"
+   ],
+   "clocks": {
+    "10": {
+     "leak_over_dyn": [
+      0.448588034408378,
+      0.5542894226553452
+     ],
+     "leak_over_dyn_k": [
+      0.448588034408378,
+      0.5542894226553452
+     ],
+     "design": {
+      "top": [
+       "conv_row"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "conv_row"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "conv_row"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "conv_row"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     }
+    },
+    "4": {
+     "leak_over_dyn": [
+      0.17943521376335117,
+      0.22171576906213808
+     ],
+     "leak_over_dyn_k": [
+      0.18472938813340728,
+      0.22825741669856087
+     ],
+     "design": {
+      "top": [
+       "conv_row"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "conv_row"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "conv_row"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "conv_row"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     }
+    },
+    "2.5": {
+     "leak_over_dyn": [
+      0.1121470086020945,
+      0.1385723556638363
+     ],
+     "leak_over_dyn_k": [
+      0.12860207000354779,
+      0.1589047448146055
+     ],
+     "design": {
+      "top": [
+       "conv_row"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "conv_row"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "conv_row"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "conv_row"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     }
+    },
+    "2": {
+     "leak_over_dyn": [
+      0.08971760688167559,
+      0.11085788453106904
+     ],
+     "leak_over_dyn_k": [
+      0.10288165600283819,
+      0.12712379585168437
+     ],
+     "design": {
+      "top": [
+       "conv_row"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "conv_row"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "conv_row"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "conv_row"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     }
+    }
+   }
+  },
+  "kws/ds_cnn": {
+   "designs": [
+    "kws_separate",
+    "kws_shared",
+    "kws_separate_conv32",
+    "kws_separate_conv16",
+    "kws_shared_conv32",
+    "kws_shared_conv16",
+    "kws_separate_held",
+    "kws_shared_held"
+   ],
+   "top_dynamic": [
+    "kws_shared_held"
+   ],
+   "clocks": {
+    "10": {
+     "leak_over_dyn": [
+      0.5383918994752682,
+      1.1106964432764295
+     ],
+     "leak_over_dyn_k": [
+      0.5383918994752682,
+      1.1106964432764295
+     ],
+     "design": {
+      "top": [
+       "kws_shared_held"
+      ],
+      "tau": 0.8214285714285714,
+      "discordant": [
+       [
+        "kws_shared_conv16",
+        "kws_separate_held"
+       ]
+      ]
+     },
+     "design_k": {
+      "top": [
+       "kws_shared_held"
+      ],
+      "tau": 0.8214285714285714,
+      "discordant": [
+       [
+        "kws_shared_conv16",
+        "kws_separate_held"
+       ]
+      ]
+     },
+     "total": {
+      "top": [
+       "kws_shared_held"
+      ],
+      "tau": 0.8928571428571429,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "kws_shared_held"
+      ],
+      "tau": 0.8928571428571429,
+      "discordant": []
+     }
+    },
+    "4": {
+     "leak_over_dyn": [
+      0.2153567597901073,
+      0.44427857731057174
+     ],
+     "leak_over_dyn_k": [
+      0.22171078704142924,
+      0.4573868641837642
+     ],
+     "design": {
+      "top": [
+       "kws_shared_held"
+      ],
+      "tau": 0.8214285714285714,
+      "discordant": [
+       [
+        "kws_shared_conv16",
+        "kws_separate_held"
+       ]
+      ]
+     },
+     "design_k": {
+      "top": [
+       "kws_shared_held"
+      ],
+      "tau": 0.8214285714285714,
+      "discordant": [
+       [
+        "kws_shared_conv16",
+        "kws_separate_held"
+       ]
+      ]
+     },
+     "total": {
+      "top": [
+       "kws_shared_held"
+      ],
+      "tau": 0.8571428571428571,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "kws_shared_held"
+      ],
+      "tau": 0.8571428571428571,
+      "discordant": []
+     }
+    },
+    "2.5": {
+     "leak_over_dyn": [
+      0.13459797486881706,
+      0.27767411081910737
+     ],
+     "leak_over_dyn_k": [
+      0.15434721266468177,
+      0.31841656663738066
+     ],
+     "design": {
+      "top": [
+       "kws_shared_held"
+      ],
+      "tau": 0.8571428571428571,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "kws_shared_held"
+      ],
+      "tau": 0.8571428571428571,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "kws_shared_held"
+      ],
+      "tau": 0.8571428571428571,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "kws_shared_held"
+      ],
+      "tau": 0.8571428571428571,
+      "discordant": []
+     }
+    },
+    "2": {
+     "leak_over_dyn": [
+      0.10767837989505365,
+      0.22213928865528587
+     ],
+     "leak_over_dyn_k": [
+      0.1234777701317454,
+      0.25473325330990454
+     ],
+     "design": {
+      "top": [
+       "kws_shared_held"
+      ],
+      "tau": 0.8571428571428571,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "kws_shared_held"
+      ],
+      "tau": 0.8571428571428571,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "kws_shared_held"
+      ],
+      "tau": 0.8214285714285714,
+      "discordant": [
+       [
+        "kws_separate",
+        "kws_shared_conv16"
+       ]
+      ]
+     },
+     "total_k": {
+      "top": [
+       "kws_shared_held"
+      ],
+      "tau": 0.8571428571428571,
+      "discordant": []
+     }
+    }
+   }
+  },
+  "kws/pwconv2d_int": {
+   "designs": [
+    "pw_inner_512",
+    "pw_inner_256"
+   ],
+   "top_dynamic": [
+    "pw_inner_512"
+   ],
+   "clocks": {
+    "10": {
+     "leak_over_dyn": [
+      0.28039003306648297,
+      0.3049086964959313
+     ],
+     "leak_over_dyn_k": [
+      0.28039003306648297,
+      0.3049086964959313
+     ],
+     "design": {
+      "top": [
+       "pw_inner_512"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "pw_inner_512"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "pw_inner_512"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "pw_inner_512"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     }
+    },
+    "4": {
+     "leak_over_dyn": [
+      0.11215601322659317,
+      0.12196347859837252
+     ],
+     "leak_over_dyn_k": [
+      0.11546513788623218,
+      0.12556196915625137
+     ],
+     "design": {
+      "top": [
+       "pw_inner_512"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "pw_inner_512"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "pw_inner_512"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "pw_inner_512"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     }
+    },
+    "2.5": {
+     "leak_over_dyn": [
+      0.07009750826662074,
+      0.07622717412398282
+     ],
+     "leak_over_dyn_k": [
+      0.08038274740936663,
+      0.08741180442580239
+     ],
+     "design": {
+      "top": [
+       "pw_inner_512"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "pw_inner_512"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "pw_inner_512"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "pw_inner_512"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     }
+    },
+    "2": {
+     "leak_over_dyn": [
+      0.05607800661329659,
+      0.06098173929918626
+     ],
+     "leak_over_dyn_k": [
+      0.06430619792749329,
+      0.06992944354064193
+     ],
+     "design": {
+      "top": [
+       "pw_inner_512"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "design_k": {
+      "top": [
+       "pw_inner_512"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total": {
+      "top": [
+       "pw_inner_512"
+      ],
+      "tau": 1.0,
+      "discordant": []
+     },
+     "total_k": {
+      "top": [
+       "pw_inner_512"
+      ],
+      "tau": 1.0,
       "discordant": []
      }
     }
@@ -2879,23 +4028,26 @@
    "clocks": {
     "10": {
      "leak_over_dyn": [
-      0.25610851506694043,
-      1.757368716013275
+      0.2794873072000677,
+      1.7468215284013222
      ],
      "leak_over_dyn_k": [
-      0.25610851506694043,
-      1.757368716013275
+      0.2794873072000677,
+      1.7468215284013222
      ],
      "design": {
       "top": [
-       "mvt_padded_w8",
        "mvt_pipeline_padded_w4"
       ],
-      "tau": 0.1984126984126984,
+      "tau": 0.21746031746031746,
       "discordant": [
        [
         "mvt_contiguous_w4",
         "mvt_contiguous_w16"
+       ],
+       [
+        "mvt_contiguous_w4",
+        "mvt_padded_w32"
        ],
        [
         "mvt_contiguous_w4",
@@ -2988,10 +4140,6 @@
        [
         "mvt_contiguous_w32",
         "mvt_padded_banks16"
-       ],
-       [
-        "mvt_contiguous_w32",
-        "mvt_sequential_contiguous_w32"
        ],
        [
         "mvt_contiguous_banks16",
@@ -3211,10 +4359,6 @@
        ],
        [
         "mvt_padded_w16",
-        "mvt_pipeline_contiguous_w8"
-       ],
-       [
-        "mvt_padded_w16",
         "mvt_pipeline_contiguous_w16"
        ],
        [
@@ -3224,10 +4368,6 @@
        [
         "mvt_padded_w16",
         "mvt_pipeline_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_pipeline_padded_w8"
        ],
        [
         "mvt_padded_w16",
@@ -3259,10 +4399,6 @@
        ],
        [
         "mvt_padded_w32",
-        "mvt_sequential_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_w32",
         "mvt_sequential_padded_w16"
        ],
        [
@@ -3272,10 +4408,6 @@
        [
         "mvt_padded_w32",
         "mvt_sequential_padded_banks16"
-       ],
-       [
-        "mvt_padded_w32",
-        "mvt_sequential_padded_banks64"
        ],
        [
         "mvt_padded_w32",
@@ -3347,10 +4479,6 @@
        ],
        [
         "mvt_padded_banks16",
-        "mvt_pipeline_contiguous_w8"
-       ],
-       [
-        "mvt_padded_banks16",
         "mvt_pipeline_contiguous_w16"
        ],
        [
@@ -3488,10 +4616,6 @@
        [
         "mvt_sequential_contiguous_w8",
         "mvt_sequential_padded_w4"
-       ],
-       [
-        "mvt_sequential_contiguous_w8",
-        "mvt_sequential_padded_banks16"
        ],
        [
         "mvt_sequential_contiguous_w8",
@@ -3773,14 +4897,17 @@
      },
      "design_k": {
       "top": [
-       "mvt_padded_w8",
        "mvt_pipeline_padded_w4"
       ],
-      "tau": 0.1984126984126984,
+      "tau": 0.21746031746031746,
       "discordant": [
        [
         "mvt_contiguous_w4",
         "mvt_contiguous_w16"
+       ],
+       [
+        "mvt_contiguous_w4",
+        "mvt_padded_w32"
        ],
        [
         "mvt_contiguous_w4",
@@ -3873,10 +5000,6 @@
        [
         "mvt_contiguous_w32",
         "mvt_padded_banks16"
-       ],
-       [
-        "mvt_contiguous_w32",
-        "mvt_sequential_contiguous_w32"
        ],
        [
         "mvt_contiguous_banks16",
@@ -4096,10 +5219,6 @@
        ],
        [
         "mvt_padded_w16",
-        "mvt_pipeline_contiguous_w8"
-       ],
-       [
-        "mvt_padded_w16",
         "mvt_pipeline_contiguous_w16"
        ],
        [
@@ -4109,10 +5228,6 @@
        [
         "mvt_padded_w16",
         "mvt_pipeline_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_pipeline_padded_w8"
        ],
        [
         "mvt_padded_w16",
@@ -4144,10 +5259,6 @@
        ],
        [
         "mvt_padded_w32",
-        "mvt_sequential_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_w32",
         "mvt_sequential_padded_w16"
        ],
        [
@@ -4157,10 +5268,6 @@
        [
         "mvt_padded_w32",
         "mvt_sequential_padded_banks16"
-       ],
-       [
-        "mvt_padded_w32",
-        "mvt_sequential_padded_banks64"
        ],
        [
         "mvt_padded_w32",
@@ -4232,10 +5339,6 @@
        ],
        [
         "mvt_padded_banks16",
-        "mvt_pipeline_contiguous_w8"
-       ],
-       [
-        "mvt_padded_banks16",
         "mvt_pipeline_contiguous_w16"
        ],
        [
@@ -4373,10 +5476,6 @@
        [
         "mvt_sequential_contiguous_w8",
         "mvt_sequential_padded_w4"
-       ],
-       [
-        "mvt_sequential_contiguous_w8",
-        "mvt_sequential_padded_banks16"
        ],
        [
         "mvt_sequential_contiguous_w8",
@@ -4658,18 +5757,14 @@
      },
      "total": {
       "top": [
-       "mvt_padded_w8",
-       "mvt_padded_w16"
+       "mvt_pipeline_padded_w4",
+       "mvt_pipeline_padded_w8"
       ],
-      "tau": 0.3476190476190476,
+      "tau": 0.37142857142857144,
       "discordant": [
        [
         "mvt_contiguous_w4",
         "mvt_padded_banks16"
-       ],
-       [
-        "mvt_contiguous_w4",
-        "mvt_sequential_contiguous_w32"
        ],
        [
         "mvt_contiguous_w8",
@@ -4709,7 +5804,7 @@
        ],
        [
         "mvt_contiguous_banks16",
-        "mvt_sequential_contiguous_w32"
+        "mvt_sequential_padded_w32"
        ],
        [
         "mvt_contiguous_banks64",
@@ -4829,14 +5924,6 @@
        ],
        [
         "mvt_padded_w8",
-        "mvt_pipeline_padded_w4"
-       ],
-       [
-        "mvt_padded_w8",
-        "mvt_pipeline_padded_w8"
-       ],
-       [
-        "mvt_padded_w8",
         "mvt_pipeline_padded_w16"
        ],
        [
@@ -4885,10 +5972,6 @@
        ],
        [
         "mvt_padded_w16",
-        "mvt_pipeline_contiguous_w8"
-       ],
-       [
-        "mvt_padded_w16",
         "mvt_pipeline_contiguous_w16"
        ],
        [
@@ -4898,14 +5981,6 @@
        [
         "mvt_padded_w16",
         "mvt_pipeline_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_pipeline_padded_w4"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_pipeline_padded_w8"
        ],
        [
         "mvt_padded_w16",
@@ -4937,6 +6012,10 @@
        ],
        [
         "mvt_padded_w32",
+        "mvt_sequential_contiguous_banks16"
+       ],
+       [
+        "mvt_padded_w32",
         "mvt_sequential_contiguous_banks64"
        ],
        [
@@ -4950,6 +6029,10 @@
        [
         "mvt_padded_w32",
         "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_padded_banks16"
        ],
        [
         "mvt_padded_w32",
@@ -4970,6 +6053,10 @@
        [
         "mvt_padded_w32",
         "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_padded_banks64"
        ],
        [
         "mvt_padded_banks16",
@@ -5029,27 +6116,11 @@
        ],
        [
         "mvt_padded_banks16",
-        "mvt_pipeline_contiguous_banks16"
-       ],
-       [
-        "mvt_padded_banks16",
-        "mvt_pipeline_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_banks16",
         "mvt_pipeline_padded_w16"
        ],
        [
         "mvt_padded_banks16",
         "mvt_pipeline_padded_w32"
-       ],
-       [
-        "mvt_padded_banks16",
-        "mvt_pipeline_padded_banks16"
-       ],
-       [
-        "mvt_padded_banks16",
-        "mvt_pipeline_padded_banks64"
        ],
        [
         "mvt_padded_banks64",
@@ -5101,15 +6172,15 @@
        ],
        [
         "mvt_padded_banks64",
-        "mvt_pipeline_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_banks64",
         "mvt_pipeline_padded_w16"
        ],
        [
         "mvt_padded_banks64",
         "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_pipeline_padded_banks16"
        ],
        [
         "mvt_sequential_contiguous_w4",
@@ -5118,6 +6189,10 @@
        [
         "mvt_sequential_contiguous_w4",
         "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_sequential_contiguous_w4",
+        "mvt_sequential_padded_w16"
        ],
        [
         "mvt_sequential_contiguous_w4",
@@ -5146,10 +6221,6 @@
        [
         "mvt_sequential_contiguous_w16",
         "mvt_sequential_contiguous_banks16"
-       ],
-       [
-        "mvt_sequential_contiguous_w16",
-        "mvt_sequential_padded_w4"
        ],
        [
         "mvt_sequential_contiguous_w16",
@@ -5222,6 +6293,10 @@
        [
         "mvt_sequential_contiguous_banks64",
         "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w4",
+        "mvt_sequential_padded_w16"
        ],
        [
         "mvt_sequential_padded_w4",
@@ -5343,18 +6418,14 @@
      },
      "total_k": {
       "top": [
-       "mvt_padded_w8",
-       "mvt_padded_w16"
+       "mvt_pipeline_padded_w4",
+       "mvt_pipeline_padded_w8"
       ],
-      "tau": 0.3476190476190476,
+      "tau": 0.37142857142857144,
       "discordant": [
        [
         "mvt_contiguous_w4",
         "mvt_padded_banks16"
-       ],
-       [
-        "mvt_contiguous_w4",
-        "mvt_sequential_contiguous_w32"
        ],
        [
         "mvt_contiguous_w8",
@@ -5394,7 +6465,7 @@
        ],
        [
         "mvt_contiguous_banks16",
-        "mvt_sequential_contiguous_w32"
+        "mvt_sequential_padded_w32"
        ],
        [
         "mvt_contiguous_banks64",
@@ -5514,14 +6585,6 @@
        ],
        [
         "mvt_padded_w8",
-        "mvt_pipeline_padded_w4"
-       ],
-       [
-        "mvt_padded_w8",
-        "mvt_pipeline_padded_w8"
-       ],
-       [
-        "mvt_padded_w8",
         "mvt_pipeline_padded_w16"
        ],
        [
@@ -5570,10 +6633,6 @@
        ],
        [
         "mvt_padded_w16",
-        "mvt_pipeline_contiguous_w8"
-       ],
-       [
-        "mvt_padded_w16",
         "mvt_pipeline_contiguous_w16"
        ],
        [
@@ -5583,14 +6642,6 @@
        [
         "mvt_padded_w16",
         "mvt_pipeline_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_pipeline_padded_w4"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_pipeline_padded_w8"
        ],
        [
         "mvt_padded_w16",
@@ -5622,6 +6673,10 @@
        ],
        [
         "mvt_padded_w32",
+        "mvt_sequential_contiguous_banks16"
+       ],
+       [
+        "mvt_padded_w32",
         "mvt_sequential_contiguous_banks64"
        ],
        [
@@ -5635,6 +6690,10 @@
        [
         "mvt_padded_w32",
         "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_padded_banks16"
        ],
        [
         "mvt_padded_w32",
@@ -5655,6 +6714,10 @@
        [
         "mvt_padded_w32",
         "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_padded_banks64"
        ],
        [
         "mvt_padded_banks16",
@@ -5714,27 +6777,11 @@
        ],
        [
         "mvt_padded_banks16",
-        "mvt_pipeline_contiguous_banks16"
-       ],
-       [
-        "mvt_padded_banks16",
-        "mvt_pipeline_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_banks16",
         "mvt_pipeline_padded_w16"
        ],
        [
         "mvt_padded_banks16",
         "mvt_pipeline_padded_w32"
-       ],
-       [
-        "mvt_padded_banks16",
-        "mvt_pipeline_padded_banks16"
-       ],
-       [
-        "mvt_padded_banks16",
-        "mvt_pipeline_padded_banks64"
        ],
        [
         "mvt_padded_banks64",
@@ -5786,15 +6833,15 @@
        ],
        [
         "mvt_padded_banks64",
-        "mvt_pipeline_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_banks64",
         "mvt_pipeline_padded_w16"
        ],
        [
         "mvt_padded_banks64",
         "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_banks64",
+        "mvt_pipeline_padded_banks16"
        ],
        [
         "mvt_sequential_contiguous_w4",
@@ -5803,6 +6850,10 @@
        [
         "mvt_sequential_contiguous_w4",
         "mvt_sequential_contiguous_banks64"
+       ],
+       [
+        "mvt_sequential_contiguous_w4",
+        "mvt_sequential_padded_w16"
        ],
        [
         "mvt_sequential_contiguous_w4",
@@ -5831,10 +6882,6 @@
        [
         "mvt_sequential_contiguous_w16",
         "mvt_sequential_contiguous_banks16"
-       ],
-       [
-        "mvt_sequential_contiguous_w16",
-        "mvt_sequential_padded_w4"
        ],
        [
         "mvt_sequential_contiguous_w16",
@@ -5907,6 +6954,10 @@
        [
         "mvt_sequential_contiguous_banks64",
         "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w4",
+        "mvt_sequential_padded_w16"
        ],
        [
         "mvt_sequential_padded_w4",
@@ -6029,18 +7080,18 @@
     },
     "4": {
      "leak_over_dyn": [
-      0.10244340602677617,
-      0.7029474864053099
+      0.1117949228800271,
+      0.6987286113605289
      ],
      "leak_over_dyn_k": [
-      0.10546596354596798,
-      0.7236877106231187
+      0.11509339369297697,
+      0.7193443591187615
      ],
      "design": {
       "top": [
        "mvt_pipeline_padded_w4"
       ],
-      "tau": 0.39206349206349206,
+      "tau": 0.4142857142857143,
       "discordant": [
        [
         "mvt_contiguous_w4",
@@ -6144,6 +7195,10 @@
        ],
        [
         "mvt_padded_w4",
+        "mvt_padded_w16"
+       ],
+       [
+        "mvt_padded_w4",
         "mvt_sequential_contiguous_w4"
        ],
        [
@@ -6240,10 +7295,6 @@
        ],
        [
         "mvt_padded_w8",
-        "mvt_pipeline_contiguous_w8"
-       ],
-       [
-        "mvt_padded_w8",
         "mvt_pipeline_contiguous_w16"
        ],
        [
@@ -6308,19 +7359,11 @@
        ],
        [
         "mvt_padded_w16",
-        "mvt_pipeline_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_w16",
         "mvt_pipeline_padded_w16"
        ],
        [
         "mvt_padded_w16",
         "mvt_pipeline_padded_w32"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_pipeline_padded_banks64"
        ],
        [
         "mvt_padded_w32",
@@ -6368,10 +7411,6 @@
        ],
        [
         "mvt_padded_banks16",
-        "mvt_sequential_contiguous_banks16"
-       ],
-       [
-        "mvt_padded_banks16",
         "mvt_sequential_contiguous_banks64"
        ],
        [
@@ -6400,14 +7439,6 @@
        ],
        [
         "mvt_padded_banks64",
-        "mvt_sequential_contiguous_w4"
-       ],
-       [
-        "mvt_padded_banks64",
-        "mvt_sequential_contiguous_w8"
-       ],
-       [
-        "mvt_padded_banks64",
         "mvt_sequential_contiguous_w16"
        ],
        [
@@ -6417,10 +7448,6 @@
        [
         "mvt_padded_banks64",
         "mvt_sequential_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_banks64",
-        "mvt_sequential_padded_w8"
        ],
        [
         "mvt_padded_banks64",
@@ -6473,10 +7500,6 @@
        [
         "mvt_sequential_contiguous_w4",
         "mvt_pipeline_padded_w16"
-       ],
-       [
-        "mvt_sequential_contiguous_w8",
-        "mvt_sequential_padded_w4"
        ],
        [
         "mvt_sequential_contiguous_w16",
@@ -6668,7 +7691,7 @@
       "top": [
        "mvt_pipeline_padded_w4"
       ],
-      "tau": 0.3888888888888889,
+      "tau": 0.40634920634920635,
       "discordant": [
        [
         "mvt_contiguous_w4",
@@ -6772,6 +7795,10 @@
        ],
        [
         "mvt_padded_w4",
+        "mvt_padded_w16"
+       ],
+       [
+        "mvt_padded_w4",
         "mvt_sequential_contiguous_w4"
        ],
        [
@@ -6868,10 +7895,6 @@
        ],
        [
         "mvt_padded_w8",
-        "mvt_pipeline_contiguous_w8"
-       ],
-       [
-        "mvt_padded_w8",
         "mvt_pipeline_contiguous_w16"
        ],
        [
@@ -6936,19 +7959,11 @@
        ],
        [
         "mvt_padded_w16",
-        "mvt_pipeline_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_w16",
         "mvt_pipeline_padded_w16"
        ],
        [
         "mvt_padded_w16",
         "mvt_pipeline_padded_w32"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_pipeline_padded_banks64"
        ],
        [
         "mvt_padded_w32",
@@ -7028,14 +8043,6 @@
        ],
        [
         "mvt_padded_banks64",
-        "mvt_sequential_contiguous_w4"
-       ],
-       [
-        "mvt_padded_banks64",
-        "mvt_sequential_contiguous_w8"
-       ],
-       [
-        "mvt_padded_banks64",
         "mvt_sequential_contiguous_w16"
        ],
        [
@@ -7045,10 +8052,6 @@
        [
         "mvt_padded_banks64",
         "mvt_sequential_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_banks64",
-        "mvt_sequential_padded_w8"
        ],
        [
         "mvt_padded_banks64",
@@ -7101,10 +8104,6 @@
        [
         "mvt_sequential_contiguous_w4",
         "mvt_pipeline_padded_w16"
-       ],
-       [
-        "mvt_sequential_contiguous_w8",
-        "mvt_sequential_padded_w4"
        ],
        [
         "mvt_sequential_contiguous_w16",
@@ -7209,6 +8208,10 @@
        [
         "mvt_sequential_padded_w16",
         "mvt_sequential_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w16",
+        "mvt_sequential_padded_banks64"
        ],
        [
         "mvt_sequential_padded_w16",
@@ -7296,7 +8299,7 @@
       "top": [
        "mvt_pipeline_padded_w8"
       ],
-      "tau": 0.5079365079365079,
+      "tau": 0.5365079365079365,
       "discordant": [
        [
         "mvt_contiguous_w4",
@@ -7309,10 +8312,6 @@
        [
         "mvt_contiguous_w16",
         "mvt_padded_banks16"
-       ],
-       [
-        "mvt_contiguous_w16",
-        "mvt_sequential_contiguous_w32"
        ],
        [
         "mvt_contiguous_w32",
@@ -7328,10 +8327,6 @@
        ],
        [
         "mvt_padded_w4",
-        "mvt_sequential_contiguous_w16"
-       ],
-       [
-        "mvt_padded_w4",
         "mvt_sequential_contiguous_w32"
        ],
        [
@@ -7400,19 +8395,7 @@
        ],
        [
         "mvt_padded_w8",
-        "mvt_pipeline_contiguous_w4"
-       ],
-       [
-        "mvt_padded_w8",
-        "mvt_pipeline_contiguous_w16"
-       ],
-       [
-        "mvt_padded_w8",
         "mvt_pipeline_contiguous_w32"
-       ],
-       [
-        "mvt_padded_w8",
-        "mvt_pipeline_padded_w16"
        ],
        [
         "mvt_padded_w8",
@@ -7452,31 +8435,15 @@
        ],
        [
         "mvt_padded_w16",
-        "mvt_pipeline_contiguous_w4"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_pipeline_contiguous_w16"
-       ],
-       [
-        "mvt_padded_w16",
         "mvt_pipeline_contiguous_w32"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_pipeline_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_pipeline_padded_w16"
        ],
        [
         "mvt_padded_w16",
         "mvt_pipeline_padded_w32"
        ],
        [
-        "mvt_padded_w16",
-        "mvt_pipeline_padded_banks64"
+        "mvt_padded_w32",
+        "mvt_padded_banks16"
        ],
        [
         "mvt_padded_w32",
@@ -7484,61 +8451,49 @@
        ],
        [
         "mvt_padded_w32",
-        "mvt_sequential_contiguous_w16"
-       ],
-       [
-        "mvt_padded_w32",
         "mvt_sequential_contiguous_w32"
        ],
        [
         "mvt_padded_w32",
-        "mvt_sequential_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_w32",
-        "mvt_sequential_padded_w4"
-       ],
-       [
-        "mvt_padded_w32",
-        "mvt_sequential_padded_w32"
-       ],
-       [
-        "mvt_padded_w32",
-        "mvt_sequential_padded_banks64"
-       ],
-       [
-        "mvt_padded_w32",
-        "mvt_pipeline_contiguous_w32"
-       ],
-       [
-        "mvt_padded_w32",
-        "mvt_pipeline_contiguous_banks16"
-       ],
-       [
-        "mvt_padded_w32",
-        "mvt_pipeline_padded_w32"
-       ],
-       [
-        "mvt_padded_w32",
-        "mvt_pipeline_padded_banks16"
-       ],
-       [
-        "mvt_padded_banks16",
-        "mvt_sequential_contiguous_w4"
-       ],
-       [
-        "mvt_padded_banks16",
-        "mvt_sequential_contiguous_w16"
-       ],
-       [
-        "mvt_padded_banks16",
-        "mvt_sequential_contiguous_w32"
-       ],
-       [
-        "mvt_padded_banks16",
         "mvt_sequential_contiguous_banks16"
        ],
        [
+        "mvt_padded_w32",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_padded_banks16"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_sequential_contiguous_w4"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
         "mvt_padded_banks16",
         "mvt_sequential_contiguous_banks64"
        ],
@@ -7549,10 +8504,6 @@
        [
         "mvt_padded_banks16",
         "mvt_sequential_padded_w32"
-       ],
-       [
-        "mvt_padded_banks16",
-        "mvt_sequential_padded_banks16"
        ],
        [
         "mvt_padded_banks16",
@@ -7572,10 +8523,6 @@
        ],
        [
         "mvt_padded_banks64",
-        "mvt_sequential_contiguous_w8"
-       ],
-       [
-        "mvt_padded_banks64",
         "mvt_sequential_contiguous_w16"
        ],
        [
@@ -7589,10 +8536,6 @@
        [
         "mvt_padded_banks64",
         "mvt_sequential_padded_w4"
-       ],
-       [
-        "mvt_padded_banks64",
-        "mvt_sequential_padded_w8"
        ],
        [
         "mvt_padded_banks64",
@@ -7628,10 +8571,6 @@
        ],
        [
         "mvt_sequential_contiguous_w4",
-        "mvt_pipeline_padded_banks16"
-       ],
-       [
-        "mvt_sequential_contiguous_w8",
         "mvt_pipeline_padded_banks16"
        ],
        [
@@ -7704,6 +8643,10 @@
        ],
        [
         "mvt_sequential_padded_w4",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w8",
         "mvt_pipeline_padded_banks16"
        ],
        [
@@ -7776,7 +8719,7 @@
       "top": [
        "mvt_pipeline_padded_w8"
       ],
-      "tau": 0.5031746031746032,
+      "tau": 0.5238095238095238,
       "discordant": [
        [
         "mvt_contiguous_w4",
@@ -7791,8 +8734,8 @@
         "mvt_padded_banks16"
        ],
        [
-        "mvt_contiguous_w16",
-        "mvt_sequential_contiguous_w32"
+        "mvt_contiguous_w32",
+        "mvt_contiguous_banks16"
        ],
        [
         "mvt_contiguous_w32",
@@ -7808,10 +8751,6 @@
        ],
        [
         "mvt_padded_w4",
-        "mvt_sequential_contiguous_w16"
-       ],
-       [
-        "mvt_padded_w4",
         "mvt_sequential_contiguous_w32"
        ],
        [
@@ -7880,23 +8819,7 @@
        ],
        [
         "mvt_padded_w8",
-        "mvt_pipeline_contiguous_w4"
-       ],
-       [
-        "mvt_padded_w8",
-        "mvt_pipeline_contiguous_w16"
-       ],
-       [
-        "mvt_padded_w8",
         "mvt_pipeline_contiguous_w32"
-       ],
-       [
-        "mvt_padded_w8",
-        "mvt_pipeline_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_w8",
-        "mvt_pipeline_padded_w16"
        ],
        [
         "mvt_padded_w8",
@@ -7936,19 +8859,11 @@
        ],
        [
         "mvt_padded_w16",
-        "mvt_pipeline_contiguous_w4"
-       ],
-       [
-        "mvt_padded_w16",
         "mvt_pipeline_contiguous_w16"
        ],
        [
         "mvt_padded_w16",
         "mvt_pipeline_contiguous_w32"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_pipeline_contiguous_banks64"
        ],
        [
         "mvt_padded_w16",
@@ -7959,8 +8874,8 @@
         "mvt_pipeline_padded_w32"
        ],
        [
-        "mvt_padded_w16",
-        "mvt_pipeline_padded_banks64"
+        "mvt_padded_w32",
+        "mvt_padded_banks16"
        ],
        [
         "mvt_padded_w32",
@@ -7968,71 +8883,55 @@
        ],
        [
         "mvt_padded_w32",
-        "mvt_sequential_contiguous_w16"
-       ],
-       [
-        "mvt_padded_w32",
         "mvt_sequential_contiguous_w32"
        ],
        [
         "mvt_padded_w32",
-        "mvt_sequential_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_w32",
-        "mvt_sequential_padded_w4"
-       ],
-       [
-        "mvt_padded_w32",
-        "mvt_sequential_padded_w32"
-       ],
-       [
-        "mvt_padded_w32",
-        "mvt_sequential_padded_banks64"
-       ],
-       [
-        "mvt_padded_w32",
-        "mvt_pipeline_contiguous_w32"
-       ],
-       [
-        "mvt_padded_w32",
-        "mvt_pipeline_contiguous_banks16"
-       ],
-       [
-        "mvt_padded_w32",
-        "mvt_pipeline_padded_w32"
-       ],
-       [
-        "mvt_padded_w32",
-        "mvt_pipeline_padded_banks16"
-       ],
-       [
-        "mvt_padded_banks16",
-        "mvt_sequential_contiguous_w4"
-       ],
-       [
-        "mvt_padded_banks16",
-        "mvt_sequential_contiguous_w16"
-       ],
-       [
-        "mvt_padded_banks16",
-        "mvt_sequential_contiguous_w32"
-       ],
-       [
-        "mvt_padded_banks16",
         "mvt_sequential_contiguous_banks16"
        ],
        [
+        "mvt_padded_w32",
+        "mvt_sequential_padded_w4"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_padded_banks16"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_contiguous_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_sequential_contiguous_w4"
+       ],
+       [
+        "mvt_padded_banks16",
+        "mvt_sequential_contiguous_w32"
+       ],
+       [
         "mvt_padded_banks16",
         "mvt_sequential_contiguous_banks64"
        ],
        [
         "mvt_padded_banks16",
         "mvt_sequential_padded_w4"
-       ],
-       [
-        "mvt_padded_banks16",
-        "mvt_sequential_padded_w16"
        ],
        [
         "mvt_padded_banks16",
@@ -8060,10 +8959,6 @@
        ],
        [
         "mvt_padded_banks64",
-        "mvt_sequential_contiguous_w8"
-       ],
-       [
-        "mvt_padded_banks64",
         "mvt_sequential_contiguous_w16"
        ],
        [
@@ -8077,10 +8972,6 @@
        [
         "mvt_padded_banks64",
         "mvt_sequential_padded_w4"
-       ],
-       [
-        "mvt_padded_banks64",
-        "mvt_sequential_padded_w8"
        ],
        [
         "mvt_padded_banks64",
@@ -8192,6 +9083,10 @@
        ],
        [
         "mvt_sequential_padded_w4",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w8",
         "mvt_pipeline_padded_banks16"
        ],
        [
@@ -8263,18 +9158,18 @@
     },
     "2.5": {
      "leak_over_dyn": [
-      0.06402712876673511,
-      0.43934217900331873
+      0.06987182680001693,
+      0.43670538210033055
      ],
      "leak_over_dyn_k": [
-      0.07342167569534311,
-      0.5038058024370771
+      0.0801239522428396,
+      0.5007821146532472
      ],
      "design": {
       "top": [
        "mvt_pipeline_padded_w4"
       ],
-      "tau": 0.5190476190476191,
+      "tau": 0.5380952380952381,
       "discordant": [
        [
         "mvt_contiguous_w4",
@@ -8321,10 +9216,6 @@
         "mvt_pipeline_contiguous_w32"
        ],
        [
-        "mvt_contiguous_w8",
-        "mvt_pipeline_padded_w32"
-       ],
-       [
         "mvt_contiguous_w16",
         "mvt_padded_banks16"
        ],
@@ -8358,10 +9249,6 @@
        ],
        [
         "mvt_padded_w4",
-        "mvt_sequential_contiguous_w4"
-       ],
-       [
-        "mvt_padded_w4",
         "mvt_sequential_contiguous_w16"
        ],
        [
@@ -8371,10 +9258,6 @@
        [
         "mvt_padded_w4",
         "mvt_sequential_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_w4",
-        "mvt_sequential_padded_w4"
        ],
        [
         "mvt_padded_w4",
@@ -8446,23 +9329,11 @@
        ],
        [
         "mvt_padded_w8",
-        "mvt_pipeline_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_w8",
         "mvt_pipeline_padded_w16"
        ],
        [
         "mvt_padded_w8",
         "mvt_pipeline_padded_w32"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_sequential_contiguous_w4"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_sequential_contiguous_w8"
        ],
        [
         "mvt_padded_w16",
@@ -8474,14 +9345,6 @@
        ],
        [
         "mvt_padded_w16",
-        "mvt_sequential_padded_w4"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_sequential_padded_w8"
-       ],
-       [
-        "mvt_padded_w16",
         "mvt_sequential_padded_w16"
        ],
        [
@@ -8490,19 +9353,15 @@
        ],
        [
         "mvt_padded_w16",
-        "mvt_pipeline_contiguous_w16"
-       ],
-       [
-        "mvt_padded_w16",
         "mvt_pipeline_contiguous_w32"
        ],
        [
         "mvt_padded_w16",
-        "mvt_pipeline_padded_w16"
+        "mvt_pipeline_padded_w32"
        ],
        [
-        "mvt_padded_w16",
-        "mvt_pipeline_padded_w32"
+        "mvt_padded_w32",
+        "mvt_padded_banks16"
        ],
        [
         "mvt_padded_w32",
@@ -8637,10 +9496,6 @@
         "mvt_sequential_padded_w4"
        ],
        [
-        "mvt_sequential_contiguous_banks64",
-        "mvt_pipeline_padded_banks16"
-       ],
-       [
         "mvt_sequential_padded_w4",
         "mvt_sequential_padded_w16"
        ],
@@ -8649,8 +9504,8 @@
         "mvt_sequential_padded_banks64"
        ],
        [
-        "mvt_sequential_padded_w8",
-        "mvt_pipeline_padded_w16"
+        "mvt_sequential_padded_w16",
+        "mvt_pipeline_padded_banks16"
        ],
        [
         "mvt_sequential_padded_w32",
@@ -8671,6 +9526,10 @@
        [
         "mvt_sequential_padded_banks16",
         "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_sequential_padded_banks64",
+        "mvt_pipeline_padded_banks16"
        ],
        [
         "mvt_pipeline_contiguous_w4",
@@ -8718,7 +9577,7 @@
       "top": [
        "mvt_pipeline_padded_w4"
       ],
-      "tau": 0.4634920634920635,
+      "tau": 0.4936507936507937,
       "discordant": [
        [
         "mvt_contiguous_w4",
@@ -8779,14 +9638,6 @@
        [
         "mvt_contiguous_w16",
         "mvt_sequential_padded_w32"
-       ],
-       [
-        "mvt_contiguous_w16",
-        "mvt_pipeline_contiguous_w32"
-       ],
-       [
-        "mvt_contiguous_w16",
-        "mvt_pipeline_padded_w32"
        ],
        [
         "mvt_contiguous_w32",
@@ -8925,32 +9776,12 @@
         "mvt_pipeline_padded_w32"
        ],
        [
-        "mvt_padded_w8",
-        "mvt_pipeline_padded_banks64"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_sequential_contiguous_w4"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_sequential_contiguous_w8"
-       ],
-       [
         "mvt_padded_w16",
         "mvt_sequential_contiguous_w16"
        ],
        [
         "mvt_padded_w16",
         "mvt_sequential_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_sequential_padded_w4"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_sequential_padded_w8"
        ],
        [
         "mvt_padded_w16",
@@ -9077,10 +9908,6 @@
         "mvt_sequential_padded_banks64"
        ],
        [
-        "mvt_sequential_contiguous_w4",
-        "mvt_pipeline_padded_w16"
-       ],
-       [
         "mvt_sequential_contiguous_w16",
         "mvt_sequential_padded_w4"
        ],
@@ -9139,18 +9966,6 @@
        [
         "mvt_sequential_padded_w4",
         "mvt_sequential_padded_banks64"
-       ],
-       [
-        "mvt_sequential_padded_w4",
-        "mvt_pipeline_contiguous_w16"
-       ],
-       [
-        "mvt_sequential_padded_w4",
-        "mvt_pipeline_padded_w16"
-       ],
-       [
-        "mvt_sequential_padded_w8",
-        "mvt_pipeline_contiguous_w16"
        ],
        [
         "mvt_sequential_padded_w8",
@@ -9238,12 +10053,8 @@
       "top": [
        "mvt_pipeline_padded_w8"
       ],
-      "tau": 0.6126984126984127,
+      "tau": 0.6396825396825396,
       "discordant": [
-       [
-        "mvt_contiguous_w4",
-        "mvt_contiguous_w32"
-       ],
        [
         "mvt_contiguous_w4",
         "mvt_padded_banks16"
@@ -9270,19 +10081,7 @@
        ],
        [
         "mvt_padded_w4",
-        "mvt_padded_w32"
-       ],
-       [
-        "mvt_padded_w4",
-        "mvt_sequential_contiguous_w4"
-       ],
-       [
-        "mvt_padded_w4",
         "mvt_sequential_contiguous_w32"
-       ],
-       [
-        "mvt_padded_w4",
-        "mvt_sequential_padded_w4"
        ],
        [
         "mvt_padded_w4",
@@ -9378,10 +10177,6 @@
        ],
        [
         "mvt_padded_w16",
-        "mvt_pipeline_contiguous_w4"
-       ],
-       [
-        "mvt_padded_w16",
         "mvt_pipeline_contiguous_w32"
        ],
        [
@@ -9398,10 +10193,6 @@
        ],
        [
         "mvt_padded_w32",
-        "mvt_sequential_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_w32",
         "mvt_sequential_padded_w4"
        ],
        [
@@ -9410,11 +10201,11 @@
        ],
        [
         "mvt_padded_w32",
-        "mvt_sequential_padded_banks64"
+        "mvt_pipeline_contiguous_w32"
        ],
        [
         "mvt_padded_w32",
-        "mvt_pipeline_contiguous_w32"
+        "mvt_pipeline_contiguous_banks16"
        ],
        [
         "mvt_padded_w32",
@@ -9433,16 +10224,8 @@
         "mvt_sequential_padded_w32"
        ],
        [
-        "mvt_padded_banks16",
-        "mvt_pipeline_padded_w32"
-       ],
-       [
         "mvt_padded_banks64",
         "mvt_sequential_contiguous_w4"
-       ],
-       [
-        "mvt_padded_banks64",
-        "mvt_sequential_contiguous_w16"
        ],
        [
         "mvt_padded_banks64",
@@ -9455,10 +10238,6 @@
        [
         "mvt_padded_banks64",
         "mvt_sequential_padded_w4"
-       ],
-       [
-        "mvt_padded_banks64",
-        "mvt_sequential_padded_w16"
        ],
        [
         "mvt_padded_banks64",
@@ -9578,7 +10357,7 @@
       "top": [
        "mvt_pipeline_padded_w8"
       ],
-      "tau": 0.5873015873015873,
+      "tau": 0.6142857142857143,
       "discordant": [
        [
         "mvt_contiguous_w4",
@@ -9606,19 +10385,11 @@
        ],
        [
         "mvt_padded_w4",
-        "mvt_padded_w32"
-       ],
-       [
-        "mvt_padded_w4",
         "mvt_sequential_contiguous_w4"
        ],
        [
         "mvt_padded_w4",
         "mvt_sequential_contiguous_w32"
-       ],
-       [
-        "mvt_padded_w4",
-        "mvt_sequential_contiguous_banks64"
        ],
        [
         "mvt_padded_w4",
@@ -9718,19 +10489,7 @@
        ],
        [
         "mvt_padded_w16",
-        "mvt_pipeline_contiguous_w4"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_pipeline_contiguous_w16"
-       ],
-       [
-        "mvt_padded_w16",
         "mvt_pipeline_contiguous_w32"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_pipeline_padded_w16"
        ],
        [
         "mvt_padded_w16",
@@ -9743,10 +10502,6 @@
        [
         "mvt_padded_w32",
         "mvt_sequential_contiguous_w32"
-       ],
-       [
-        "mvt_padded_w32",
-        "mvt_sequential_contiguous_banks64"
        ],
        [
         "mvt_padded_w32",
@@ -9758,11 +10513,11 @@
        ],
        [
         "mvt_padded_w32",
-        "mvt_sequential_padded_banks64"
+        "mvt_pipeline_contiguous_w32"
        ],
        [
         "mvt_padded_w32",
-        "mvt_pipeline_contiguous_w32"
+        "mvt_pipeline_contiguous_banks16"
        ],
        [
         "mvt_padded_w32",
@@ -9771,10 +10526,6 @@
        [
         "mvt_padded_w32",
         "mvt_pipeline_padded_banks16"
-       ],
-       [
-        "mvt_padded_banks16",
-        "mvt_sequential_contiguous_w4"
        ],
        [
         "mvt_padded_banks16",
@@ -9795,10 +10546,6 @@
        [
         "mvt_padded_banks64",
         "mvt_sequential_contiguous_w4"
-       ],
-       [
-        "mvt_padded_banks64",
-        "mvt_sequential_contiguous_w16"
        ],
        [
         "mvt_padded_banks64",
@@ -9838,18 +10585,10 @@
        ],
        [
         "mvt_sequential_contiguous_w4",
-        "mvt_sequential_padded_banks16"
-       ],
-       [
-        "mvt_sequential_contiguous_w4",
         "mvt_pipeline_contiguous_banks16"
        ],
        [
         "mvt_sequential_contiguous_w4",
-        "mvt_pipeline_padded_banks16"
-       ],
-       [
-        "mvt_sequential_contiguous_w16",
         "mvt_pipeline_padded_banks16"
        ],
        [
@@ -9867,6 +10606,10 @@
        [
         "mvt_sequential_contiguous_w32",
         "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_contiguous_banks16",
+        "mvt_sequential_padded_w4"
        ],
        [
         "mvt_sequential_contiguous_banks16",
@@ -9894,6 +10637,10 @@
        ],
        [
         "mvt_sequential_padded_w4",
+        "mvt_pipeline_padded_banks16"
+       ],
+       [
+        "mvt_sequential_padded_w16",
         "mvt_pipeline_padded_banks16"
        ],
        [
@@ -9945,19 +10692,19 @@
     },
     "2": {
      "leak_over_dyn": [
-      0.05122170301338808,
-      0.35147374320265495
+      0.05589746144001355,
+      0.34936430568026444
      ],
      "leak_over_dyn_k": [
-      0.05873734055627448,
-      0.4030446419496616
+      0.06409916179427168,
+      0.40062569172259777
      ],
      "design": {
       "top": [
        "mvt_pipeline_padded_w4",
        "mvt_pipeline_padded_w8"
       ],
-      "tau": 0.5793650793650794,
+      "tau": 0.5888888888888889,
       "discordant": [
        [
         "mvt_contiguous_w4",
@@ -10057,10 +10804,6 @@
        ],
        [
         "mvt_padded_w8",
-        "mvt_sequential_contiguous_w8"
-       ],
-       [
-        "mvt_padded_w8",
         "mvt_sequential_contiguous_w16"
        ],
        [
@@ -10070,10 +10813,6 @@
        [
         "mvt_padded_w8",
         "mvt_sequential_padded_w4"
-       ],
-       [
-        "mvt_padded_w8",
-        "mvt_sequential_padded_w8"
        ],
        [
         "mvt_padded_w8",
@@ -10129,7 +10868,15 @@
        ],
        [
         "mvt_padded_w32",
+        "mvt_sequential_contiguous_banks16"
+       ],
+       [
+        "mvt_padded_w32",
         "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_padded_banks16"
        ],
        [
         "mvt_padded_w32",
@@ -10313,7 +11060,7 @@
       "top": [
        "mvt_pipeline_padded_w4"
       ],
-      "tau": 0.5492063492063493,
+      "tau": 0.5523809523809524,
       "discordant": [
        [
         "mvt_contiguous_w4",
@@ -10338,6 +11085,10 @@
        [
         "mvt_contiguous_w4",
         "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_contiguous_w8",
+        "mvt_contiguous_w16"
        ],
        [
         "mvt_contiguous_w8",
@@ -10413,10 +11164,6 @@
        ],
        [
         "mvt_padded_w4",
-        "mvt_pipeline_padded_w16"
-       ],
-       [
-        "mvt_padded_w4",
         "mvt_pipeline_padded_w32"
        ],
        [
@@ -10469,19 +11216,11 @@
        ],
        [
         "mvt_padded_w16",
-        "mvt_sequential_contiguous_w4"
-       ],
-       [
-        "mvt_padded_w16",
         "mvt_sequential_contiguous_w16"
        ],
        [
         "mvt_padded_w16",
         "mvt_sequential_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_sequential_padded_w4"
        ],
        [
         "mvt_padded_w16",
@@ -10493,15 +11232,7 @@
        ],
        [
         "mvt_padded_w16",
-        "mvt_pipeline_contiguous_w16"
-       ],
-       [
-        "mvt_padded_w16",
         "mvt_pipeline_contiguous_w32"
-       ],
-       [
-        "mvt_padded_w16",
-        "mvt_pipeline_padded_w16"
        ],
        [
         "mvt_padded_w16",
@@ -10513,7 +11244,15 @@
        ],
        [
         "mvt_padded_w32",
+        "mvt_sequential_contiguous_banks16"
+       ],
+       [
+        "mvt_padded_w32",
         "mvt_sequential_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_sequential_padded_banks16"
        ],
        [
         "mvt_padded_w32",
@@ -10640,10 +11379,6 @@
         "mvt_sequential_padded_banks64"
        ],
        [
-        "mvt_sequential_padded_w8",
-        "mvt_pipeline_padded_w16"
-       ],
-       [
         "mvt_sequential_padded_w32",
         "mvt_sequential_padded_banks16"
        ],
@@ -10662,6 +11397,10 @@
        [
         "mvt_sequential_padded_banks16",
         "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_pipeline_contiguous_w4",
+        "mvt_pipeline_contiguous_w8"
        ],
        [
         "mvt_pipeline_contiguous_w4",
@@ -10705,7 +11444,7 @@
       "top": [
        "mvt_pipeline_padded_w8"
       ],
-      "tau": 0.6555555555555556,
+      "tau": 0.6746031746031746,
       "discordant": [
        [
         "mvt_contiguous_w4",
@@ -10741,10 +11480,6 @@
        ],
        [
         "mvt_padded_w4",
-        "mvt_sequential_contiguous_w4"
-       ],
-       [
-        "mvt_padded_w4",
         "mvt_sequential_contiguous_w32"
        ],
        [
@@ -10765,10 +11500,6 @@
        ],
        [
         "mvt_padded_w8",
-        "mvt_sequential_contiguous_w8"
-       ],
-       [
-        "mvt_padded_w8",
         "mvt_sequential_contiguous_w16"
        ],
        [
@@ -10778,10 +11509,6 @@
        [
         "mvt_padded_w8",
         "mvt_sequential_padded_w4"
-       ],
-       [
-        "mvt_padded_w8",
-        "mvt_sequential_padded_w8"
        ],
        [
         "mvt_padded_w8",
@@ -10833,10 +11560,6 @@
        ],
        [
         "mvt_padded_w16",
-        "mvt_pipeline_contiguous_w4"
-       ],
-       [
-        "mvt_padded_w16",
         "mvt_pipeline_contiguous_w32"
        ],
        [
@@ -10853,10 +11576,6 @@
        ],
        [
         "mvt_padded_w32",
-        "mvt_sequential_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_w32",
         "mvt_sequential_padded_w4"
        ],
        [
@@ -10865,11 +11584,11 @@
        ],
        [
         "mvt_padded_w32",
-        "mvt_pipeline_contiguous_w32"
+        "mvt_pipeline_contiguous_banks16"
        ],
        [
         "mvt_padded_w32",
-        "mvt_pipeline_padded_w32"
+        "mvt_pipeline_padded_banks16"
        ],
        [
         "mvt_padded_banks16",
@@ -10910,10 +11629,6 @@
        [
         "mvt_padded_banks64",
         "mvt_pipeline_padded_w32"
-       ],
-       [
-        "mvt_sequential_contiguous_w4",
-        "mvt_pipeline_contiguous_w32"
        ],
        [
         "mvt_sequential_contiguous_w4",
@@ -10993,12 +11708,8 @@
       "top": [
        "mvt_pipeline_padded_w8"
       ],
-      "tau": 0.6349206349206349,
+      "tau": 0.6603174603174603,
       "discordant": [
-       [
-        "mvt_contiguous_w4",
-        "mvt_contiguous_w32"
-       ],
        [
         "mvt_contiguous_w4",
         "mvt_padded_banks16"
@@ -11029,15 +11740,7 @@
        ],
        [
         "mvt_padded_w4",
-        "mvt_sequential_contiguous_w4"
-       ],
-       [
-        "mvt_padded_w4",
         "mvt_sequential_contiguous_w32"
-       ],
-       [
-        "mvt_padded_w4",
-        "mvt_sequential_padded_w4"
        ],
        [
         "mvt_padded_w4",
@@ -11045,15 +11748,7 @@
        ],
        [
         "mvt_padded_w4",
-        "mvt_pipeline_contiguous_w32"
-       ],
-       [
-        "mvt_padded_w4",
         "mvt_pipeline_contiguous_banks16"
-       ],
-       [
-        "mvt_padded_w4",
-        "mvt_pipeline_padded_w32"
        ],
        [
         "mvt_padded_w4",
@@ -11133,10 +11828,6 @@
        ],
        [
         "mvt_padded_w16",
-        "mvt_pipeline_contiguous_w4"
-       ],
-       [
-        "mvt_padded_w16",
         "mvt_pipeline_contiguous_w32"
        ],
        [
@@ -11153,10 +11844,6 @@
        ],
        [
         "mvt_padded_w32",
-        "mvt_sequential_contiguous_banks64"
-       ],
-       [
-        "mvt_padded_w32",
         "mvt_sequential_padded_w4"
        ],
        [
@@ -11165,15 +11852,19 @@
        ],
        [
         "mvt_padded_w32",
-        "mvt_sequential_padded_banks64"
-       ],
-       [
-        "mvt_padded_w32",
         "mvt_pipeline_contiguous_w32"
        ],
        [
         "mvt_padded_w32",
+        "mvt_pipeline_contiguous_banks16"
+       ],
+       [
+        "mvt_padded_w32",
         "mvt_pipeline_padded_w32"
+       ],
+       [
+        "mvt_padded_w32",
+        "mvt_pipeline_padded_banks16"
        ],
        [
         "mvt_padded_banks16",
