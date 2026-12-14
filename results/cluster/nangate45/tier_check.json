@@ -23221,6 +23221,4764 @@
      }
     }
    }
+  },
+  {
+   "id": "m2_16_16_4_k16",
+   "point": "m2_16_16_4_k16_cg",
+   "kernel": "mlp",
+   "estimate": {
+    "cycles": 419,
+    "dyn_nj": {
+     "datapath": 86.6582,
+     "control": 0.2203,
+     "streamers": 44.2755,
+     "crossbar": 28.1733,
+     "memory": 128.801,
+     "dma": 89.4642
+    },
+    "leak_uw": 24434.1877,
+    "leak_nj": 102.379246463,
+    "leak_part_uw": {
+     "datapath": 5279.1815,
+     "control": 44.3334,
+     "streamers": 7628.3445,
+     "crossbar": 10070.4734,
+     "memory": 4.4938,
+     "dma": 1407.361,
+     "core": 847.4222,
+     "rest": 4017.0333
+    },
+    "fixed_leak_nj": 20.38206860114597,
+    "idle_nj": 7.871380299500028,
+    "fixed_nj": 28.253448900646,
+    "area_um2": {
+     "datapath": 253525.0521,
+     "control": 2807.0803,
+     "streamers": 406963.4993,
+     "crossbar": 326525.04,
+     "memory": 432092.8,
+     "dma": 73719.2417,
+     "core": 88914.368,
+     "rest": 227921.3061
+    }
+   },
+   "gvsoc": {
+    "cycles": 2840,
+    "windows": {
+     "1": 1147,
+     "2": 38,
+     "3": 48,
+     "4": 66,
+     "5": 12,
+     "6": 326,
+     "7": 592,
+     "8": 41,
+     "9": 68,
+     "10": 14,
+     "11": 167,
+     "12": 81,
+     "13": 32,
+     "14": 65,
+     "15": 5,
+     "16": 70,
+     "17": 68
+    },
+    "dyn_nj": {
+     "datapath": 86.65819721216,
+     "control": 0.26168434240000005,
+     "streamers": 80.77200783793583,
+     "crossbar": 46.21653270125543,
+     "memory": 133.86057664,
+     "dma": 102.99476153963685
+    },
+    "background_nj": {
+     "leak_design": 693.9309294610936,
+     "leak_core": 24.06679090031999,
+     "leak_rest": 114.08374568023979,
+     "idle": 53.35255382000018
+    },
+    "background_rates": {
+     "design_uw": 24434.187657080765,
+     "core_uw": 847.4222147999999,
+     "rest_uw": 4017.033298599993,
+     "idle_pj_cycle": 18.786110500000067,
+     "clock_ns": 2.5,
+     "k": {
+      "leak_design": 1.149849056629667,
+      "leak_fixed": 1.0624914182552332,
+      "dyn_design": 1.0027220560400008,
+      "dyn_fixed": 1.0376251979500657
+     }
+    }
+   },
+   "netlist": {
+    "cycles": 2884,
+    "windows": {
+     "1": 1140,
+     "2": 44,
+     "3": 68,
+     "4": 48,
+     "5": 9,
+     "6": 333,
+     "7": 592,
+     "8": 48,
+     "9": 62,
+     "10": 14,
+     "11": 173,
+     "12": 83,
+     "13": 38,
+     "14": 59,
+     "15": 11,
+     "16": 77,
+     "17": 85
+    },
+    "kinds": {
+     "1": [
+      "dma_in",
+      "dma load_w1"
+     ],
+     "2": [
+      "dma_in",
+      "dma load_x"
+     ],
+     "3": [
+      "dma_in",
+      "dma load_b1"
+     ],
+     "4": [
+      "streamer_config",
+      "streamer config layer1"
+     ],
+     "5": [
+      "acc_config",
+      "acc config layer1"
+     ],
+     "6": [
+      "run",
+      "run layer1"
+     ],
+     "7": [
+      "dma_in",
+      "dma load_w2"
+     ],
+     "8": [
+      "dma_in",
+      "dma load_b2"
+     ],
+     "9": [
+      "streamer_config",
+      "streamer config layer2"
+     ],
+     "10": [
+      "acc_config",
+      "acc config layer2"
+     ],
+     "11": [
+      "run",
+      "run layer2"
+     ],
+     "12": [
+      "dma_in",
+      "dma load_w3"
+     ],
+     "13": [
+      "dma_in",
+      "dma load_b3"
+     ],
+     "14": [
+      "streamer_config",
+      "streamer config layer3"
+     ],
+     "15": [
+      "acc_config",
+      "acc config layer3"
+     ],
+     "16": [
+      "run",
+      "run layer3"
+     ],
+     "17": [
+      "dma_out",
+      "dma store_out"
+     ]
+    },
+    "dyn_nj": {
+     "datapath": 63.07374611006002,
+     "control": 0.39503812753900003,
+     "streamers": 100.23160091779918,
+     "crossbar": 97.97096923299999,
+     "memory": 102.28211671532948,
+     "dma": 93.5861166634701,
+     "core": 13.333274279500012,
+     "rest": 155.28557544130203
+    },
+    "leak_nj": {
+     "datapath": 133.4127665200001,
+     "control": 1.7193071364,
+     "streamers": 210.68465907000973,
+     "crossbar": 214.36605014000014,
+     "memory": 0.12960188416000007,
+     "dma": 39.028995604100025,
+     "core": 24.341639671976015,
+     "rest": 118.12695227336347
+    },
+    "leak_uw": {
+     "datapath": 4625.962778085997,
+     "control": 59.615365339805834,
+     "streamers": 7305.293310333207,
+     "crossbar": 7432.942099167827,
+     "memory": 4.493824000000002,
+     "dma": 1353.29388363731,
+     "core": 844.0235669894595,
+     "rest": 4095.941479658929
+    },
+    "area_um2": {
+     "datapath": 233025.3106000008,
+     "control": 2918.286000000001,
+     "streamers": 415309.25029999967,
+     "crossbar": 288053.2686000005,
+     "memory": 432092.81279999996,
+     "dma": 73717.91169999966,
+     "core": 88933.62959999993,
+     "rest": 231388.08399999974
+    },
+    "banks": "PT"
+   },
+   "metrics": {
+    "estimate": {
+     "cycles": 419,
+     "dynamic": 377.5925,
+     "dynamic_leak": 479.971746463,
+     "total": 508.225195363646,
+     "total_paper": 421.6319837214289,
+     "area": 1812468.3875
+    },
+    "gvsoc": {
+     "cycles": 2840,
+     "dynamic": 450.76376027338813,
+     "dynamic_leak": 1144.6946897344817,
+     "total": 1336.1977801350417,
+     "total_paper": 743.5256147460698,
+     "area": null
+    },
+    "netlist": {
+     "cycles": 2884,
+     "dynamic": 457.53958776719776,
+     "dynamic_leak": 1056.8809681218677,
+     "total": 1367.9684097880092,
+     "total_paper": 843.8791477634709,
+     "area": 1765438.5536000002
+    }
+   },
+   "paper_cycles": 2840,
+   "paper_dynamic_nj": 450.7638,
+   "run": {
+    "estimate": {
+     "cycles": 419,
+     "dyn_nj": {
+      "datapath": 86.6582,
+      "control": 0.2203,
+      "streamers": 44.2755,
+      "crossbar": 28.1733,
+      "memory": 128.801,
+      "dma": 89.4642
+     },
+     "leak_uw": 24434.1877,
+     "leak_nj": 102.379246463,
+     "leak_part_uw": {
+      "datapath": 5279.1815,
+      "control": 44.3334,
+      "streamers": 7628.3445,
+      "crossbar": 10070.4734,
+      "memory": 4.4938,
+      "dma": 1407.361,
+      "core": 847.4222,
+      "rest": 4017.0333
+     },
+     "fixed_leak_nj": 20.38206860114597,
+     "idle_nj": 7.871380299500028,
+     "fixed_nj": 28.253448900646,
+     "area_um2": {
+      "datapath": 253525.0521,
+      "control": 2807.0803,
+      "streamers": 406963.4993,
+      "crossbar": 326525.04,
+      "memory": 432092.8,
+      "dma": 73719.2417,
+      "core": 88914.368,
+      "rest": 227921.3061
+     }
+    },
+    "gvsoc": {
+     "cycles": 641,
+     "windows": {
+      "4": 66,
+      "5": 12,
+      "6": 326,
+      "9": 68,
+      "10": 14,
+      "11": 167,
+      "14": 65,
+      "15": 5,
+      "16": 70
+     },
+     "dyn_nj": {
+      "datapath": 86.65819721216,
+      "control": 0.26168434240000005,
+      "streamers": 50.3640070704835,
+      "crossbar": 30.966348496290173,
+      "memory": 46.323218880000006,
+      "dma": 2.6630885721792845
+     },
+     "background_nj": {
+      "leak_design": 156.62314288188767,
+      "leak_core": 5.431976396867999,
+      "leak_rest": 25.749183444025956,
+      "idle": 12.041896830500045
+     },
+     "background_rates": {
+      "design_uw": 24434.187657080765,
+      "core_uw": 847.4222147999999,
+      "rest_uw": 4017.033298599993,
+      "idle_pj_cycle": 18.786110500000067,
+      "clock_ns": 2.5,
+      "k": {
+       "leak_design": 1.149849056629667,
+       "leak_fixed": 1.0624914182552332,
+       "dyn_design": 1.0027220560400008,
+       "dyn_fixed": 1.0376251979500657
+      }
+     },
+     "hidden_cycles": 152
+    },
+    "netlist": {
+     "cycles": 640,
+     "windows": {
+      "4": 48,
+      "5": 9,
+      "6": 333,
+      "9": 62,
+      "10": 14,
+      "11": 173,
+      "14": 59,
+      "15": 11,
+      "16": 77
+     },
+     "kinds": {
+      "4": [
+       "streamer_config",
+       "streamer config layer1"
+      ],
+      "5": [
+       "acc_config",
+       "acc config layer1"
+      ],
+      "6": [
+       "run",
+       "run layer1"
+      ],
+      "9": [
+       "streamer_config",
+       "streamer config layer2"
+      ],
+      "10": [
+       "acc_config",
+       "acc config layer2"
+      ],
+      "11": [
+       "run",
+       "run layer2"
+      ],
+      "14": [
+       "streamer_config",
+       "streamer config layer3"
+      ],
+      "15": [
+       "acc_config",
+       "acc config layer3"
+      ],
+      "16": [
+       "run",
+       "run layer3"
+      ]
+     },
+     "dyn_nj": {
+      "datapath": 63.042899090180015,
+      "control": 0.22254031577900002,
+      "streamers": 70.68159374578836,
+      "crossbar": 84.29212084449999,
+      "memory": 46.771020386451,
+      "dma": 4.18505946684,
+      "core": 4.412842159660066,
+      "rest": 20.90329167819424
+     },
+     "leak_nj": {
+      "datapath": 30.238441135877896,
+      "control": 0.3813316189312977,
+      "streamers": 47.711715338423964,
+      "crossbar": 47.90391754910942,
+      "memory": 0.028760473600000003,
+      "dma": 8.643221017893131,
+      "core": 5.422054452440918,
+      "rest": 26.17598082593861
+     },
+     "leak_uw": {
+      "datapath": 4724.756427480921,
+      "control": 59.58306545801527,
+      "streamers": 7454.9555216287445,
+      "crossbar": 7484.987117048346,
+      "memory": 4.493824000000003,
+      "dma": 1350.503284045802,
+      "core": 847.1960081938936,
+      "rest": 4089.997004052908
+     },
+     "area_um2": {
+      "datapath": 233025.3106000008,
+      "control": 2918.286000000001,
+      "streamers": 415309.25029999967,
+      "crossbar": 288053.2686000005,
+      "memory": 432092.81279999996,
+      "dma": 73717.91169999966,
+      "core": 88933.62959999993,
+      "rest": 231388.08399999974
+     },
+     "hidden_cycles": 146
+    },
+    "metrics": {
+     "estimate": {
+      "cycles": 419,
+      "dynamic": 377.5925,
+      "dynamic_leak": 479.971746463,
+      "total": 508.225195363646,
+      "total_paper": 421.6319837214289,
+      "area": 1812468.3875
+     },
+     "gvsoc": {
+      "cycles": 641,
+      "dynamic": 217.236544573513,
+      "dynamic_leak": 373.85968745540066,
+      "total": 417.08274412679464,
+      "total_paper": 283.62852216204675,
+      "area": null
+     },
+     "netlist": {
+      "cycles": 640,
+      "dynamic": 269.19523384953834,
+      "dynamic_leak": 404.1026209833741,
+      "total": 461.01679009960793,
+      "total_paper": 343.3706000329165,
+      "area": 1765438.5536000002
+     }
+    }
+   }
+  },
+  {
+   "id": "i2_64_64",
+   "point": "i2_64_64_cg",
+   "kernel": "img",
+   "estimate": {
+    "cycles": 511,
+    "dyn_nj": {
+     "datapath": 19.6103,
+     "control": 0.233,
+     "streamers": 50.8312,
+     "crossbar": 30.9853,
+     "memory": 113.9794,
+     "dma": 57.9227
+    },
+    "leak_uw": 13225.1864,
+    "leak_nj": 67.580702504,
+    "leak_part_uw": {
+     "datapath": 740.296,
+     "control": 27.9384,
+     "streamers": 4895.9696,
+     "crossbar": 6149.1275,
+     "memory": 4.4938,
+     "dma": 1407.361,
+     "core": 847.4222,
+     "rest": 4017.0333
+    },
+    "fixed_leak_nj": 24.85736767347396,
+    "idle_nj": 9.599702465500036,
+    "fixed_nj": 34.457070138974,
+    "area_um2": {
+     "datapath": 38535.1714,
+     "control": 1768.9903,
+     "streamers": 261720.5866,
+     "crossbar": 210198.8998,
+     "memory": 432092.8,
+     "dma": 73719.2417,
+     "core": 88914.368,
+     "rest": 227921.3061
+    }
+   },
+   "gvsoc": {
+    "cycles": 1940,
+    "windows": {
+     "1": 314,
+     "2": 278,
+     "3": 277,
+     "4": 85,
+     "5": 2,
+     "6": 272,
+     "7": 102,
+     "8": 14,
+     "9": 279,
+     "10": 317
+    },
+    "dyn_nj": {
+     "datapath": 19.6011505408,
+     "control": 0.23625105920000003,
+     "streamers": 64.25209420974916,
+     "crossbar": 38.39466761276644,
+     "memory": 113.97940864,
+     "dma": 62.72165378874475
+    },
+    "background_nj": {
+     "leak_design": 256.5686154580726,
+     "leak_core": 16.43999096712,
+     "leak_rest": 77.93044599283984,
+     "idle": 36.44505437000013
+    },
+    "background_rates": {
+     "design_uw": 13225.186363818177,
+     "core_uw": 847.4222147999999,
+     "rest_uw": 4017.033298599993,
+     "idle_pj_cycle": 18.786110500000067,
+     "clock_ns": 2.5,
+     "k": {
+      "leak_design": 1.149849056629667,
+      "leak_fixed": 1.0624914182552332,
+      "dyn_design": 1.0027220560400008,
+      "dyn_fixed": 1.0376251979500657
+     }
+    }
+   },
+   "netlist": {
+    "cycles": 1962,
+    "windows": {
+     "1": 313,
+     "2": 284,
+     "3": 284,
+     "4": 72,
+     "5": 2,
+     "6": 281,
+     "7": 88,
+     "8": 11,
+     "9": 289,
+     "10": 338
+    },
+    "kinds": {
+     "1": [
+      "dma_in",
+      "dma load_R"
+     ],
+     "2": [
+      "dma_in",
+      "dma load_G"
+     ],
+     "3": [
+      "dma_in",
+      "dma load_B"
+     ],
+     "4": [
+      "streamer_config",
+      "streamer config rows"
+     ],
+     "5": [
+      "acc_config",
+      "acc config rows"
+     ],
+     "6": [
+      "run",
+      "run rows"
+     ],
+     "7": [
+      "streamer_config",
+      "streamer config cols"
+     ],
+     "8": [
+      "acc_config",
+      "acc config cols"
+     ],
+     "9": [
+      "run",
+      "run cols"
+     ],
+     "10": [
+      "dma_out",
+      "dma store_T"
+     ]
+    },
+    "dyn_nj": {
+     "datapath": 16.22263745096,
+     "control": 0.50082556813,
+     "streamers": 64.17296713228026,
+     "crossbar": 52.38529554900001,
+     "memory": 98.258318455272,
+     "dma": 61.71780888703005,
+     "core": 9.763780447310019,
+     "rest": 103.57351519701835
+    },
+    "leak_nj": {
+     "datapath": 14.116306670999997,
+     "control": 0.7241268085000001,
+     "streamers": 89.74785201000097,
+     "crossbar": 95.00790389999993,
+     "memory": 0.08816882688000005,
+     "dma": 26.806113119700036,
+     "core": 16.618763422268003,
+     "rest": 80.19726454165162
+    },
+    "leak_uw": {
+     "datapath": 719.485559174312,
+     "control": 36.90758453109073,
+     "streamers": 4574.304383792099,
+     "crossbar": 4842.400810397551,
+     "memory": 4.493824000000002,
+     "dma": 1366.2646850000017,
+     "core": 847.0317748352704,
+     "rest": 4087.5262253645064
+    },
+    "area_um2": {
+     "datapath": 41871.0605,
+     "control": 1801.0860000000002,
+     "streamers": 258303.2861000073,
+     "crossbar": 183092.59200000035,
+     "memory": 432092.81279999996,
+     "dma": 73716.84769999966,
+     "core": 88951.45159999991,
+     "rest": 230509.21999999954
+    },
+    "banks": "PT"
+   },
+   "metrics": {
+    "estimate": {
+     "cycles": 511,
+     "dynamic": 273.5619,
+     "dynamic_leak": 341.14260250399997,
+     "total": 375.599672642974,
+     "total_paper": 310.29703070675424,
+     "area": 1334871.3638999998
+    },
+    "gvsoc": {
+     "cycles": 1940,
+     "dynamic": 299.1852258512603,
+     "dynamic_leak": 555.753841309333,
+     "total": 686.569332639293,
+     "total_paper": 436.63667152038965,
+     "area": null
+    },
+    "netlist": {
+     "cycles": 1962,
+     "dynamic": 293.25785304267237,
+     "dynamic_leak": 519.7483243787533,
+     "total": 729.9016479870013,
+     "total_paper": 502.48176459655235,
+     "area": 1310338.3567000066
+    }
+   },
+   "paper_cycles": 1940,
+   "paper_dynamic_nj": 299.1852,
+   "run": {
+    "estimate": {
+     "cycles": 511,
+     "dyn_nj": {
+      "datapath": 19.6103,
+      "control": 0.233,
+      "streamers": 50.8312,
+      "crossbar": 30.9853,
+      "memory": 113.9794,
+      "dma": 57.9227
+     },
+     "leak_uw": 13225.1864,
+     "leak_nj": 67.580702504,
+     "leak_part_uw": {
+      "datapath": 740.296,
+      "control": 27.9384,
+      "streamers": 4895.9696,
+      "crossbar": 6149.1275,
+      "memory": 4.4938,
+      "dma": 1407.361,
+      "core": 847.4222,
+      "rest": 4017.0333
+     },
+     "fixed_leak_nj": 24.85736767347396,
+     "idle_nj": 9.599702465500036,
+     "fixed_nj": 34.457070138974,
+     "area_um2": {
+      "datapath": 38535.1714,
+      "control": 1768.9903,
+      "streamers": 261720.5866,
+      "crossbar": 210198.8998,
+      "memory": 432092.8,
+      "dma": 73719.2417,
+      "core": 88914.368,
+      "rest": 227921.3061
+     }
+    },
+    "gvsoc": {
+     "cycles": 638,
+     "windows": {
+      "4": 85,
+      "5": 2,
+      "6": 272,
+      "7": 102,
+      "8": 14,
+      "9": 279
+     },
+     "dyn_nj": {
+      "datapath": 19.6011505408,
+      "control": 0.23625105920000003,
+      "streamers": 53.124984783312996,
+      "crossbar": 32.24541689704941,
+      "memory": 67.50352768,
+      "dma": 2.5321170030557134
+     },
+     "background_nj": {
+      "leak_design": 84.37668900115996,
+      "leak_core": 5.406553730423998,
+      "leak_rest": 25.628672445067952,
+      "idle": 11.985538499000043
+     },
+     "background_rates": {
+      "design_uw": 13225.186363818177,
+      "core_uw": 847.4222147999999,
+      "rest_uw": 4017.033298599993,
+      "idle_pj_cycle": 18.786110500000067,
+      "clock_ns": 2.5,
+      "k": {
+       "leak_design": 1.149849056629667,
+       "leak_fixed": 1.0624914182552332,
+       "dyn_design": 1.0027220560400008,
+       "dyn_fixed": 1.0376251979500657
+      }
+     },
+     "hidden_cycles": 116
+    },
+    "netlist": {
+     "cycles": 644,
+     "windows": {
+      "4": 72,
+      "5": 2,
+      "6": 281,
+      "7": 88,
+      "8": 11,
+      "9": 289
+     },
+     "kinds": {
+      "4": [
+       "streamer_config",
+       "streamer config rows"
+      ],
+      "5": [
+       "acc_config",
+       "acc config rows"
+      ],
+      "6": [
+       "run",
+       "run rows"
+      ],
+      "7": [
+       "streamer_config",
+       "streamer config cols"
+      ],
+      "8": [
+       "acc_config",
+       "acc config cols"
+      ],
+      "9": [
+       "run",
+       "run cols"
+      ]
+     },
+     "dyn_nj": {
+      "datapath": 16.20471442082,
+      "control": 0.42727551745000003,
+      "streamers": 50.71950944915999,
+      "crossbar": 43.09202511400001,
+      "memory": 66.45123793346201,
+      "dma": 3.39974794803,
+      "core": 4.177010975294737,
+      "rest": 21.180209419564335
+     },
+     "leak_nj": {
+      "datapath": 4.789427926325705,
+      "control": 0.23687748561884253,
+      "streamers": 29.995259117954635,
+      "crossbar": 31.90908744882907,
+      "memory": 0.02894022656000001,
+      "dma": 8.753625595228534,
+      "core": 5.473801720029191,
+      "rest": 26.250244809467745
+     },
+     "leak_uw": {
+      "datapath": 743.6999885598923,
+      "control": 36.782218263795436,
+      "streamers": 4657.648931359416,
+      "crossbar": 4954.827243606999,
+      "memory": 4.493824000000002,
+      "dma": 1359.258632799462,
+      "core": 849.9692111846571,
+      "rest": 4076.124970414246
+     },
+     "area_um2": {
+      "datapath": 41871.0605,
+      "control": 1801.0860000000002,
+      "streamers": 258303.2861000073,
+      "crossbar": 183092.59200000035,
+      "memory": 432092.81279999996,
+      "dma": 73716.84769999966,
+      "core": 88951.45159999991,
+      "rest": 230509.21999999954
+     },
+     "hidden_cycles": 99
+    },
+    "metrics": {
+     "estimate": {
+      "cycles": 511,
+      "dynamic": 273.5619,
+      "dynamic_leak": 341.14260250399997,
+      "total": 375.599672642974,
+      "total_paper": 310.29703070675424,
+      "area": 1334871.3638999998
+     },
+     "gvsoc": {
+      "cycles": 638,
+      "dynamic": 175.24344796341813,
+      "dynamic_leak": 259.6201369645781,
+      "total": 302.64090163907,
+      "total_paper": 220.65574663812782,
+      "area": null
+     },
+     "netlist": {
+      "cycles": 644,
+      "dynamic": 180.29451038292203,
+      "dynamic_leak": 256.0077281834388,
+      "total": 313.0889951077948,
+      "total_paper": 237.2878977886282,
+      "area": 1310338.3567000066
+     }
+    }
+   }
+  },
+  {
+   "id": "i1_32_32_32_32",
+   "point": "i1_32_32_32_32_cg",
+   "kernel": "img",
+   "estimate": {
+    "cycles": 2033,
+    "dyn_nj": {
+     "datapath": 17.3071,
+     "control": 0.4689,
+     "streamers": 86.8042,
+     "crossbar": 50.3238,
+     "memory": 153.9654,
+     "dma": 63.034
+    },
+    "leak_uw": 10174.4449,
+    "leak_nj": 206.846464817,
+    "leak_part_uw": {
+     "datapath": 345.0597,
+     "control": 28.273,
+     "streamers": 3854.9988,
+     "crossbar": 4534.2586,
+     "memory": 4.4938,
+     "dma": 1407.361,
+     "core": 847.4222,
+     "rest": 4017.0333
+    },
+    "fixed_leak_nj": 98.89438058742186,
+    "idle_nj": 38.19216264650014,
+    "fixed_nj": 137.086543233922,
+    "area_um2": {
+     "datapath": 17775.5209,
+     "control": 1790.1758,
+     "streamers": 206164.8921,
+     "crossbar": 161398.7287,
+     "memory": 432092.8,
+     "dma": 73719.2417,
+     "core": 88914.368,
+     "rest": 227921.3061
+    }
+   },
+   "gvsoc": {
+    "cycles": 3633,
+    "windows": {
+     "1": 315,
+     "2": 288,
+     "3": 287,
+     "4": 85,
+     "5": 11,
+     "6": 533,
+     "7": 55,
+     "8": 13,
+     "9": 533,
+     "10": 91,
+     "11": 13,
+     "12": 515,
+     "13": 54,
+     "14": 14,
+     "15": 519,
+     "16": 307
+    },
+    "dyn_nj": {
+     "datapath": 14.967462271999999,
+     "control": 0.47134135360000007,
+     "streamers": 99.32203119721999,
+     "crossbar": 57.093653218912685,
+     "memory": 153.96542976,
+     "dma": 68.40716318685261
+    },
+    "background_nj": {
+     "leak_design": 369.6375849346822,
+     "leak_core": 30.786849063684,
+     "leak_rest": 145.93881973813774,
+     "idle": 68.24993944650024
+    },
+    "background_rates": {
+     "design_uw": 10174.444947279995,
+     "core_uw": 847.4222147999999,
+     "rest_uw": 4017.033298599993,
+     "idle_pj_cycle": 18.786110500000067,
+     "clock_ns": 2.5,
+     "k": {
+      "leak_design": 1.149849056629667,
+      "leak_fixed": 1.0624914182552332,
+      "dyn_design": 1.0027220560400008,
+      "dyn_fixed": 1.0376251979500657
+     }
+    }
+   },
+   "netlist": {
+    "cycles": 3666,
+    "windows": {
+     "1": 308,
+     "2": 308,
+     "3": 294,
+     "4": 70,
+     "5": 2,
+     "6": 543,
+     "7": 48,
+     "8": 13,
+     "9": 543,
+     "10": 84,
+     "11": 7,
+     "12": 524,
+     "13": 49,
+     "14": 14,
+     "15": 538,
+     "16": 321
+    },
+    "kinds": {
+     "1": [
+      "dma_in",
+      "dma load_R"
+     ],
+     "2": [
+      "dma_in",
+      "dma load_G"
+     ],
+     "3": [
+      "dma_in",
+      "dma load_B"
+     ],
+     "4": [
+      "streamer_config",
+      "streamer config gray"
+     ],
+     "5": [
+      "acc_config",
+      "acc config gray"
+     ],
+     "6": [
+      "run",
+      "run gray"
+     ],
+     "7": [
+      "streamer_config",
+      "streamer config rowblur"
+     ],
+     "8": [
+      "acc_config",
+      "acc config rowblur"
+     ],
+     "9": [
+      "run",
+      "run rowblur"
+     ],
+     "10": [
+      "streamer_config",
+      "streamer config colblur"
+     ],
+     "11": [
+      "acc_config",
+      "acc config colblur"
+     ],
+     "12": [
+      "run",
+      "run colblur"
+     ],
+     "13": [
+      "streamer_config",
+      "streamer config threshold"
+     ],
+     "14": [
+      "acc_config",
+      "acc config threshold"
+     ],
+     "15": [
+      "run",
+      "run threshold"
+     ],
+     "16": [
+      "dma_out",
+      "dma store_T"
+     ]
+    },
+    "dyn_nj": {
+     "datapath": 14.148270679124003,
+     "control": 0.9841983249469998,
+     "streamers": 106.21263489086031,
+     "crossbar": 74.45239559529999,
+     "memory": 123.53431023492301,
+     "dma": 67.88773108048008,
+     "core": 17.994128478640036,
+     "rest": 146.69876593372643
+    },
+    "leak_nj": {
+     "datapath": 11.430483732999997,
+     "control": 1.5659400774,
+     "streamers": 153.70608417199975,
+     "crossbar": 109.91792587000005,
+     "memory": 0.1647435878400001,
+     "dma": 49.96462847149998,
+     "core": 31.03559279772402,
+     "rest": 150.2480368905353
+    },
+    "leak_uw": {
+     "datapath": 311.797155837425,
+     "control": 42.715223060556475,
+     "streamers": 4192.7464313147775,
+     "crossbar": 2998.3067613202415,
+     "memory": 4.493824000000002,
+     "dma": 1362.9194891298414,
+     "core": 846.579181607311,
+     "rest": 4098.4189004510445
+    },
+    "area_um2": {
+     "datapath": 17823.064199999997,
+     "control": 2040.4860000000003,
+     "streamers": 236520.2812000051,
+     "crossbar": 142951.32889999982,
+     "memory": 432092.81279999996,
+     "dma": 73714.71969999965,
+     "core": 88950.9195999999,
+     "rest": 231466.82009999992
+    },
+    "banks": "PT"
+   },
+   "metrics": {
+    "estimate": {
+     "cycles": 2033,
+     "dynamic": 371.9034,
+     "dynamic_leak": 578.749864817,
+     "total": 715.836408050922,
+     "total_paper": 498.2740530036856,
+     "area": 1209777.0333
+    },
+    "gvsoc": {
+     "cycles": 3633,
+     "dynamic": 394.22708098858527,
+     "dynamic_leak": 763.8646659232675,
+     "total": 1008.8402741715894,
+     "total_paper": 619.3172798286182,
+     "area": null
+    },
+    "netlist": {
+     "cycles": 3666,
+     "dynamic": 387.2195408056344,
+     "dynamic_leak": 713.9693467173742,
+     "total": 1059.945870818,
+     "total_paper": 701.2443854849606,
+     "area": 1225560.4325000043
+    }
+   },
+   "paper_cycles": 3633,
+   "paper_dynamic_nj": 394.2271,
+   "run": {
+    "estimate": {
+     "cycles": 2033,
+     "dyn_nj": {
+      "datapath": 17.3071,
+      "control": 0.4689,
+      "streamers": 86.8042,
+      "crossbar": 50.3238,
+      "memory": 153.9654,
+      "dma": 63.034
+     },
+     "leak_uw": 10174.4449,
+     "leak_nj": 206.846464817,
+     "leak_part_uw": {
+      "datapath": 345.0597,
+      "control": 28.273,
+      "streamers": 3854.9988,
+      "crossbar": 4534.2586,
+      "memory": 4.4938,
+      "dma": 1407.361,
+      "core": 847.4222,
+      "rest": 4017.0333
+     },
+     "fixed_leak_nj": 98.89438058742186,
+     "idle_nj": 38.19216264650014,
+     "fixed_nj": 137.086543233922,
+     "area_um2": {
+      "datapath": 17775.5209,
+      "control": 1790.1758,
+      "streamers": 206164.8921,
+      "crossbar": 161398.7287,
+      "memory": 432092.8,
+      "dma": 73719.2417,
+      "core": 88914.368,
+      "rest": 227921.3061
+     }
+    },
+    "gvsoc": {
+     "cycles": 2196,
+     "windows": {
+      "4": 85,
+      "5": 11,
+      "6": 533,
+      "7": 55,
+      "8": 13,
+      "9": 533,
+      "10": 91,
+      "11": 13,
+      "12": 515,
+      "13": 54,
+      "14": 14,
+      "15": 519
+     },
+     "dyn_nj": {
+      "datapath": 14.967462271999999,
+      "control": 0.47134135360000007,
+      "streamers": 89.96343789800409,
+      "crossbar": 52.02900509138264,
+      "memory": 107.48954880000002,
+      "dma": 8.180685702179996
+     },
+     "background_nj": {
+      "leak_design": 223.43081104226874,
+      "leak_core": 18.609391837007998,
+      "leak_rest": 88.21405123725584,
+      "idle": 41.254298658000145
+     },
+     "background_rates": {
+      "design_uw": 10174.444947279995,
+      "core_uw": 847.4222147999999,
+      "rest_uw": 4017.033298599993,
+      "idle_pj_cycle": 18.786110500000067,
+      "clock_ns": 2.5,
+      "k": {
+       "leak_design": 1.149849056629667,
+       "leak_fixed": 1.0624914182552332,
+       "dyn_design": 1.0027220560400008,
+       "dyn_fixed": 1.0376251979500657
+      }
+     },
+     "hidden_cycles": 240
+    },
+    "netlist": {
+     "cycles": 2220,
+     "windows": {
+      "4": 70,
+      "5": 2,
+      "6": 543,
+      "7": 48,
+      "8": 13,
+      "9": 543,
+      "10": 84,
+      "11": 7,
+      "12": 524,
+      "13": 49,
+      "14": 14,
+      "15": 538
+     },
+     "kinds": {
+      "4": [
+       "streamer_config",
+       "streamer config gray"
+      ],
+      "5": [
+       "acc_config",
+       "acc config gray"
+      ],
+      "6": [
+       "run",
+       "run gray"
+      ],
+      "7": [
+       "streamer_config",
+       "streamer config rowblur"
+      ],
+      "8": [
+       "acc_config",
+       "acc config rowblur"
+      ],
+      "9": [
+       "run",
+       "run rowblur"
+      ],
+      "10": [
+       "streamer_config",
+       "streamer config colblur"
+      ],
+      "11": [
+       "acc_config",
+       "acc config colblur"
+      ],
+      "12": [
+       "run",
+       "run colblur"
+      ],
+      "13": [
+       "streamer_config",
+       "streamer config threshold"
+      ],
+      "14": [
+       "acc_config",
+       "acc config threshold"
+      ],
+      "15": [
+       "run",
+       "run threshold"
+      ]
+     },
+     "dyn_nj": {
+      "datapath": 14.142237522273003,
+      "control": 0.9099233566869998,
+      "streamers": 94.84242664405012,
+      "crossbar": 68.26033655129999,
+      "memory": 91.86486429196,
+      "dma": 9.466737186479996,
+      "core": 12.357148576075966,
+      "rest": 61.57736921602186
+     },
+     "leak_nj": {
+      "datapath": 7.06666798950308,
+      "control": 0.9451102300928129,
+      "streamers": 94.00311548545375,
+      "crossbar": 67.6556081492403,
+      "memory": 0.09976289280000004,
+      "dma": 30.1732645138571,
+      "core": 18.81679360698556,
+      "rest": 90.82512844294999
+     },
+     "leak_uw": {
+      "datapath": 318.31837790554414,
+      "control": 42.57253288706366,
+      "streamers": 4234.374571416836,
+      "crossbar": 3047.5499166324457,
+      "memory": 4.493824000000002,
+      "dma": 1359.1560591827522,
+      "core": 847.60331562998,
+      "rest": 4091.222001934684
+     },
+     "area_um2": {
+      "datapath": 17823.064199999997,
+      "control": 2040.4860000000003,
+      "streamers": 236520.2812000051,
+      "crossbar": 142951.32889999982,
+      "memory": 432092.81279999996,
+      "dma": 73714.71969999965,
+      "core": 88950.9195999999,
+      "rest": 231466.82009999992
+     },
+     "hidden_cycles": 215
+    },
+    "metrics": {
+     "estimate": {
+      "cycles": 2033,
+      "dynamic": 371.9034,
+      "dynamic_leak": 578.749864817,
+      "total": 715.836408050922,
+      "total_paper": 498.2740530036856,
+      "area": 1209777.0333
+     },
+     "gvsoc": {
+      "cycles": 2196,
+      "dynamic": 273.1014811171667,
+      "dynamic_leak": 496.5322921594354,
+      "total": 644.6100338916995,
+      "total_paper": 409.2540531731323,
+      "area": null
+     },
+     "netlist": {
+      "cycles": 2220,
+      "dynamic": 279.4865255527501,
+      "dynamic_leak": 479.4300548136971,
+      "total": 663.0064946557304,
+      "total_paper": 443.5632421368409,
+      "area": 1225560.4325000043
+     }
+    }
+   }
+  },
+  {
+   "id": "shr_c64_dw8_pw8x8",
+   "point": "shr_c64_dw8_pw8x8_cg",
+   "kernel": "kws",
+   "estimate": {
+    "cycles": 16517,
+    "dyn_nj": {
+     "datapath": 2767.8626,
+     "control": 7.4859,
+     "streamers": 854.2299,
+     "crossbar": 466.4805,
+     "memory": 848.3784,
+     "dma": 120.6017
+    },
+    "leak_uw": 12151.2299,
+    "leak_nj": 2007.0186425830002,
+    "leak_part_uw": {
+     "datapath": 5523.7229,
+     "control": 67.7549,
+     "streamers": 2353.5329,
+     "crossbar": 2794.3644,
+     "memory": 4.4938,
+     "dma": 1407.361,
+     "core": 847.4222,
+     "rest": 4017.0333
+    },
+    "fixed_leak_nj": 803.4621171482768,
+    "idle_nj": 310.29018712850115,
+    "fixed_nj": 1113.752304276778,
+    "area_um2": {
+     "datapath": 267937.711,
+     "control": 4290.0662,
+     "streamers": 125985.4113,
+     "crossbar": 103253.1283,
+     "memory": 432092.8,
+     "dma": 73719.2417,
+     "core": 88914.368,
+     "rest": 227921.3061
+    }
+   },
+   "gvsoc": {
+    "cycles": 22341,
+    "windows": {
+     "1": 110,
+     "2": 81,
+     "3": 38,
+     "4": 246,
+     "5": 147,
+     "6": 3,
+     "7": 5025,
+     "8": 87,
+     "9": 51,
+     "10": 139,
+     "11": 13,
+     "12": 1338,
+     "13": 339,
+     "14": 50,
+     "15": 248,
+     "16": 136,
+     "17": 14,
+     "18": 1788,
+     "19": 152,
+     "20": 4,
+     "21": 1343,
+     "22": 154,
+     "23": 5,
+     "24": 1814,
+     "25": 243,
+     "26": 138,
+     "27": 2,
+     "28": 1347,
+     "29": 154,
+     "30": 14,
+     "31": 1803,
+     "32": 243,
+     "33": 140,
+     "34": 2,
+     "35": 1337,
+     "36": 152,
+     "37": 5,
+     "38": 1801,
+     "39": 125,
+     "40": 16,
+     "41": 1036,
+     "42": 51,
+     "43": 33,
+     "44": 135,
+     "45": 14,
+     "46": 125,
+     "47": 100
+    },
+    "dyn_nj": {
+     "datapath": 2767.8625533739996,
+     "control": 8.328160464,
+     "streamers": 777.8228871784586,
+     "crossbar": 484.972155092486,
+     "memory": 854.8929496799998,
+     "dma": 148.3707375899627
+    },
+    "background_nj": {
+     "leak_design": 2714.7062753478494,
+     "leak_core": 189.32259700846794,
+     "leak_rest": 897.4454092402241,
+     "idle": 419.7004946805015
+    },
+    "background_rates": {
+     "design_uw": 12151.229915168746,
+     "core_uw": 847.4222147999999,
+     "rest_uw": 4017.033298599993,
+     "idle_pj_cycle": 18.786110500000067,
+     "clock_ns": 2.5,
+     "k": {
+      "leak_design": 1.149849056629667,
+      "leak_fixed": 1.0624914182552332,
+      "dyn_design": 1.0027220560400008,
+      "dyn_fixed": 1.0376251979500657
+     }
+    }
+   },
+   "netlist": {
+    "cycles": 22211,
+    "windows": {
+     "1": 100,
+     "2": 84,
+     "3": 41,
+     "4": 254,
+     "5": 127,
+     "6": 3,
+     "7": 5045,
+     "8": 79,
+     "9": 58,
+     "10": 117,
+     "11": 10,
+     "12": 1351,
+     "13": 354,
+     "14": 44,
+     "15": 254,
+     "16": 119,
+     "17": 14,
+     "18": 1794,
+     "19": 130,
+     "20": 10,
+     "21": 1339,
+     "22": 128,
+     "23": 8,
+     "24": 1820,
+     "25": 241,
+     "26": 116,
+     "27": 2,
+     "28": 1323,
+     "29": 140,
+     "30": 8,
+     "31": 1812,
+     "32": 245,
+     "33": 117,
+     "34": 2,
+     "35": 1345,
+     "36": 125,
+     "37": 11,
+     "38": 1802,
+     "39": 111,
+     "40": 10,
+     "41": 1043,
+     "42": 60,
+     "43": 37,
+     "44": 116,
+     "45": 11,
+     "46": 138,
+     "47": 113
+    },
+    "kinds": {
+     "1": [
+      "dma_in",
+      "dma load_x"
+     ],
+     "2": [
+      "dma_in",
+      "dma load_w0"
+     ],
+     "3": [
+      "dma_in",
+      "dma load_b0"
+     ],
+     "4": [
+      "dma_in",
+      "dma load_pa"
+     ],
+     "5": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "6": [
+      "acc_config",
+      "acc config conv"
+     ],
+     "7": [
+      "run",
+      "run conv"
+     ],
+     "8": [
+      "dma_in",
+      "dma load_wd"
+     ],
+     "9": [
+      "dma_in",
+      "dma load_bd"
+     ],
+     "10": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "11": [
+      "acc_config",
+      "acc config dw1"
+     ],
+     "12": [
+      "run",
+      "run dw1"
+     ],
+     "13": [
+      "dma_in",
+      "dma load_wp"
+     ],
+     "14": [
+      "dma_in",
+      "dma load_bp"
+     ],
+     "15": [
+      "dma_in",
+      "dma load_pb"
+     ],
+     "16": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "17": [
+      "acc_config",
+      "acc config pw1"
+     ],
+     "18": [
+      "run",
+      "run pw1"
+     ],
+     "19": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "20": [
+      "acc_config",
+      "acc config dw1"
+     ],
+     "21": [
+      "run",
+      "run dw1"
+     ],
+     "22": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "23": [
+      "acc_config",
+      "acc config pw1"
+     ],
+     "24": [
+      "run",
+      "run pw1"
+     ],
+     "25": [
+      "dma_out",
+      "dma store_pa"
+     ],
+     "26": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "27": [
+      "acc_config",
+      "acc config dw1"
+     ],
+     "28": [
+      "run",
+      "run dw1"
+     ],
+     "29": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "30": [
+      "acc_config",
+      "acc config pw1"
+     ],
+     "31": [
+      "run",
+      "run pw1"
+     ],
+     "32": [
+      "dma_out",
+      "dma store_pb"
+     ],
+     "33": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "34": [
+      "acc_config",
+      "acc config dw1"
+     ],
+     "35": [
+      "run",
+      "run dw1"
+     ],
+     "36": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "37": [
+      "acc_config",
+      "acc config pw1"
+     ],
+     "38": [
+      "run",
+      "run pw1"
+     ],
+     "39": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "40": [
+      "acc_config",
+      "acc config pool"
+     ],
+     "41": [
+      "run",
+      "run pool"
+     ],
+     "42": [
+      "dma_in",
+      "dma load_wf"
+     ],
+     "43": [
+      "dma_in",
+      "dma load_bf"
+     ],
+     "44": [
+      "streamer_config",
+      "streamer config kws"
+     ],
+     "45": [
+      "acc_config",
+      "acc config fc"
+     ],
+     "46": [
+      "run",
+      "run fc"
+     ],
+     "47": [
+      "dma_out",
+      "dma store_out"
+     ]
+    },
+    "dyn_nj": {
+     "datapath": 1699.9605516598997,
+     "control": 9.281962086230997,
+     "streamers": 876.2388960071011,
+     "crossbar": 492.9625168556002,
+     "memory": 829.1435366181058,
+     "dma": 167.42648670486201,
+     "core": 107.15744463306024,
+     "rest": 812.1898263581426
+    },
+    "leak_nj": {
+     "datapath": 1147.1816253500022,
+     "control": 22.167267847799994,
+     "streamers": 544.7885167099978,
+     "crossbar": 394.7152375800006,
+     "memory": 0.9981232486400002,
+     "dma": 293.18729949860005,
+     "core": 188.87271804985411,
+     "rest": 979.3985082151017
+    },
+    "leak_uw": {
+     "datapath": 5164.925601503769,
+     "control": 99.80310588357115,
+     "streamers": 2452.786982621214,
+     "crossbar": 1777.116012696415,
+     "memory": 4.493824000000002,
+     "dma": 1320.009452517222,
+     "core": 850.3566613383193,
+     "rest": 4409.520094615737
+    },
+    "area_um2": {
+     "datapath": 248977.06519999984,
+     "control": 4860.086099999999,
+     "streamers": 138424.27019999962,
+     "crossbar": 89817.82770000002,
+     "memory": 432092.81279999996,
+     "dma": 73717.91169999965,
+     "core": 88953.84559999993,
+     "rest": 248945.1482999998
+    },
+    "banks": "PT"
+   },
+   "metrics": {
+    "estimate": {
+     "cycles": 16517,
+     "dynamic": 5065.039,
+     "dynamic_leak": 7072.057642583,
+     "total": 8185.809946859778,
+     "total_paper": 6191.151261137825,
+     "area": 1324114.0325999998
+    },
+    "gvsoc": {
+     "cycles": 22341,
+     "dynamic": 5042.249443378907,
+     "dynamic_leak": 7756.9557187267565,
+     "total": 9263.42421965595,
+     "total_paper": 6560.51257030628,
+     "area": null
+    },
+    "netlist": {
+     "cycles": 22211,
+     "dynamic": 4075.0139499317997,
+     "dynamic_leak": 6478.0520201668405,
+     "total": 8565.670517423,
+     "total_paper": 6041.146562865891,
+     "area": 1325788.9675999987
+    }
+   },
+   "paper_cycles": 22341,
+   "paper_dynamic_nj": 5042.2494,
+   "run": {
+    "estimate": {
+     "cycles": 16517,
+     "dyn_nj": {
+      "datapath": 2767.8626,
+      "control": 7.4859,
+      "streamers": 854.2299,
+      "crossbar": 466.4805,
+      "memory": 848.3784,
+      "dma": 120.6017
+     },
+     "leak_uw": 12151.2299,
+     "leak_nj": 2007.0186425830002,
+     "leak_part_uw": {
+      "datapath": 5523.7229,
+      "control": 67.7549,
+      "streamers": 2353.5329,
+      "crossbar": 2794.3644,
+      "memory": 4.4938,
+      "dma": 1407.361,
+      "core": 847.4222,
+      "rest": 4017.0333
+     },
+     "fixed_leak_nj": 803.4621171482768,
+     "idle_nj": 310.29018712850115,
+     "fixed_nj": 1113.752304276778,
+     "area_um2": {
+      "datapath": 267937.711,
+      "control": 4290.0662,
+      "streamers": 125985.4113,
+      "crossbar": 103253.1283,
+      "memory": 432092.8,
+      "dma": 73719.2417,
+      "core": 88914.368,
+      "rest": 227921.3061
+     }
+    },
+    "gvsoc": {
+     "cycles": 18907,
+     "windows": {
+      "5": 147,
+      "6": 3,
+      "7": 5025,
+      "10": 139,
+      "11": 13,
+      "12": 1338,
+      "16": 136,
+      "17": 14,
+      "18": 1788,
+      "19": 152,
+      "20": 4,
+      "21": 1343,
+      "22": 154,
+      "23": 5,
+      "24": 1814,
+      "26": 138,
+      "27": 2,
+      "28": 1347,
+      "29": 154,
+      "30": 14,
+      "31": 1803,
+      "33": 140,
+      "34": 2,
+      "35": 1337,
+      "36": 152,
+      "37": 5,
+      "38": 1801,
+      "39": 125,
+      "40": 16,
+      "41": 1036,
+      "44": 135,
+      "45": 14,
+      "46": 125
+     },
+     "dyn_nj": {
+      "datapath": 2767.8625533739996,
+      "control": 8.328160464,
+      "streamers": 769.3164966107502,
+      "crossbar": 478.9085039601287,
+      "memory": 796.65586744,
+      "dma": 68.57872854031928
+     },
+     "background_nj": {
+      "leak_design": 2297.4330400609547,
+      "leak_core": 160.22211815223594,
+      "leak_rest": 759.5004857663005,
+      "idle": 355.1889912235013
+     },
+     "background_rates": {
+      "design_uw": 12151.229915168746,
+      "core_uw": 847.4222147999999,
+      "rest_uw": 4017.033298599993,
+      "idle_pj_cycle": 18.786110500000067,
+      "clock_ns": 2.5,
+      "k": {
+       "leak_design": 1.149849056629667,
+       "leak_fixed": 1.0624914182552332,
+       "dyn_design": 1.0027220560400008,
+       "dyn_fixed": 1.0376251979500657
+      }
+     },
+     "hidden_cycles": 1514
+    },
+    "netlist": {
+     "cycles": 18942,
+     "windows": {
+      "5": 127,
+      "6": 3,
+      "7": 5045,
+      "10": 117,
+      "11": 10,
+      "12": 1351,
+      "16": 119,
+      "17": 14,
+      "18": 1794,
+      "19": 130,
+      "20": 10,
+      "21": 1339,
+      "22": 128,
+      "23": 8,
+      "24": 1820,
+      "26": 116,
+      "27": 2,
+      "28": 1323,
+      "29": 140,
+      "30": 8,
+      "31": 1812,
+      "33": 117,
+      "34": 2,
+      "35": 1345,
+      "36": 125,
+      "37": 11,
+      "38": 1802,
+      "39": 111,
+      "40": 10,
+      "41": 1043,
+      "44": 116,
+      "45": 11,
+      "46": 138
+     },
+     "kinds": {
+      "5": [
+       "streamer_config",
+       "streamer config kws"
+      ],
+      "6": [
+       "acc_config",
+       "acc config conv"
+      ],
+      "7": [
+       "run",
+       "run conv"
+      ],
+      "10": [
+       "streamer_config",
+       "streamer config kws"
+      ],
+      "11": [
+       "acc_config",
+       "acc config dw1"
+      ],
+      "12": [
+       "run",
+       "run dw1"
+      ],
+      "16": [
+       "streamer_config",
+       "streamer config kws"
+      ],
+      "17": [
+       "acc_config",
+       "acc config pw1"
+      ],
+      "18": [
+       "run",
+       "run pw1"
+      ],
+      "19": [
+       "streamer_config",
+       "streamer config kws"
+      ],
+      "20": [
+       "acc_config",
+       "acc config dw1"
+      ],
+      "21": [
+       "run",
+       "run dw1"
+      ],
+      "22": [
+       "streamer_config",
+       "streamer config kws"
+      ],
+      "23": [
+       "acc_config",
+       "acc config pw1"
+      ],
+      "24": [
+       "run",
+       "run pw1"
+      ],
+      "26": [
+       "streamer_config",
+       "streamer config kws"
+      ],
+      "27": [
+       "acc_config",
+       "acc config dw1"
+      ],
+      "28": [
+       "run",
+       "run dw1"
+      ],
+      "29": [
+       "streamer_config",
+       "streamer config kws"
+      ],
+      "30": [
+       "acc_config",
+       "acc config pw1"
+      ],
+      "31": [
+       "run",
+       "run pw1"
+      ],
+      "33": [
+       "streamer_config",
+       "streamer config kws"
+      ],
+      "34": [
+       "acc_config",
+       "acc config dw1"
+      ],
+      "35": [
+       "run",
+       "run dw1"
+      ],
+      "36": [
+       "streamer_config",
+       "streamer config kws"
+      ],
+      "37": [
+       "acc_config",
+       "acc config pw1"
+      ],
+      "38": [
+       "run",
+       "run pw1"
+      ],
+      "39": [
+       "streamer_config",
+       "streamer config kws"
+      ],
+      "40": [
+       "acc_config",
+       "acc config pool"
+      ],
+      "41": [
+       "run",
+       "run pool"
+      ],
+      "44": [
+       "streamer_config",
+       "streamer config kws"
+      ],
+      "45": [
+       "acc_config",
+       "acc config fc"
+      ],
+      "46": [
+       "run",
+       "run fc"
+      ]
+     },
+     "dyn_nj": {
+      "datapath": 1699.9124236434998,
+      "control": 8.992331988231,
+      "streamers": 866.0254855555011,
+      "crossbar": 486.27088032570015,
+      "memory": 788.8292793593321,
+      "dma": 91.94857118925195,
+      "core": 95.07449120912125,
+      "rest": 682.693812056115
+     },
+     "leak_nj": {
+      "datapath": 977.8361811589198,
+      "control": 18.901852040222423,
+      "streamers": 465.29453567311725,
+      "crossbar": 337.1608497923193,
+      "memory": 0.8512201420800002,
+      "dma": 249.7493541947624,
+      "core": 161.11934585499165,
+      "rest": 835.1569015941097
+     },
+     "leak_uw": {
+      "datapath": 5162.264708895154,
+      "control": 99.78804793697824,
+      "streamers": 2456.417145354859,
+      "crossbar": 1779.964363806987,
+      "memory": 4.493824000000002,
+      "dma": 1318.4951652136126,
+      "core": 850.5931045031763,
+      "rest": 4409.021759022857
+     },
+     "area_um2": {
+      "datapath": 248977.06519999984,
+      "control": 4860.086099999999,
+      "streamers": 138424.27019999962,
+      "crossbar": 89817.82770000002,
+      "memory": 432092.81279999996,
+      "dma": 73717.91169999965,
+      "core": 88953.84559999993,
+      "rest": 248945.1482999998
+     },
+     "hidden_cycles": 1305
+    },
+    "metrics": {
+     "estimate": {
+      "cycles": 16517,
+      "dynamic": 5065.039,
+      "dynamic_leak": 7072.057642583,
+      "total": 8185.809946859778,
+      "total_paper": 6191.151261137825,
+      "area": 1324114.0325999998
+     },
+     "gvsoc": {
+      "cycles": 18907,
+      "dynamic": 4889.650310389198,
+      "dynamic_leak": 7187.083350450153,
+      "total": 8461.994945592192,
+      "total_paper": 6176.237906783735,
+      "area": null
+     },
+     "netlist": {
+      "cycles": 18942,
+      "dynamic": 3941.9789720615163,
+      "dynamic_leak": 5991.772965062937,
+      "total": 7765.817515777275,
+      "total_paper": 5613.61341243286,
+      "area": 1325788.9675999987
+     }
+    }
+   }
+  },
+  {
+   "id": "sep_c64_dw8_pw16x8",
+   "point": "sep_c64_dw8_pw16x8_cg",
+   "kernel": "kws",
+   "estimate": {
+    "cycles": 13317,
+    "dyn_nj": {
+     "datapath": 2767.8626,
+     "control": 5.7595,
+     "streamers": 790.6459,
+     "crossbar": 473.7808,
+     "memory": 794.2101,
+     "dma": 109.8554
+    },
+    "leak_uw": 25675.4082,
+    "leak_nj": 3419.1941099940004,
+    "leak_part_uw": {
+     "datapath": 8527.4928,
+     "control": 67.7549,
+     "streamers": 6965.3835,
+     "crossbar": 8702.9221,
+     "memory": 4.4938,
+     "dma": 1407.361,
+     "core": 847.4222,
+     "rest": 4017.0333
+    },
+    "fixed_leak_nj": 647.799540719477,
+    "idle_nj": 250.1746335285009,
+    "fixed_nj": 897.9741742479779,
+    "area_um2": {
+     "datapath": 412930.6752,
+     "control": 4290.0662,
+     "streamers": 372306.6267,
+     "crossbar": 285866.1454,
+     "memory": 432092.8,
+     "dma": 73719.2417,
+     "core": 88914.368,
+     "rest": 227921.3061
+    }
+   },
+   "gvsoc": {
+    "cycles": 18620,
+    "windows": {
+     "1": 110,
+     "2": 81,
+     "3": 38,
+     "4": 246,
+     "5": 116,
+     "6": 3,
+     "7": 5039,
+     "8": 79,
+     "9": 50,
+     "10": 104,
+     "11": 13,
+     "12": 1337,
+     "13": 338,
+     "14": 50,
+     "15": 248,
+     "16": 87,
+     "17": 14,
+     "18": 1007,
+     "19": 117,
+     "20": 4,
+     "21": 1319,
+     "22": 113,
+     "23": 5,
+     "24": 1012,
+     "25": 241,
+     "26": 113,
+     "27": 2,
+     "28": 1312,
+     "29": 104,
+     "30": 14,
+     "31": 1013,
+     "32": 250,
+     "33": 106,
+     "34": 11,
+     "35": 1324,
+     "36": 103,
+     "37": 14,
+     "38": 1002,
+     "39": 49,
+     "40": 16,
+     "41": 1026,
+     "42": 61,
+     "43": 33,
+     "44": 67,
+     "45": 14,
+     "46": 124,
+     "47": 91
+    },
+    "dyn_nj": {
+     "datapath": 2767.8625533739996,
+     "control": 6.618125030400001,
+     "streamers": 876.6754579294616,
+     "crossbar": 509.3039900583157,
+     "memory": 800.72462968,
+     "dma": 135.87470659742908
+    },
+    "background_nj": {
+     "leak_design": 4780.761003357854,
+     "leak_core": 157.79001639575992,
+     "leak_rest": 747.9716001993185,
+     "idle": 349.79737751000124
+    },
+    "background_rates": {
+     "design_uw": 25675.408181298902,
+     "core_uw": 847.4222147999999,
+     "rest_uw": 4017.033298599993,
+     "idle_pj_cycle": 18.786110500000067,
+     "clock_ns": 2.5,
+     "k": {
+      "leak_design": 1.149849056629667,
+      "leak_fixed": 1.0624914182552332,
+      "dyn_design": 1.0027220560400008,
+      "dyn_fixed": 1.0376251979500657
+     }
+    }
+   },
+   "netlist": {
+    "cycles": 18634,
+    "windows": {
+     "1": 100,
+     "2": 84,
+     "3": 41,
+     "4": 254,
+     "5": 102,
+     "6": 3,
+     "7": 5052,
+     "8": 82,
+     "9": 51,
+     "10": 90,
+     "11": 13,
+     "12": 1350,
+     "13": 340,
+     "14": 59,
+     "15": 253,
+     "16": 84,
+     "17": 8,
+     "18": 1013,
+     "19": 101,
+     "20": 7,
+     "21": 1331,
+     "22": 99,
+     "23": 8,
+     "24": 1024,
+     "25": 241,
+     "26": 99,
+     "27": 2,
+     "28": 1319,
+     "29": 89,
+     "30": 14,
+     "31": 1031,
+     "32": 241,
+     "33": 98,
+     "34": 2,
+     "35": 1332,
+     "36": 87,
+     "37": 14,
+     "38": 1011,
+     "39": 43,
+     "40": 13,
+     "41": 1036,
+     "42": 61,
+     "43": 38,
+     "44": 61,
+     "45": 14,
+     "46": 137,
+     "47": 102
+    },
+    "kinds": {
+     "1": [
+      "dma_in",
+      "dma load_x"
+     ],
+     "2": [
+      "dma_in",
+      "dma load_w0"
+     ],
+     "3": [
+      "dma_in",
+      "dma load_b0"
+     ],
+     "4": [
+      "dma_in",
+      "dma load_pa"
+     ],
+     "5": [
+      "streamer_config",
+      "streamer config conv"
+     ],
+     "6": [
+      "acc_config",
+      "acc config conv"
+     ],
+     "7": [
+      "run",
+      "run conv"
+     ],
+     "8": [
+      "dma_in",
+      "dma load_wd"
+     ],
+     "9": [
+      "dma_in",
+      "dma load_bd"
+     ],
+     "10": [
+      "streamer_config",
+      "streamer config dw1"
+     ],
+     "11": [
+      "acc_config",
+      "acc config dw1"
+     ],
+     "12": [
+      "run",
+      "run dw1"
+     ],
+     "13": [
+      "dma_in",
+      "dma load_wp"
+     ],
+     "14": [
+      "dma_in",
+      "dma load_bp"
+     ],
+     "15": [
+      "dma_in",
+      "dma load_pb"
+     ],
+     "16": [
+      "streamer_config",
+      "streamer config pw1"
+     ],
+     "17": [
+      "acc_config",
+      "acc config pw1"
+     ],
+     "18": [
+      "run",
+      "run pw1"
+     ],
+     "19": [
+      "streamer_config",
+      "streamer config dw1"
+     ],
+     "20": [
+      "acc_config",
+      "acc config dw1"
+     ],
+     "21": [
+      "run",
+      "run dw1"
+     ],
+     "22": [
+      "streamer_config",
+      "streamer config pw1"
+     ],
+     "23": [
+      "acc_config",
+      "acc config pw1"
+     ],
+     "24": [
+      "run",
+      "run pw1"
+     ],
+     "25": [
+      "dma_out",
+      "dma store_pa"
+     ],
+     "26": [
+      "streamer_config",
+      "streamer config dw1"
+     ],
+     "27": [
+      "acc_config",
+      "acc config dw1"
+     ],
+     "28": [
+      "run",
+      "run dw1"
+     ],
+     "29": [
+      "streamer_config",
+      "streamer config pw1"
+     ],
+     "30": [
+      "acc_config",
+      "acc config pw1"
+     ],
+     "31": [
+      "run",
+      "run pw1"
+     ],
+     "32": [
+      "dma_out",
+      "dma store_pb"
+     ],
+     "33": [
+      "streamer_config",
+      "streamer config dw1"
+     ],
+     "34": [
+      "acc_config",
+      "acc config dw1"
+     ],
+     "35": [
+      "run",
+      "run dw1"
+     ],
+     "36": [
+      "streamer_config",
+      "streamer config pw1"
+     ],
+     "37": [
+      "acc_config",
+      "acc config pw1"
+     ],
+     "38": [
+      "run",
+      "run pw1"
+     ],
+     "39": [
+      "streamer_config",
+      "streamer config pool"
+     ],
+     "40": [
+      "acc_config",
+      "acc config pool"
+     ],
+     "41": [
+      "run",
+      "run pool"
+     ],
+     "42": [
+      "dma_in",
+      "dma load_wf"
+     ],
+     "43": [
+      "dma_in",
+      "dma load_bf"
+     ],
+     "44": [
+      "streamer_config",
+      "streamer config fc"
+     ],
+     "45": [
+      "acc_config",
+      "acc config fc"
+     ],
+     "46": [
+      "run",
+      "run fc"
+     ],
+     "47": [
+      "dma_out",
+      "dma store_out"
+     ]
+    },
+    "dyn_nj": {
+     "datapath": 1696.9847071958004,
+     "control": 7.412207138873002,
+     "streamers": 1169.0402321672286,
+     "crossbar": 1206.4325386181,
+     "memory": 776.710196876579,
+     "dma": 153.35039755161404,
+     "core": 90.47830406545017,
+     "rest": 540.9654805683448
+    },
+    "leak_nj": {
+     "datapath": 1465.7494517300013,
+     "control": 18.586797500699987,
+     "streamers": 1330.8864930170562,
+     "crossbar": 1239.169436980001,
+     "memory": 0.8373791641600004,
+     "dma": 246.1561271832001,
+     "core": 157.81153242247612,
+     "rest": 803.5942483024613
+    },
+    "leak_uw": {
+     "datapath": 7865.99469641516,
+     "control": 99.74668616883116,
+     "streamers": 7142.248003740774,
+     "crossbar": 6650.045277342493,
+     "memory": 4.493824,
+     "dma": 1321.0052977524956,
+     "core": 846.9010004426107,
+     "rest": 4312.516090492975
+    },
+    "area_um2": {
+     "datapath": 386221.09560000035,
+     "control": 4860.086099999999,
+     "streamers": 404060.9103999966,
+     "crossbar": 249970.31340000048,
+     "memory": 432092.81279999996,
+     "dma": 73716.31569999964,
+     "core": 88926.18159999992,
+     "rest": 244799.8044999999
+    },
+    "banks": "PT"
+   },
+   "metrics": {
+    "estimate": {
+     "cycles": 13317,
+     "dynamic": 4942.1143,
+     "dynamic_leak": 8361.308409994,
+     "total": 9259.282584241979,
+     "total_paper": 6370.114159361396,
+     "area": 1898041.2293
+    },
+    "gvsoc": {
+     "cycles": 18620,
+     "dynamic": 5097.059462669607,
+     "dynamic_leak": 9877.82046602746,
+     "total": 11133.37946013254,
+     "total_paper": 7088.771885822485,
+     "area": null
+    },
+    "netlist": {
+     "cycles": 18634,
+     "dynamic": 5009.930279548195,
+     "dynamic_leak": 9311.315965123315,
+     "total": 10904.165530482047,
+     "total_paper": 7170.626988610633,
+     "area": 1884647.520099997
+    }
+   },
+   "paper_cycles": 18620,
+   "paper_dynamic_nj": 5097.0595,
+   "run": {
+    "estimate": {
+     "cycles": 13317,
+     "dyn_nj": {
+      "datapath": 2767.8626,
+      "control": 5.7595,
+      "streamers": 790.6459,
+      "crossbar": 473.7808,
+      "memory": 794.2101,
+      "dma": 109.8554
+     },
+     "leak_uw": 25675.4082,
+     "leak_nj": 3419.1941099940004,
+     "leak_part_uw": {
+      "datapath": 8527.4928,
+      "control": 67.7549,
+      "streamers": 6965.3835,
+      "crossbar": 8702.9221,
+      "memory": 4.4938,
+      "dma": 1407.361,
+      "core": 847.4222,
+      "rest": 4017.0333
+     },
+     "fixed_leak_nj": 647.799540719477,
+     "idle_nj": 250.1746335285009,
+     "fixed_nj": 897.9741742479779,
+     "area_um2": {
+      "datapath": 412930.6752,
+      "control": 4290.0662,
+      "streamers": 372306.6267,
+      "crossbar": 285866.1454,
+      "memory": 432092.8,
+      "dma": 73719.2417,
+      "core": 88914.368,
+      "rest": 227921.3061
+     }
+    },
+    "gvsoc": {
+     "cycles": 15634,
+     "windows": {
+      "5": 116,
+      "6": 3,
+      "7": 5039,
+      "10": 104,
+      "11": 13,
+      "12": 1337,
+      "16": 87,
+      "17": 14,
+      "18": 1007,
+      "19": 117,
+      "20": 4,
+      "21": 1319,
+      "22": 113,
+      "23": 5,
+      "24": 1012,
+      "26": 113,
+      "27": 2,
+      "28": 1312,
+      "29": 104,
+      "30": 14,
+      "31": 1013,
+      "33": 106,
+      "34": 11,
+      "35": 1324,
+      "36": 103,
+      "37": 14,
+      "38": 1002,
+      "39": 49,
+      "40": 16,
+      "41": 1026,
+      "44": 67,
+      "45": 14,
+      "46": 124
+     },
+     "dyn_nj": {
+      "datapath": 2767.8625533739996,
+      "control": 6.618125030400001,
+      "streamers": 849.9611175025769,
+      "crossbar": 496.5145049225006,
+      "memory": 742.48754744,
+      "dma": 56.09613052923426
+     },
+     "background_nj": {
+      "leak_design": 4014.0933150642704,
+      "leak_core": 132.48598906183196,
+      "leak_rest": 628.0229859031228,
+      "idle": 293.7020515570011
+     },
+     "background_rates": {
+      "design_uw": 25675.408181298902,
+      "core_uw": 847.4222147999999,
+      "rest_uw": 4017.033298599993,
+      "idle_pj_cycle": 18.786110500000067,
+      "clock_ns": 2.5,
+      "k": {
+       "leak_design": 1.149849056629667,
+       "leak_fixed": 1.0624914182552332,
+       "dyn_design": 1.0027220560400008,
+       "dyn_fixed": 1.0376251979500657
+      }
+     },
+     "hidden_cycles": 1070
+    },
+    "netlist": {
+     "cycles": 15741,
+     "windows": {
+      "5": 102,
+      "6": 3,
+      "7": 5052,
+      "10": 90,
+      "11": 13,
+      "12": 1350,
+      "16": 84,
+      "17": 8,
+      "18": 1013,
+      "19": 101,
+      "20": 7,
+      "21": 1331,
+      "22": 99,
+      "23": 8,
+      "24": 1024,
+      "26": 99,
+      "27": 2,
+      "28": 1319,
+      "29": 89,
+      "30": 14,
+      "31": 1031,
+      "33": 98,
+      "34": 2,
+      "35": 1332,
+      "36": 87,
+      "37": 14,
+      "38": 1011,
+      "39": 43,
+      "40": 13,
+      "41": 1036,
+      "44": 61,
+      "45": 14,
+      "46": 137
+     },
+     "kinds": {
+      "5": [
+       "streamer_config",
+       "streamer config conv"
+      ],
+      "6": [
+       "acc_config",
+       "acc config conv"
+      ],
+      "7": [
+       "run",
+       "run conv"
+      ],
+      "10": [
+       "streamer_config",
+       "streamer config dw1"
+      ],
+      "11": [
+       "acc_config",
+       "acc config dw1"
+      ],
+      "12": [
+       "run",
+       "run dw1"
+      ],
+      "16": [
+       "streamer_config",
+       "streamer config pw1"
+      ],
+      "17": [
+       "acc_config",
+       "acc config pw1"
+      ],
+      "18": [
+       "run",
+       "run pw1"
+      ],
+      "19": [
+       "streamer_config",
+       "streamer config dw1"
+      ],
+      "20": [
+       "acc_config",
+       "acc config dw1"
+      ],
+      "21": [
+       "run",
+       "run dw1"
+      ],
+      "22": [
+       "streamer_config",
+       "streamer config pw1"
+      ],
+      "23": [
+       "acc_config",
+       "acc config pw1"
+      ],
+      "24": [
+       "run",
+       "run pw1"
+      ],
+      "26": [
+       "streamer_config",
+       "streamer config dw1"
+      ],
+      "27": [
+       "acc_config",
+       "acc config dw1"
+      ],
+      "28": [
+       "run",
+       "run dw1"
+      ],
+      "29": [
+       "streamer_config",
+       "streamer config pw1"
+      ],
+      "30": [
+       "acc_config",
+       "acc config pw1"
+      ],
+      "31": [
+       "run",
+       "run pw1"
+      ],
+      "33": [
+       "streamer_config",
+       "streamer config dw1"
+      ],
+      "34": [
+       "acc_config",
+       "acc config dw1"
+      ],
+      "35": [
+       "run",
+       "run dw1"
+      ],
+      "36": [
+       "streamer_config",
+       "streamer config pw1"
+      ],
+      "37": [
+       "acc_config",
+       "acc config pw1"
+      ],
+      "38": [
+       "run",
+       "run pw1"
+      ],
+      "39": [
+       "streamer_config",
+       "streamer config pool"
+      ],
+      "40": [
+       "acc_config",
+       "acc config pool"
+      ],
+      "41": [
+       "run",
+       "run pool"
+      ],
+      "44": [
+       "streamer_config",
+       "streamer config fc"
+      ],
+      "45": [
+       "acc_config",
+       "acc config fc"
+      ],
+      "46": [
+       "run",
+       "run fc"
+      ]
+     },
+     "dyn_nj": {
+      "datapath": 1696.9369957661006,
+      "control": 7.125084022373002,
+      "streamers": 1137.504145409588,
+      "crossbar": 1188.2149122179,
+      "memory": 736.3436364531709,
+      "dma": 77.95937364823398,
+      "core": 78.88069343159741,
+      "rest": 419.46881154815514
+     },
+     "leak_nj": {
+      "datapath": 1238.6004471290717,
+      "control": 15.697320936493993,
+      "streamers": 1126.0764842976832,
+      "crossbar": 1046.0041392385829,
+      "memory": 0.70737283584,
+      "dma": 207.66568464584208,
+      "core": 133.32557035317654,
+      "rest": 678.7541069165524
+     },
+     "leak_uw": {
+      "datapath": 7868.626180859359,
+      "control": 99.7225140492599,
+      "streamers": 7153.7798379879505,
+      "crossbar": 6645.093318331636,
+      "memory": 4.493824000000001,
+      "dma": 1319.2661498369991,
+      "core": 846.9955552580935,
+      "rest": 4312.013893123386
+     },
+     "area_um2": {
+      "datapath": 386221.09560000035,
+      "control": 4860.086099999999,
+      "streamers": 404060.9103999966,
+      "crossbar": 249970.31340000048,
+      "memory": 432092.81279999996,
+      "dma": 73716.31569999964,
+      "core": 88926.18159999992,
+      "rest": 244799.8044999999
+     },
+     "hidden_cycles": 946
+    },
+    "metrics": {
+     "estimate": {
+      "cycles": 13317,
+      "dynamic": 4942.1143,
+      "dynamic_leak": 8361.308409994,
+      "total": 9259.282584241979,
+      "total_paper": 6370.114159361396,
+      "area": 1898041.2293
+     },
+     "gvsoc": {
+      "cycles": 15634,
+      "dynamic": 4919.539978798711,
+      "dynamic_leak": 8933.633293862982,
+      "total": 9987.844320384937,
+      "total_paper": 6593.592809436312,
+      "area": null
+     },
+     "netlist": {
+      "cycles": 15741,
+      "dynamic": 4844.084147517367,
+      "dynamic_leak": 8478.83559660088,
+      "total": 9789.264778850362,
+      "total_paper": 6634.930822994961,
+      "area": 1884647.520099997
+     }
+    }
+   }
+  },
+  {
+   "id": "t1_8x8x8_w32",
+   "point": "t1_8x8x8_w32_cg",
+   "kernel": "enc",
+   "estimate": {
+    "cycles": 4693,
+    "dyn_nj": {
+     "datapath": 2671.2346,
+     "control": 1.5219,
+     "streamers": 411.3905,
+     "crossbar": 192.5548,
+     "memory": 383.3286,
+     "dma": 61.6072
+    },
+    "leak_uw": 34127.1888,
+    "leak_nj": 1601.5889703840003,
+    "leak_part_uw": {
+     "datapath": 10992.187,
+     "control": 63.4052,
+     "streamers": 9434.8692,
+     "crossbar": 12224.8726,
+     "memory": 4.4938,
+     "dma": 1407.361,
+     "core": 847.4222,
+     "rest": 4017.0333
+    },
+    "fixed_leak_nj": 228.28889724386167,
+    "idle_nj": 88.16321657650032,
+    "fixed_nj": 316.452113820362,
+    "area_um2": {
+     "datapath": 518159.8942,
+     "control": 4014.6545,
+     "streamers": 504094.1956,
+     "crossbar": 390196.3732,
+     "memory": 432092.8,
+     "dma": 73719.2417,
+     "core": 88914.368,
+     "rest": 227921.3061
+    }
+   },
+   "gvsoc": {
+    "cycles": 8724,
+    "windows": {
+     "1": 96,
+     "2": 105,
+     "3": 88,
+     "4": 13,
+     "5": 287,
+     "6": 58,
+     "7": 27,
+     "8": 97,
+     "9": 108,
+     "10": 89,
+     "11": 15,
+     "12": 278,
+     "13": 67,
+     "14": 16,
+     "15": 94,
+     "16": 104,
+     "17": 15,
+     "18": 181,
+     "19": 70,
+     "20": 15,
+     "21": 151,
+     "22": 72,
+     "23": 14,
+     "24": 141,
+     "25": 87,
+     "26": 13,
+     "27": 159,
+     "28": 86,
+     "29": 14,
+     "30": 150,
+     "31": 71,
+     "32": 14,
+     "33": 154,
+     "34": 117,
+     "35": 101,
+     "36": 15,
+     "37": 283,
+     "38": 68,
+     "39": 18,
+     "40": 83,
+     "41": 118,
+     "42": 16,
+     "43": 191,
+     "44": 97,
+     "45": 4,
+     "46": 170,
+     "47": 108,
+     "48": 101,
+     "49": 15,
+     "50": 281,
+     "51": 68,
+     "52": 15,
+     "53": 110,
+     "54": 325,
+     "55": 102,
+     "56": 15,
+     "57": 1072,
+     "58": 67,
+     "59": 17,
+     "60": 315,
+     "61": 301,
+     "62": 102,
+     "63": 6,
+     "64": 1171,
+     "65": 68,
+     "66": 16,
+     "67": 110,
+     "68": 109
+    },
+    "dyn_nj": {
+     "datapath": 2671.2345757056,
+     "control": 1.6463895552000003,
+     "streamers": 402.29635461816946,
+     "crossbar": 227.91123993662376,
+     "memory": 387.25233856000006,
+     "dma": 79.33227888233267
+    },
+    "background_nj": {
+     "leak_design": 2977.2559534877955,
+     "leak_core": 73.92911401915201,
+     "leak_rest": 350.44598496986345,
+     "idle": 163.89002800200058
+    },
+    "background_rates": {
+     "design_uw": 34127.188829525396,
+     "core_uw": 847.4222147999999,
+     "rest_uw": 4017.033298599993,
+     "idle_pj_cycle": 18.786110500000067,
+     "clock_ns": 2.5,
+     "k": {
+      "leak_design": 1.149849056629667,
+      "leak_fixed": 1.0624914182552332,
+      "dyn_design": 1.0027220560400008,
+      "dyn_fixed": 1.0376251979500657
+     }
+    }
+   },
+   "netlist": {
+    "cycles": 8670,
+    "windows": {
+     "1": 88,
+     "2": 113,
+     "3": 75,
+     "4": 10,
+     "5": 294,
+     "6": 56,
+     "7": 15,
+     "8": 105,
+     "9": 110,
+     "10": 76,
+     "11": 15,
+     "12": 284,
+     "13": 59,
+     "14": 16,
+     "15": 105,
+     "16": 88,
+     "17": 15,
+     "18": 189,
+     "19": 60,
+     "20": 15,
+     "21": 159,
+     "22": 62,
+     "23": 14,
+     "24": 147,
+     "25": 76,
+     "26": 13,
+     "27": 164,
+     "28": 74,
+     "29": 11,
+     "30": 160,
+     "31": 61,
+     "32": 14,
+     "33": 163,
+     "34": 116,
+     "35": 87,
+     "36": 12,
+     "37": 290,
+     "38": 57,
+     "39": 18,
+     "40": 88,
+     "41": 101,
+     "42": 16,
+     "43": 197,
+     "44": 83,
+     "45": 7,
+     "46": 179,
+     "47": 120,
+     "48": 77,
+     "49": 15,
+     "50": 301,
+     "51": 56,
+     "52": 9,
+     "53": 117,
+     "54": 341,
+     "55": 84,
+     "56": 9,
+     "57": 1093,
+     "58": 49,
+     "59": 17,
+     "60": 328,
+     "61": 305,
+     "62": 86,
+     "63": 12,
+     "64": 1175,
+     "65": 56,
+     "66": 13,
+     "67": 121,
+     "68": 129
+    },
+    "kinds": {
+     "1": [
+      "dma_in",
+      "dma load_x"
+     ],
+     "2": [
+      "dma_in",
+      "dma load_wq"
+     ],
+     "3": [
+      "streamer_config",
+      "streamer config array"
+     ],
+     "4": [
+      "acc_config",
+      "acc config array"
+     ],
+     "5": [
+      "run",
+      "run array"
+     ],
+     "6": [
+      "streamer_config",
+      "streamer config requant"
+     ],
+     "7": [
+      "acc_config",
+      "acc config requant"
+     ],
+     "8": [
+      "run",
+      "run requant"
+     ],
+     "9": [
+      "dma_in",
+      "dma load_wk"
+     ],
+     "10": [
+      "streamer_config",
+      "streamer config array"
+     ],
+     "11": [
+      "acc_config",
+      "acc config array"
+     ],
+     "12": [
+      "run",
+      "run array"
+     ],
+     "13": [
+      "streamer_config",
+      "streamer config requant"
+     ],
+     "14": [
+      "acc_config",
+      "acc config requant"
+     ],
+     "15": [
+      "run",
+      "run requant"
+     ],
+     "16": [
+      "streamer_config",
+      "streamer config array"
+     ],
+     "17": [
+      "acc_config",
+      "acc config array"
+     ],
+     "18": [
+      "run",
+      "run array"
+     ],
+     "19": [
+      "streamer_config",
+      "streamer config requant"
+     ],
+     "20": [
+      "acc_config",
+      "acc config requant"
+     ],
+     "21": [
+      "run",
+      "run requant"
+     ],
+     "22": [
+      "streamer_config",
+      "streamer config softmax_max"
+     ],
+     "23": [
+      "acc_config",
+      "acc config rowmax"
+     ],
+     "24": [
+      "run",
+      "run rowmax"
+     ],
+     "25": [
+      "streamer_config",
+      "streamer config softmax_max"
+     ],
+     "26": [
+      "acc_config",
+      "acc config iexp"
+     ],
+     "27": [
+      "run",
+      "run iexp"
+     ],
+     "28": [
+      "streamer_config",
+      "streamer config softmax_norm"
+     ],
+     "29": [
+      "acc_config",
+      "acc config rowsum"
+     ],
+     "30": [
+      "run",
+      "run rowsum"
+     ],
+     "31": [
+      "streamer_config",
+      "streamer config softmax_norm"
+     ],
+     "32": [
+      "acc_config",
+      "acc config recip"
+     ],
+     "33": [
+      "run",
+      "run recip"
+     ],
+     "34": [
+      "dma_in",
+      "dma load_wv"
+     ],
+     "35": [
+      "streamer_config",
+      "streamer config array"
+     ],
+     "36": [
+      "acc_config",
+      "acc config array"
+     ],
+     "37": [
+      "run",
+      "run array"
+     ],
+     "38": [
+      "streamer_config",
+      "streamer config requant"
+     ],
+     "39": [
+      "acc_config",
+      "acc config requant"
+     ],
+     "40": [
+      "run",
+      "run requant"
+     ],
+     "41": [
+      "streamer_config",
+      "streamer config array"
+     ],
+     "42": [
+      "acc_config",
+      "acc config array"
+     ],
+     "43": [
+      "run",
+      "run array"
+     ],
+     "44": [
+      "streamer_config",
+      "streamer config softmax_norm"
+     ],
+     "45": [
+      "acc_config",
+      "acc config qmul"
+     ],
+     "46": [
+      "run",
+      "run qmul"
+     ],
+     "47": [
+      "dma_in",
+      "dma load_wo"
+     ],
+     "48": [
+      "streamer_config",
+      "streamer config array"
+     ],
+     "49": [
+      "acc_config",
+      "acc config array"
+     ],
+     "50": [
+      "run",
+      "run array"
+     ],
+     "51": [
+      "streamer_config",
+      "streamer config rqadd"
+     ],
+     "52": [
+      "acc_config",
+      "acc config rqadd"
+     ],
+     "53": [
+      "run",
+      "run rqadd"
+     ],
+     "54": [
+      "dma_in",
+      "dma load_w1"
+     ],
+     "55": [
+      "streamer_config",
+      "streamer config array"
+     ],
+     "56": [
+      "acc_config",
+      "acc config array"
+     ],
+     "57": [
+      "run",
+      "run array"
+     ],
+     "58": [
+      "streamer_config",
+      "streamer config requant"
+     ],
+     "59": [
+      "acc_config",
+      "acc config requant"
+     ],
+     "60": [
+      "run",
+      "run requant"
+     ],
+     "61": [
+      "dma_in",
+      "dma load_w2"
+     ],
+     "62": [
+      "streamer_config",
+      "streamer config array"
+     ],
+     "63": [
+      "acc_config",
+      "acc config array"
+     ],
+     "64": [
+      "run",
+      "run array"
+     ],
+     "65": [
+      "streamer_config",
+      "streamer config rqadd"
+     ],
+     "66": [
+      "acc_config",
+      "acc config rqadd"
+     ],
+     "67": [
+      "run",
+      "run rqadd"
+     ],
+     "68": [
+      "dma_out",
+      "dma store_y"
+     ]
+    },
+    "dyn_nj": {
+     "datapath": 1778.2883098989003,
+     "control": 3.3893949243314996,
+     "streamers": 567.5138441241505,
+     "crossbar": 478.5032124115001,
+     "memory": 348.610547628415,
+     "dma": 86.23932736177701,
+     "core": 48.7268965977601,
+     "rest": 306.55636941716654
+    },
+    "leak_nj": {
+     "datapath": 947.7377004000003,
+     "control": 7.7088746817999985,
+     "streamers": 815.7225672820084,
+     "crossbar": 814.3040834,
+     "memory": 0.3896145408000002,
+     "dma": 116.39544208060008,
+     "core": 73.39493078038005,
+     "rest": 371.5257902344181
+    },
+    "leak_uw": {
+     "datapath": 10931.230685121107,
+     "control": 88.9143561914648,
+     "streamers": 9408.564789873222,
+     "crossbar": 9392.203960784316,
+     "memory": 4.493824000000002,
+     "dma": 1342.5079824752024,
+     "core": 846.5389940066904,
+     "rest": 4285.187891977142
+    },
+    "area_um2": {
+     "datapath": 508095.3799000004,
+     "control": 4241.3701,
+     "streamers": 522895.34329999005,
+     "crossbar": 343806.3376999999,
+     "memory": 432092.81279999996,
+     "dma": 73713.12369999965,
+     "core": 88947.19559999993,
+     "rest": 241524.5460999998
+    },
+    "banks": "PT"
+   },
+   "metrics": {
+    "estimate": {
+     "cycles": 4693,
+     "dynamic": 3721.6375999999996,
+     "dynamic_leak": 5323.226570384,
+     "total": 5639.678684204362,
+     "total_paper": 4344.283621387148,
+     "area": 2239112.8333
+    },
+    "gvsoc": {
+     "cycles": 8724,
+     "dynamic": 3769.673177257926,
+     "dynamic_leak": 6746.9291307457215,
+     "total": 7335.194257736737,
+     "total_paper": 4918.563324211538,
+     "area": null
+    },
+    "netlist": {
+     "cycles": 8670,
+     "dynamic": 3262.5446363490746,
+     "dynamic_leak": 5964.802918734284,
+     "total": 6765.0069057640085,
+     "total_paper": 4535.054731072428,
+     "area": 2215316.10919999
+    }
+   },
+   "paper_cycles": 8724,
+   "paper_dynamic_nj": 3769.6732,
+   "run": {
+    "estimate": {
+     "cycles": 4693,
+     "dyn_nj": {
+      "datapath": 2671.2346,
+      "control": 1.5219,
+      "streamers": 411.3905,
+      "crossbar": 192.5548,
+      "memory": 383.3286,
+      "dma": 61.6072
+     },
+     "leak_uw": 34127.1888,
+     "leak_nj": 1601.5889703840003,
+     "leak_part_uw": {
+      "datapath": 10992.187,
+      "control": 63.4052,
+      "streamers": 9434.8692,
+      "crossbar": 12224.8726,
+      "memory": 4.4938,
+      "dma": 1407.361,
+      "core": 847.4222,
+      "rest": 4017.0333
+     },
+     "fixed_leak_nj": 228.28889724386167,
+     "idle_nj": 88.16321657650032,
+     "fixed_nj": 316.452113820362,
+     "area_um2": {
+      "datapath": 518159.8942,
+      "control": 4014.6545,
+      "streamers": 504094.1956,
+      "crossbar": 390196.3732,
+      "memory": 432092.8,
+      "dma": 73719.2417,
+      "core": 88914.368,
+      "rest": 227921.3061
+     }
+    },
+    "gvsoc": {
+     "cycles": 5669,
+     "windows": {
+      "3": 88,
+      "4": 13,
+      "5": 287,
+      "6": 58,
+      "7": 27,
+      "8": 97,
+      "10": 89,
+      "11": 15,
+      "12": 278,
+      "13": 67,
+      "14": 16,
+      "15": 94,
+      "16": 104,
+      "17": 15,
+      "18": 181,
+      "19": 70,
+      "20": 15,
+      "21": 151,
+      "22": 72,
+      "23": 14,
+      "24": 141,
+      "25": 87,
+      "26": 13,
+      "27": 159,
+      "28": 86,
+      "29": 14,
+      "30": 150,
+      "31": 71,
+      "32": 14,
+      "33": 154,
+      "35": 101,
+      "36": 15,
+      "37": 283,
+      "38": 68,
+      "39": 18,
+      "40": 83,
+      "41": 118,
+      "42": 16,
+      "43": 191,
+      "44": 97,
+      "45": 4,
+      "46": 170,
+      "48": 101,
+      "49": 15,
+      "50": 281,
+      "51": 68,
+      "52": 15,
+      "53": 110,
+      "55": 102,
+      "56": 15,
+      "57": 1072,
+      "58": 67,
+      "59": 17,
+      "60": 315,
+      "62": 102,
+      "63": 6,
+      "64": 1171,
+      "65": 68,
+      "66": 16,
+      "67": 110
+     },
+     "dyn_nj": {
+      "datapath": 2671.2345757056,
+      "control": 1.6463895552000003,
+      "streamers": 379.476867347976,
+      "crossbar": 216.79299804774817,
+      "memory": 341.15909696000006,
+      "dma": 25.035719174774993
+     },
+     "background_nj": {
+      "leak_design": 1934.6703347457947,
+      "leak_core": 48.040365357012,
+      "leak_rest": 227.72561769763365,
+      "idle": 106.49846042450041
+     },
+     "background_rates": {
+      "design_uw": 34127.188829525396,
+      "core_uw": 847.4222147999999,
+      "rest_uw": 4017.033298599993,
+      "idle_pj_cycle": 18.786110500000067,
+      "clock_ns": 2.5,
+      "k": {
+       "leak_design": 1.149849056629667,
+       "leak_fixed": 1.0624914182552332,
+       "dyn_design": 1.0027220560400008,
+       "dyn_fixed": 1.0376251979500657
+      }
+     },
+     "hidden_cycles": 1786
+    },
+    "netlist": {
+     "cycles": 5773,
+     "windows": {
+      "3": 75,
+      "4": 10,
+      "5": 294,
+      "6": 56,
+      "7": 15,
+      "8": 105,
+      "10": 76,
+      "11": 15,
+      "12": 284,
+      "13": 59,
+      "14": 16,
+      "15": 105,
+      "16": 88,
+      "17": 15,
+      "18": 189,
+      "19": 60,
+      "20": 15,
+      "21": 159,
+      "22": 62,
+      "23": 14,
+      "24": 147,
+      "25": 76,
+      "26": 13,
+      "27": 164,
+      "28": 74,
+      "29": 11,
+      "30": 160,
+      "31": 61,
+      "32": 14,
+      "33": 163,
+      "35": 87,
+      "36": 12,
+      "37": 290,
+      "38": 57,
+      "39": 18,
+      "40": 88,
+      "41": 101,
+      "42": 16,
+      "43": 197,
+      "44": 83,
+      "45": 7,
+      "46": 179,
+      "48": 77,
+      "49": 15,
+      "50": 301,
+      "51": 56,
+      "52": 9,
+      "53": 117,
+      "55": 84,
+      "56": 9,
+      "57": 1093,
+      "58": 49,
+      "59": 17,
+      "60": 328,
+      "62": 86,
+      "63": 12,
+      "64": 1175,
+      "65": 56,
+      "66": 13,
+      "67": 121
+     },
+     "kinds": {
+      "3": [
+       "streamer_config",
+       "streamer config array"
+      ],
+      "4": [
+       "acc_config",
+       "acc config array"
+      ],
+      "5": [
+       "run",
+       "run array"
+      ],
+      "6": [
+       "streamer_config",
+       "streamer config requant"
+      ],
+      "7": [
+       "acc_config",
+       "acc config requant"
+      ],
+      "8": [
+       "run",
+       "run requant"
+      ],
+      "10": [
+       "streamer_config",
+       "streamer config array"
+      ],
+      "11": [
+       "acc_config",
+       "acc config array"
+      ],
+      "12": [
+       "run",
+       "run array"
+      ],
+      "13": [
+       "streamer_config",
+       "streamer config requant"
+      ],
+      "14": [
+       "acc_config",
+       "acc config requant"
+      ],
+      "15": [
+       "run",
+       "run requant"
+      ],
+      "16": [
+       "streamer_config",
+       "streamer config array"
+      ],
+      "17": [
+       "acc_config",
+       "acc config array"
+      ],
+      "18": [
+       "run",
+       "run array"
+      ],
+      "19": [
+       "streamer_config",
+       "streamer config requant"
+      ],
+      "20": [
+       "acc_config",
+       "acc config requant"
+      ],
+      "21": [
+       "run",
+       "run requant"
+      ],
+      "22": [
+       "streamer_config",
+       "streamer config softmax_max"
+      ],
+      "23": [
+       "acc_config",
+       "acc config rowmax"
+      ],
+      "24": [
+       "run",
+       "run rowmax"
+      ],
+      "25": [
+       "streamer_config",
+       "streamer config softmax_max"
+      ],
+      "26": [
+       "acc_config",
+       "acc config iexp"
+      ],
+      "27": [
+       "run",
+       "run iexp"
+      ],
+      "28": [
+       "streamer_config",
+       "streamer config softmax_norm"
+      ],
+      "29": [
+       "acc_config",
+       "acc config rowsum"
+      ],
+      "30": [
+       "run",
+       "run rowsum"
+      ],
+      "31": [
+       "streamer_config",
+       "streamer config softmax_norm"
+      ],
+      "32": [
+       "acc_config",
+       "acc config recip"
+      ],
+      "33": [
+       "run",
+       "run recip"
+      ],
+      "35": [
+       "streamer_config",
+       "streamer config array"
+      ],
+      "36": [
+       "acc_config",
+       "acc config array"
+      ],
+      "37": [
+       "run",
+       "run array"
+      ],
+      "38": [
+       "streamer_config",
+       "streamer config requant"
+      ],
+      "39": [
+       "acc_config",
+       "acc config requant"
+      ],
+      "40": [
+       "run",
+       "run requant"
+      ],
+      "41": [
+       "streamer_config",
+       "streamer config array"
+      ],
+      "42": [
+       "acc_config",
+       "acc config array"
+      ],
+      "43": [
+       "run",
+       "run array"
+      ],
+      "44": [
+       "streamer_config",
+       "streamer config softmax_norm"
+      ],
+      "45": [
+       "acc_config",
+       "acc config qmul"
+      ],
+      "46": [
+       "run",
+       "run qmul"
+      ],
+      "48": [
+       "streamer_config",
+       "streamer config array"
+      ],
+      "49": [
+       "acc_config",
+       "acc config array"
+      ],
+      "50": [
+       "run",
+       "run array"
+      ],
+      "51": [
+       "streamer_config",
+       "streamer config rqadd"
+      ],
+      "52": [
+       "acc_config",
+       "acc config rqadd"
+      ],
+      "53": [
+       "run",
+       "run rqadd"
+      ],
+      "55": [
+       "streamer_config",
+       "streamer config array"
+      ],
+      "56": [
+       "acc_config",
+       "acc config array"
+      ],
+      "57": [
+       "run",
+       "run array"
+      ],
+      "58": [
+       "streamer_config",
+       "streamer config requant"
+      ],
+      "59": [
+       "acc_config",
+       "acc config requant"
+      ],
+      "60": [
+       "run",
+       "run requant"
+      ],
+      "62": [
+       "streamer_config",
+       "streamer config array"
+      ],
+      "63": [
+       "acc_config",
+       "acc config array"
+      ],
+      "64": [
+       "run",
+       "run array"
+      ],
+      "65": [
+       "streamer_config",
+       "streamer config rqadd"
+      ],
+      "66": [
+       "acc_config",
+       "acc config rqadd"
+      ],
+      "67": [
+       "run",
+       "run rqadd"
+      ]
+     },
+     "dyn_nj": {
+      "datapath": 1773.0038647149001,
+      "control": 3.1380618367314996,
+      "streamers": 543.6287502502798,
+      "crossbar": 470.25584605420016,
+      "memory": 319.91332815130585,
+      "dma": 31.929210428677,
+      "core": 38.53333234907436,
+      "rest": 206.54966765852956
+     },
+     "leak_nj": {
+      "datapath": 631.2298433201829,
+      "control": 5.132698234204055,
+      "streamers": 543.2783145821711,
+      "crossbar": 543.1034725213106,
+      "memory": 0.25942845952000015,
+      "dma": 77.42424794534185,
+      "core": 48.91439187730278,
+      "rest": 247.28193609924705
+     },
+     "leak_uw": {
+      "datapath": 10934.173624115407,
+      "control": 88.90868238704407,
+      "streamers": 9410.675811227633,
+      "crossbar": 9407.647194202505,
+      "memory": 4.493824000000001,
+      "dma": 1341.1440835846497,
+      "core": 847.2958925567777,
+      "rest": 4283.421723527579
+     },
+     "area_um2": {
+      "datapath": 508095.3799000004,
+      "control": 4241.3701,
+      "streamers": 522895.34329999005,
+      "crossbar": 343806.3376999999,
+      "memory": 432092.81279999996,
+      "dma": 73713.12369999965,
+      "core": 88947.19559999993,
+      "rest": 241524.5460999998
+     },
+     "hidden_cycles": 1575
+    },
+    "metrics": {
+     "estimate": {
+      "cycles": 4693,
+      "dynamic": 3721.6375999999996,
+      "dynamic_leak": 5323.226570384,
+      "total": 5639.678684204362,
+      "total_paper": 4344.283621387148,
+      "area": 2239112.8333
+     },
+     "gvsoc": {
+      "cycles": 5669,
+      "dynamic": 3635.3456467912997,
+      "dynamic_leak": 5570.015981537094,
+      "total": 5952.28042501624,
+      "total_paper": 4385.141209880771,
+      "area": null
+     },
+     "netlist": {
+      "cycles": 5773,
+      "dynamic": 3141.8690614360944,
+      "dynamic_leak": 4942.297066498825,
+      "total": 5483.576394482979,
+      "total_paper": 4000.9573264249566,
+      "area": 2215316.10919999
+     }
+    }
+   }
+  },
+  {
+   "id": "t2_8x8x8_w32",
+   "point": "t2_8x8x8_w32_cg",
+   "kernel": "enc",
+   "estimate": {
+    "cycles": 3989,
+    "dyn_nj": {
+     "datapath": 2821.9404,
+     "control": 1.9996,
+     "streamers": 350.3028,
+     "crossbar": 154.3935,
+     "memory": 292.0219,
+     "dma": 59.243
+    },
+    "leak_uw": 33766.7649,
+    "leak_nj": 1346.956251861,
+    "leak_part_uw": {
+     "datapath": 11635.8483,
+     "control": 62.9033,
+     "streamers": 9041.6796,
+     "crossbar": 11614.4789,
+     "memory": 4.4938,
+     "dma": 1407.361,
+     "core": 847.4222,
+     "rest": 4017.0333
+    },
+    "fixed_leak_nj": 194.0431304295257,
+    "idle_nj": 74.93779478450027,
+    "fixed_nj": 268.98092521402594,
+    "area_um2": {
+     "datapath": 544132.3871,
+     "control": 3982.8763,
+     "streamers": 483105.4661,
+     "crossbar": 372089.2236,
+     "memory": 432092.8,
+     "dma": 73719.2417,
+     "core": 88914.368,
+     "rest": 227921.3061
+    }
+   },
+   "gvsoc": {
+    "cycles": 7312,
+    "windows": {
+     "1": 96,
+     "2": 106,
+     "3": 101,
+     "4": 17,
+     "5": 287,
+     "6": 109,
+     "7": 102,
+     "8": 30,
+     "9": 278,
+     "10": 106,
+     "11": 28,
+     "12": 164,
+     "13": 51,
+     "14": 5,
+     "15": 146,
+     "16": 85,
+     "17": 13,
+     "18": 158,
+     "19": 54,
+     "20": 14,
+     "21": 152,
+     "22": 118,
+     "23": 102,
+     "24": 19,
+     "25": 275,
+     "26": 121,
+     "27": 29,
+     "28": 188,
+     "29": 85,
+     "30": 4,
+     "31": 169,
+     "32": 108,
+     "33": 104,
+     "34": 19,
+     "35": 275,
+     "36": 68,
+     "37": 15,
+     "38": 107,
+     "39": 325,
+     "40": 106,
+     "41": 19,
+     "42": 1074,
+     "43": 301,
+     "44": 106,
+     "45": 19,
+     "46": 1168,
+     "47": 69,
+     "48": 16,
+     "49": 112,
+     "50": 89
+    },
+    "dyn_nj": {
+     "datapath": 2821.9403529472,
+     "control": 2.1331478272,
+     "streamers": 319.4049224629165,
+     "crossbar": 182.3410682098707,
+     "memory": 295.94567616,
+     "dma": 74.59043643098694
+    },
+    "background_nj": {
+     "leak_design": 2469.0258491398254,
+     "leak_core": 61.963512346175996,
+     "leak_rest": 293.7254747936315,
+     "idle": 137.36403997600056
+    },
+    "background_rates": {
+     "design_uw": 33766.764895238324,
+     "core_uw": 847.4222147999999,
+     "rest_uw": 4017.033298599993,
+     "idle_pj_cycle": 18.786110500000067,
+     "clock_ns": 2.5,
+     "k": {
+      "leak_design": 1.149849056629667,
+      "leak_fixed": 1.0624914182552332,
+      "dyn_design": 1.0027220560400008,
+      "dyn_fixed": 1.0376251979500657
+     }
+    }
+   },
+   "netlist": {
+    "cycles": 7294,
+    "windows": {
+     "1": 86,
+     "2": 123,
+     "3": 77,
+     "4": 14,
+     "5": 306,
+     "6": 121,
+     "7": 84,
+     "8": 21,
+     "9": 284,
+     "10": 98,
+     "11": 19,
+     "12": 177,
+     "13": 44,
+     "14": 8,
+     "15": 149,
+     "16": 77,
+     "17": 13,
+     "18": 163,
+     "19": 48,
+     "20": 14,
+     "21": 161,
+     "22": 117,
+     "23": 88,
+     "24": 19,
+     "25": 281,
+     "26": 112,
+     "27": 20,
+     "28": 194,
+     "29": 73,
+     "30": 7,
+     "31": 178,
+     "32": 111,
+     "33": 87,
+     "34": 19,
+     "35": 295,
+     "36": 56,
+     "37": 9,
+     "38": 117,
+     "39": 327,
+     "40": 89,
+     "41": 19,
+     "42": 1084,
+     "43": 305,
+     "44": 90,
+     "45": 22,
+     "46": 1169,
+     "47": 57,
+     "48": 16,
+     "49": 131,
+     "50": 115
+    },
+    "kinds": {
+     "1": [
+      "dma_in",
+      "dma load_x"
+     ],
+     "2": [
+      "dma_in",
+      "dma load_wq"
+     ],
+     "3": [
+      "streamer_config",
+      "streamer config array"
+     ],
+     "4": [
+      "acc_config",
+      "acc config array"
+     ],
+     "5": [
+      "run",
+      "run array"
+     ],
+     "6": [
+      "dma_in",
+      "dma load_wk"
+     ],
+     "7": [
+      "streamer_config",
+      "streamer config array"
+     ],
+     "8": [
+      "acc_config",
+      "acc config array"
+     ],
+     "9": [
+      "run",
+      "run array"
+     ],
+     "10": [
+      "streamer_config",
+      "streamer config array"
+     ],
+     "11": [
+      "acc_config",
+      "acc config array"
+     ],
+     "12": [
+      "run",
+      "run array"
+     ],
+     "13": [
+      "streamer_config",
+      "streamer config rowmax"
+     ],
+     "14": [
+      "acc_config",
+      "acc config rowmax"
+     ],
+     "15": [
+      "run",
+      "run rowmax"
+     ],
+     "16": [
+      "streamer_config",
+      "streamer config iexp"
+     ],
+     "17": [
+      "acc_config",
+      "acc config iexp"
+     ],
+     "18": [
+      "run",
+      "run iexp"
+     ],
+     "19": [
+      "streamer_config",
+      "streamer config softmax"
+     ],
+     "20": [
+      "acc_config",
+      "acc config softmax"
+     ],
+     "21": [
+      "run",
+      "run softmax"
+     ],
+     "22": [
+      "dma_in",
+      "dma load_wv"
+     ],
+     "23": [
+      "streamer_config",
+      "streamer config array"
+     ],
+     "24": [
+      "acc_config",
+      "acc config array"
+     ],
+     "25": [
+      "run",
+      "run array"
+     ],
+     "26": [
+      "streamer_config",
+      "streamer config array"
+     ],
+     "27": [
+      "acc_config",
+      "acc config array"
+     ],
+     "28": [
+      "run",
+      "run array"
+     ],
+     "29": [
+      "streamer_config",
+      "streamer config qmul"
+     ],
+     "30": [
+      "acc_config",
+      "acc config qmul"
+     ],
+     "31": [
+      "run",
+      "run qmul"
+     ],
+     "32": [
+      "dma_in",
+      "dma load_wo"
+     ],
+     "33": [
+      "streamer_config",
+      "streamer config array"
+     ],
+     "34": [
+      "acc_config",
+      "acc config array"
+     ],
+     "35": [
+      "run",
+      "run array"
+     ],
+     "36": [
+      "streamer_config",
+      "streamer config rqadd"
+     ],
+     "37": [
+      "acc_config",
+      "acc config rqadd"
+     ],
+     "38": [
+      "run",
+      "run rqadd"
+     ],
+     "39": [
+      "dma_in",
+      "dma load_w1"
+     ],
+     "40": [
+      "streamer_config",
+      "streamer config array"
+     ],
+     "41": [
+      "acc_config",
+      "acc config array"
+     ],
+     "42": [
+      "run",
+      "run array"
+     ],
+     "43": [
+      "dma_in",
+      "dma load_w2"
+     ],
+     "44": [
+      "streamer_config",
+      "streamer config array"
+     ],
+     "45": [
+      "acc_config",
+      "acc config array"
+     ],
+     "46": [
+      "run",
+      "run array"
+     ],
+     "47": [
+      "streamer_config",
+      "streamer config rqadd"
+     ],
+     "48": [
+      "acc_config",
+      "acc config rqadd"
+     ],
+     "49": [
+      "run",
+      "run rqadd"
+     ],
+     "50": [
+      "dma_out",
+      "dma store_y"
+     ]
+    },
+    "dyn_nj": {
+     "datapath": 1820.3031428068,
+     "control": 3.0231942837562,
+     "streamers": 455.88341065800995,
+     "crossbar": 401.76345970330004,
+     "memory": 268.80929787992596,
+     "dma": 80.26812233942002,
+     "core": 41.589329534140084,
+     "rest": 276.643324466618
+    },
+    "leak_nj": {
+     "datapath": 850.4541759999998,
+     "control": 6.3612838936,
+     "streamers": 654.7125289450142,
+     "crossbar": 620.0985232300001,
+     "memory": 0.32777952256000004,
+     "dma": 97.96469013090005,
+     "core": 61.87256107371604,
+     "rest": 311.0908152042225
+    },
+    "leak_uw": {
+     "datapath": 11659.640471620509,
+     "control": 87.21255680833563,
+     "streamers": 8976.04234912276,
+     "crossbar": 8501.487842473269,
+     "memory": 4.493824000000003,
+     "dma": 1343.085962858515,
+     "core": 848.2665351482871,
+     "rest": 4265.023515275878
+    },
+    "area_um2": {
+     "datapath": 537393.950100001,
+     "control": 4197.7461,
+     "streamers": 505151.2818999893,
+     "crossbar": 324766.32309999946,
+     "memory": 432092.81279999996,
+     "dma": 73716.31569999964,
+     "core": 88927.51159999994,
+     "rest": 240262.11019999936
+    },
+    "banks": "PT"
+   },
+   "metrics": {
+    "estimate": {
+     "cycles": 3989,
+     "dynamic": 3679.9012000000002,
+     "dynamic_leak": 5026.857451861,
+     "total": 5295.838377075026,
+     "total_paper": 4206.4168255294135,
+     "area": 2225957.6689
+    },
+    "gvsoc": {
+     "cycles": 7312,
+     "dynamic": 3696.355604038174,
+     "dynamic_leak": 6165.381453177999,
+     "total": 6658.434480293807,
+     "total_paper": 4653.180565265364,
+     "area": null
+    },
+    "netlist": {
+     "cycles": 7294,
+     "dynamic": 3030.0506276712126,
+     "dynamic_leak": 5259.969609393287,
+     "total": 5951.165639671984,
+     "total_paper": 4108.589971913615,
+     "area": 2206508.0514999884
+    }
+   },
+   "paper_cycles": 7312,
+   "paper_dynamic_nj": 3696.3556,
+   "run": {
+    "estimate": {
+     "cycles": 3989,
+     "dyn_nj": {
+      "datapath": 2821.9404,
+      "control": 1.9996,
+      "streamers": 350.3028,
+      "crossbar": 154.3935,
+      "memory": 292.0219,
+      "dma": 59.243
+     },
+     "leak_uw": 33766.7649,
+     "leak_nj": 1346.956251861,
+     "leak_part_uw": {
+      "datapath": 11635.8483,
+      "control": 62.9033,
+      "streamers": 9041.6796,
+      "crossbar": 11614.4789,
+      "memory": 4.4938,
+      "dma": 1407.361,
+      "core": 847.4222,
+      "rest": 4017.0333
+     },
+     "fixed_leak_nj": 194.0431304295257,
+     "idle_nj": 74.93779478450027,
+     "fixed_nj": 268.98092521402594,
+     "area_um2": {
+      "datapath": 544132.3871,
+      "control": 3982.8763,
+      "streamers": 483105.4661,
+      "crossbar": 372089.2236,
+      "memory": 432092.8,
+      "dma": 73719.2417,
+      "core": 88914.368,
+      "rest": 227921.3061
+     }
+    },
+    "gvsoc": {
+     "cycles": 4689,
+     "windows": {
+      "3": 101,
+      "4": 17,
+      "5": 287,
+      "7": 102,
+      "8": 30,
+      "9": 278,
+      "10": 106,
+      "11": 28,
+      "12": 164,
+      "13": 51,
+      "14": 5,
+      "15": 146,
+      "16": 85,
+      "17": 13,
+      "18": 158,
+      "19": 54,
+      "20": 14,
+      "21": 152,
+      "23": 102,
+      "24": 19,
+      "25": 275,
+      "26": 121,
+      "27": 29,
+      "28": 188,
+      "29": 85,
+      "30": 4,
+      "31": 169,
+      "33": 104,
+      "34": 19,
+      "35": 275,
+      "36": 68,
+      "37": 15,
+      "38": 107,
+      "40": 106,
+      "41": 19,
+      "42": 1074,
+      "44": 106,
+      "45": 19,
+      "46": 1168,
+      "47": 69,
+      "48": 16,
+      "49": 112
+     },
+     "dyn_nj": {
+      "datapath": 2821.9403529472,
+      "control": 2.1331478272,
+      "streamers": 297.54370719387094,
+      "crossbar": 171.81955504961732,
+      "memory": 249.85243456000006,
+      "dma": 20.350966894585703
+     },
+     "background_nj": {
+      "leak_design": 1583.3236059377246,
+      "leak_core": 39.735627651972,
+      "leak_rest": 188.35869137135373,
+      "idle": 88.08807213450032
+     },
+     "background_rates": {
+      "design_uw": 33766.764895238324,
+      "core_uw": 847.4222147999999,
+      "rest_uw": 4017.033298599993,
+      "idle_pj_cycle": 18.786110500000067,
+      "clock_ns": 2.5,
+      "k": {
+       "leak_design": 1.149849056629667,
+       "leak_fixed": 1.0624914182552332,
+       "dyn_design": 1.0027220560400008,
+       "dyn_fixed": 1.0376251979500657
+      }
+     },
+     "hidden_cycles": 1371
+    },
+    "netlist": {
+     "cycles": 4780,
+     "windows": {
+      "3": 77,
+      "4": 14,
+      "5": 306,
+      "7": 84,
+      "8": 21,
+      "9": 284,
+      "10": 98,
+      "11": 19,
+      "12": 177,
+      "13": 44,
+      "14": 8,
+      "15": 149,
+      "16": 77,
+      "17": 13,
+      "18": 163,
+      "19": 48,
+      "20": 14,
+      "21": 161,
+      "23": 88,
+      "24": 19,
+      "25": 281,
+      "26": 112,
+      "27": 20,
+      "28": 194,
+      "29": 73,
+      "30": 7,
+      "31": 178,
+      "33": 87,
+      "34": 19,
+      "35": 295,
+      "36": 56,
+      "37": 9,
+      "38": 117,
+      "40": 89,
+      "41": 19,
+      "42": 1084,
+      "44": 90,
+      "45": 22,
+      "46": 1169,
+      "47": 57,
+      "48": 16,
+      "49": 131
+     },
+     "kinds": {
+      "3": [
+       "streamer_config",
+       "streamer config array"
+      ],
+      "4": [
+       "acc_config",
+       "acc config array"
+      ],
+      "5": [
+       "run",
+       "run array"
+      ],
+      "7": [
+       "streamer_config",
+       "streamer config array"
+      ],
+      "8": [
+       "acc_config",
+       "acc config array"
+      ],
+      "9": [
+       "run",
+       "run array"
+      ],
+      "10": [
+       "streamer_config",
+       "streamer config array"
+      ],
+      "11": [
+       "acc_config",
+       "acc config array"
+      ],
+      "12": [
+       "run",
+       "run array"
+      ],
+      "13": [
+       "streamer_config",
+       "streamer config rowmax"
+      ],
+      "14": [
+       "acc_config",
+       "acc config rowmax"
+      ],
+      "15": [
+       "run",
+       "run rowmax"
+      ],
+      "16": [
+       "streamer_config",
+       "streamer config iexp"
+      ],
+      "17": [
+       "acc_config",
+       "acc config iexp"
+      ],
+      "18": [
+       "run",
+       "run iexp"
+      ],
+      "19": [
+       "streamer_config",
+       "streamer config softmax"
+      ],
+      "20": [
+       "acc_config",
+       "acc config softmax"
+      ],
+      "21": [
+       "run",
+       "run softmax"
+      ],
+      "23": [
+       "streamer_config",
+       "streamer config array"
+      ],
+      "24": [
+       "acc_config",
+       "acc config array"
+      ],
+      "25": [
+       "run",
+       "run array"
+      ],
+      "26": [
+       "streamer_config",
+       "streamer config array"
+      ],
+      "27": [
+       "acc_config",
+       "acc config array"
+      ],
+      "28": [
+       "run",
+       "run array"
+      ],
+      "29": [
+       "streamer_config",
+       "streamer config qmul"
+      ],
+      "30": [
+       "acc_config",
+       "acc config qmul"
+      ],
+      "31": [
+       "run",
+       "run qmul"
+      ],
+      "33": [
+       "streamer_config",
+       "streamer config array"
+      ],
+      "34": [
+       "acc_config",
+       "acc config array"
+      ],
+      "35": [
+       "run",
+       "run array"
+      ],
+      "36": [
+       "streamer_config",
+       "streamer config rqadd"
+      ],
+      "37": [
+       "acc_config",
+       "acc config rqadd"
+      ],
+      "38": [
+       "run",
+       "run rqadd"
+      ],
+      "40": [
+       "streamer_config",
+       "streamer config array"
+      ],
+      "41": [
+       "acc_config",
+       "acc config array"
+      ],
+      "42": [
+       "run",
+       "run array"
+      ],
+      "44": [
+       "streamer_config",
+       "streamer config array"
+      ],
+      "45": [
+       "acc_config",
+       "acc config array"
+      ],
+      "46": [
+       "run",
+       "run array"
+      ],
+      "47": [
+       "streamer_config",
+       "streamer config rqadd"
+      ],
+      "48": [
+       "acc_config",
+       "acc config rqadd"
+      ],
+      "49": [
+       "run",
+       "run rqadd"
+      ]
+     },
+     "dyn_nj": {
+      "datapath": 1815.0803029318001,
+      "control": 2.7844483182562008,
+      "streamers": 432.8521974050493,
+      "crossbar": 393.92625742330006,
+      "memory": 240.07677045992597,
+      "dma": 26.348422105819992,
+      "core": 32.209595613434885,
+      "rest": 182.3852245802849
+     },
+     "leak_nj": {
+      "datapath": 557.7239393778593,
+      "control": 4.168669325082316,
+      "streamers": 429.1958302599457,
+      "crossbar": 406.15197732736686,
+      "memory": 0.2148047872,
+      "dma": 64.12111111464756,
+      "core": 40.59000804735048,
+      "rest": 203.7916674169259
+     },
+     "leak_uw": {
+      "datapath": 11667.864840540991,
+      "control": 87.21065533645015,
+      "streamers": 8978.992264852423,
+      "crossbar": 8496.903291367511,
+      "memory": 4.493824000000001,
+      "dma": 1341.4458392185684,
+      "core": 849.1633482709307,
+      "rest": 4263.424004538199
+     },
+     "area_um2": {
+      "datapath": 537393.950100001,
+      "control": 4197.7461,
+      "streamers": 505151.2818999893,
+      "crossbar": 324766.32309999946,
+      "memory": 432092.81279999996,
+      "dma": 73716.31569999964,
+      "core": 88927.51159999994,
+      "rest": 240262.11019999936
+     },
+     "hidden_cycles": 1209
+    },
+    "metrics": {
+     "estimate": {
+      "cycles": 3989,
+      "dynamic": 3679.9012000000002,
+      "dynamic_leak": 5026.857451861,
+      "total": 5295.838377075026,
+      "total_paper": 4206.4168255294135,
+      "area": 2225957.6689
+     },
+     "gvsoc": {
+      "cycles": 4689,
+      "dynamic": 3563.640164472474,
+      "dynamic_leak": 5146.963770410199,
+      "total": 5463.146161568025,
+      "total_paper": 4180.475848777674,
+      "area": null
+     },
+     "netlist": {
+      "cycles": 4780,
+      "dynamic": 2911.068398644152,
+      "dynamic_leak": 4372.644730836253,
+      "total": 4831.62122649425,
+      "total_paper": 3626.722882674845,
+      "area": 2206508.0514999884
+     }
+    }
+   }
   }
  ],
  "kernels": {
@@ -23907,21 +28665,31 @@
       "m3_n16_k16_b2"
      ],
      "gvsoc": [
-      "m3_n16_k16_b2"
+      "m2_16_16_4_k16"
      ],
      "netlist": [
-      "m3_n16_k16_b2"
+      "m2_16_16_4_k16"
      ]
     },
-    "top_agrees": true,
+    "top_agrees": false,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.967032967032967,
-      "discordant": []
+      "tau": 0.9523809523809523,
+      "discordant": [
+       [
+        "m3_n16_k16_b2",
+        "m2_16_16_4_k16"
+       ]
+      ]
      },
      "estimate-netlist": {
-      "tau": 0.967032967032967,
-      "discordant": []
+      "tau": 0.9523809523809523,
+      "discordant": [
+       [
+        "m3_n16_k16_b2",
+        "m2_16_16_4_k16"
+       ]
+      ]
      },
      "gvsoc-netlist": {
       "tau": 1.0,
@@ -23932,7 +28700,8 @@
    "dynamic": {
     "top": {
      "estimate": [
-      "m3_n16_k16_b2"
+      "m3_n16_k16_b2",
+      "m2_16_16_4_k16"
      ],
      "gvsoc": [
       "m3_n8_k16_b1",
@@ -23945,20 +28714,45 @@
     "top_agrees": false,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9120879120879121,
-      "discordant": []
+      "tau": 0.8571428571428571,
+      "discordant": [
+       [
+        "m1_n8_k16_rq4",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "m2_8_8_4_k8",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "m3_n8_k16_b1",
+        "m2_16_16_4_k16"
+       ]
+      ]
      },
      "estimate-netlist": {
-      "tau": 0.8791208791208791,
+      "tau": 0.8285714285714286,
       "discordant": [
+       [
+        "m1_n8_k16_rq4",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "m2_8_8_4_k8",
+        "m2_16_16_4_k16"
+       ],
        [
         "m3_n8_k16_b1",
         "m3_n16_k16_b2"
+       ],
+       [
+        "m3_n8_k16_b1",
+        "m2_16_16_4_k16"
        ]
       ]
      },
      "gvsoc-netlist": {
-      "tau": 0.9120879120879121,
+      "tau": 0.9238095238095239,
       "discordant": []
      }
     }
@@ -23978,19 +28772,51 @@
     "top_agrees": false,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.8901098901098901,
+      "tau": 0.7428571428571429,
       "discordant": [
+       [
+        "mlp_shared_w32",
+        "m2_16_16_4_k16"
+       ],
        [
         "mlp_per_layer_w32",
         "mlp_shared_w16"
+       ],
+       [
+        "mlp_per_layer_w32",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "mlp_chain_w32",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "mlp_shared_w16",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "mlp_per_layer_w16",
+        "m2_16_16_4_k16"
        ],
        [
         "m1_w64_rq4",
         "m2_8_8_4_k8"
        ],
        [
+        "m1_w64_rq4",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "m2_64_32_8",
+        "m2_16_16_4_k16"
+       ],
+       [
         "m1_n8_k16_rq4",
         "m3_n16_k16_b2"
+       ],
+       [
+        "m2_8_8_4_k8",
+        "m2_16_16_4_k16"
        ],
        [
         "m3_n8_k16_b1",
@@ -23999,23 +28825,59 @@
       ]
      },
      "estimate-netlist": {
-      "tau": 0.8461538461538461,
+      "tau": 0.6952380952380952,
       "discordant": [
+       [
+        "mlp_shared_w8",
+        "m2_16_16_4_k16"
+       ],
        [
         "mlp_shared_w32",
         "m2_64_32_8"
+       ],
+       [
+        "mlp_shared_w32",
+        "m2_16_16_4_k16"
        ],
        [
         "mlp_per_layer_w32",
         "mlp_shared_w16"
        ],
        [
+        "mlp_per_layer_w32",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "mlp_chain_w32",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "mlp_shared_w16",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "mlp_per_layer_w16",
+        "m2_16_16_4_k16"
+       ],
+       [
         "m1_w64_rq4",
         "m2_8_8_4_k8"
        ],
        [
+        "m1_w64_rq4",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "m2_64_32_8",
+        "m2_16_16_4_k16"
+       ],
+       [
         "m1_n8_k16_rq4",
         "m3_n16_k16_b2"
+       ],
+       [
+        "m2_8_8_4_k8",
+        "m2_16_16_4_k16"
        ],
        [
         "m3_n8_k16_b1",
@@ -24024,7 +28886,7 @@
       ]
      },
      "gvsoc-netlist": {
-      "tau": 0.9340659340659341,
+      "tau": 0.9333333333333333,
       "discordant": [
        [
         "mlp_shared_w32",
@@ -24049,8 +28911,24 @@
     "top_agrees": false,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.945054945054945,
+      "tau": 0.8571428571428571,
       "discordant": [
+       [
+        "mlp_chain_w32",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "m1_w64_rq4",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "m2_64_32_8",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "m2_8_8_4_k8",
+        "m2_16_16_4_k16"
+       ],
        [
         "m3_n8_k16_b1",
         "m3_n16_k16_b2"
@@ -24058,8 +28936,28 @@
       ]
      },
      "estimate-netlist": {
-      "tau": 0.9560439560439561,
+      "tau": 0.8571428571428571,
       "discordant": [
+       [
+        "mlp_shared_w32",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "mlp_chain_w32",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "m1_w64_rq4",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "m2_64_32_8",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "m2_8_8_4_k8",
+        "m2_16_16_4_k16"
+       ],
        [
         "m3_n8_k16_b1",
         "m3_n16_k16_b2"
@@ -24067,7 +28965,7 @@
       ]
      },
      "gvsoc-netlist": {
-      "tau": 0.967032967032967,
+      "tau": 0.9619047619047619,
       "discordant": []
      }
     }
@@ -24087,26 +28985,59 @@
     "top_agrees": false,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9560439560439561,
+      "tau": 0.9047619047619048,
       "discordant": [
+       [
+        "m1_n8_k16_rq4",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "m2_8_8_4_k8",
+        "m2_16_16_4_k16"
+       ],
        [
         "m3_n8_k16_b1",
         "m3_n16_k16_b2"
+       ],
+       [
+        "m3_n8_k16_b1",
+        "m2_16_16_4_k16"
        ]
       ]
      },
      "estimate-netlist": {
-      "tau": 0.9560439560439561,
+      "tau": 0.8857142857142857,
       "discordant": [
+       [
+        "m1_w64_rq4",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "m1_n8_k16_rq4",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "m2_8_8_4_k8",
+        "m2_16_16_4_k16"
+       ],
        [
         "m3_n8_k16_b1",
         "m3_n16_k16_b2"
+       ],
+       [
+        "m3_n8_k16_b1",
+        "m2_16_16_4_k16"
        ]
       ]
      },
      "gvsoc-netlist": {
-      "tau": 0.967032967032967,
-      "discordant": []
+      "tau": 0.9523809523809523,
+      "discordant": [
+       [
+        "m1_w64_rq4",
+        "m2_16_16_4_k16"
+       ]
+      ]
      }
     }
    },
@@ -24122,7 +29053,7 @@
     "top_agrees": true,
     "tau": {
      "estimate-netlist": {
-      "tau": 0.945054945054945,
+      "tau": 0.9523809523809523,
       "discordant": [
        [
         "mlp_per_layer_w8",
@@ -24137,30 +29068,27 @@
    "cycles": {
     "top": {
      "estimate": [
-      "img_chain_w32",
-      "i2_32_32"
+      "i2_64_64"
      ],
      "gvsoc": [
-      "img_chain_w32",
-      "i2_32_32"
+      "i2_64_64"
      ],
      "netlist": [
-      "img_chain_w32",
-      "i2_32_32"
+      "i2_64_64"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9166666666666666,
+      "tau": 0.9090909090909091,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9166666666666666,
+      "tau": 0.9090909090909091,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.9722222222222222,
+      "tau": 0.9636363636363636,
       "discordant": []
      }
     }
@@ -24168,8 +29096,7 @@
    "dynamic": {
     "top": {
      "estimate": [
-      "img_chain_w32",
-      "i2_32_32"
+      "i2_64_64"
      ],
      "gvsoc": [
       "img_chain_w32",
@@ -24181,14 +29108,23 @@
       "i2_32_32"
      ]
     },
-    "top_agrees": true,
+    "top_agrees": false,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9722222222222222,
-      "discordant": []
+      "tau": 0.8727272727272727,
+      "discordant": [
+       [
+        "img_chain_w32",
+        "i2_64_64"
+       ],
+       [
+        "i2_32_32",
+        "i2_64_64"
+       ]
+      ]
      },
      "estimate-netlist": {
-      "tau": 0.7777777777777778,
+      "tau": 0.6181818181818182,
       "discordant": [
        [
         "img_stage_w32",
@@ -24197,11 +29133,35 @@
        [
         "img_stage_w32",
         "i1_16_32_16_32"
+       ],
+       [
+        "img_chain_w8",
+        "i2_64_64"
+       ],
+       [
+        "img_chain_w32",
+        "i2_64_64"
+       ],
+       [
+        "img_stage_w16",
+        "i1_32_32_32_32"
+       ],
+       [
+        "img_chain_w16",
+        "i2_64_64"
+       ],
+       [
+        "i2_32_32",
+        "i2_64_64"
+       ],
+       [
+        "i1_16_32_16_32",
+        "i1_32_32_32_32"
        ]
       ]
      },
      "gvsoc-netlist": {
-      "tau": 0.7777777777777778,
+      "tau": 0.7090909090909091,
       "discordant": [
        [
         "img_stage_w32",
@@ -24210,6 +29170,18 @@
        [
         "img_stage_w32",
         "i1_16_32_16_32"
+       ],
+       [
+        "img_chain_w8",
+        "i2_64_64"
+       ],
+       [
+        "img_stage_w16",
+        "i1_32_32_32_32"
+       ],
+       [
+        "i1_16_32_16_32",
+        "i1_32_32_32_32"
        ]
       ]
      }
@@ -24218,8 +29190,7 @@
    "dynamic_leak": {
     "top": {
      "estimate": [
-      "img_chain_w32",
-      "i2_32_32"
+      "i2_64_64"
      ],
      "gvsoc": [
       "img_chain_w16"
@@ -24231,7 +29202,7 @@
     "top_agrees": false,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.7222222222222222,
+      "tau": 0.5818181818181818,
       "discordant": [
        [
         "img_stage_w32",
@@ -24242,17 +29213,41 @@
         "i1_16_32_16_32"
        ],
        [
+        "img_chain_w8",
+        "i2_64_64"
+       ],
+       [
         "img_chain_w32",
         "img_chain_w16"
        ],
        [
+        "img_chain_w32",
+        "i2_64_64"
+       ],
+       [
+        "img_stage_w16",
+        "i1_32_32_32_32"
+       ],
+       [
         "img_chain_w16",
         "i2_32_32"
+       ],
+       [
+        "img_chain_w16",
+        "i2_64_64"
+       ],
+       [
+        "i2_32_32",
+        "i2_64_64"
+       ],
+       [
+        "i1_16_32_16_32",
+        "i1_32_32_32_32"
        ]
       ]
      },
      "estimate-netlist": {
-      "tau": 0.75,
+      "tau": 0.6,
       "discordant": [
        [
         "img_stage_w32",
@@ -24263,17 +29258,41 @@
         "i1_16_32_16_32"
        ],
        [
+        "img_chain_w8",
+        "i2_64_64"
+       ],
+       [
         "img_chain_w32",
         "img_chain_w16"
        ],
        [
+        "img_chain_w32",
+        "i2_64_64"
+       ],
+       [
+        "img_stage_w16",
+        "i1_32_32_32_32"
+       ],
+       [
         "img_chain_w16",
         "i2_32_32"
+       ],
+       [
+        "img_chain_w16",
+        "i2_64_64"
+       ],
+       [
+        "i2_32_32",
+        "i2_64_64"
+       ],
+       [
+        "i1_16_32_16_32",
+        "i1_32_32_32_32"
        ]
       ]
      },
      "gvsoc-netlist": {
-      "tau": 0.9444444444444444,
+      "tau": 0.9454545454545454,
       "discordant": []
      }
     }
@@ -24281,8 +29300,7 @@
    "total": {
     "top": {
      "estimate": [
-      "img_chain_w32",
-      "i2_32_32"
+      "i2_64_64"
      ],
      "gvsoc": [
       "img_chain_w32",
@@ -24293,18 +29311,36 @@
       "i2_32_32"
      ]
     },
-    "top_agrees": true,
+    "top_agrees": false,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9444444444444444,
-      "discordant": []
+      "tau": 0.8363636363636363,
+      "discordant": [
+       [
+        "img_chain_w32",
+        "i2_64_64"
+       ],
+       [
+        "i2_32_32",
+        "i2_64_64"
+       ]
+      ]
      },
      "estimate-netlist": {
-      "tau": 0.9444444444444444,
-      "discordant": []
+      "tau": 0.8545454545454545,
+      "discordant": [
+       [
+        "img_chain_w32",
+        "i2_64_64"
+       ],
+       [
+        "i2_32_32",
+        "i2_64_64"
+       ]
+      ]
      },
      "gvsoc-netlist": {
-      "tau": 0.9722222222222222,
+      "tau": 0.9454545454545454,
       "discordant": []
      }
     }
@@ -24312,8 +29348,7 @@
    "total_paper": {
     "top": {
      "estimate": [
-      "img_chain_w32",
-      "i2_32_32"
+      "i2_64_64"
      ],
      "gvsoc": [
       "img_chain_w32",
@@ -24324,18 +29359,36 @@
       "i2_32_32"
      ]
     },
-    "top_agrees": true,
+    "top_agrees": false,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9722222222222222,
-      "discordant": []
+      "tau": 0.8909090909090909,
+      "discordant": [
+       [
+        "img_chain_w32",
+        "i2_64_64"
+       ],
+       [
+        "i2_32_32",
+        "i2_64_64"
+       ]
+      ]
      },
      "estimate-netlist": {
-      "tau": 0.9722222222222222,
-      "discordant": []
+      "tau": 0.8909090909090909,
+      "discordant": [
+       [
+        "img_chain_w32",
+        "i2_64_64"
+       ],
+       [
+        "i2_32_32",
+        "i2_64_64"
+       ]
+      ]
      },
      "gvsoc-netlist": {
-      "tau": 0.9722222222222222,
+      "tau": 0.9636363636363636,
       "discordant": []
      }
     }
@@ -24352,7 +29405,7 @@
     "top_agrees": true,
     "tau": {
      "estimate-netlist": {
-      "tau": 0.8611111111111112,
+      "tau": 0.8909090909090909,
       "discordant": []
      }
     }
@@ -24536,28 +29589,27 @@
    "cycles": {
     "top": {
      "estimate": [
-      "kws_separate",
-      "kws_shared"
+      "sep_c64_dw8_pw16x8"
      ],
      "gvsoc": [
-      "kws_separate"
+      "sep_c64_dw8_pw16x8"
      ],
      "netlist": [
-      "kws_separate"
+      "sep_c64_dw8_pw16x8"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.6666666666666666,
+      "tau": 0.7333333333333333,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.6666666666666666,
+      "tau": 0.7333333333333333,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 1.0,
+      "tau": 0.9333333333333333,
       "discordant": []
      }
     }
@@ -24565,26 +29617,38 @@
    "dynamic": {
     "top": {
      "estimate": [
-      "kws_shared",
-      "sep_c32_dw8_pw8x8",
-      "shr_c32_dw8_pw8x8"
+      "sep_c64_dw8_pw16x8"
      ],
      "gvsoc": [
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ],
      "netlist": [
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ]
     },
-    "top_agrees": true,
+    "top_agrees": false,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.16666666666666666,
-      "discordant": []
+      "tau": 0.4666666666666667,
+      "discordant": [
+       [
+        "shr_c64_dw8_pw8x8",
+        "sep_c64_dw8_pw16x8"
+       ]
+      ]
      },
      "estimate-netlist": {
-      "tau": 0.16666666666666666,
-      "discordant": []
+      "tau": 0.26666666666666666,
+      "discordant": [
+       [
+        "shr_c32_dw8_pw8x8",
+        "sep_c64_dw8_pw16x8"
+       ],
+       [
+        "shr_c64_dw8_pw8x8",
+        "sep_c64_dw8_pw16x8"
+       ]
+      ]
      },
      "gvsoc-netlist": {
       "tau": 0.6666666666666666,
@@ -24595,13 +29659,13 @@
    "dynamic_leak": {
     "top": {
      "estimate": [
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ],
      "gvsoc": [
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ],
      "netlist": [
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ]
     },
     "top_agrees": true,
@@ -24611,11 +29675,11 @@
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 1.0,
+      "tau": 0.9333333333333333,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 1.0,
+      "tau": 0.9333333333333333,
       "discordant": []
      }
     }
@@ -24623,24 +29687,23 @@
    "total": {
     "top": {
      "estimate": [
-      "kws_shared",
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ],
      "gvsoc": [
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ],
      "netlist": [
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.6666666666666666,
+      "tau": 0.8666666666666667,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.6666666666666666,
+      "tau": 0.8666666666666667,
       "discordant": []
      },
      "gvsoc-netlist": {
@@ -24652,28 +29715,41 @@
    "total_paper": {
     "top": {
      "estimate": [
-      "kws_shared",
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ],
      "gvsoc": [
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ],
      "netlist": [
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.6666666666666666,
-      "discordant": []
+      "tau": 0.6,
+      "discordant": [
+       [
+        "kws_shared",
+        "sep_c64_dw8_pw16x8"
+       ],
+       [
+        "shr_c32_dw8_pw8x8",
+        "sep_c64_dw8_pw16x8"
+       ]
+      ]
      },
      "estimate-netlist": {
       "tau": 0.6666666666666666,
-      "discordant": []
+      "discordant": [
+       [
+        "shr_c32_dw8_pw8x8",
+        "sep_c64_dw8_pw16x8"
+       ]
+      ]
      },
      "gvsoc-netlist": {
-      "tau": 0.8333333333333334,
+      "tau": 0.8666666666666667,
       "discordant": []
      }
     }
@@ -24700,13 +29776,13 @@
    "cycles": {
     "top": {
      "estimate": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ],
      "gvsoc": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ],
      "netlist": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ]
     },
     "top_agrees": true,
@@ -24728,13 +29804,13 @@
    "dynamic": {
     "top": {
      "estimate": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ],
      "gvsoc": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ],
      "netlist": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ]
     },
     "top_agrees": true,
@@ -24744,19 +29820,29 @@
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.5,
+      "discordant": [
+       [
+        "t2_4x8x8_w8",
+        "t1_8x8x8_w32"
+       ]
+      ]
      },
      "gvsoc-netlist": {
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.5,
+      "discordant": [
+       [
+        "t2_4x8x8_w8",
+        "t1_8x8x8_w32"
+       ]
+      ]
      }
     }
    },
    "dynamic_leak": {
     "top": {
      "estimate": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ],
      "gvsoc": [
       "t2_4x8x8_w8"
@@ -24765,15 +29851,41 @@
       "t2_4x8x8_w8"
      ]
     },
-    "top_agrees": true,
+    "top_agrees": false,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.0,
+      "discordant": [
+       [
+        "t1_4x8x8_w8",
+        "t1_8x8x8_w32"
+       ],
+       [
+        "t2_4x8x8_w8",
+        "t1_8x8x8_w32"
+       ],
+       [
+        "t2_4x8x8_w8",
+        "t2_8x8x8_w32"
+       ]
+      ]
      },
      "estimate-netlist": {
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.0,
+      "discordant": [
+       [
+        "t1_4x8x8_w8",
+        "t1_8x8x8_w32"
+       ],
+       [
+        "t2_4x8x8_w8",
+        "t1_8x8x8_w32"
+       ],
+       [
+        "t2_4x8x8_w8",
+        "t2_8x8x8_w32"
+       ]
+      ]
      },
      "gvsoc-netlist": {
       "tau": 1.0,
@@ -24784,27 +29896,38 @@
    "total": {
     "top": {
      "estimate": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ],
      "gvsoc": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ],
      "netlist": [
-      "t2_4x8x8_w8"
+      "t2_4x8x8_w8",
+      "t2_8x8x8_w32"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.6666666666666666,
+      "discordant": [
+       [
+        "t2_4x8x8_w8",
+        "t1_8x8x8_w32"
+       ]
+      ]
      },
      "estimate-netlist": {
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.5,
+      "discordant": [
+       [
+        "t2_4x8x8_w8",
+        "t1_8x8x8_w32"
+       ]
+      ]
      },
      "gvsoc-netlist": {
-      "tau": 1.0,
+      "tau": 0.8333333333333334,
       "discordant": []
      }
     }
@@ -24812,27 +29935,32 @@
    "total_paper": {
     "top": {
      "estimate": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ],
      "gvsoc": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ],
      "netlist": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 1.0,
+      "tau": 0.8333333333333334,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.6666666666666666,
+      "discordant": [
+       [
+        "t2_4x8x8_w8",
+        "t1_8x8x8_w32"
+       ]
+      ]
      },
      "gvsoc-netlist": {
-      "tau": 1.0,
+      "tau": 0.8333333333333334,
       "discordant": []
      }
     }
@@ -24849,7 +29977,7 @@
     "top_agrees": true,
     "tau": {
      "estimate-netlist": {
-      "tau": 1.0,
+      "tau": 0.8333333333333334,
       "discordant": []
      }
     }
@@ -24873,7 +30001,7 @@
    "top_agrees": false,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.8211764705882353,
+     "tau": 0.8106473079249849,
      "discordant": [
       [
        "mvt_column",
@@ -24892,6 +30020,14 @@
        "m3_n16_k16_b2"
       ],
       [
+       "mvt_column",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "mvt_column",
+       "i2_64_64"
+      ],
+      [
        "mvt_read_once",
        "atax_read_once"
       ],
@@ -24902,6 +30038,10 @@
       [
        "mvt_read_once",
        "m3_n16_k16_b2"
+      ],
+      [
+       "mvt_read_once",
+       "m2_16_16_4_k16"
       ],
       [
        "bicg_two_pass",
@@ -24920,12 +30060,24 @@
        "m3_n16_k16_b2"
       ],
       [
+       "bicg_two_pass",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "bicg_two_pass",
+       "i2_64_64"
+      ],
+      [
        "bicg_read_once",
        "atax_read_once"
       ],
       [
        "bicg_read_once",
        "m3_n16_k16_b2"
+      ],
+      [
+       "bicg_read_once",
+       "m2_16_16_4_k16"
       ],
       [
        "atax_read_once",
@@ -24948,6 +30100,14 @@
        "m3_n16_k16_b2"
       ],
       [
+       "atax_read_once",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "atax_read_once",
+       "i2_64_64"
+      ],
+      [
        "atax_column_shared_movers",
        "matmul_inner_512"
       ],
@@ -24964,6 +30124,14 @@
        "m3_n16_k16_b2"
       ],
       [
+       "atax_column_shared_movers",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "atax_column_shared_movers",
+       "i2_64_64"
+      ],
+      [
        "gesummv_x_read_once",
        "matmul_inner_512"
       ],
@@ -24974,6 +30142,14 @@
       [
        "gesummv_x_read_once",
        "m3_n16_k16_b2"
+      ],
+      [
+       "gesummv_x_read_once",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "gesummv_x_read_once",
+       "i2_64_64"
       ],
       [
        "gesummv_factor_out",
@@ -24998,6 +30174,14 @@
       [
        "gesummv_factor_out",
        "m3_n16_k16_b2"
+      ],
+      [
+       "gesummv_factor_out",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "gesummv_factor_out",
+       "i2_64_64"
       ],
       [
        "gesummv_literal",
@@ -25030,6 +30214,14 @@
       [
        "gesummv_literal",
        "m3_n16_k16_b2"
+      ],
+      [
+       "gesummv_literal",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "gesummv_literal",
+       "i1_32_32_32_32"
       ],
       [
        "mvt_dma_copy",
@@ -25076,6 +30268,10 @@
        "m2_8_8_4_k8"
       ],
       [
+       "mvt_contiguous_w8",
+       "i1_32_32_32_32"
+      ],
+      [
        "mvt_padded_w8",
        "m1_n8_k16_rq4"
       ],
@@ -25088,12 +30284,24 @@
        "m3_n16_k16_b2"
       ],
       [
+       "mvt_padded_w8",
+       "m2_16_16_4_k16"
+      ],
+      [
        "mvt_column_pipeline",
        "m3_n16_k16_b2"
       ],
       [
+       "mvt_column_pipeline",
+       "m2_16_16_4_k16"
+      ],
+      [
        "bicg_two_pass_pipeline",
        "m3_n16_k16_b2"
+      ],
+      [
+       "bicg_two_pass_pipeline",
+       "m2_16_16_4_k16"
       ],
       [
        "gesummv_factor_out_pipeline",
@@ -25106,6 +30314,14 @@
       [
        "gesummv_factor_out_pipeline",
        "m3_n16_k16_b2"
+      ],
+      [
+       "gesummv_factor_out_pipeline",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "gesummv_factor_out_pipeline",
+       "i2_64_64"
       ],
       [
        "mlp_shared_w8",
@@ -25140,6 +30356,10 @@
        "m2_8_8_4_k8"
       ],
       [
+       "img_chain_w8",
+       "t2_8x8x8_w32"
+      ],
+      [
        "img_chain_w32",
        "m1_n8_k16_rq4"
       ],
@@ -25150,16 +30370,28 @@
       [
        "img_chain_w32",
        "m3_n16_k16_b2"
+      ],
+      [
+       "img_chain_w32",
+       "m2_16_16_4_k16"
       ],
       [
        "matmul_inner_512",
        "m3_n16_k16_b2"
       ],
       [
+       "matmul_inner_512",
+       "m2_16_16_4_k16"
+      ],
+      [
        "matmul_inner_512_tiled",
        "m3_n16_k16_b2"
       ],
       [
+       "matmul_inner_512_tiled",
+       "m2_16_16_4_k16"
+      ],
+      [
        "matmul_inner_128_tiled",
        "m1_w64_rq4"
       ],
@@ -25180,12 +30412,32 @@
        "m3_n16_k16_b2"
       ],
       [
+       "matmul_outer",
+       "t2_8x8x8_w32"
+      ],
+      [
+       "mlp_shared_w16",
+       "t1_8x8x8_w32"
+      ],
+      [
+       "mlp_per_layer_w16",
+       "t1_8x8x8_w32"
+      ],
+      [
+       "img_stage_w16",
+       "t2_8x8x8_w32"
+      ],
+      [
        "img_chain_w16",
        "m1_w64_rq4"
       ],
       [
        "img_chain_w16",
        "m2_8_8_4_k8"
+      ],
+      [
+       "m1_w64_rq4",
+       "i1_32_32_32_32"
       ],
       [
        "i2_32_32",
@@ -25198,11 +30450,31 @@
       [
        "i2_32_32",
        "m3_n16_k16_b2"
+      ],
+      [
+       "i2_32_32",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m2_8_8_4_k8",
+       "i1_32_32_32_32"
+      ],
+      [
+       "m3_n16_k16_b2",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m3_n16_k16_b2",
+       "i2_64_64"
+      ],
+      [
+       "m2_16_16_4_k16",
+       "i2_64_64"
       ]
      ]
     },
     "estimate-netlist": {
-     "tau": 0.8227450980392157,
+     "tau": 0.8130671506352087,
      "discordant": [
       [
        "mvt_column",
@@ -25221,6 +30493,14 @@
        "m3_n16_k16_b2"
       ],
       [
+       "mvt_column",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "mvt_column",
+       "i2_64_64"
+      ],
+      [
        "mvt_read_once",
        "atax_read_once"
       ],
@@ -25231,6 +30511,10 @@
       [
        "mvt_read_once",
        "m3_n16_k16_b2"
+      ],
+      [
+       "mvt_read_once",
+       "m2_16_16_4_k16"
       ],
       [
        "bicg_two_pass",
@@ -25249,12 +30533,24 @@
        "m3_n16_k16_b2"
       ],
       [
+       "bicg_two_pass",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "bicg_two_pass",
+       "i2_64_64"
+      ],
+      [
        "bicg_read_once",
        "atax_read_once"
       ],
       [
        "bicg_read_once",
        "m3_n16_k16_b2"
+      ],
+      [
+       "bicg_read_once",
+       "m2_16_16_4_k16"
       ],
       [
        "atax_read_once",
@@ -25273,6 +30569,14 @@
        "m3_n16_k16_b2"
       ],
       [
+       "atax_read_once",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "atax_read_once",
+       "i2_64_64"
+      ],
+      [
        "atax_column_shared_movers",
        "matmul_inner_512"
       ],
@@ -25289,6 +30593,14 @@
        "m3_n16_k16_b2"
       ],
       [
+       "atax_column_shared_movers",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "atax_column_shared_movers",
+       "i2_64_64"
+      ],
+      [
        "gesummv_x_read_once",
        "matmul_inner_512"
       ],
@@ -25299,6 +30611,14 @@
       [
        "gesummv_x_read_once",
        "m3_n16_k16_b2"
+      ],
+      [
+       "gesummv_x_read_once",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "gesummv_x_read_once",
+       "i2_64_64"
       ],
       [
        "gesummv_factor_out",
@@ -25323,6 +30643,14 @@
       [
        "gesummv_factor_out",
        "m3_n16_k16_b2"
+      ],
+      [
+       "gesummv_factor_out",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "gesummv_factor_out",
+       "i2_64_64"
       ],
       [
        "gesummv_literal",
@@ -25355,6 +30683,10 @@
       [
        "gesummv_literal",
        "m3_n16_k16_b2"
+      ],
+      [
+       "gesummv_literal",
+       "i1_32_32_32_32"
       ],
       [
        "mvt_dma_copy",
@@ -25401,6 +30733,10 @@
        "m2_8_8_4_k8"
       ],
       [
+       "mvt_contiguous_w8",
+       "i1_32_32_32_32"
+      ],
+      [
        "mvt_padded_w8",
        "m1_n8_k16_rq4"
       ],
@@ -25413,12 +30749,24 @@
        "m3_n16_k16_b2"
       ],
       [
+       "mvt_padded_w8",
+       "m2_16_16_4_k16"
+      ],
+      [
        "mvt_column_pipeline",
        "m3_n16_k16_b2"
       ],
       [
+       "mvt_column_pipeline",
+       "m2_16_16_4_k16"
+      ],
+      [
        "bicg_two_pass_pipeline",
        "m3_n16_k16_b2"
+      ],
+      [
+       "bicg_two_pass_pipeline",
+       "m2_16_16_4_k16"
       ],
       [
        "gesummv_factor_out_pipeline",
@@ -25431,6 +30779,14 @@
       [
        "gesummv_factor_out_pipeline",
        "m3_n16_k16_b2"
+      ],
+      [
+       "gesummv_factor_out_pipeline",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "gesummv_factor_out_pipeline",
+       "i2_64_64"
       ],
       [
        "mlp_shared_w8",
@@ -25469,6 +30825,10 @@
        "m2_8_8_4_k8"
       ],
       [
+       "img_chain_w8",
+       "t2_8x8x8_w32"
+      ],
+      [
        "img_chain_w32",
        "m1_n8_k16_rq4"
       ],
@@ -25479,16 +30839,28 @@
       [
        "img_chain_w32",
        "m3_n16_k16_b2"
+      ],
+      [
+       "img_chain_w32",
+       "m2_16_16_4_k16"
       ],
       [
        "matmul_inner_512",
        "m3_n16_k16_b2"
       ],
       [
+       "matmul_inner_512",
+       "m2_16_16_4_k16"
+      ],
+      [
        "matmul_inner_512_tiled",
        "m3_n16_k16_b2"
       ],
       [
+       "matmul_inner_512_tiled",
+       "m2_16_16_4_k16"
+      ],
+      [
        "matmul_inner_128_tiled",
        "m1_w64_rq4"
       ],
@@ -25509,12 +30881,28 @@
        "m3_n16_k16_b2"
       ],
       [
+       "matmul_outer",
+       "t2_8x8x8_w32"
+      ],
+      [
+       "mlp_per_layer_w16",
+       "t1_8x8x8_w32"
+      ],
+      [
+       "img_stage_w16",
+       "t2_8x8x8_w32"
+      ],
+      [
        "img_chain_w16",
        "m1_w64_rq4"
       ],
       [
        "img_chain_w16",
        "m2_8_8_4_k8"
+      ],
+      [
+       "m1_w64_rq4",
+       "i1_32_32_32_32"
       ],
       [
        "i2_32_32",
@@ -25527,11 +30915,31 @@
       [
        "i2_32_32",
        "m3_n16_k16_b2"
+      ],
+      [
+       "i2_32_32",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m2_8_8_4_k8",
+       "i1_32_32_32_32"
+      ],
+      [
+       "m3_n16_k16_b2",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m3_n16_k16_b2",
+       "i2_64_64"
+      ],
+      [
+       "m2_16_16_4_k16",
+       "i2_64_64"
       ]
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9921568627450981,
+     "tau": 0.9909255898366606,
      "discordant": [
       [
        "bicg_read_once",
@@ -25557,7 +30965,7 @@
    "top_agrees": true,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.9756862745098039,
+     "tau": 0.9685420447670902,
      "discordant": [
       [
        "mvt_column",
@@ -25568,17 +30976,49 @@
        "atax_read_once"
       ],
       [
+       "img_stage_w8",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "img_chain_w32",
+       "i2_64_64"
+      ],
+      [
        "img_stage_w16",
        "m3_n16_k16_b2"
       ],
       [
+       "img_stage_w16",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "i2_32_32",
+       "i2_64_64"
+      ],
+      [
        "i1_16_32_16_32",
        "m3_n16_k16_b2"
+      ],
+      [
+       "m1_n8_k16_rq4",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m2_8_8_4_k8",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m3_n8_k16_b1",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "shr_c64_dw8_pw8x8",
+       "sep_c64_dw8_pw16x8"
       ]
      ]
     },
     "estimate-netlist": {
-     "tau": 0.9545098039215686,
+     "tau": 0.9388989715668482,
      "discordant": [
       [
        "mvt_column",
@@ -25601,6 +31041,10 @@
        "m3_n8_k16_b1"
       ],
       [
+       "img_stage_w8",
+       "m2_16_16_4_k16"
+      ],
+      [
        "img_stage_w32",
        "img_stage_w16"
       ],
@@ -25621,8 +31065,36 @@
        "m3_n16_k16_b2"
       ],
       [
+       "img_chain_w8",
+       "i2_64_64"
+      ],
+      [
+       "img_chain_w32",
+       "i2_64_64"
+      ],
+      [
        "matmul_inner_512",
        "m3_n8_k16_b1"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "img_stage_w16",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "img_stage_w16",
+       "i1_32_32_32_32"
+      ],
+      [
+       "img_chain_w16",
+       "i2_64_64"
+      ],
+      [
+       "i2_32_32",
+       "i2_64_64"
       ],
       [
        "i1_16_32_16_32",
@@ -25633,13 +31105,53 @@
        "m3_n8_k16_b1"
       ],
       [
+       "i1_16_32_16_32",
+       "i1_32_32_32_32"
+      ],
+      [
+       "t2_4x8x8_w8",
+       "t1_8x8x8_w32"
+      ],
+      [
+       "shr_c32_dw8_pw8x8",
+       "sep_c64_dw8_pw16x8"
+      ],
+      [
+       "m1_n8_k16_rq4",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m1_n8_k16_rq4",
+       "i1_32_32_32_32"
+      ],
+      [
+       "m2_8_8_4_k8",
+       "m2_16_16_4_k16"
+      ],
+      [
        "m3_n8_k16_b1",
        "m3_n16_k16_b2"
+      ],
+      [
+       "m3_n8_k16_b1",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m3_n8_k16_b1",
+       "i1_32_32_32_32"
+      ],
+      [
+       "m3_n16_k16_b2",
+       "i1_32_32_32_32"
+      ],
+      [
+       "shr_c64_dw8_pw8x8",
+       "sep_c64_dw8_pw16x8"
       ]
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9607843137254902,
+     "tau": 0.955837870538415,
      "discordant": [
       [
        "mvt_contiguous_w8",
@@ -25670,10 +31182,18 @@
        "m3_n16_k16_b2"
       ],
       [
+       "img_chain_w8",
+       "i2_64_64"
+      ],
+      [
        "matmul_inner_512",
        "m3_n8_k16_b1"
       ],
       [
+       "matmul_inner_128_tiled",
+       "m2_16_16_4_k16"
+      ],
+      [
        "img_stage_w16",
        "m1_n8_k16_rq4"
       ],
@@ -25686,6 +31206,10 @@
        "m3_n16_k16_b2"
       ],
       [
+       "img_stage_w16",
+       "i1_32_32_32_32"
+      ],
+      [
        "i1_16_32_16_32",
        "m1_n8_k16_rq4"
       ],
@@ -25696,6 +31220,26 @@
       [
        "i1_16_32_16_32",
        "m3_n16_k16_b2"
+      ],
+      [
+       "i1_16_32_16_32",
+       "i1_32_32_32_32"
+      ],
+      [
+       "t2_4x8x8_w8",
+       "t1_8x8x8_w32"
+      ],
+      [
+       "m1_n8_k16_rq4",
+       "i1_32_32_32_32"
+      ],
+      [
+       "m3_n8_k16_b1",
+       "i1_32_32_32_32"
+      ],
+      [
+       "m3_n16_k16_b2",
+       "i1_32_32_32_32"
       ]
      ]
     }
@@ -25716,7 +31260,7 @@
    "top_agrees": true,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.9364705882352942,
+     "tau": 0.9147005444646098,
      "discordant": [
       [
        "bicg_two_pass",
@@ -25733,6 +31277,10 @@
       [
        "gesummv_x_read_once",
        "gesummv_factor_out_pipeline"
+      ],
+      [
+       "mvt_dma_copy",
+       "m2_16_16_4_k16"
       ],
       [
        "atax_dma_copy",
@@ -25759,8 +31307,28 @@
        "i2_32_32"
       ],
       [
+       "mvt_padded_w8",
+       "i2_64_64"
+      ],
+      [
+       "mlp_shared_w32",
+       "m2_16_16_4_k16"
+      ],
+      [
        "mlp_per_layer_w32",
        "mlp_shared_w16"
+      ],
+      [
+       "mlp_per_layer_w32",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "mlp_chain_w32",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "img_stage_w8",
+       "m2_16_16_4_k16"
       ],
       [
        "img_stage_w32",
@@ -25779,12 +31347,24 @@
        "m2_8_8_4_k8"
       ],
       [
+       "img_stage_w32",
+       "m2_16_16_4_k16"
+      ],
+      [
        "img_chain_w8",
        "m3_n16_k16_b2"
       ],
       [
+       "img_chain_w8",
+       "i2_64_64"
+      ],
+      [
        "img_chain_w32",
        "img_chain_w16"
+      ],
+      [
+       "img_chain_w32",
+       "i2_64_64"
       ],
       [
        "matmul_inner_512",
@@ -25807,6 +31387,10 @@
        "m2_8_8_4_k8"
       ],
       [
+       "matmul_inner_128",
+       "m2_16_16_4_k16"
+      ],
+      [
        "matmul_inner_128_tiled",
        "m1_n8_k16_rq4"
       ],
@@ -25819,33 +31403,105 @@
        "m3_n16_k16_b2"
       ],
       [
+       "matmul_inner_128_tiled",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "i1_32_32_32_32"
+      ],
+      [
+       "mlp_shared_w16",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "mlp_per_layer_w16",
+       "m2_16_16_4_k16"
+      ],
+      [
        "img_stage_w16",
        "m2_8_8_4_k8"
+      ],
+      [
+       "img_stage_w16",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "img_stage_w16",
+       "i1_32_32_32_32"
       ],
       [
        "img_chain_w16",
        "i2_32_32"
       ],
       [
+       "img_chain_w16",
+       "i2_64_64"
+      ],
+      [
        "m1_w64_rq4",
        "m2_8_8_4_k8"
+      ],
+      [
+       "m1_w64_rq4",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m2_64_32_8",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "i2_32_32",
+       "i2_64_64"
       ],
       [
        "i1_16_32_16_32",
        "m2_8_8_4_k8"
       ],
       [
+       "i1_16_32_16_32",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "i1_16_32_16_32",
+       "i1_32_32_32_32"
+      ],
+      [
+       "t1_4x8x8_w8",
+       "t1_8x8x8_w32"
+      ],
+      [
+       "t2_4x8x8_w8",
+       "t1_8x8x8_w32"
+      ],
+      [
+       "t2_4x8x8_w8",
+       "t2_8x8x8_w32"
+      ],
+      [
        "m1_n8_k16_rq4",
        "m3_n16_k16_b2"
       ],
       [
+       "m2_8_8_4_k8",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m2_8_8_4_k8",
+       "i1_32_32_32_32"
+      ],
+      [
        "m3_n8_k16_b1",
        "m3_n16_k16_b2"
+      ],
+      [
+       "m2_16_16_4_k16",
+       "i1_32_32_32_32"
       ]
      ]
     },
     "estimate-netlist": {
-     "tau": 0.9286274509803921,
+     "tau": 0.9050211736237145,
      "discordant": [
       [
        "bicg_two_pass",
@@ -25858,6 +31514,10 @@
       [
        "atax_column_shared_movers",
        "gesummv_x_read_once"
+      ],
+      [
+       "mvt_dma_copy",
+       "m2_16_16_4_k16"
       ],
       [
        "mvt_contiguous_w8",
@@ -25892,12 +31552,36 @@
        "img_chain_w16"
       ],
       [
+       "mvt_padded_w8",
+       "i2_64_64"
+      ],
+      [
+       "mlp_shared_w8",
+       "m2_16_16_4_k16"
+      ],
+      [
        "mlp_shared_w32",
        "m2_64_32_8"
       ],
       [
+       "mlp_shared_w32",
+       "m2_16_16_4_k16"
+      ],
+      [
        "mlp_per_layer_w32",
        "mlp_shared_w16"
+      ],
+      [
+       "mlp_per_layer_w32",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "mlp_chain_w32",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "img_stage_w8",
+       "m2_16_16_4_k16"
       ],
       [
        "img_stage_w32",
@@ -25920,12 +31604,24 @@
        "i1_16_32_16_32"
       ],
       [
+       "img_stage_w32",
+       "m2_16_16_4_k16"
+      ],
+      [
        "img_chain_w8",
        "m3_n16_k16_b2"
       ],
       [
+       "img_chain_w8",
+       "i2_64_64"
+      ],
+      [
        "img_chain_w32",
        "img_chain_w16"
+      ],
+      [
+       "img_chain_w32",
+       "i2_64_64"
       ],
       [
        "matmul_inner_512",
@@ -25940,12 +31636,24 @@
        "m3_n16_k16_b2"
       ],
       [
+       "matmul_inner_512_tiled",
+       "i2_64_64"
+      ],
+      [
        "matmul_inner_128",
        "m1_w64_rq4"
       ],
       [
        "matmul_inner_128",
        "m2_8_8_4_k8"
+      ],
+      [
+       "matmul_inner_128",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "matmul_inner_128",
+       "i1_32_32_32_32"
       ],
       [
        "matmul_inner_128_tiled",
@@ -25960,12 +31668,40 @@
        "m3_n16_k16_b2"
       ],
       [
+       "matmul_inner_128_tiled",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "i1_32_32_32_32"
+      ],
+      [
+       "mlp_shared_w16",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "mlp_per_layer_w16",
+       "m2_16_16_4_k16"
+      ],
+      [
        "img_stage_w16",
        "m2_8_8_4_k8"
       ],
       [
+       "img_stage_w16",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "img_stage_w16",
+       "i1_32_32_32_32"
+      ],
+      [
        "img_chain_w16",
        "i2_32_32"
+      ],
+      [
+       "img_chain_w16",
+       "i2_64_64"
       ],
       [
        "m1_w64_rq4",
@@ -25976,21 +31712,65 @@
        "m2_8_8_4_k8"
       ],
       [
+       "m1_w64_rq4",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m1_w64_rq4",
+       "i1_32_32_32_32"
+      ],
+      [
+       "m2_64_32_8",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "i2_32_32",
+       "i2_64_64"
+      ],
+      [
        "i1_16_32_16_32",
        "m2_8_8_4_k8"
+      ],
+      [
+       "i1_16_32_16_32",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "i1_16_32_16_32",
+       "i1_32_32_32_32"
+      ],
+      [
+       "t1_4x8x8_w8",
+       "t1_8x8x8_w32"
+      ],
+      [
+       "t2_4x8x8_w8",
+       "t1_8x8x8_w32"
+      ],
+      [
+       "t2_4x8x8_w8",
+       "t2_8x8x8_w32"
       ],
       [
        "m1_n8_k16_rq4",
        "m3_n16_k16_b2"
       ],
       [
+       "m2_8_8_4_k8",
+       "m2_16_16_4_k16"
+      ],
+      [
        "m3_n8_k16_b1",
        "m3_n16_k16_b2"
+      ],
+      [
+       "m2_16_16_4_k16",
+       "i1_32_32_32_32"
       ]
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9647058823529412,
+     "tau": 0.9673321234119783,
      "discordant": [
       [
        "gesummv_x_read_once",
@@ -26055,6 +31835,10 @@
       [
        "m1_w64_rq4",
        "i1_16_32_16_32"
+      ],
+      [
+       "m1_w64_rq4",
+       "i1_32_32_32_32"
       ]
      ]
     }
@@ -26076,7 +31860,7 @@
    "top_agrees": false,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.923921568627451,
+     "tau": 0.9140955837870538,
      "discordant": [
       [
        "bicg_read_once",
@@ -26101,6 +31885,10 @@
       [
        "gesummv_literal",
        "m3_n16_k16_b2"
+      ],
+      [
+       "gesummv_literal",
+       "i2_64_64"
       ],
       [
        "atax_dma_copy",
@@ -26147,12 +31935,24 @@
        "i2_32_32"
       ],
       [
+       "mvt_padded_w8",
+       "i2_64_64"
+      ],
+      [
+       "mlp_chain_w32",
+       "m2_16_16_4_k16"
+      ],
+      [
        "img_stage_w32",
        "matmul_inner_128_tiled"
       ],
       [
        "img_stage_w32",
        "m2_8_8_4_k8"
+      ],
+      [
+       "img_stage_w32",
+       "m2_16_16_4_k16"
       ],
       [
        "img_chain_w8",
@@ -26169,6 +31969,14 @@
       [
        "img_chain_w8",
        "m3_n16_k16_b2"
+      ],
+      [
+       "img_chain_w8",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "img_chain_w32",
+       "i2_64_64"
       ],
       [
        "matmul_inner_512",
@@ -26183,6 +31991,14 @@
        "m3_n16_k16_b2"
       ],
       [
+       "matmul_inner_512_tiled",
+       "i2_64_64"
+      ],
+      [
+       "matmul_inner_128",
+       "m2_16_16_4_k16"
+      ],
+      [
        "matmul_inner_128_tiled",
        "m1_n8_k16_rq4"
       ],
@@ -26197,6 +32013,14 @@
       [
        "matmul_inner_128_tiled",
        "m3_n16_k16_b2"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "i1_32_32_32_32"
       ],
       [
        "matmul_outer",
@@ -26207,6 +32031,10 @@
        "mlp_per_layer_w16"
       ],
       [
+       "img_stage_w16",
+       "m2_16_16_4_k16"
+      ],
+      [
        "img_chain_w16",
        "m1_n8_k16_rq4"
       ],
@@ -26219,17 +32047,53 @@
        "m3_n16_k16_b2"
       ],
       [
+       "img_chain_w16",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m1_w64_rq4",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m2_64_32_8",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "i2_32_32",
+       "i2_64_64"
+      ],
+      [
        "i1_16_32_16_32",
        "m2_8_8_4_k8"
       ],
       [
+       "i1_16_32_16_32",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "t2_4x8x8_w8",
+       "t1_8x8x8_w32"
+      ],
+      [
+       "m2_8_8_4_k8",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m2_8_8_4_k8",
+       "i1_32_32_32_32"
+      ],
+      [
        "m3_n8_k16_b1",
        "m3_n16_k16_b2"
+      ],
+      [
+       "m2_16_16_4_k16",
+       "i1_32_32_32_32"
       ]
      ]
     },
     "estimate-netlist": {
-     "tau": 0.9223529411764706,
+     "tau": 0.9104658197217181,
      "discordant": [
       [
        "bicg_read_once",
@@ -26260,6 +32124,10 @@
        "m3_n16_k16_b2"
       ],
       [
+       "gesummv_literal",
+       "i2_64_64"
+      ],
+      [
        "mvt_contiguous_w8",
        "img_chain_w8"
       ],
@@ -26300,6 +32168,18 @@
        "i2_32_32"
       ],
       [
+       "mvt_padded_w8",
+       "i2_64_64"
+      ],
+      [
+       "mlp_shared_w32",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "mlp_chain_w32",
+       "m2_16_16_4_k16"
+      ],
+      [
        "img_stage_w8",
        "matmul_outer"
       ],
@@ -26314,6 +32194,10 @@
       [
        "img_stage_w32",
        "m2_8_8_4_k8"
+      ],
+      [
+       "img_stage_w32",
+       "m2_16_16_4_k16"
       ],
       [
        "img_chain_w8",
@@ -26332,8 +32216,16 @@
        "m3_n16_k16_b2"
       ],
       [
+       "img_chain_w8",
+       "m2_16_16_4_k16"
+      ],
+      [
        "img_chain_w32",
        "matmul_inner_512_tiled"
+      ],
+      [
+       "img_chain_w32",
+       "i2_64_64"
       ],
       [
        "matmul_inner_512",
@@ -26348,8 +32240,20 @@
        "m3_n16_k16_b2"
       ],
       [
+       "matmul_inner_512_tiled",
+       "i2_64_64"
+      ],
+      [
        "matmul_inner_128",
        "m2_8_8_4_k8"
+      ],
+      [
+       "matmul_inner_128",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "matmul_inner_128",
+       "i1_32_32_32_32"
       ],
       [
        "matmul_inner_128_tiled",
@@ -26366,6 +32270,14 @@
       [
        "matmul_inner_128_tiled",
        "m3_n16_k16_b2"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "i1_32_32_32_32"
       ],
       [
        "matmul_outer",
@@ -26376,6 +32288,10 @@
        "mlp_per_layer_w16"
       ],
       [
+       "img_stage_w16",
+       "m2_16_16_4_k16"
+      ],
+      [
        "img_chain_w16",
        "m1_n8_k16_rq4"
       ],
@@ -26388,13 +32304,49 @@
        "m3_n16_k16_b2"
       ],
       [
+       "img_chain_w16",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m1_w64_rq4",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m2_64_32_8",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "i2_32_32",
+       "i2_64_64"
+      ],
+      [
+       "i1_16_32_16_32",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "t2_4x8x8_w8",
+       "t1_8x8x8_w32"
+      ],
+      [
+       "m2_8_8_4_k8",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m2_8_8_4_k8",
+       "i1_32_32_32_32"
+      ],
+      [
        "m3_n8_k16_b1",
        "m3_n16_k16_b2"
+      ],
+      [
+       "m2_16_16_4_k16",
+       "i1_32_32_32_32"
       ]
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9819607843137255,
+     "tau": 0.9818511796733213,
      "discordant": [
       [
        "atax_dma_copy",
@@ -26407,6 +32359,10 @@
       [
        "img_stage_w32",
        "matmul_inner_128"
+      ],
+      [
+       "matmul_inner_128",
+       "i1_32_32_32_32"
       ]
      ]
     }
@@ -26428,7 +32384,7 @@
    "top_agrees": true,
    "tau": {
     "estimate-gvsoc": {
-     "tau": 0.9498039215686275,
+     "tau": 0.940713853599516,
      "discordant": [
       [
        "bicg_read_once",
@@ -26483,12 +32439,20 @@
        "i2_32_32"
       ],
       [
+       "mvt_padded_w8",
+       "i2_64_64"
+      ],
+      [
        "mlp_shared_w32",
        "img_stage_w8"
       ],
       [
        "mlp_per_layer_w32",
        "img_stage_w8"
+      ],
+      [
+       "img_stage_w32",
+       "m2_16_16_4_k16"
       ],
       [
        "img_chain_w8",
@@ -26503,8 +32467,20 @@
        "m3_n16_k16_b2"
       ],
       [
+       "img_chain_w8",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "img_chain_w32",
+       "i2_64_64"
+      ],
+      [
        "matmul_inner_128",
        "img_stage_w16"
+      ],
+      [
+       "matmul_inner_128",
+       "m2_16_16_4_k16"
       ],
       [
        "matmul_inner_128_tiled",
@@ -26515,17 +32491,57 @@
        "m2_8_8_4_k8"
       ],
       [
+       "matmul_inner_128_tiled",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "img_stage_w16",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "kws_shared",
+       "sep_c64_dw8_pw16x8"
+      ],
+      [
+       "i2_32_32",
+       "i2_64_64"
+      ],
+      [
        "i1_16_32_16_32",
        "m2_8_8_4_k8"
       ],
       [
+       "i1_16_32_16_32",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "shr_c32_dw8_pw8x8",
+       "sep_c64_dw8_pw16x8"
+      ],
+      [
+       "m1_n8_k16_rq4",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m2_8_8_4_k8",
+       "m2_16_16_4_k16"
+      ],
+      [
        "m3_n8_k16_b1",
        "m3_n16_k16_b2"
+      ],
+      [
+       "m3_n8_k16_b1",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m2_16_16_4_k16",
+       "i1_32_32_32_32"
       ]
      ]
     },
     "estimate-netlist": {
-     "tau": 0.9403921568627451,
+     "tau": 0.9292196007259528,
      "discordant": [
       [
        "bicg_read_once",
@@ -26564,12 +32580,24 @@
        "matmul_inner_512_tiled"
       ],
       [
+       "mvt_padded_w8",
+       "i2_64_64"
+      ],
+      [
        "mlp_per_layer_w32",
        "img_stage_w8"
       ],
       [
+       "img_stage_w1",
+       "t2_8x8x8_w32"
+      ],
+      [
        "img_stage_w32",
        "matmul_inner_128_tiled"
+      ],
+      [
+       "img_stage_w32",
+       "m2_16_16_4_k16"
       ],
       [
        "img_chain_w8",
@@ -26584,8 +32612,16 @@
        "m3_n16_k16_b2"
       ],
       [
+       "img_chain_w8",
+       "m2_16_16_4_k16"
+      ],
+      [
        "img_chain_w32",
        "matmul_inner_512_tiled"
+      ],
+      [
+       "img_chain_w32",
+       "i2_64_64"
       ],
       [
        "matmul_inner_512_tiled",
@@ -26596,8 +32632,16 @@
        "i2_32_32"
       ],
       [
+       "matmul_inner_512_tiled",
+       "i2_64_64"
+      ],
+      [
        "matmul_inner_128",
        "m2_8_8_4_k8"
+      ],
+      [
+       "matmul_inner_128",
+       "m2_16_16_4_k16"
       ],
       [
        "matmul_inner_128_tiled",
@@ -26620,6 +32664,14 @@
        "m3_n16_k16_b2"
       ],
       [
+       "matmul_inner_128_tiled",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "matmul_inner_128_tiled",
+       "i1_32_32_32_32"
+      ],
+      [
        "matmul_outer",
        "mlp_shared_w16"
       ],
@@ -26628,17 +32680,57 @@
        "mlp_per_layer_w16"
       ],
       [
+       "img_stage_w16",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m1_w64_rq4",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "i2_32_32",
+       "i2_64_64"
+      ],
+      [
        "i1_16_32_16_32",
        "m2_8_8_4_k8"
       ],
       [
+       "i1_16_32_16_32",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "t2_4x8x8_w8",
+       "t1_8x8x8_w32"
+      ],
+      [
+       "shr_c32_dw8_pw8x8",
+       "sep_c64_dw8_pw16x8"
+      ],
+      [
+       "m1_n8_k16_rq4",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m2_8_8_4_k8",
+       "m2_16_16_4_k16"
+      ],
+      [
        "m3_n8_k16_b1",
        "m3_n16_k16_b2"
+      ],
+      [
+       "m3_n8_k16_b1",
+       "m2_16_16_4_k16"
+      ],
+      [
+       "m2_16_16_4_k16",
+       "i1_32_32_32_32"
       ]
      ]
     },
     "gvsoc-netlist": {
-     "tau": 0.9576470588235294,
+     "tau": 0.9612825166364186,
      "discordant": [
       [
        "gesummv_x_read_once",
@@ -26677,6 +32769,10 @@
        "img_stage_w8"
       ],
       [
+       "img_stage_w1",
+       "t2_8x8x8_w32"
+      ],
+      [
        "img_chain_w32",
        "matmul_inner_512_tiled"
       ],
@@ -26687,6 +32783,10 @@
       [
        "matmul_inner_512_tiled",
        "i2_32_32"
+      ],
+      [
+       "matmul_inner_512_tiled",
+       "i2_64_64"
       ],
       [
        "matmul_inner_128",
@@ -26711,6 +32811,10 @@
       [
        "matmul_outer",
        "mlp_shared_w16"
+      ],
+      [
+       "m1_w64_rq4",
+       "m2_16_16_4_k16"
       ]
      ]
     }
@@ -26728,7 +32832,7 @@
    "top_agrees": true,
    "tau": {
     "estimate-netlist": {
-     "tau": 0.9176470588235294,
+     "tau": 0.9328493647912885,
      "discordant": [
       [
        "mlp_shared_w32",
@@ -27672,6 +33776,188 @@
    "level": 62,
    "netlist": 83,
    "pct": -25.3
+  },
+  {
+   "id": "m2_16_16_4_k16",
+   "where": "span, estimate",
+   "level": 419,
+   "netlist": 2884,
+   "pct": -85.5
+  },
+  {
+   "id": "m2_16_16_4_k16",
+   "where": "window 3 dma_in (dma load_b1)",
+   "level": 48,
+   "netlist": 68,
+   "pct": -29.4
+  },
+  {
+   "id": "m2_16_16_4_k16",
+   "where": "window 4 streamer_config (streamer config layer1)",
+   "level": 66,
+   "netlist": 48,
+   "pct": 37.5
+  },
+  {
+   "id": "i2_64_64",
+   "where": "span, estimate",
+   "level": 511,
+   "netlist": 1962,
+   "pct": -74.0
+  },
+  {
+   "id": "i1_32_32_32_32",
+   "where": "span, estimate",
+   "level": 2033,
+   "netlist": 3666,
+   "pct": -44.5
+  },
+  {
+   "id": "i1_32_32_32_32",
+   "where": "window 4 streamer_config (streamer config gray)",
+   "level": 85,
+   "netlist": 70,
+   "pct": 21.4
+  },
+  {
+   "id": "shr_c64_dw8_pw8x8",
+   "where": "span, estimate",
+   "level": 16517,
+   "netlist": 22211,
+   "pct": -25.6
+  },
+  {
+   "id": "shr_c64_dw8_pw8x8",
+   "where": "window 22 streamer_config (streamer config kws)",
+   "level": 154,
+   "netlist": 128,
+   "pct": 20.3
+  },
+  {
+   "id": "shr_c64_dw8_pw8x8",
+   "where": "window 36 streamer_config (streamer config kws)",
+   "level": 152,
+   "netlist": 125,
+   "pct": 21.6
+  },
+  {
+   "id": "sep_c64_dw8_pw16x8",
+   "where": "span, estimate",
+   "level": 13317,
+   "netlist": 18634,
+   "pct": -28.5
+  },
+  {
+   "id": "t1_8x8x8_w32",
+   "where": "span, estimate",
+   "level": 4693,
+   "netlist": 8670,
+   "pct": -45.9
+  },
+  {
+   "id": "t1_8x8x8_w32",
+   "where": "window 7 acc_config (acc config requant)",
+   "level": 27,
+   "netlist": 15,
+   "pct": 80.0
+  },
+  {
+   "id": "t1_8x8x8_w32",
+   "where": "window 48 streamer_config (streamer config array)",
+   "level": 101,
+   "netlist": 77,
+   "pct": 31.2
+  },
+  {
+   "id": "t1_8x8x8_w32",
+   "where": "window 51 streamer_config (streamer config rqadd)",
+   "level": 68,
+   "netlist": 56,
+   "pct": 21.4
+  },
+  {
+   "id": "t1_8x8x8_w32",
+   "where": "window 55 streamer_config (streamer config array)",
+   "level": 102,
+   "netlist": 84,
+   "pct": 21.4
+  },
+  {
+   "id": "t1_8x8x8_w32",
+   "where": "window 58 streamer_config (streamer config requant)",
+   "level": 67,
+   "netlist": 49,
+   "pct": 36.7
+  },
+  {
+   "id": "t1_8x8x8_w32",
+   "where": "window 65 streamer_config (streamer config rqadd)",
+   "level": 68,
+   "netlist": 56,
+   "pct": 21.4
+  },
+  {
+   "id": "t2_8x8x8_w32",
+   "where": "span, estimate",
+   "level": 3989,
+   "netlist": 7294,
+   "pct": -45.3
+  },
+  {
+   "id": "t2_8x8x8_w32",
+   "where": "window 3 streamer_config (streamer config array)",
+   "level": 101,
+   "netlist": 77,
+   "pct": 31.2
+  },
+  {
+   "id": "t2_8x8x8_w32",
+   "where": "window 7 streamer_config (streamer config array)",
+   "level": 102,
+   "netlist": 84,
+   "pct": 21.4
+  },
+  {
+   "id": "t2_8x8x8_w32",
+   "where": "window 8 acc_config (acc config array)",
+   "level": 30,
+   "netlist": 21,
+   "pct": 42.9
+  },
+  {
+   "id": "t2_8x8x8_w32",
+   "where": "window 11 acc_config (acc config array)",
+   "level": 28,
+   "netlist": 19,
+   "pct": 47.4
+  },
+  {
+   "id": "t2_8x8x8_w32",
+   "where": "window 27 acc_config (acc config array)",
+   "level": 29,
+   "netlist": 20,
+   "pct": 45.0
+  },
+  {
+   "id": "t2_8x8x8_w32",
+   "where": "window 36 streamer_config (streamer config rqadd)",
+   "level": 68,
+   "netlist": 56,
+   "pct": 21.4
+  },
+  {
+   "id": "t2_8x8x8_w32",
+   "where": "window 47 streamer_config (streamer config rqadd)",
+   "level": 69,
+   "netlist": 57,
+   "pct": 21.1
+  },
+  {
+   "id": "t2_8x8x8_w32",
+   "where": "window 50 dma_out (dma store_y)",
+   "level": 89,
+   "netlist": 115,
+   "pct": -22.6
   }
  ],
  "kernels_run": {
@@ -28566,24 +34852,30 @@
       "m3_n16_k16_b2"
      ],
      "gvsoc": [
-      "m3_n16_k16_b2"
+      "m3_n16_k16_b2",
+      "m2_16_16_4_k16"
      ],
      "netlist": [
-      "m3_n16_k16_b2"
+      "m2_16_16_4_k16"
      ]
     },
-    "top_agrees": true,
+    "top_agrees": false,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.967032967032967,
+      "tau": 0.9619047619047619,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.967032967032967,
-      "discordant": []
+      "tau": 0.9523809523809523,
+      "discordant": [
+       [
+        "m3_n16_k16_b2",
+        "m2_16_16_4_k16"
+       ]
+      ]
      },
      "gvsoc-netlist": {
-      "tau": 0.989010989010989,
+      "tau": 0.9809523809523809,
       "discordant": []
      }
     }
@@ -28591,7 +34883,8 @@
    "dynamic": {
     "top": {
      "estimate": [
-      "m3_n16_k16_b2"
+      "m3_n16_k16_b2",
+      "m2_16_16_4_k16"
      ],
      "gvsoc": [
       "m3_n16_k16_b2"
@@ -28604,16 +34897,38 @@
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9340659340659341,
+      "tau": 0.9238095238095239,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9120879120879121,
-      "discordant": []
+      "tau": 0.8571428571428571,
+      "discordant": [
+       [
+        "m1_n8_k16_rq4",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "m2_8_8_4_k8",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "m3_n8_k16_b1",
+        "m2_16_16_4_k16"
+       ]
+      ]
      },
      "gvsoc-netlist": {
-      "tau": 0.945054945054945,
-      "discordant": []
+      "tau": 0.9047619047619048,
+      "discordant": [
+       [
+        "m1_n8_k16_rq4",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "m2_8_8_4_k8",
+        "m2_16_16_4_k16"
+       ]
+      ]
      }
     }
    },
@@ -28633,19 +34948,28 @@
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.989010989010989,
+      "tau": 0.9904761904761905,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.978021978021978,
-      "discordant": []
+      "tau": 0.9619047619047619,
+      "discordant": [
+       [
+        "m2_8_8_4_k8",
+        "m2_16_16_4_k16"
+       ]
+      ]
      },
      "gvsoc-netlist": {
-      "tau": 0.967032967032967,
+      "tau": 0.9523809523809523,
       "discordant": [
        [
         "mlp_shared_w32",
         "mlp_chain_w32"
+       ],
+       [
+        "m2_8_8_4_k8",
+        "m2_16_16_4_k16"
        ]
       ]
      }
@@ -28666,15 +34990,15 @@
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.978021978021978,
+      "tau": 0.9714285714285714,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.989010989010989,
+      "tau": 0.9809523809523809,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.978021978021978,
+      "tau": 0.9809523809523809,
       "discordant": []
      }
     }
@@ -28694,15 +35018,29 @@
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.978021978021978,
-      "discordant": []
+      "tau": 0.9523809523809523,
+      "discordant": [
+       [
+        "m3_n8_k16_b1",
+        "m2_16_16_4_k16"
+       ]
+      ]
      },
      "estimate-netlist": {
-      "tau": 0.989010989010989,
-      "discordant": []
+      "tau": 0.9523809523809523,
+      "discordant": [
+       [
+        "m1_n8_k16_rq4",
+        "m2_16_16_4_k16"
+       ],
+       [
+        "m3_n8_k16_b1",
+        "m2_16_16_4_k16"
+       ]
+      ]
      },
      "gvsoc-netlist": {
-      "tau": 0.989010989010989,
+      "tau": 0.9809523809523809,
       "discordant": []
      }
     }
@@ -28719,7 +35057,7 @@
     "top_agrees": true,
     "tau": {
      "estimate-netlist": {
-      "tau": 0.945054945054945,
+      "tau": 0.9523809523809523,
       "discordant": [
        [
         "mlp_per_layer_w8",
@@ -28734,30 +35072,27 @@
    "cycles": {
     "top": {
      "estimate": [
-      "img_chain_w32",
-      "i2_32_32"
+      "i2_64_64"
      ],
      "gvsoc": [
-      "img_chain_w32",
-      "i2_32_32"
+      "i2_64_64"
      ],
      "netlist": [
-      "img_chain_w32",
-      "i2_32_32"
+      "i2_64_64"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9166666666666666,
+      "tau": 0.9090909090909091,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9166666666666666,
+      "tau": 0.9090909090909091,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.9722222222222222,
+      "tau": 0.9636363636363636,
       "discordant": []
      }
     }
@@ -28765,26 +35100,24 @@
    "dynamic": {
     "top": {
      "estimate": [
-      "img_chain_w32",
-      "i2_32_32"
+      "i2_64_64"
      ],
      "gvsoc": [
-      "img_chain_w32",
-      "i2_32_32"
+      "i2_64_64"
      ],
      "netlist": [
       "img_chain_w32",
       "i2_32_32"
      ]
     },
-    "top_agrees": true,
+    "top_agrees": false,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9722222222222222,
+      "tau": 0.9636363636363636,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.8611111111111112,
+      "tau": 0.7090909090909091,
       "discordant": [
        [
         "img_stage_w32",
@@ -28793,11 +35126,31 @@
        [
         "img_stage_w32",
         "i1_16_32_16_32"
+       ],
+       [
+        "img_chain_w32",
+        "i2_64_64"
+       ],
+       [
+        "img_stage_w16",
+        "i1_32_32_32_32"
+       ],
+       [
+        "img_chain_w16",
+        "i2_64_64"
+       ],
+       [
+        "i2_32_32",
+        "i2_64_64"
+       ],
+       [
+        "i1_16_32_16_32",
+        "i1_32_32_32_32"
        ]
       ]
      },
      "gvsoc-netlist": {
-      "tau": 0.8611111111111112,
+      "tau": 0.7090909090909091,
       "discordant": [
        [
         "img_stage_w32",
@@ -28806,6 +35159,26 @@
        [
         "img_stage_w32",
         "i1_16_32_16_32"
+       ],
+       [
+        "img_chain_w32",
+        "i2_64_64"
+       ],
+       [
+        "img_stage_w16",
+        "i1_32_32_32_32"
+       ],
+       [
+        "img_chain_w16",
+        "i2_64_64"
+       ],
+       [
+        "i2_32_32",
+        "i2_64_64"
+       ],
+       [
+        "i1_16_32_16_32",
+        "i1_32_32_32_32"
        ]
       ]
      }
@@ -28814,61 +35187,74 @@
    "dynamic_leak": {
     "top": {
      "estimate": [
-      "img_chain_w32",
-      "i2_32_32"
+      "i2_64_64"
      ],
      "gvsoc": [
-      "img_chain_w32",
-      "i2_32_32"
+      "i2_64_64"
      ],
      "netlist": [
       "img_chain_w32",
       "i2_32_32"
      ]
     },
-    "top_agrees": true,
+    "top_agrees": false,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9722222222222222,
+      "tau": 0.9636363636363636,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9722222222222222,
-      "discordant": []
+      "tau": 0.8909090909090909,
+      "discordant": [
+       [
+        "img_chain_w32",
+        "i2_64_64"
+       ],
+       [
+        "i2_32_32",
+        "i2_64_64"
+       ]
+      ]
      },
      "gvsoc-netlist": {
-      "tau": 0.9722222222222222,
-      "discordant": []
+      "tau": 0.8909090909090909,
+      "discordant": [
+       [
+        "img_chain_w32",
+        "i2_64_64"
+       ],
+       [
+        "i2_32_32",
+        "i2_64_64"
+       ]
+      ]
      }
     }
    },
    "total": {
     "top": {
      "estimate": [
-      "img_chain_w32",
-      "i2_32_32"
+      "i2_64_64"
      ],
      "gvsoc": [
-      "img_chain_w32",
-      "i2_32_32"
+      "i2_64_64"
      ],
      "netlist": [
-      "img_chain_w32",
-      "i2_32_32"
+      "i2_64_64"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9444444444444444,
+      "tau": 0.9272727272727272,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9444444444444444,
+      "tau": 0.9272727272727272,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.9722222222222222,
+      "tau": 0.9636363636363636,
       "discordant": []
      }
     }
@@ -28876,30 +35262,27 @@
    "total_paper": {
     "top": {
      "estimate": [
-      "img_chain_w32",
-      "i2_32_32"
+      "i2_64_64"
      ],
      "gvsoc": [
-      "img_chain_w32",
-      "i2_32_32"
+      "i2_64_64"
      ],
      "netlist": [
-      "img_chain_w32",
-      "i2_32_32"
+      "i2_64_64"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.9722222222222222,
+      "tau": 0.9636363636363636,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.9722222222222222,
+      "tau": 0.9636363636363636,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.9722222222222222,
+      "tau": 0.9636363636363636,
       "discordant": []
      }
     }
@@ -28916,7 +35299,7 @@
     "top_agrees": true,
     "tau": {
      "estimate-netlist": {
-      "tau": 0.8611111111111112,
+      "tau": 0.8909090909090909,
       "discordant": []
      }
     }
@@ -29090,30 +35473,27 @@
    "cycles": {
     "top": {
      "estimate": [
-      "kws_separate",
-      "kws_shared"
+      "sep_c64_dw8_pw16x8"
      ],
      "gvsoc": [
-      "kws_separate",
-      "kws_shared"
+      "sep_c64_dw8_pw16x8"
      ],
      "netlist": [
-      "kws_separate",
-      "kws_shared"
+      "sep_c64_dw8_pw16x8"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.6666666666666666,
+      "tau": 0.7333333333333333,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.6666666666666666,
+      "tau": 0.7333333333333333,
       "discordant": []
      },
      "gvsoc-netlist": {
-      "tau": 0.6666666666666666,
+      "tau": 0.7333333333333333,
       "discordant": []
      }
     }
@@ -29121,26 +35501,34 @@
    "dynamic": {
     "top": {
      "estimate": [
-      "kws_shared",
-      "sep_c32_dw8_pw8x8",
-      "shr_c32_dw8_pw8x8"
+      "sep_c64_dw8_pw16x8"
      ],
      "gvsoc": [
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8",
+      "sep_c64_dw8_pw16x8"
      ],
      "netlist": [
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ]
     },
-    "top_agrees": true,
+    "top_agrees": false,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.16666666666666666,
+      "tau": 0.5333333333333333,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.16666666666666666,
-      "discordant": []
+      "tau": 0.3333333333333333,
+      "discordant": [
+       [
+        "shr_c32_dw8_pw8x8",
+        "sep_c64_dw8_pw16x8"
+       ],
+       [
+        "shr_c64_dw8_pw8x8",
+        "sep_c64_dw8_pw16x8"
+       ]
+      ]
      },
      "gvsoc-netlist": {
       "tau": 0.6666666666666666,
@@ -29151,13 +35539,13 @@
    "dynamic_leak": {
     "top": {
      "estimate": [
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ],
      "gvsoc": [
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ],
      "netlist": [
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ]
     },
     "top_agrees": true,
@@ -29179,24 +35567,23 @@
    "total": {
     "top": {
      "estimate": [
-      "kws_shared",
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ],
      "gvsoc": [
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ],
      "netlist": [
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.6666666666666666,
+      "tau": 0.8666666666666667,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 0.6666666666666666,
+      "tau": 0.8666666666666667,
       "discordant": []
      },
      "gvsoc-netlist": {
@@ -29208,29 +35595,41 @@
    "total_paper": {
     "top": {
      "estimate": [
-      "kws_shared",
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ],
      "gvsoc": [
-      "kws_shared",
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ],
      "netlist": [
-      "shr_c32_dw8_pw8x8"
+      "shr_c64_dw8_pw8x8"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 0.6666666666666666,
-      "discordant": []
+      "tau": 0.6,
+      "discordant": [
+       [
+        "kws_shared",
+        "sep_c64_dw8_pw16x8"
+       ],
+       [
+        "shr_c32_dw8_pw8x8",
+        "sep_c64_dw8_pw16x8"
+       ]
+      ]
      },
      "estimate-netlist": {
       "tau": 0.6666666666666666,
-      "discordant": []
+      "discordant": [
+       [
+        "shr_c32_dw8_pw8x8",
+        "sep_c64_dw8_pw16x8"
+       ]
+      ]
      },
      "gvsoc-netlist": {
-      "tau": 0.6666666666666666,
+      "tau": 0.8,
       "discordant": []
      }
     }
@@ -29257,13 +35656,13 @@
    "cycles": {
     "top": {
      "estimate": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ],
      "gvsoc": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ],
      "netlist": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ]
     },
     "top_agrees": true,
@@ -29285,13 +35684,13 @@
    "dynamic": {
     "top": {
      "estimate": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ],
      "gvsoc": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ],
      "netlist": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ]
     },
     "top_agrees": true,
@@ -29301,36 +35700,56 @@
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.5,
+      "discordant": [
+       [
+        "t2_4x8x8_w8",
+        "t1_8x8x8_w32"
+       ]
+      ]
      },
      "gvsoc-netlist": {
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.5,
+      "discordant": [
+       [
+        "t2_4x8x8_w8",
+        "t1_8x8x8_w32"
+       ]
+      ]
      }
     }
    },
    "dynamic_leak": {
     "top": {
      "estimate": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ],
      "gvsoc": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ],
      "netlist": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.6666666666666666,
+      "discordant": [
+       [
+        "t2_4x8x8_w8",
+        "t1_8x8x8_w32"
+       ]
+      ]
      },
      "estimate-netlist": {
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.6666666666666666,
+      "discordant": [
+       [
+        "t2_4x8x8_w8",
+        "t1_8x8x8_w32"
+       ]
+      ]
      },
      "gvsoc-netlist": {
       "tau": 1.0,
@@ -29341,27 +35760,32 @@
    "total": {
     "top": {
      "estimate": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ],
      "gvsoc": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ],
      "netlist": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ]
     },
     "top_agrees": true,
     "tau": {
      "estimate-gvsoc": {
-      "tau": 1.0,
+      "tau": 0.8333333333333334,
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.6666666666666666,
+      "discordant": [
+       [
+        "t2_4x8x8_w8",
+        "t1_8x8x8_w32"
+       ]
+      ]
      },
      "gvsoc-netlist": {
-      "tau": 1.0,
+      "tau": 0.8333333333333334,
       "discordant": []
      }
     }
@@ -29369,13 +35793,13 @@
    "total_paper": {
     "top": {
      "estimate": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ],
      "gvsoc": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ],
      "netlist": [
-      "t2_4x8x8_w8"
+      "t2_8x8x8_w32"
      ]
     },
     "top_agrees": true,
@@ -29385,12 +35809,22 @@
       "discordant": []
      },
      "estimate-netlist": {
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.6666666666666666,
+      "discordant": [
+       [
+        "t2_4x8x8_w8",
+        "t1_8x8x8_w32"
+       ]
+      ]
      },
      "gvsoc-netlist": {
-      "tau": 1.0,
-      "discordant": []
+      "tau": 0.6666666666666666,
+      "discordant": [
+       [
+        "t2_4x8x8_w8",
+        "t1_8x8x8_w32"
+       ]
+      ]
      }
     }
    },
@@ -29406,7 +35840,7 @@
     "top_agrees": true,
     "tau": {
      "estimate-netlist": {
-      "tau": 1.0,
+      "tau": 0.8333333333333334,
       "discordant": []
      }
     }
