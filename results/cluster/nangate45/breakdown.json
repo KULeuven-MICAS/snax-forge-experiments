@@ -7108,5 +7108,1517 @@
    "diff_pct": 0.04783053478836225,
    "not_costed_um2": 394040.68939999945
   }
+ },
+ "m3_n8_k16_b1_cg": {
+  "total_um2": 1044333.5684,
+  "groups": [
+   {
+    "name": "tcdm_banks",
+    "label": "TCDM banks (macros)",
+    "area_um2": 432092.81279999996,
+    "share_pct": 41.37498074125872
+   },
+   {
+    "name": "icache_macros",
+    "label": "I-cache macros (data and tag)",
+    "area_um2": 43099.70160000001,
+    "share_pct": 4.127005288744294
+   },
+   {
+    "name": "acc_datapath",
+    "label": "accelerator datapath",
+    "area_um2": 56567.82619999995,
+    "share_pct": 5.416643485535589
+   },
+   {
+    "name": "acc_control",
+    "label": "accelerator control",
+    "area_um2": 1911.4760000000006,
+    "share_pct": 0.18303308998565757
+   },
+   {
+    "name": "acc_csr",
+    "label": "accelerator csr (with its peripherals)",
+    "area_um2": 1776.0820000000008,
+    "share_pct": 0.17006845836824877
+   },
+   {
+    "name": "streamers",
+    "label": "streamers",
+    "area_um2": 89772.07269999968,
+    "share_pct": 8.596110995219416
+   },
+   {
+    "name": "acc_interface",
+    "label": "SNAX CSR path (the cores' translators, the accelerator wrapper's demux and glue)",
+    "area_um2": 7133.8541999999925,
+    "share_pct": 0.6831011102065416
+   },
+   {
+    "name": "tcdm_interconnect",
+    "label": "TCDM interconnect (sparse or logarithmic)",
+    "area_um2": 65694.81919999998,
+    "share_pct": 6.290597294564565
+   },
+   {
+    "name": "tcdm_logic",
+    "label": "TCDM bank logic (AMO shims, muxes)",
+    "area_um2": 54240.591999999844,
+    "share_pct": 5.193799533141565
+   },
+   {
+    "name": "dma",
+    "label": "DMA (iDMA, its AXI-to-memory and interconnect)",
+    "area_um2": 73715.51769999965,
+    "share_pct": 7.058618044131009
+   },
+   {
+    "name": "cores",
+    "label": "RISC-V cores (Snitch, with the shared mul/div)",
+    "area_um2": 26442.794099999934,
+    "share_pct": 2.5320256764811595
+   },
+   {
+    "name": "icache_logic",
+    "label": "I-cache logic (the hive without its macros and mul/div)",
+    "area_um2": 19408.955899999983,
+    "share_pct": 1.8585015829507432
+   },
+   {
+    "name": "axi",
+    "label": "AXI: the external cuts, both crossbars, the converters",
+    "area_um2": 155609.73779999986,
+    "share_pct": 14.90038647693821
+   },
+   {
+    "name": "peripherals",
+    "label": "cluster peripherals (with the barrier)",
+    "area_um2": 16377.620400000029,
+    "share_pct": 1.568236519016794
+   },
+   {
+    "name": "others",
+    "label": "others (what no rule names)",
+    "area_um2": 489.70579999992594,
+    "share_pct": 0.04689170345737265
+   }
+  ],
+  "snax_forge_commit": "542496546012a4cdf9acde14d32e5beaf3eb8aaf",
+  "snax_cluster_commit": "b999090b9bb819d22ccf757f63f0383040392205",
+  "macro_check": {
+   "groups_um2": 475192.5144,
+   "synth_dc_um2": 475192.51416,
+   "ok": true
+  },
+  "hwcost": {
+   "snax_forge_commit": "542496546012a4cdf9acde14d32e5beaf3eb8aaf",
+   "snax_forge_clean": true,
+   "platform": "platforms/snax_forge.json",
+   "parts": [
+    {
+     "part": "datapath",
+     "groups": [
+      "acc_datapath"
+     ],
+     "hwcost_um2": 65428.83526400001,
+     "cluster_um2": 56567.82619999995,
+     "diff_pct": 15.664397342530485,
+     "hwcost_share_pct": 10.00995929868698,
+     "cluster_share_pct": 8.756100730115216
+    },
+    {
+     "part": "control",
+     "groups": [
+      "acc_control"
+     ],
+     "hwcost_um2": 1048.682844,
+     "cluster_um2": 1911.4760000000006,
+     "diff_pct": -45.137535391498524,
+     "hwcost_share_pct": 0.1604380170197997,
+     "cluster_share_pct": 0.2958762519885859
+    },
+    {
+     "part": "streamers",
+     "groups": [
+      "streamers"
+     ],
+     "hwcost_um2": 82287.364329,
+     "cluster_um2": 89772.07269999968,
+     "diff_pct": -8.337457458526194,
+     "hwcost_share_pct": 12.58914612198096,
+     "cluster_share_pct": 13.895766624180869
+    },
+    {
+     "part": "crossbar",
+     "groups": [
+      "tcdm_interconnect"
+     ],
+     "hwcost_um2": 72779.69321728872,
+     "cluster_um2": 65694.81919999998,
+     "diff_pct": 10.784524721378235,
+     "hwcost_share_pct": 11.134567258250266,
+     "cluster_share_pct": 10.168862638068058
+    },
+    {
+     "part": "memory",
+     "groups": [
+      "tcdm_banks"
+     ],
+     "hwcost_um2": 432092.8,
+     "cluster_um2": 432092.81279999996,
+     "diff_pct": -2.962326516087589e-06,
+     "hwcost_share_pct": 66.105889304062,
+     "cluster_share_pct": 66.88339375564726
+    }
+   ],
+   "hwcost_um2": 653637.3756542887,
+   "cluster_um2": 646039.0068999996,
+   "diff_pct": 1.176147055074844,
+   "not_costed_um2": 398294.56149999925
+  }
+ },
+ "m3_n16_k16_b2_cg": {
+  "total_um2": 1223765.1982,
+  "groups": [
+   {
+    "name": "tcdm_banks",
+    "label": "TCDM banks (macros)",
+    "area_um2": 432092.81279999996,
+    "share_pct": 35.308473670893115
+   },
+   {
+    "name": "icache_macros",
+    "label": "I-cache macros (data and tag)",
+    "area_um2": 43099.70160000001,
+    "share_pct": 3.521893061135754
+   },
+   {
+    "name": "acc_datapath",
+    "label": "accelerator datapath",
+    "area_um2": 113415.7503999999,
+    "share_pct": 9.26777053039421
+   },
+   {
+    "name": "acc_control",
+    "label": "accelerator control",
+    "area_um2": 1912.2740000000003,
+    "share_pct": 0.15626151183353698
+   },
+   {
+    "name": "acc_csr",
+    "label": "accelerator csr (with its peripherals)",
+    "area_um2": 1776.0820000000008,
+    "share_pct": 0.14513257956774608
+   },
+   {
+    "name": "streamers",
+    "label": "streamers",
+    "area_um2": 157263.18720000074,
+    "share_pct": 12.850764789790926
+   },
+   {
+    "name": "acc_interface",
+    "label": "SNAX CSR path (the cores' translators, the accelerator wrapper's demux and glue)",
+    "area_um2": 12261.00429999999,
+    "share_pct": 1.0019082351773312
+   },
+   {
+    "name": "tcdm_interconnect",
+    "label": "TCDM interconnect (sparse or logarithmic)",
+    "area_um2": 115657.06830000001,
+    "share_pct": 9.450919871730017
+   },
+   {
+    "name": "tcdm_logic",
+    "label": "TCDM bank logic (AMO shims, muxes)",
+    "area_um2": 54257.34999999986,
+    "share_pct": 4.433640544755268
+   },
+   {
+    "name": "dma",
+    "label": "DMA (iDMA, its AXI-to-memory and interconnect)",
+    "area_um2": 73714.98569999964,
+    "share_pct": 6.0236216725581695
+   },
+   {
+    "name": "cores",
+    "label": "RISC-V cores (Snitch, with the shared mul/div)",
+    "area_um2": 26443.326099999933,
+    "share_pct": 2.16081697198896
+   },
+   {
+    "name": "icache_logic",
+    "label": "I-cache logic (the hive without its macros and mul/div)",
+    "area_um2": 19408.955899999983,
+    "share_pct": 1.5860032568786921
+   },
+   {
+    "name": "axi",
+    "label": "AXI: the external cuts, both crossbars, the converters",
+    "area_um2": 155603.35379999987,
+    "share_pct": 12.715131467120672
+   },
+   {
+    "name": "peripherals",
+    "label": "cluster peripherals (with the barrier)",
+    "area_um2": 16377.620400000029,
+    "share_pct": 1.3382976100390325
+   },
+   {
+    "name": "others",
+    "label": "others (what no rule names)",
+    "area_um2": 481.72570000008534,
+    "share_pct": 0.03936422613656945
+   }
+  ],
+  "snax_forge_commit": "542496546012a4cdf9acde14d32e5beaf3eb8aaf",
+  "snax_cluster_commit": "b999090b9bb819d22ccf757f63f0383040392205",
+  "macro_check": {
+   "groups_um2": 475192.5144,
+   "synth_dc_um2": 475192.51416,
+   "ok": true
+  },
+  "hwcost": {
+   "snax_forge_commit": "542496546012a4cdf9acde14d32e5beaf3eb8aaf",
+   "snax_forge_clean": true,
+   "platform": "platforms/snax_forge.json",
+   "parts": [
+    {
+     "part": "datapath",
+     "groups": [
+      "acc_datapath"
+     ],
+     "hwcost_um2": 130857.67052800002,
+     "cluster_um2": 113415.7503999999,
+     "diff_pct": 15.378745955905723,
+     "hwcost_share_pct": 15.442817753856607,
+     "cluster_share_pct": 13.825438151185745
+    },
+    {
+     "part": "control",
+     "groups": [
+      "acc_control"
+     ],
+     "hwcost_um2": 1048.682844,
+     "cluster_um2": 1912.2740000000003,
+     "diff_pct": -45.16042972921246,
+     "hwcost_share_pct": 0.12375749909152498,
+     "cluster_share_pct": 0.23310718151471663
+    },
+    {
+     "part": "streamers",
+     "groups": [
+      "streamers"
+     ],
+     "hwcost_um2": 152160.774765,
+     "cluster_um2": 157263.18720000074,
+     "diff_pct": -3.2445052944982593,
+     "hwcost_share_pct": 17.95684658377536,
+     "cluster_share_pct": 19.170463188964252
+    },
+    {
+     "part": "crossbar",
+     "groups": [
+      "tcdm_interconnect"
+     ],
+     "hwcost_um2": 131209.20237883696,
+     "cluster_um2": 115657.06830000001,
+     "diff_pct": 13.446764912367176,
+     "hwcost_share_pct": 15.48430284437707,
+     "cluster_share_pct": 14.098655952895914
+    },
+    {
+     "part": "memory",
+     "groups": [
+      "tcdm_banks"
+     ],
+     "hwcost_um2": 432092.8,
+     "cluster_um2": 432092.81279999996,
+     "diff_pct": -2.962326516087589e-06,
+     "hwcost_share_pct": 50.99227531889945,
+     "cluster_share_pct": 52.67233552543937
+    }
+   ],
+   "hwcost_um2": 847369.1305158369,
+   "cluster_um2": 820341.0927000006,
+   "diff_pct": 3.2947316739770383,
+   "not_costed_um2": 403424.1054999996
+  }
+ },
+ "m2_16_16_4_k16_cg": {
+  "total_um2": 1765438.5536,
+  "groups": [
+   {
+    "name": "tcdm_banks",
+    "label": "TCDM banks (macros)",
+    "area_um2": 432092.81279999996,
+    "share_pct": 24.475097811753145
+   },
+   {
+    "name": "icache_macros",
+    "label": "I-cache macros (data and tag)",
+    "area_um2": 43099.70160000001,
+    "share_pct": 2.4413028429742347
+   },
+   {
+    "name": "acc_datapath",
+    "label": "accelerator datapath",
+    "area_um2": 233025.3106000008,
+    "share_pct": 13.199287515548273
+   },
+   {
+    "name": "acc_control",
+    "label": "accelerator control",
+    "area_um2": 2918.286000000001,
+    "share_pct": 0.16530091030634672
+   },
+   {
+    "name": "acc_csr",
+    "label": "accelerator csr (with its peripherals)",
+    "area_um2": 2373.5181000000007,
+    "share_pct": 0.134443540680588
+   },
+   {
+    "name": "streamers",
+    "label": "streamers",
+    "area_um2": 415309.25029999967,
+    "share_pct": 23.524423971206495
+   },
+   {
+    "name": "acc_interface",
+    "label": "SNAX CSR path (the cores' translators, the accelerator wrapper's demux and glue)",
+    "area_um2": 2254.084000000007,
+    "share_pct": 0.12767841709379146
+   },
+   {
+    "name": "tcdm_interconnect",
+    "label": "TCDM interconnect (sparse or logarithmic)",
+    "area_um2": 288053.2686000005,
+    "share_pct": 16.316244369571272
+   },
+   {
+    "name": "tcdm_logic",
+    "label": "TCDM bank logic (AMO shims, muxes)",
+    "area_um2": 54266.65999999993,
+    "share_pct": 3.0738345375624596
+   },
+   {
+    "name": "dma",
+    "label": "DMA (iDMA, its AXI-to-memory and interconnect)",
+    "area_um2": 73717.91169999966,
+    "share_pct": 4.175614696398101
+   },
+   {
+    "name": "cores",
+    "label": "RISC-V cores (Snitch, with the shared mul/div)",
+    "area_um2": 26428.164099999933,
+    "share_pct": 1.4969744512551202
+   },
+   {
+    "name": "icache_logic",
+    "label": "I-cache logic (the hive without its macros and mul/div)",
+    "area_um2": 19405.763899999987,
+    "share_pct": 1.099203586577888
+   },
+   {
+    "name": "axi",
+    "label": "AXI: the external cuts, both crossbars, the converters",
+    "area_um2": 155617.4517999998,
+    "share_pct": 8.814662593760172
+   },
+   {
+    "name": "peripherals",
+    "label": "cluster peripherals (with the barrier)",
+    "area_um2": 16374.42840000003,
+    "share_pct": 0.9274991965373169
+   },
+   {
+    "name": "others",
+    "label": "others (what no rule names)",
+    "area_um2": 501.9416999999984,
+    "share_pct": 0.028431558774813334
+   }
+  ],
+  "snax_forge_commit": "e7aef88aee436c2407430714c80171413c56653b",
+  "snax_cluster_commit": "b999090b9bb819d22ccf757f63f0383040392205",
+  "macro_check": {
+   "groups_um2": 475192.5144,
+   "synth_dc_um2": 475192.51416,
+   "ok": true
+  },
+  "hwcost": {
+   "snax_forge_commit": "e7aef88aee436c2407430714c80171413c56653b",
+   "snax_forge_clean": true,
+   "platform": "platforms/snax_forge.json",
+   "parts": [
+    {
+     "part": "datapath",
+     "groups": [
+      "acc_datapath"
+     ],
+     "hwcost_um2": 253525.052104,
+     "cluster_um2": 233025.3106000008,
+     "diff_pct": 8.79721668483815,
+     "hwcost_share_pct": 17.8298509121104,
+     "cluster_share_pct": 16.991796171874014
+    },
+    {
+     "part": "control",
+     "groups": [
+      "acc_control"
+     ],
+     "hwcost_um2": 2807.08034,
+     "cluster_um2": 2918.286000000001,
+     "diff_pct": -3.810649812938175,
+     "hwcost_share_pct": 0.19741569342024995,
+     "cluster_share_pct": 0.2127962870451952
+    },
+    {
+     "part": "streamers",
+     "groups": [
+      "streamers"
+     ],
+     "hwcost_um2": 406963.49929999985,
+     "cluster_um2": 415309.25029999967,
+     "diff_pct": -2.009526875207148,
+     "hwcost_share_pct": 28.620834347420523,
+     "cluster_share_pct": 30.283620741546073
+    },
+    {
+     "part": "crossbar",
+     "groups": [
+      "tcdm_interconnect"
+     ],
+     "hwcost_um2": 326525.0399597967,
+     "cluster_um2": 288053.2686000005,
+     "diff_pct": 13.355783653064288,
+     "hwcost_share_pct": 22.963777083322842,
+     "cluster_share_pct": 21.00433817292493
+    },
+    {
+     "part": "memory",
+     "groups": [
+      "tcdm_banks"
+     ],
+     "hwcost_um2": 432092.8,
+     "cluster_um2": 432092.81279999996,
+     "diff_pct": -2.962326516087589e-06,
+     "hwcost_share_pct": 30.38812196372598,
+     "cluster_share_pct": 31.507448626609783
+    }
+   ],
+   "hwcost_um2": 1421913.4717037966,
+   "cluster_um2": 1371398.928300001,
+   "diff_pct": 3.683431739764737,
+   "not_costed_um2": 394039.6252999995
+  }
+ },
+ "i2_64_64_cg": {
+  "total_um2": 1310338.3567,
+  "groups": [
+   {
+    "name": "tcdm_banks",
+    "label": "TCDM banks (macros)",
+    "area_um2": 432092.81279999996,
+    "share_pct": 32.975666978733415
+   },
+   {
+    "name": "icache_macros",
+    "label": "I-cache macros (data and tag)",
+    "area_um2": 43099.70160000001,
+    "share_pct": 3.2892039967862763
+   },
+   {
+    "name": "acc_datapath",
+    "label": "accelerator datapath",
+    "area_um2": 41871.0605,
+    "share_pct": 3.195438818218638
+   },
+   {
+    "name": "acc_control",
+    "label": "accelerator control",
+    "area_um2": 1801.0860000000002,
+    "share_pct": 0.137451978780192
+   },
+   {
+    "name": "acc_csr",
+    "label": "accelerator csr (with its peripherals)",
+    "area_um2": 1348.62,
+    "share_pct": 0.10292150825809677
+   },
+   {
+    "name": "streamers",
+    "label": "streamers",
+    "area_um2": 258303.2861000073,
+    "share_pct": 19.712716549832745
+   },
+   {
+    "name": "acc_interface",
+    "label": "SNAX CSR path (the cores' translators, the accelerator wrapper's demux and glue)",
+    "area_um2": 2133.0539999999996,
+    "share_pct": 0.1627865038898773
+   },
+   {
+    "name": "tcdm_interconnect",
+    "label": "TCDM interconnect (sparse or logarithmic)",
+    "area_um2": 183092.59200000035,
+    "share_pct": 13.972924707867584
+   },
+   {
+    "name": "tcdm_logic",
+    "label": "TCDM bank logic (AMO shims, muxes)",
+    "area_um2": 54248.57199999985,
+    "share_pct": 4.140043044807241
+   },
+   {
+    "name": "dma",
+    "label": "DMA (iDMA, its AXI-to-memory and interconnect)",
+    "area_um2": 73716.84769999966,
+    "share_pct": 5.625787211606218
+   },
+   {
+    "name": "cores",
+    "label": "RISC-V cores (Snitch, with the shared mul/div)",
+    "area_um2": 26443.326099999933,
+    "share_pct": 2.018053273399986
+   },
+   {
+    "name": "icache_logic",
+    "label": "I-cache logic (the hive without its macros and mul/div)",
+    "area_um2": 19408.423899999983,
+    "share_pct": 1.4811765068740572
+   },
+   {
+    "name": "axi",
+    "label": "AXI: the external cuts, both crossbars, the converters",
+    "area_um2": 155617.98379999984,
+    "share_pct": 11.876167938173877
+   },
+   {
+    "name": "peripherals",
+    "label": "cluster peripherals (with the barrier)",
+    "area_um2": 16377.620400000029,
+    "share_pct": 1.2498772028047762
+   },
+   {
+    "name": "others",
+    "label": "others (what no rule names)",
+    "area_um2": 783.3697999998138,
+    "share_pct": 0.059783779967540494
+   }
+  ],
+  "snax_forge_commit": "e7aef88aee436c2407430714c80171413c56653b",
+  "snax_cluster_commit": "b999090b9bb819d22ccf757f63f0383040392205",
+  "macro_check": {
+   "groups_um2": 475192.5144,
+   "synth_dc_um2": 475192.51416,
+   "ok": true
+  },
+  "hwcost": {
+   "snax_forge_commit": "e7aef88aee436c2407430714c80171413c56653b",
+   "snax_forge_clean": true,
+   "platform": "platforms/snax_forge.json",
+   "parts": [
+    {
+     "part": "datapath",
+     "groups": [
+      "acc_datapath"
+     ],
+     "hwcost_um2": 38535.171392,
+     "cluster_um2": 41871.0605,
+     "diff_pct": -7.967051868676704,
+     "hwcost_share_pct": 4.080747663383068,
+     "cluster_share_pct": 4.56529092745578
+    },
+    {
+     "part": "control",
+     "groups": [
+      "acc_control"
+     ],
+     "hwcost_um2": 1768.990252,
+     "cluster_um2": 1801.0860000000002,
+     "diff_pct": -1.7820219578632104,
+     "hwcost_share_pct": 0.18733023823776396,
+     "cluster_share_pct": 0.19637624357203998
+    },
+    {
+     "part": "streamers",
+     "groups": [
+      "streamers"
+     ],
+     "hwcost_um2": 261720.58663999994,
+     "cluster_um2": 258303.2861000073,
+     "diff_pct": 1.3229798937476764,
+     "hwcost_share_pct": 27.715347663203815,
+     "cluster_share_pct": 28.16335756684209
+    },
+    {
+     "part": "crossbar",
+     "groups": [
+      "tcdm_interconnect"
+     ],
+     "hwcost_um2": 210198.89984582947,
+     "cluster_um2": 183092.59200000035,
+     "diff_pct": 14.804699387198069,
+     "hwcost_share_pct": 22.259370813895877,
+     "cluster_share_pct": 19.962975361991713
+    },
+    {
+     "part": "memory",
+     "groups": [
+      "tcdm_banks"
+     ],
+     "hwcost_um2": 432092.8,
+     "cluster_um2": 432092.81279999996,
+     "diff_pct": -2.962326516087589e-06,
+     "hwcost_share_pct": 45.75720362127947,
+     "cluster_share_pct": 47.111999900138386
+    }
+   ],
+   "hwcost_um2": 944316.4481298294,
+   "cluster_um2": 917160.8374000075,
+   "diff_pct": 2.9608340895587415,
+   "not_costed_um2": 393177.51929999935
+  }
+ },
+ "i1_32_32_32_32_cg": {
+  "total_um2": 1225560.4325,
+  "groups": [
+   {
+    "name": "tcdm_banks",
+    "label": "TCDM banks (macros)",
+    "area_um2": 432092.81279999996,
+    "share_pct": 35.25675285702404
+   },
+   {
+    "name": "icache_macros",
+    "label": "I-cache macros (data and tag)",
+    "area_um2": 43099.70160000001,
+    "share_pct": 3.5167340962600804
+   },
+   {
+    "name": "acc_datapath",
+    "label": "accelerator datapath",
+    "area_um2": 17823.064199999997,
+    "share_pct": 1.4542786897617956
+   },
+   {
+    "name": "acc_control",
+    "label": "accelerator control",
+    "area_um2": 2040.4860000000003,
+    "share_pct": 0.1664941153360873
+   },
+   {
+    "name": "acc_csr",
+    "label": "accelerator csr (with its peripherals)",
+    "area_um2": 2367.134100000001,
+    "share_pct": 0.19314707273727205
+   },
+   {
+    "name": "streamers",
+    "label": "streamers",
+    "area_um2": 236520.2812000051,
+    "share_pct": 19.298948866807926
+   },
+   {
+    "name": "acc_interface",
+    "label": "SNAX CSR path (the cores' translators, the accelerator wrapper's demux and glue)",
+    "area_um2": 2378.306,
+    "share_pct": 0.19405864753225865
+   },
+   {
+    "name": "tcdm_interconnect",
+    "label": "TCDM interconnect (sparse or logarithmic)",
+    "area_um2": 142951.32889999982,
+    "share_pct": 11.664159931174982
+   },
+   {
+    "name": "tcdm_logic",
+    "label": "TCDM bank logic (AMO shims, muxes)",
+    "area_um2": 54250.43399999986,
+    "share_pct": 4.426581714076336
+   },
+   {
+    "name": "dma",
+    "label": "DMA (iDMA, its AXI-to-memory and interconnect)",
+    "area_um2": 73714.71969999965,
+    "share_pct": 6.014776403121161
+   },
+   {
+    "name": "cores",
+    "label": "RISC-V cores (Snitch, with the shared mul/div)",
+    "area_um2": 26443.326099999933,
+    "share_pct": 2.1576517484379485
+   },
+   {
+    "name": "icache_logic",
+    "label": "I-cache logic (the hive without its macros and mul/div)",
+    "area_um2": 19407.891899999977,
+    "share_pct": 1.5835932186885426
+   },
+   {
+    "name": "axi",
+    "label": "AXI: the external cuts, both crossbars, the converters",
+    "area_um2": 155606.27979999984,
+    "share_pct": 12.696744744164203
+   },
+   {
+    "name": "peripherals",
+    "label": "cluster peripherals (with the barrier)",
+    "area_um2": 16377.354400000027,
+    "share_pct": 1.336315530894885
+   },
+   {
+    "name": "others",
+    "label": "others (what no rule names)",
+    "area_um2": 487.3118000001731,
+    "share_pct": 0.03976236398282816
+   }
+  ],
+  "snax_forge_commit": "e7aef88aee436c2407430714c80171413c56653b",
+  "snax_cluster_commit": "b999090b9bb819d22ccf757f63f0383040392205",
+  "macro_check": {
+   "groups_um2": 475192.5144,
+   "synth_dc_um2": 475192.51416,
+   "ok": true
+  },
+  "hwcost": {
+   "snax_forge_commit": "e7aef88aee436c2407430714c80171413c56653b",
+   "snax_forge_clean": true,
+   "platform": "platforms/snax_forge.json",
+   "parts": [
+    {
+     "part": "datapath",
+     "groups": [
+      "acc_datapath"
+     ],
+     "hwcost_um2": 17775.520927999998,
+     "cluster_um2": 17823.064199999997,
+     "diff_pct": -0.266751392838494,
+     "hwcost_share_pct": 2.1698048122130933,
+     "cluster_share_pct": 2.143669058132138
+    },
+    {
+     "part": "control",
+     "groups": [
+      "acc_control"
+     ],
+     "hwcost_um2": 1790.175764,
+     "cluster_um2": 2040.4860000000003,
+     "diff_pct": -12.26718713090902,
+     "hwcost_share_pct": 0.2185214151060885,
+     "cluster_share_pct": 0.24541945496396825
+    },
+    {
+     "part": "streamers",
+     "groups": [
+      "streamers"
+     ],
+     "hwcost_um2": 206164.892112,
+     "cluster_um2": 236520.2812000051,
+     "diff_pct": -12.834159055618624,
+     "hwcost_share_pct": 25.165933354412395,
+     "cluster_share_pct": 28.447476973637524
+    },
+    {
+     "part": "crossbar",
+     "groups": [
+      "tcdm_interconnect"
+     ],
+     "hwcost_um2": 161398.72868544605,
+     "cluster_um2": 142951.32889999982,
+     "diff_pct": 12.904671770033653,
+     "hwcost_share_pct": 19.70146133017769,
+     "cluster_share_pct": 17.193471175500793
+    },
+    {
+     "part": "memory",
+     "groups": [
+      "tcdm_banks"
+     ],
+     "hwcost_um2": 432092.8,
+     "cluster_um2": 432092.81279999996,
+     "diff_pct": -2.962326516087589e-06,
+     "hwcost_share_pct": 52.74427908809074,
+     "cluster_share_pct": 51.96996333776558
+    }
+   ],
+   "hwcost_um2": 819222.117489446,
+   "cluster_um2": 831427.9731000048,
+   "diff_pct": -1.4680592914199135,
+   "not_costed_um2": 394132.4593999997
+  }
+ },
+ "shr_c64_dw8_pw8x8_cg": {
+  "total_um2": 1325788.9676,
+  "groups": [
+   {
+    "name": "tcdm_banks",
+    "label": "TCDM banks (macros)",
+    "area_um2": 432092.81279999996,
+    "share_pct": 32.59137188192121
+   },
+   {
+    "name": "icache_macros",
+    "label": "I-cache macros (data and tag)",
+    "area_um2": 43099.70160000001,
+    "share_pct": 3.2508719451800037
+   },
+   {
+    "name": "acc_datapath",
+    "label": "accelerator datapath",
+    "area_um2": 248977.06519999984,
+    "share_pct": 18.779539676718596
+   },
+   {
+    "name": "acc_control",
+    "label": "accelerator control",
+    "area_um2": 4860.086099999999,
+    "share_pct": 0.36658067149238194
+   },
+   {
+    "name": "acc_csr",
+    "label": "accelerator csr (with its peripherals)",
+    "area_um2": 3610.9501000000014,
+    "share_pct": 0.27236235843300893
+   },
+   {
+    "name": "streamers",
+    "label": "streamers",
+    "area_um2": 138424.27019999962,
+    "share_pct": 10.440897728284854
+   },
+   {
+    "name": "acc_interface",
+    "label": "SNAX CSR path (the cores' translators, the accelerator wrapper's demux and glue)",
+    "area_um2": 18610.956299999947,
+    "share_pct": 1.4037646077030115
+   },
+   {
+    "name": "tcdm_interconnect",
+    "label": "TCDM interconnect (sparse or logarithmic)",
+    "area_um2": 89817.82770000002,
+    "share_pct": 6.774670018758122
+   },
+   {
+    "name": "tcdm_logic",
+    "label": "TCDM bank logic (AMO shims, muxes)",
+    "area_um2": 54245.645999999855,
+    "share_pct": 4.091574701982748
+   },
+   {
+    "name": "dma",
+    "label": "DMA (iDMA, its AXI-to-memory and interconnect)",
+    "area_um2": 73717.91169999965,
+    "share_pct": 5.560305108998377
+   },
+   {
+    "name": "cores",
+    "label": "RISC-V cores (Snitch, with the shared mul/div)",
+    "area_um2": 26444.12409999994,
+    "share_pct": 1.994595274681628
+   },
+   {
+    "name": "icache_logic",
+    "label": "I-cache logic (the hive without its macros and mul/div)",
+    "area_um2": 19410.01989999998,
+    "share_pct": 1.4640354064144032
+   },
+   {
+    "name": "axi",
+    "label": "AXI: the external cuts, both crossbars, the converters",
+    "area_um2": 155617.45179999984,
+    "share_pct": 11.737724147886462
+   },
+   {
+    "name": "peripherals",
+    "label": "cluster peripherals (with the barrier)",
+    "area_um2": 16377.620400000029,
+    "share_pct": 1.2353112599547043
+   },
+   {
+    "name": "others",
+    "label": "others (what no rule names)",
+    "area_um2": 482.5237000000951,
+    "share_pct": 0.03639521159039211
+   }
+  ],
+  "snax_forge_commit": "e7aef88aee436c2407430714c80171413c56653b",
+  "snax_cluster_commit": "b999090b9bb819d22ccf757f63f0383040392205",
+  "macro_check": {
+   "groups_um2": 475192.5144,
+   "synth_dc_um2": 475192.51416,
+   "ok": true
+  },
+  "hwcost": {
+   "snax_forge_commit": "e7aef88aee436c2407430714c80171413c56653b",
+   "snax_forge_clean": true,
+   "platform": "platforms/snax_forge.json",
+   "parts": [
+    {
+     "part": "datapath",
+     "groups": [
+      "acc_datapath"
+     ],
+     "hwcost_um2": 267937.71095599997,
+     "cluster_um2": 248977.06519999984,
+     "diff_pct": 7.615418609247926,
+     "hwcost_share_pct": 28.700668888061085,
+     "cluster_share_pct": 27.23525204383242
+    },
+    {
+     "part": "control",
+     "groups": [
+      "acc_control"
+     ],
+     "hwcost_um2": 4290.06618,
+     "cluster_um2": 4860.086099999999,
+     "diff_pct": -11.728597153865216,
+     "hwcost_share_pct": 0.4595387804901743,
+     "cluster_share_pct": 0.5316380036124974
+    },
+    {
+     "part": "streamers",
+     "groups": [
+      "streamers"
+     ],
+     "hwcost_um2": 125985.41128449999,
+     "cluster_um2": 138424.27019999962,
+     "diff_pct": -8.98603900712468,
+     "hwcost_share_pct": 13.49517229620737,
+     "cluster_share_pct": 15.142036817134727
+    },
+    {
+     "part": "crossbar",
+     "groups": [
+      "tcdm_interconnect"
+     ],
+     "hwcost_um2": 103253.12827122574,
+     "cluster_um2": 89817.82770000002,
+     "diff_pct": 14.958389570610501,
+     "hwcost_share_pct": 11.060159600511017,
+     "cluster_share_pct": 9.825046228551239
+    },
+    {
+     "part": "memory",
+     "groups": [
+      "tcdm_banks"
+     ],
+     "hwcost_um2": 432092.8,
+     "cluster_um2": 432092.81279999996,
+     "diff_pct": -2.962326516087589e-06,
+     "hwcost_share_pct": 46.28446043473036,
+     "cluster_share_pct": 47.266026906869115
+    }
+   ],
+   "hwcost_um2": 933559.1166917257,
+   "cluster_um2": 914172.0619999995,
+   "diff_pct": 2.1207227279853402,
+   "not_costed_um2": 411616.9055999995
+  }
+ },
+ "sep_c64_dw8_pw16x8_cg": {
+  "total_um2": 1884647.5201,
+  "groups": [
+   {
+    "name": "tcdm_banks",
+    "label": "TCDM banks (macros)",
+    "area_um2": 432092.81279999996,
+    "share_pct": 22.926982801382028
+   },
+   {
+    "name": "icache_macros",
+    "label": "I-cache macros (data and tag)",
+    "area_um2": 43099.70160000001,
+    "share_pct": 2.286883947281194
+   },
+   {
+    "name": "acc_datapath",
+    "label": "accelerator datapath",
+    "area_um2": 386221.09560000035,
+    "share_pct": 20.493014820060743
+   },
+   {
+    "name": "acc_control",
+    "label": "accelerator control",
+    "area_um2": 4860.086099999999,
+    "share_pct": 0.2578777223945898
+   },
+   {
+    "name": "acc_csr",
+    "label": "accelerator csr (with its peripherals)",
+    "area_um2": 3585.1481000000013,
+    "share_pct": 0.1902291044751844
+   },
+   {
+    "name": "streamers",
+    "label": "streamers",
+    "area_um2": 404060.9103999966,
+    "share_pct": 21.439601097321212
+   },
+   {
+    "name": "acc_interface",
+    "label": "SNAX CSR path (the cores' translators, the accelerator wrapper's demux and glue)",
+    "area_um2": 14463.218399999954,
+    "share_pct": 0.7674229926682805
+   },
+   {
+    "name": "tcdm_interconnect",
+    "label": "TCDM interconnect (sparse or logarithmic)",
+    "area_um2": 249970.31340000048,
+    "share_pct": 13.263504752694391
+   },
+   {
+    "name": "tcdm_logic",
+    "label": "TCDM bank logic (AMO shims, muxes)",
+    "area_um2": 54266.393999999906,
+    "share_pct": 2.879392216382218
+   },
+   {
+    "name": "dma",
+    "label": "DMA (iDMA, its AXI-to-memory and interconnect)",
+    "area_um2": 73716.31569999964,
+    "share_pct": 3.9114112805607397
+   },
+   {
+    "name": "cores",
+    "label": "RISC-V cores (Snitch, with the shared mul/div)",
+    "area_um2": 26428.16409999994,
+    "share_pct": 1.4022868370950157
+   },
+   {
+    "name": "icache_logic",
+    "label": "I-cache logic (the hive without its macros and mul/div)",
+    "area_um2": 19398.315899999983,
+    "share_pct": 1.0292808439304715
+   },
+   {
+    "name": "axi",
+    "label": "AXI: the external cuts, both crossbars, the converters",
+    "area_um2": 155619.8457999998,
+    "share_pct": 8.257238774905908
+   },
+   {
+    "name": "peripherals",
+    "label": "cluster peripherals (with the barrier)",
+    "area_um2": 16374.42840000003,
+    "share_pct": 0.8688324063446726
+   },
+   {
+    "name": "others",
+    "label": "others (what no rule names)",
+    "area_um2": 490.76980000021547,
+    "share_pct": 0.026040402503178687
+   }
+  ],
+  "snax_forge_commit": "e7aef88aee436c2407430714c80171413c56653b",
+  "snax_cluster_commit": "b999090b9bb819d22ccf757f63f0383040392205",
+  "macro_check": {
+   "groups_um2": 475192.5144,
+   "synth_dc_um2": 475192.51416,
+   "ok": true
+  },
+  "hwcost": {
+   "snax_forge_commit": "e7aef88aee436c2407430714c80171413c56653b",
+   "snax_forge_clean": true,
+   "platform": "platforms/snax_forge.json",
+   "parts": [
+    {
+     "part": "datapath",
+     "groups": [
+      "acc_datapath"
+     ],
+     "hwcost_um2": 412930.675196,
+     "cluster_um2": 386221.09560000035,
+     "diff_pct": 6.915619032799318,
+     "hwcost_share_pct": 27.392001607361912,
+     "cluster_share_pct": 26.14539204271649
+    },
+    {
+     "part": "control",
+     "groups": [
+      "acc_control"
+     ],
+     "hwcost_um2": 4290.06618,
+     "cluster_um2": 4860.086099999999,
+     "diff_pct": -11.728597153865216,
+     "hwcost_share_pct": 0.2845840882188529,
+     "cluster_share_pct": 0.3290054787102025
+    },
+    {
+     "part": "streamers",
+     "groups": [
+      "streamers"
+     ],
+     "hwcost_um2": 372306.62665825005,
+     "cluster_um2": 404060.9103999966,
+     "diff_pct": -7.858786367211737,
+     "hwcost_share_pct": 24.69718121816362,
+     "cluster_share_pct": 27.35306546405241
+    },
+    {
+     "part": "crossbar",
+     "groups": [
+      "tcdm_interconnect"
+     ],
+     "hwcost_um2": 285866.145361045,
+     "cluster_um2": 249970.31340000048,
+     "diff_pct": 14.360037987232639,
+     "hwcost_share_pct": 18.963100548302283,
+     "cluster_share_pct": 16.921840669346686
+    },
+    {
+     "part": "memory",
+     "groups": [
+      "tcdm_banks"
+     ],
+     "hwcost_um2": 432092.8,
+     "cluster_um2": 432092.81279999996,
+     "diff_pct": -2.962326516087589e-06,
+     "hwcost_share_pct": 28.663132537953334,
+     "cluster_share_pct": 29.2506963451742
+    }
+   ],
+   "hwcost_um2": 1507486.313395295,
+   "cluster_um2": 1477205.2182999975,
+   "diff_pct": 2.049890883146605,
+   "not_costed_um2": 407442.3017999993
+  }
+ },
+ "t1_8x8x8_w32_cg": {
+  "total_um2": 2215316.1092,
+  "groups": [
+   {
+    "name": "tcdm_banks",
+    "label": "TCDM banks (macros)",
+    "area_um2": 432092.81279999996,
+    "share_pct": 19.504792612014107
+   },
+   {
+    "name": "icache_macros",
+    "label": "I-cache macros (data and tag)",
+    "area_um2": 43099.70160000001,
+    "share_pct": 1.9455328032424355
+   },
+   {
+    "name": "acc_datapath",
+    "label": "accelerator datapath",
+    "area_um2": 508095.3799000004,
+    "share_pct": 22.935570133306392
+   },
+   {
+    "name": "acc_control",
+    "label": "accelerator control",
+    "area_um2": 4241.3701,
+    "share_pct": 0.19145665408137413
+   },
+   {
+    "name": "acc_csr",
+    "label": "accelerator csr (with its peripherals)",
+    "area_um2": 5565.252099999998,
+    "share_pct": 0.2512170645483969
+   },
+   {
+    "name": "streamers",
+    "label": "streamers",
+    "area_um2": 522895.34329999005,
+    "share_pct": 23.603644695601446
+   },
+   {
+    "name": "acc_interface",
+    "label": "SNAX CSR path (the cores' translators, the accelerator wrapper's demux and glue)",
+    "area_um2": 9210.782100000102,
+    "share_pct": 0.4157773268450759
+   },
+   {
+    "name": "tcdm_interconnect",
+    "label": "TCDM interconnect (sparse or logarithmic)",
+    "area_um2": 343806.3376999999,
+    "share_pct": 15.519515985651188
+   },
+   {
+    "name": "tcdm_logic",
+    "label": "TCDM bank logic (AMO shims, muxes)",
+    "area_um2": 54247.773999999845,
+    "share_pct": 2.4487599658899213
+   },
+   {
+    "name": "dma",
+    "label": "DMA (iDMA, its AXI-to-memory and interconnect)",
+    "area_um2": 73713.12369999965,
+    "share_pct": 3.32743139427714
+   },
+   {
+    "name": "cores",
+    "label": "RISC-V cores (Snitch, with the shared mul/div)",
+    "area_um2": 26445.45409999994,
+    "share_pct": 1.1937553286492366
+   },
+   {
+    "name": "icache_logic",
+    "label": "I-cache logic (the hive without its macros and mul/div)",
+    "area_um2": 19402.039899999985,
+    "share_pct": 0.8758136059872059
+   },
+   {
+    "name": "axi",
+    "label": "AXI: the external cuts, both crossbars, the converters",
+    "area_um2": 155606.54579999988,
+    "share_pct": 7.024123787742097
+   },
+   {
+    "name": "peripherals",
+    "label": "cluster peripherals (with the barrier)",
+    "area_um2": 16377.620400000029,
+    "share_pct": 0.7392904485272015
+   },
+   {
+    "name": "others",
+    "label": "others (what no rule names)",
+    "area_um2": 516.5716999999448,
+    "share_pct": 0.023318193636324452
+   }
+  ],
+  "snax_forge_commit": "e7aef88aee436c2407430714c80171413c56653b",
+  "snax_cluster_commit": "b999090b9bb819d22ccf757f63f0383040392205",
+  "macro_check": {
+   "groups_um2": 475192.5144,
+   "synth_dc_um2": 475192.51416,
+   "ok": true
+  },
+  "hwcost": {
+   "snax_forge_commit": "e7aef88aee436c2407430714c80171413c56653b",
+   "snax_forge_clean": true,
+   "platform": "platforms/snax_forge.json",
+   "parts": [
+    {
+     "part": "datapath",
+     "groups": [
+      "acc_datapath"
+     ],
+     "hwcost_um2": 518159.89421900007,
+     "cluster_um2": 508095.3799000004,
+     "diff_pct": 1.9808316936439145,
+     "hwcost_share_pct": 28.03049281283186,
+     "cluster_share_pct": 28.05403427495126
+    },
+    {
+     "part": "control",
+     "groups": [
+      "acc_control"
+     ],
+     "hwcost_um2": 4014.6545239999996,
+     "cluster_um2": 4241.3701,
+     "diff_pct": -5.34533819625881,
+     "hwcost_share_pct": 0.21717764349670604,
+     "cluster_share_pct": 0.23418347590873922
+    },
+    {
+     "part": "streamers",
+     "groups": [
+      "streamers"
+     ],
+     "hwcost_um2": 504094.19556399994,
+     "cluster_um2": 522895.34329999005,
+     "diff_pct": -3.5955852307530916,
+     "hwcost_share_pct": 27.269591651906037,
+     "cluster_share_pct": 28.87120108440552
+    },
+    {
+     "part": "crossbar",
+     "groups": [
+      "tcdm_interconnect"
+     ],
+     "hwcost_um2": 390196.3732398355,
+     "cluster_um2": 343806.3376999999,
+     "diff_pct": 13.493071666501624,
+     "hwcost_share_pct": 21.108149738562325,
+     "cluster_share_pct": 18.98296100169136
+    },
+    {
+     "part": "memory",
+     "groups": [
+      "tcdm_banks"
+     ],
+     "hwcost_um2": 432092.8,
+     "cluster_um2": 432092.81279999996,
+     "diff_pct": -2.962326516087589e-06,
+     "hwcost_share_pct": 23.37458815320307,
+     "cluster_share_pct": 23.857620163043105
+    }
+   ],
+   "hwcost_um2": 1848557.9175468355,
+   "cluster_um2": 1811131.2437999905,
+   "diff_pct": 2.0664804869866265,
+   "not_costed_um2": 404184.8653999986
+  }
+ },
+ "t2_8x8x8_w32_cg": {
+  "total_um2": 2206508.0515,
+  "groups": [
+   {
+    "name": "tcdm_banks",
+    "label": "TCDM banks (macros)",
+    "area_um2": 432092.81279999996,
+    "share_pct": 19.582652893845555
+   },
+   {
+    "name": "icache_macros",
+    "label": "I-cache macros (data and tag)",
+    "area_um2": 43099.70160000001,
+    "share_pct": 1.9532990858882442
+   },
+   {
+    "name": "acc_datapath",
+    "label": "accelerator datapath",
+    "area_um2": 537393.950100001,
+    "share_pct": 24.354950789083986
+   },
+   {
+    "name": "acc_control",
+    "label": "accelerator control",
+    "area_um2": 4197.7461,
+    "share_pct": 0.1902438605264251
+   },
+   {
+    "name": "acc_csr",
+    "label": "accelerator csr (with its peripherals)",
+    "area_um2": 4723.362099999999,
+    "share_pct": 0.2140650289850075
+   },
+   {
+    "name": "streamers",
+    "label": "streamers",
+    "area_um2": 505151.2818999893,
+    "share_pct": 22.893697648489606
+   },
+   {
+    "name": "acc_interface",
+    "label": "SNAX CSR path (the cores' translators, the accelerator wrapper's demux and glue)",
+    "area_um2": 8766.562099999815,
+    "share_pct": 0.39730478635871025
+   },
+   {
+    "name": "tcdm_interconnect",
+    "label": "TCDM interconnect (sparse or logarithmic)",
+    "area_um2": 324766.32309999946,
+    "share_pct": 14.718565059357974
+   },
+   {
+    "name": "tcdm_logic",
+    "label": "TCDM bank logic (AMO shims, muxes)",
+    "area_um2": 54266.12799999991,
+    "share_pct": 2.4593668698878943
+   },
+   {
+    "name": "dma",
+    "label": "DMA (iDMA, its AXI-to-memory and interconnect)",
+    "area_um2": 73716.31569999964,
+    "share_pct": 3.3408586771250057
+   },
+   {
+    "name": "cores",
+    "label": "RISC-V cores (Snitch, with the shared mul/div)",
+    "area_um2": 26429.494099999945,
+    "share_pct": 1.1977973106435296
+   },
+   {
+    "name": "icache_logic",
+    "label": "I-cache logic (the hive without its macros and mul/div)",
+    "area_um2": 19398.315899999983,
+    "share_pct": 0.8791409524571129
+   },
+   {
+    "name": "axi",
+    "label": "AXI: the external cuts, both crossbars, the converters",
+    "area_um2": 155613.72779999982,
+    "share_pct": 7.052488555127296
+   },
+   {
+    "name": "peripherals",
+    "label": "cluster peripherals (with the barrier)",
+    "area_um2": 16374.42840000003,
+    "share_pct": 0.7420969249973312
+   },
+   {
+    "name": "others",
+    "label": "others (what no rule names)",
+    "area_um2": 517.9017999997913,
+    "share_pct": 0.023471557225803817
+   }
+  ],
+  "snax_forge_commit": "e7aef88aee436c2407430714c80171413c56653b",
+  "snax_cluster_commit": "b999090b9bb819d22ccf757f63f0383040392205",
+  "macro_check": {
+   "groups_um2": 475192.5144,
+   "synth_dc_um2": 475192.51416,
+   "ok": true
+  },
+  "hwcost": {
+   "snax_forge_commit": "e7aef88aee436c2407430714c80171413c56653b",
+   "snax_forge_clean": true,
+   "platform": "platforms/snax_forge.json",
+   "parts": [
+    {
+     "part": "datapath",
+     "groups": [
+      "acc_datapath"
+     ],
+     "hwcost_um2": 544132.387085,
+     "cluster_um2": 537393.950100001,
+     "diff_pct": 1.2539100940278884,
+     "hwcost_share_pct": 29.646484194528508,
+     "cluster_share_pct": 29.795593270190857
+    },
+    {
+     "part": "control",
+     "groups": [
+      "acc_control"
+     ],
+     "hwcost_um2": 3982.8762559999996,
+     "cluster_um2": 4197.7461,
+     "diff_pct": -5.118695578086553,
+     "hwcost_share_pct": 0.2170028485252094,
+     "cluster_share_pct": 0.232742358606485
+    },
+    {
+     "part": "streamers",
+     "groups": [
+      "streamers"
+     ],
+     "hwcost_um2": 483105.46611599997,
+     "cluster_um2": 505151.2818999893,
+     "diff_pct": -4.364200700643574,
+     "hwcost_share_pct": 26.321496212025682,
+     "cluster_share_pct": 28.007911389041112
+    },
+    {
+     "part": "crossbar",
+     "groups": [
+      "tcdm_interconnect"
+     ],
+     "hwcost_um2": 372089.2235798135,
+     "cluster_um2": 324766.32309999946,
+     "diff_pct": 14.57136935508019,
+     "hwcost_share_pct": 20.2728923101027,
+     "cluster_share_pct": 18.006539279316975
+    },
+    {
+     "part": "memory",
+     "groups": [
+      "tcdm_banks"
+     ],
+     "hwcost_um2": 432092.8,
+     "cluster_um2": 432092.81279999996,
+     "diff_pct": -2.962326516087589e-06,
+     "hwcost_share_pct": 23.542124434817893,
+     "cluster_share_pct": 23.957213702844577
+    }
+   ],
+   "hwcost_um2": 1835402.7530368136,
+   "cluster_um2": 1803602.1139999896,
+   "diff_pct": 1.7631737504619147,
+   "not_costed_um2": 402905.9374999993
+  }
  }
 }
